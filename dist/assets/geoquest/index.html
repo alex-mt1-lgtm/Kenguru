@@ -59,9 +59,15 @@
         <div class="geo-user"><a class="journal" href="#/journal"
           ><span data-icon="book"></span><span>Мой журнал</span></a
         >
-        <a id="geo-account" href="/#profile">Гость</a></div>
+        <a id="geo-account" href="/#profile">Профиль</a></div>
       </div>
     </header>
+    <dialog id="session-notice" aria-labelledby="session-title">
+      <h2 id="session-title"></h2>
+      <p id="session-message"></p>
+      <button type="button" class="btn primary" id="session-retry">Повторить</button>
+      <button type="button" class="btn" id="session-guest">Продолжить как гость</button>
+    </dialog>
     <main id="content" tabindex="-1">
       <div class="shell loading">Открываем Геоквест…</div>
     </main>

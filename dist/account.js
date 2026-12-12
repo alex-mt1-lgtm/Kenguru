@@ -67,6 +67,17 @@
     }
     const previous = user;
     user = next;
+    // Notify open Geoquest tabs even if this is a fresh page after sign-in.
+    const identity = String(user?.id ?? 'guest');
+    try {
+      window.localStorage.setItem('olympiads:session', identity);
+    } catch {
+      try {
+        const channel = new BroadcastChannel('olympiads:session');
+        channel.postMessage(identity);
+        channel.close();
+      } catch { /* Geoquest also checks the session on focus. */ }
+    }
     if (clearLocal && previous && previous.id !== user?.id) {
       try { window.sessionStorage.removeItem(`kenguru:account-progress:${encodeURIComponent(previous.id)}`); }
       catch { /* Storage is unavailable. */ }

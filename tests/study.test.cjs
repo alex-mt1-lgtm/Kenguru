@@ -96,3 +96,91 @@ test('profile storage isolates attempts, merges edits and rejects a stale revisi
     assert.equal(b.runs().find(r=>r.id===1).submitted,true);
   }
 });
+
+test('the rating index prices every scored answer, including free text',()=>{
+  const catalog=JSON.parse(readFileSync(require.resolve('../dist/api/rating-catalog.json'),'utf8'));
+  for(const [id,,,,numbers,points] of rows){
+    numbers.forEach((n,i)=>{
+      const key=id+'/'+n;
+      assert.equal(points[i],String(catalog[key]?.[1]??'.'),key);
+    });
+  }
+});
+
+function journalFixture(){
+  let full=false;
+  const localStorage={};
+  Object.defineProperties(localStorage,{
+    getItem:{value:key=>localStorage[key]??null},
+    setItem:{value:(key,value)=>{
+      if(full)throw new Error('QuotaExceeded');
+      localStorage[key]=value;
+    }},
+    removeItem:{value:key=>delete localStorage[key]},
+  });
+  const env={localStorage,structuredClone};
+  runInNewContext(readFileSync(require.resolve('../dist/study-journal.js'),'utf8'),env);
+  return {store:localStorage,open:()=>new env.StudyJournal('student'),quota:value=>{full=value;}};
+}
+
+test('failed writes survive navigation and flush without double-counting',()=>{
+  const {open,quota}=journalFixture();
+  const journal=open(),book=journal.load();
+  const run={id:'abc',keys:['a','b'],pos:0,answers:{},flags:{},end:123456};
+  journal.save(book,run);
+  quota(true);
+  run.answers.a=0;
+  run.flags.a=true;
+  run.pos=1;
+  core.record(book,'a','correct',0,false,3);
+  journal.save(book,run);
+  assert.ok(journal.pending.size);
+  const loaded=journal.load();
+  const copy=journal.runs()[0];
+  assert.deepEqual(structuredClone(copy),run);
+  quota(false);
+  assert.ok(journal.save(loaded,copy));
+  assert.equal(journal.pending.size,0);
+  const reloaded=open();
+  assert.deepEqual(structuredClone(reloaded.runs()[0]),run);
+  assert.deepEqual([...reloaded.load().history[3].a],[1,1]);
+});
+
+test('offline changes never overwrite a concurrent attempt revision',()=>{
+  const {open,quota}=journalFixture();
+  const a=open(),b=open(),one=a.load(),two=b.load();
+  const run={id:'a',keys:['x'],pos:0};
+  a.save(one,run);
+  const other=b.runs()[0];
+  quota(true);
+  run.pos=1;
+  a.save(one,run);
+  quota(false);
+  other.pos=2;
+  b.save(two,other);
+  assert.equal(a.save(one,run),false);
+  assert.equal(b.runs()[0].pos,2);
+});
+
+test('old and new releases can resume the same attempt without removing the others',()=>{
+  const {open,store}=journalFixture();
+  const old={id:1,keys:['a','b'],answers:{a:4},flags:{a:true},pos:1,end:12345};
+  store.student=JSON.stringify({run:old});
+  const journal=open(),book=journal.load();
+  const run=journal.runs()[0];
+  journal.save(book,{...old,id:2});
+  run.answers.b=3;
+  journal.save(book,run);
+  const legacy=JSON.parse(store.student);
+  assert.deepEqual(legacy.run,structuredClone(run));
+  legacy.run.answers.b=1;
+  store.student=JSON.stringify(legacy);
+  const returned=open();
+  returned.load();
+  assert.equal(returned.runs().length,2);
+  const updated=returned.runs().find(a=>a.id===1);
+  assert.equal(updated.answers.b,1);
+  assert.equal(updated.end,12345);
+  assert.equal(updated.flags.a,true);
+  assert.equal(journal.save(book,{...run,pos:0}),false);
+});

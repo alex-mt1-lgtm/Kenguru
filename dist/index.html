@@ -44,7 +44,9 @@
 </header>
 <main id="studyDesk" hidden></main>
 <dialog id="studyDialog" aria-labelledby="panelTitle"><button class="studyClose" aria-label="Закрыть" type="button">×</button><div id="studyPanel"></div></dialog>
-<p id="studyWarning" role="status" hidden></p>
+<p id="studyWarning" role="status" hidden>Последние изменения пока только в этой вкладке. Не закрывай и не обновляй её.
+  <button id="retryStudySave" type="button" class="learn-btn">Повторить сохранение</button>
+</p>
 <main id="lessonPage" class="lesson-page lesson-initializing"><p id="lessonLoadStatus" role="status">Загружаем задачу…</p><noscript><p>Для интерактивного урока нужен JavaScript. <a href="archive.html">Открыть архив</a>.</p></noscript>
 <div id="studyBar" hidden></div><div class="task-navigation">
   <button id="previousTaskShortcut" class="task-shortcut" type="button" aria-label="Предыдущая задача" aria-disabled="true">←</button>
@@ -64,7 +66,9 @@
   <p id="sectionInstruction" hidden></p>
   <p id="question"></p>
   <details id="readingPassage" class="reading-passage" hidden open><summary>Текст для чтения</summary><div id="readingText"></div></details>
-  <div id="listeningBlock" hidden><label for="listeningAudio">Аудирование</label><audio id="listeningAudio" controls preload="none" aria-label="Запись к заданию"></audio></div>
+  <div id="listeningBlock" hidden><label for="listeningAudio">Аудирование</label><audio id="listeningAudio" controls preload="none" aria-label="Запись к заданию"></audio>
+    <div id="audioFailure" role="status" hidden>Не удалось загрузить запись. <button type="button" id="retryListening" class="learn-btn">Повторить загрузку</button></div>
+  </div>
   <p id="questionNote" class="question-note" hidden></p>
   <img id="conditionImage" class="condition-image" loading="lazy" alt="" hidden>
   <div id="conditionPictures" role="region" aria-label="Рисунки условия" tabindex="0" hidden></div>

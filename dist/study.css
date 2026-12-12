@@ -201,3 +201,12 @@
   body:not(.desk-view) .lesson-header .site-brand::after {content:"Главная";font:600 12px/1.2 Arial;color:var(--forest)}
   body:not(.desk-view) .lesson-header .site-brand {flex-wrap:wrap;justify-content:center;max-width:64px;font-size:0;gap:3px}
 }
+
+/* Long words, formulas and chapter labels must stay inside the lesson. */
+#studyMaterial :is(#question, #readingText, #sectionInstruction),
+#studyResponse :is(.answer, #chapters button) {
+  overflow-wrap: anywhere;
+}
+#studyResponse .answer > span { min-width: 0 }
+#studyResponse #chapters button { min-width: 0; white-space: normal }
+#audioFailure { margin-top: 8px; color: #893b26 }
