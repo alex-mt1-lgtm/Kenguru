@@ -1,0 +1,4512 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "packs": [
+    {
+      "id": "continents_oceans",
+      "title": "Материки и океаны",
+      "description": "Ориентиры на карте мира и вокруг Антарктиды.",
+      "questionIds": [
+        "continents_oceans_01",
+        "continents_oceans_02",
+        "continents_oceans_03",
+        "continents_oceans_04",
+        "continents_oceans_05",
+        "continents_oceans_06",
+        "continents_oceans_07",
+        "continents_oceans_08",
+        "continents_oceans_09",
+        "continents_oceans_10"
+      ]
+    },
+    {
+      "id": "eurasia",
+      "title": "Евразия",
+      "description": "Рельеф, моря и части крупнейшего материка.",
+      "questionIds": [
+        "eurasia_01",
+        "eurasia_02",
+        "eurasia_03",
+        "eurasia_04",
+        "eurasia_05",
+        "eurasia_06",
+        "eurasia_07",
+        "eurasia_08",
+        "eurasia_09",
+        "eurasia_10"
+      ]
+    },
+    {
+      "id": "africa",
+      "title": "Африка",
+      "description": "От Сахары до Капских гор: читаем физическую карту.",
+      "questionIds": [
+        "africa_01",
+        "africa_02",
+        "africa_03",
+        "africa_04",
+        "africa_05",
+        "africa_06",
+        "africa_07",
+        "africa_08",
+        "africa_09",
+        "africa_10"
+      ]
+    },
+    {
+      "id": "north_america",
+      "title": "Северная Америка",
+      "description": "Горы, заливы и водные пути материка.",
+      "questionIds": [
+        "north_america_01",
+        "north_america_02",
+        "north_america_03",
+        "north_america_04",
+        "north_america_05",
+        "north_america_06",
+        "north_america_07",
+        "north_america_08",
+        "north_america_09",
+        "north_america_10"
+      ]
+    },
+    {
+      "id": "south_america",
+      "title": "Южная Америка",
+      "description": "Анды, равнины и берега материка.",
+      "questionIds": [
+        "south_america_01",
+        "south_america_02",
+        "south_america_03",
+        "south_america_04",
+        "south_america_05",
+        "south_america_06",
+        "south_america_07",
+        "south_america_08",
+        "south_america_09",
+        "south_america_10"
+      ]
+    },
+    {
+      "id": "australia_oceania",
+      "title": "Австралия и Океания",
+      "description": "Острова, моря, течения и рельеф.",
+      "questionIds": [
+        "australia_oceania_01",
+        "australia_oceania_02",
+        "australia_oceania_03",
+        "australia_oceania_04",
+        "australia_oceania_05",
+        "australia_oceania_06",
+        "australia_oceania_07",
+        "australia_oceania_08",
+        "australia_oceania_09",
+        "australia_oceania_10"
+      ]
+    },
+    {
+      "id": "russia_overview",
+      "title": "Россия: обзор",
+      "description": "Читаем физическую карту страны, не проверяя спорные границы.",
+      "questionIds": [
+        "russia_overview_01",
+        "russia_overview_02",
+        "russia_overview_03",
+        "russia_overview_04",
+        "russia_overview_05",
+        "russia_overview_06",
+        "russia_overview_07",
+        "russia_overview_08",
+        "russia_overview_09",
+        "russia_overview_10"
+      ]
+    },
+    {
+      "id": "russia_regions",
+      "title": "Районы России",
+      "description": "Сравниваем природные районы по региональным картам.",
+      "questionIds": [
+        "russia_regions_01",
+        "russia_regions_02",
+        "russia_regions_03",
+        "russia_regions_04",
+        "russia_regions_05",
+        "russia_regions_06",
+        "russia_regions_07",
+        "russia_regions_08",
+        "russia_regions_09",
+        "russia_regions_10"
+      ]
+    },
+    {
+      "id": "rivers_lakes",
+      "title": "Реки и озёра",
+      "description": "От истока до моря: водоразделы, сток и озёра.",
+      "questionIds": [
+        "rivers_lakes_01",
+        "rivers_lakes_02",
+        "rivers_lakes_03",
+        "rivers_lakes_04",
+        "rivers_lakes_05",
+        "rivers_lakes_06",
+        "rivers_lakes_07",
+        "rivers_lakes_08",
+        "rivers_lakes_09",
+        "rivers_lakes_10"
+      ]
+    },
+    {
+      "id": "mountains_islands",
+      "title": "Горы и острова",
+      "description": "Высоты, хребты, полуострова и архипелаги.",
+      "questionIds": [
+        "mountains_islands_01",
+        "mountains_islands_02",
+        "mountains_islands_03",
+        "mountains_islands_04",
+        "mountains_islands_05",
+        "mountains_islands_06",
+        "mountains_islands_07",
+        "mountains_islands_08",
+        "mountains_islands_09",
+        "mountains_islands_10"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "continents_oceans_01",
+      "dedupeKey": "ocean_between_americas_europe",
+      "prompt": "Какой океан пересечёт корабль, идущий напрямую от восточного побережья Северной Америки к западному побережью Европы?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Атлантический"
+        },
+        {
+          "id": "b",
+          "text": "Тихий"
+        },
+        {
+          "id": "c",
+          "text": "Индийский"
+        },
+        {
+          "id": "d",
+          "text": "Северный Ледовитый"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Найди берега двух материков, затем водное пространство между ними.",
+      "explanation": "Между восточным берегом Северной Америки и западным берегом Европы лежит Атлантический океан.",
+      "evidence": "",
+      "material": {
+        "mapId": "world_political",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/world/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "world_political",
+        "bounds": [
+          0.24528301886792453,
+          0.2154696132596685,
+          0.44150943396226416,
+          0.3425414364640884
+        ]
+      }
+    },
+    {
+      "id": "continents_oceans_02",
+      "dedupeKey": "africa_south_ocean",
+      "prompt": "Какой океан омывает восточный берег Африки к югу от экватора?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Атлантический"
+        },
+        {
+          "id": "b",
+          "text": "Индийский"
+        },
+        {
+          "id": "c",
+          "text": "Тихий"
+        },
+        {
+          "id": "d",
+          "text": "Северный Ледовитый"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Найди место, где экватор пересекает восточное побережье Африки. Проследи берег оттуда на юг.",
+      "explanation": "Восточный берег Африки омывает Индийский океан, западный — Атлантический.",
+      "evidence": "",
+      "material": {
+        "mapId": "world_political",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/world/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "world_political",
+        "bounds": [
+          0.49056603773584906,
+          0.35911602209944754,
+          0.569811320754717,
+          0.5082872928176796
+        ]
+      }
+    },
+    {
+      "id": "continents_oceans_03",
+      "dedupeKey": "antarctica_station_coast",
+      "prompt": "Какое море омывает берег Антарктиды в районе российской станции «Прогресс»?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Море Росса"
+        },
+        {
+          "id": "b",
+          "text": "Море Уэдделла"
+        },
+        {
+          "id": "c",
+          "text": "Море Содружества"
+        },
+        {
+          "id": "d",
+          "text": "Море Амундсена"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди станцию «Прогресс» на побережье Восточной Антарктиды. Название моря ты увидишь рядом со станцией, на голубом фоне.",
+      "explanation": "Станция «Прогресс» находится у залива Прюдс в Восточной Антарктиде. Этот залив — часть моря Содружества.",
+      "evidence": "",
+      "material": {
+        "mapId": "antarctica_physical",
+        "viewport": [
+          0.68,
+          0.24,
+          0.96,
+          0.57
+        ]
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/antarctida/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "antarctica_physical",
+        "bounds": [
+          0.709186101856259,
+          0.2945817990531299,
+          0.8900523560209425,
+          0.5155181483429774
+        ]
+      }
+    },
+    {
+      "id": "continents_oceans_04",
+      "dedupeKey": "bering_two_shores",
+      "prompt": "Какие два материка разделяет Берингов пролив?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Африку и Евразию"
+        },
+        {
+          "id": "b",
+          "text": "Южную Америку и Антарктиду"
+        },
+        {
+          "id": "c",
+          "text": "Северную и Южную Америку"
+        },
+        {
+          "id": "d",
+          "text": "Евразию и Северную Америку"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Найди крайний северо-восток Азии. Какая суша лежит по другую сторону пролива?",
+      "explanation": "По обе стороны Берингова пролива расположены Азия (Евразия) и Северная Америка.",
+      "evidence": "",
+      "material": {
+        "mapId": "world_political",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/world/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "world_political",
+        "bounds": [
+          0.6943396226415094,
+          0.10220994475138122,
+          0.8037735849056604,
+          0.19060773480662985
+        ]
+      }
+    },
+    {
+      "id": "continents_oceans_05",
+      "dedupeKey": "africa_madagascar_side",
+      "prompt": "К какому берегу Африки ближе остров Мадагаскар?",
+      "options": [
+        {
+          "id": "a",
+          "text": "К восточному"
+        },
+        {
+          "id": "b",
+          "text": "К западному"
+        },
+        {
+          "id": "c",
+          "text": "К северному"
+        },
+        {
+          "id": "d",
+          "text": "К северо-западному"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Найди Мадагаскар и сравни промежуток воды от него до восточного и западного берегов материка.",
+      "explanation": "Мадагаскар лежит к востоку от африканского берега, за Мозамбикским проливом.",
+      "evidence": "",
+      "material": {
+        "mapId": "africa_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/africa/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "africa_physical",
+        "bounds": [
+          0.7444444444444445,
+          0.5927051671732523,
+          0.9377777777777778,
+          0.8445505861919236
+        ]
+      }
+    },
+    {
+      "id": "continents_oceans_06",
+      "dedupeKey": "ocean_australia_south",
+      "prompt": "Какой океан омывает юго-западное побережье Австралии?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Тихий"
+        },
+        {
+          "id": "b",
+          "text": "Индийский"
+        },
+        {
+          "id": "c",
+          "text": "Атлантический"
+        },
+        {
+          "id": "d",
+          "text": "Северный Ледовитый"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Найди юго-западную оконечность Австралии и посмотри, какой океан лежит за её берегами.",
+      "explanation": "Юго-западный берег Австралии омывает Индийский океан. Тихий океан лежит к востоку от материка.",
+      "evidence": "",
+      "material": {
+        "mapId": "world_political",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/world/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "world_political",
+        "bounds": [
+          0.690566037735849,
+          0.5580110497237569,
+          0.8113207547169812,
+          0.6961325966850829
+        ]
+      }
+    },
+    {
+      "id": "continents_oceans_07",
+      "dedupeKey": "island_greenland_continent",
+      "prompt": "К какому материку ближе всего Гренландия?",
+      "options": [
+        {
+          "id": "a",
+          "text": "К Южной Америке"
+        },
+        {
+          "id": "b",
+          "text": "К Африке"
+        },
+        {
+          "id": "c",
+          "text": "К Северной Америке"
+        },
+        {
+          "id": "d",
+          "text": "К Австралии"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди Гренландию и сравни расстояние до ближайшего берега каждого материка, не до островов.",
+      "explanation": "Гренландия расположена рядом с северо-восточной частью Северной Америки.",
+      "evidence": "",
+      "material": {
+        "mapId": "world_political",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/world/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "world_political",
+        "bounds": [
+          0.32075471698113206,
+          0.058011049723756904,
+          0.43018867924528303,
+          0.16298342541436464
+        ]
+      }
+    },
+    {
+      "id": "continents_oceans_08",
+      "dedupeKey": "strait_drake_south",
+      "prompt": "Между какими материками расположен пролив Дрейка?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Между Африкой и Антарктидой"
+        },
+        {
+          "id": "b",
+          "text": "Между Австралией и Азией"
+        },
+        {
+          "id": "c",
+          "text": "Между Евразией и Северной Америкой"
+        },
+        {
+          "id": "d",
+          "text": "Между Южной Америкой и Антарктидой"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Сравни южную оконечность Америки с ближайшей сушей.",
+      "explanation": "Пролив Дрейка отделяет юг Южной Америки от Антарктиды.",
+      "evidence": "",
+      "material": {
+        "mapId": "world_political",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/world/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "world_political",
+        "bounds": [
+          0.2528301886792453,
+          0.6850828729281768,
+          0.3283018867924528,
+          0.8121546961325967
+        ]
+      }
+    },
+    {
+      "id": "continents_oceans_09",
+      "dedupeKey": "antarctica_polar_center",
+      "prompt": "Почему на этой карте Антарктиды север не всегда сверху?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Карта центрирована на Южном полюсе"
+        },
+        {
+          "id": "b",
+          "text": "Карта повернута на 90 градусов"
+        },
+        {
+          "id": "c",
+          "text": "Карта центрирована на экваторе"
+        },
+        {
+          "id": "d",
+          "text": "Карта показывает северную полярную область"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Проследи, где сходятся меридианы на этой карте Антарктиды.",
+      "explanation": "Меридианы расходятся от Южного полюса, поэтому привычное «север сверху» для всего круга не работает.",
+      "evidence": "",
+      "material": {
+        "mapId": "antarctica_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/antarctida/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "antarctica_physical",
+        "bounds": [
+          0.40932889100428366,
+          0.04734350341925302,
+          0.6711089957163255,
+          0.2814308258811152
+        ]
+      }
+    },
+    {
+      "id": "continents_oceans_10",
+      "dedupeKey": "ocean_route_no_land",
+      "prompt": "Корабль пересекает Атлантику по экватору от берегов Бразилии до берегов Африки. В каком направлении он плывёт?",
+      "options": [
+        {
+          "id": "a",
+          "text": "На запад"
+        },
+        {
+          "id": "b",
+          "text": "На восток"
+        },
+        {
+          "id": "c",
+          "text": "На север"
+        },
+        {
+          "id": "d",
+          "text": "На юг"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Найди экватор у берега Бразилии и двигайся по этой линии к Африке; сверь направление по долготам.",
+      "explanation": "Африка находится восточнее Бразилии; переход через Атлантику идёт на восток.",
+      "evidence": "",
+      "material": {
+        "mapId": "world_political",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/world/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "world_political",
+        "bounds": [
+          0.2,
+          0.43370165745856354,
+          0.3132075471698113,
+          0.5138121546961326
+        ]
+      }
+    },
+    {
+      "id": "eurasia_01",
+      "dedupeKey": "eurasia_ural_placement",
+      "prompt": "Между какими двумя крупными равнинами тянутся Уральские горы?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Прикаспийской и Туранской"
+        },
+        {
+          "id": "b",
+          "text": "Восточно-Европейской и Прикаспийской"
+        },
+        {
+          "id": "c",
+          "text": "Восточно-Европейской и Западно-Сибирской"
+        },
+        {
+          "id": "d",
+          "text": "Западно-Сибирской и Туранской"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди Уральские горы. Какие равнины лежат к западу и к востоку от них?",
+      "explanation": "К западу от Урала лежит Восточно-Европейская равнина, к востоку — Западно-Сибирская.",
+      "evidence": "",
+      "material": {
+        "mapId": "eurasia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/eurasia/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "eurasia_physical",
+        "bounds": [
+          0.3769230769230769,
+          0.2266615443718786,
+          0.4564102564102564,
+          0.3995389934690741
+        ]
+      }
+    },
+    {
+      "id": "eurasia_02",
+      "dedupeKey": "eurasia_caspian_inland",
+      "prompt": "Какой из этих водоёмов Евразии не имеет естественного стока в Мировой океан?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Средиземное море"
+        },
+        {
+          "id": "b",
+          "text": "Красное море"
+        },
+        {
+          "id": "c",
+          "text": "Аравийское море"
+        },
+        {
+          "id": "d",
+          "text": "Каспийское море"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Проследи берега каждого моря. Есть ли пролив, через который его воды соединяются с океаном?",
+      "explanation": "Каспийское море — замкнутый водоём; остальные названные моря соединены с океаном.",
+      "evidence": "",
+      "material": {
+        "mapId": "eurasia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/eurasia/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "eurasia_physical",
+        "bounds": [
+          0.2230769230769231,
+          0.3457548981943911,
+          0.45384615384615384,
+          0.6185170956588552
+        ]
+      }
+    },
+    {
+      "id": "eurasia_03",
+      "dedupeKey": "asia_himalaya_north",
+      "prompt": "Какая из перечисленных форм рельефа примыкает к Гималаям с севера?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Тибетское нагорье"
+        },
+        {
+          "id": "b",
+          "text": "Среднесибирское плоскогорье"
+        },
+        {
+          "id": "c",
+          "text": "Деканское плоскогорье"
+        },
+        {
+          "id": "d",
+          "text": "Аравийское плоскогорье"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Найди Гималаи и посмотри, какая возвышенная область лежит сразу к северу от гор.",
+      "explanation": "Тибетское нагорье лежит к северу от Гималаев; Деканское — южнее.",
+      "evidence": "",
+      "material": {
+        "mapId": "asia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/asia/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "asia_physical",
+        "bounds": [
+          0.3948339483394834,
+          0.4134078212290503,
+          0.5608856088560885,
+          0.5977653631284916
+        ]
+      }
+    },
+    {
+      "id": "eurasia_04",
+      "dedupeKey": "asia_arabian_peninsula_seas",
+      "prompt": "Какое море отделяет Аравийский полуостров от северо-востока Африки?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Чёрное"
+        },
+        {
+          "id": "b",
+          "text": "Красное"
+        },
+        {
+          "id": "c",
+          "text": "Каспийское"
+        },
+        {
+          "id": "d",
+          "text": "Жёлтое"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Найди Аравийский полуостров и проследи его западный берег.",
+      "explanation": "Красное море лежит между Аравийским полуостровом и Африкой.",
+      "evidence": "",
+      "material": {
+        "mapId": "eurasia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/eurasia/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "eurasia_physical",
+        "bounds": [
+          0.23846153846153847,
+          0.3764886669227814,
+          0.3871794871794872,
+          0.5993084902036112
+        ]
+      }
+    },
+    {
+      "id": "eurasia_05",
+      "dedupeKey": "eurasia_bay_india_east",
+      "prompt": "Какой залив расположен к востоку от полуострова Индостан?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Персидский"
+        },
+        {
+          "id": "b",
+          "text": "Оманский"
+        },
+        {
+          "id": "c",
+          "text": "Бенгальский"
+        },
+        {
+          "id": "d",
+          "text": "Аденский"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди Индию и проследи восточный берег полуострова от его южной оконечности к северу.",
+      "explanation": "Бенгальский залив расположен к востоку от Индостана, Аравийское море — к западу.",
+      "evidence": "",
+      "material": {
+        "mapId": "asia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/asia/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "point",
+        "mapId": "asia_physical",
+        "x": 0.4132841328413284,
+        "y": 0.7150837988826816
+      }
+    },
+    {
+      "id": "eurasia_06",
+      "dedupeKey": "europe_island_iceland_northwest",
+      "prompt": "Какой из этих островов расположен к северо-западу от Британских островов?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Сицилия"
+        },
+        {
+          "id": "b",
+          "text": "Сардиния"
+        },
+        {
+          "id": "c",
+          "text": "Крит"
+        },
+        {
+          "id": "d",
+          "text": "Исландия"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Найди Британские острова и посмотри, какой крупный остров лежит к северо-западу от них, в Атлантическом океане.",
+      "explanation": "Исландия расположена северо-западнее Британских островов; остальные острова находятся в Средиземном море.",
+      "evidence": "",
+      "material": {
+        "mapId": "europe_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/europe/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "europe_physical",
+        "bounds": [
+          0.14102564102564102,
+          0.33653846153846156,
+          0.40384615384615385,
+          0.5576923076923077
+        ]
+      }
+    },
+    {
+      "id": "eurasia_07",
+      "dedupeKey": "asia_sea_japan_between",
+      "prompt": "Какое море лежит между японским островом Хонсю и материковым берегом Азии?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Японское"
+        },
+        {
+          "id": "b",
+          "text": "Жёлтое"
+        },
+        {
+          "id": "c",
+          "text": "Восточно-Китайское"
+        },
+        {
+          "id": "d",
+          "text": "Охотское"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Смотри на воду к западу от японской островной дуги.",
+      "explanation": "Между островом Хонсю и материковым побережьем Азии лежит Японское море; Восточно-Китайское море расположено южнее.",
+      "evidence": "",
+      "material": {
+        "mapId": "asia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/asia/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "asia_physical",
+        "bounds": [
+          0.7638376383763837,
+          0.1452513966480447,
+          0.8782287822878229,
+          0.3128491620111732
+        ]
+      }
+    },
+    {
+      "id": "eurasia_08",
+      "dedupeKey": "europe_baltic_position",
+      "prompt": "Какое море разделяет Скандинавский полуостров и северную часть материковой Европы?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Норвежское"
+        },
+        {
+          "id": "b",
+          "text": "Балтийское"
+        },
+        {
+          "id": "c",
+          "text": "Белое"
+        },
+        {
+          "id": "d",
+          "text": "Северное"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Найди Скандинавию и проследи её восточный берег.",
+      "explanation": "Балтийское море вдаётся между Скандинавией и остальной Европой.",
+      "evidence": "",
+      "material": {
+        "mapId": "europe_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/europe/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "europe_physical",
+        "bounds": [
+          0.4230769230769231,
+          0.20673076923076922,
+          0.6602564102564102,
+          0.4326923076923077
+        ]
+      }
+    },
+    {
+      "id": "eurasia_09",
+      "dedupeKey": "asia_two_ranges_heights",
+      "prompt": "Сравни на карте Азии окраску Гималаев и Западно-Сибирской равнины. Где рельеф выше?",
+      "options": [
+        {
+          "id": "a",
+          "text": "На Западно-Сибирской равнине"
+        },
+        {
+          "id": "b",
+          "text": "Высоты одинаковы"
+        },
+        {
+          "id": "c",
+          "text": "В Гималаях"
+        },
+        {
+          "id": "d",
+          "text": "Карта не кодирует высоту"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди Гималаи и Западно-Сибирскую равнину. По шкале высот определи, каким высотам соответствует цвет каждой области.",
+      "explanation": "Коричневые и белые тона Гималаев соответствуют большей высоте, чем зелёные тона равнины.",
+      "evidence": "",
+      "material": {
+        "mapId": "asia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/asia/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "asia_physical",
+        "bounds": [
+          0.3726937269372694,
+          0.4301675977653631,
+          0.6014760147601476,
+          0.6201117318435754
+        ]
+      }
+    },
+    {
+      "id": "eurasia_10",
+      "dedupeKey": "asia_cities_opposite_equator_sides",
+      "prompt": "В какой из этих пар один город находится к северу от экватора, а другой — к югу?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Пекин и Токио"
+        },
+        {
+          "id": "b",
+          "text": "Мумбаи и Дели"
+        },
+        {
+          "id": "c",
+          "text": "Ханой и Бангкок"
+        },
+        {
+          "id": "d",
+          "text": "Дели и Джакарта"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Найди параллель 0° и проверь, по какую сторону от неё каждый город.",
+      "explanation": "Дели лежит севернее экватора, а Джакарта — южнее; оба города остальных пар расположены к северу.",
+      "evidence": "",
+      "material": {
+        "mapId": "asia_political",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/asia/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "asia_political",
+        "bounds": [
+          0.49504950495049505,
+          0.7349397590361446,
+          0.7326732673267327,
+          0.9578313253012049
+        ]
+      }
+    },
+    {
+      "id": "africa_01",
+      "dedupeKey": "africa_nile_direction",
+      "prompt": "В каком направлении в основном течёт Нил от озера Виктория к Средиземному морю?",
+      "options": [
+        {
+          "id": "a",
+          "text": "На север"
+        },
+        {
+          "id": "b",
+          "text": "На юг"
+        },
+        {
+          "id": "c",
+          "text": "На запад"
+        },
+        {
+          "id": "d",
+          "text": "На восток"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Найди озеро и устье реки, сравни их широты.",
+      "explanation": "Устье Нила в Средиземном море севернее района озера Виктория.",
+      "evidence": "",
+      "material": {
+        "mapId": "africa_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/africa/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "africa_physical",
+        "bounds": [
+          0.6511111111111111,
+          0.4515848892748589,
+          0.74,
+          0.5536257056013895
+        ]
+      }
+    },
+    {
+      "id": "africa_02",
+      "dedupeKey": "africa_congo_equator",
+      "prompt": "Какая река в центральной Африке пересекает область экватора и впадает в Атлантический океан?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Замбези"
+        },
+        {
+          "id": "b",
+          "text": "Конго"
+        },
+        {
+          "id": "c",
+          "text": "Нигер"
+        },
+        {
+          "id": "d",
+          "text": "Оранжевая"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Найди линию экватора; от впадающих в Атлантику рек проследи русла вглубь центральной Африки.",
+      "explanation": "Конго идёт через экваториальную область и выходит к Атлантике; другие предложенные реки протекают в иных районах.",
+      "evidence": "",
+      "material": {
+        "mapId": "africa_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/africa/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "africa_physical",
+        "bounds": [
+          0.4022222222222222,
+          0.40382110290924883,
+          0.6844444444444444,
+          0.5818497611810681
+        ]
+      }
+    },
+    {
+      "id": "africa_03",
+      "dedupeKey": "africa_namib_coast",
+      "prompt": "Какая пустыня тянется вдоль юго-западного берега Африки?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Сахара"
+        },
+        {
+          "id": "b",
+          "text": "Калахари"
+        },
+        {
+          "id": "c",
+          "text": "Намиб"
+        },
+        {
+          "id": "d",
+          "text": "Нубийская"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Проследи берег Намибии. Ищи пустыню, которая тянется узкой полосой вдоль океана.",
+      "explanation": "Намиб проходит узкой полосой вдоль океана; Калахари расположена в глубине юга Африки.",
+      "evidence": "",
+      "material": {
+        "mapId": "africa_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/africa/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "africa_physical",
+        "bounds": [
+          0.45111111111111113,
+          0.6274424663482414,
+          0.5666666666666667,
+          0.8445505861919236
+        ]
+      }
+    },
+    {
+      "id": "africa_04",
+      "dedupeKey": "africa_lake_victoria_neighbors",
+      "prompt": "Какое озеро находится южнее озера Виктория, но севернее озера Ньяса?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Чад"
+        },
+        {
+          "id": "b",
+          "text": "Кариба"
+        },
+        {
+          "id": "c",
+          "text": "Тана"
+        },
+        {
+          "id": "d",
+          "text": "Танганьика"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Найди озёра Виктория и Ньяса. Ищи между ними длинное узкое озеро к западу от обоих.",
+      "explanation": "Танганьика вытянута к югу от Виктории и к северу от Ньясы; остальные озёра находятся вне этого промежутка.",
+      "evidence": "",
+      "material": {
+        "mapId": "africa_physical",
+        "viewport": [
+          0.48,
+          0.42,
+          0.88,
+          0.83
+        ]
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/africa/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "africa_physical",
+        "bounds": [
+          0.6377777777777778,
+          0.4233608336951802,
+          0.8222222222222222,
+          0.729483282674772
+        ]
+      }
+    },
+    {
+      "id": "africa_05",
+      "dedupeKey": "africa_mozambique_strait",
+      "prompt": "Какой пролив расположен между Мадагаскаром и материком?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Мозамбикский"
+        },
+        {
+          "id": "b",
+          "text": "Гибралтарский"
+        },
+        {
+          "id": "c",
+          "text": "Баб-эль-Мандебский"
+        },
+        {
+          "id": "d",
+          "text": "Сицилийский"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Найди узкую полосу воды к западу от острова.",
+      "explanation": "Мозамбикский пролив отделяет Мадагаскар от материковой Африки.",
+      "evidence": "",
+      "material": {
+        "mapId": "africa_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/africa/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "africa_physical",
+        "bounds": [
+          0.7177777777777777,
+          0.5948762483716891,
+          0.9311111111111111,
+          0.8619192357794182
+        ]
+      }
+    },
+    {
+      "id": "africa_06",
+      "dedupeKey": "africa_atlas_northwest",
+      "prompt": "Какие горы находятся на северо-западе Африки, рядом с побережьем Средиземного моря?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Драконовы горы"
+        },
+        {
+          "id": "b",
+          "text": "Атлас"
+        },
+        {
+          "id": "c",
+          "text": "Капские горы"
+        },
+        {
+          "id": "d",
+          "text": "Тибести"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Найди Марокко и проследи горные хребты, которые тянутся от него к востоку.",
+      "explanation": "Атлас лежит на северо-западе Африки; Драконовы и Капские горы на юге материка.",
+      "evidence": "",
+      "material": {
+        "mapId": "africa_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/africa/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "africa_physical",
+        "bounds": [
+          0.20222222222222222,
+          0.03907946157186279,
+          0.3688888888888889,
+          0.15848892748588797
+        ]
+      }
+    },
+    {
+      "id": "africa_07",
+      "dedupeKey": "africa_dragon_southeast",
+      "prompt": "Какие горы искать у юго-восточной окраины Африки?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Атлас"
+        },
+        {
+          "id": "b",
+          "text": "Капские горы"
+        },
+        {
+          "id": "c",
+          "text": "Драконовы горы"
+        },
+        {
+          "id": "d",
+          "text": "Тибести"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Сравни расположение горной полосы у восточного и западного берегов южной оконечности.",
+      "explanation": "Драконовы горы проходят возле юго-восточного края материка; Капские — у юго-западной оконечности.",
+      "evidence": "",
+      "material": {
+        "mapId": "africa_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/africa/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "africa_physical",
+        "bounds": [
+          0.5533333333333333,
+          0.7642205818497612,
+          0.7555555555555555,
+          0.948762483716891
+        ]
+      }
+    },
+    {
+      "id": "africa_08",
+      "dedupeKey": "africa_niger_delta",
+      "prompt": "К какому заливу подходит устье Нигера?",
+      "options": [
+        {
+          "id": "a",
+          "text": "К Суэцкому"
+        },
+        {
+          "id": "b",
+          "text": "К заливу Сидра"
+        },
+        {
+          "id": "c",
+          "text": "К Аденскому"
+        },
+        {
+          "id": "d",
+          "text": "К Гвинейскому"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Проследи Нигер вниз по течению до места, где он впадает в залив.",
+      "explanation": "Нигер впадает в Гвинейский залив Атлантического океана.",
+      "evidence": "",
+      "material": {
+        "mapId": "africa_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/africa/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "africa_physical",
+        "bounds": [
+          0.20444444444444446,
+          0.26052974381241856,
+          0.4488888888888889,
+          0.4776378636561007
+        ]
+      }
+    },
+    {
+      "id": "africa_09",
+      "dedupeKey": "africa_capitals_direction",
+      "prompt": "Какая из этих африканских столиц расположена южнее остальных?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Претория"
+        },
+        {
+          "id": "b",
+          "text": "Каир"
+        },
+        {
+          "id": "c",
+          "text": "Алжир"
+        },
+        {
+          "id": "d",
+          "text": "Найроби"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Сравни широты четырёх столиц. Какая из них дальше всего к югу?",
+      "explanation": "Претория находится на юге Африки. Остальные три столицы расположены севернее.",
+      "evidence": "",
+      "material": {
+        "mapId": "africa_political",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/africa/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "point",
+        "mapId": "africa_political",
+        "x": 0.4666666666666667,
+        "y": 0.46774193548387094
+      }
+    },
+    {
+      "id": "africa_10",
+      "dedupeKey": "africa_four_summits_second_height",
+      "prompt": "Какая из этих вершин вторая по высоте?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Килиманджаро"
+        },
+        {
+          "id": "b",
+          "text": "Кения"
+        },
+        {
+          "id": "c",
+          "text": "Рас-Дашэн"
+        },
+        {
+          "id": "d",
+          "text": "Тубкаль"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Найди наибольшую высоту в списке и сравни три оставшиеся, не вычисляя разницы высот.",
+      "explanation": "После Килиманджаро (5895 м) идёт гора Кения (5199 м), затем Рас-Дашэн и Тубкаль.",
+      "evidence": "Высоты с физической карты Африки: Килиманджаро — 5895 м, Кения — 5199 м, Рас-Дашэн — 4620 м, Тубкаль — 4165 м.",
+      "material": null,
+      "sourceUrls": [
+        "https://www.geomania.net/africa/"
+      ],
+      "difficulty": "star",
+      "textEmphasis": "Килиманджаро — 5895 м"
+    },
+    {
+      "id": "north_america_01",
+      "dedupeKey": "north_america_rockies_west",
+      "prompt": "С какой стороны Северной Америки находятся Скалистые горы?",
+      "options": [
+        {
+          "id": "a",
+          "text": "С восточной"
+        },
+        {
+          "id": "b",
+          "text": "С южной"
+        },
+        {
+          "id": "c",
+          "text": "С западной"
+        },
+        {
+          "id": "d",
+          "text": "С северо-восточной"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди Скалистые горы и определи, какое океанское побережье к ним ближе.",
+      "explanation": "Скалистые горы проходят в западной части материка, вдали от восточного атлантического берега.",
+      "evidence": "",
+      "material": {
+        "mapId": "north_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/namerica/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "north_america_physical",
+        "bounds": [
+          0.16087516087516088,
+          0.3825,
+          0.45366795366795365,
+          0.585
+        ]
+      }
+    },
+    {
+      "id": "north_america_02",
+      "dedupeKey": "north_america_appalachian_east",
+      "prompt": "Какие горы ближе к восточному побережью Северной Америки?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Скалистые"
+        },
+        {
+          "id": "b",
+          "text": "Каскадные"
+        },
+        {
+          "id": "c",
+          "text": "Аляскинский хребет"
+        },
+        {
+          "id": "d",
+          "text": "Аппалачи"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Ищи горы за прибрежной низменностью у Атлантики.",
+      "explanation": "Аппалачи расположены на востоке материка; остальные предложенные хребты находятся на западе.",
+      "evidence": "",
+      "material": {
+        "mapId": "north_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/namerica/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "north_america_physical",
+        "bounds": [
+          0.6788931788931789,
+          0.36,
+          0.8976833976833977,
+          0.575
+        ]
+      }
+    },
+    {
+      "id": "north_america_03",
+      "dedupeKey": "north_america_hudson_north",
+      "prompt": "Какой большой залив вдаётся в сушу к северу от Великих озёр?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Гудзонов"
+        },
+        {
+          "id": "b",
+          "text": "Мексиканский"
+        },
+        {
+          "id": "c",
+          "text": "Залив Аляска"
+        },
+        {
+          "id": "d",
+          "text": "Калифорнийский"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Найди группу Великих озёр, затем двигайся к северу до следующего крупного углубления берега.",
+      "explanation": "Гудзонов залив расположен севернее Великих озёр; остальные заливы у других берегов.",
+      "evidence": "",
+      "material": {
+        "mapId": "north_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/namerica/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "north_america_physical",
+        "bounds": [
+          0.4954954954954955,
+          0.2625,
+          0.7593307593307593,
+          0.53
+        ]
+      }
+    },
+    {
+      "id": "north_america_04",
+      "dedupeKey": "north_america_mississippi_gulf",
+      "prompt": "К какому заливу течёт Миссисипи?",
+      "options": [
+        {
+          "id": "a",
+          "text": "К Гудзонову"
+        },
+        {
+          "id": "b",
+          "text": "К Мексиканскому"
+        },
+        {
+          "id": "c",
+          "text": "К заливу Аляска"
+        },
+        {
+          "id": "d",
+          "text": "К Калифорнийскому"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Проследи линию реки на юг до устья.",
+      "explanation": "Миссисипи достигает северного берега Мексиканского залива.",
+      "evidence": "",
+      "material": {
+        "mapId": "north_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/namerica/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "north_america_physical",
+        "bounds": [
+          0.5308880308880309,
+          0.38,
+          0.7239382239382239,
+          0.695
+        ]
+      }
+    },
+    {
+      "id": "north_america_05",
+      "dedupeKey": "north_america_mackenzie_sea",
+      "prompt": "В какое море уходит река Маккензи на севере материка?",
+      "options": [
+        {
+          "id": "a",
+          "text": "В Чукотское море"
+        },
+        {
+          "id": "b",
+          "text": "В Гренландское море"
+        },
+        {
+          "id": "c",
+          "text": "В море Бофорта"
+        },
+        {
+          "id": "d",
+          "text": "В море Баффина"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Иди по руслу от озера Большое Невольничье к северу.",
+      "explanation": "Маккензи впадает в море Бофорта в Северном Ледовитом океане.",
+      "evidence": "",
+      "material": {
+        "mapId": "north_america_physical",
+        "viewport": [
+          0.24,
+          0.1,
+          0.6,
+          0.41
+        ]
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/namerica/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "north_america_physical",
+        "bounds": [
+          0.33783783783783783,
+          0.175,
+          0.5534105534105535,
+          0.3575
+        ]
+      }
+    },
+    {
+      "id": "north_america_06",
+      "dedupeKey": "north_america_baja_peninsula",
+      "prompt": "Какой полуостров узкой полосой тянется вдоль тихоокеанского берега Мексики?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Лабрадор"
+        },
+        {
+          "id": "b",
+          "text": "Флорида"
+        },
+        {
+          "id": "c",
+          "text": "Юкатан"
+        },
+        {
+          "id": "d",
+          "text": "Калифорния"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Ищи длинный выступ суши у западного края Мексики.",
+      "explanation": "Полуостров Калифорния лежит вдоль Тихого океана; остальные варианты — на востоке материка.",
+      "evidence": "",
+      "material": {
+        "mapId": "north_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/namerica/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "north_america_physical",
+        "bounds": [
+          0.22522522522522523,
+          0.6,
+          0.4472329472329472,
+          0.7725
+        ]
+      }
+    },
+    {
+      "id": "north_america_07",
+      "dedupeKey": "north_america_yucatan_between",
+      "prompt": "Какой полуостров разделяет воды Мексиканского залива и Карибского моря?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Юкатан"
+        },
+        {
+          "id": "b",
+          "text": "Флорида"
+        },
+        {
+          "id": "c",
+          "text": "Лабрадор"
+        },
+        {
+          "id": "d",
+          "text": "Калифорния"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Найди южную часть Мексиканского залива.",
+      "explanation": "Юкатан выступает между Мексиканским заливом и Карибским морем; Флорида находится у восточной кромки залива, Калифорния — у Тихого океана.",
+      "evidence": "",
+      "material": {
+        "mapId": "north_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/namerica/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "north_america_physical",
+        "bounds": [
+          0.5598455598455598,
+          0.6825,
+          0.7207207207207207,
+          0.815
+        ]
+      }
+    },
+    {
+      "id": "north_america_08",
+      "dedupeKey": "north_america_aleutian_arc",
+      "prompt": "Какие острова дугой отходят на запад от Аляски?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Большие Антильские"
+        },
+        {
+          "id": "b",
+          "text": "Алеутские"
+        },
+        {
+          "id": "c",
+          "text": "Багамские"
+        },
+        {
+          "id": "d",
+          "text": "Гавайские"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Найди Аляску, затем двигайся от юго-западного края полуострова вдоль островной дуги.",
+      "explanation": "Алеутские острова продолжают полуостров Аляска в западном направлении.",
+      "evidence": "",
+      "material": {
+        "mapId": "north_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/namerica/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "north_america_physical",
+        "bounds": [
+          0.04504504504504504,
+          0.145,
+          0.2606177606177606,
+          0.2625
+        ]
+      }
+    },
+    {
+      "id": "north_america_09",
+      "dedupeKey": "north_america_panama_south",
+      "prompt": "Какая страна Центральной Америки граничит с Колумбией?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Коста-Рика"
+        },
+        {
+          "id": "b",
+          "text": "Никарагуа"
+        },
+        {
+          "id": "c",
+          "text": "Панама"
+        },
+        {
+          "id": "d",
+          "text": "Мексика"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди Колумбию на северо-западе Южной Америки. С какой страной она граничит на западе?",
+      "explanation": "Панама граничит с Колумбией на перешейке между Северной и Южной Америкой.",
+      "evidence": "",
+      "material": {
+        "mapId": "north_america_political",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/namerica/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "north_america_political",
+        "bounds": [
+          0.625,
+          0.8333333333333334,
+          0.9722222222222222,
+          0.9944444444444445
+        ]
+      }
+    },
+    {
+      "id": "north_america_10",
+      "dedupeKey": "north_america_scale_midwest_distance",
+      "prompt": "Какое приблизительное расстояние по прямой между городами?",
+      "options": [
+        {
+          "id": "a",
+          "text": "300 км"
+        },
+        {
+          "id": "b",
+          "text": "900 км"
+        },
+        {
+          "id": "c",
+          "text": "1200 км"
+        },
+        {
+          "id": "d",
+          "text": "600 км"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Один сантиметр соответствует 300 км. Сколько таких отрезков в двух сантиметрах?",
+      "explanation": "Два отрезка по 300 км дают около 600 км по прямой. Масштаб указан в условии, не выводится из размера картинки на экране.",
+      "evidence": "На учебной схеме расстояние между Миннеаполисом и Чикаго — 2 см. Каждый сантиметр соответствует 300 км.",
+      "material": null,
+      "sourceUrls": [
+        "https://www.geomania.net/namerica/"
+      ],
+      "difficulty": "star",
+      "textEmphasis": "1 см соответствует 300 км"
+    },
+    {
+      "id": "south_america_01",
+      "dedupeKey": "south_america_andes_west",
+      "prompt": "На какой окраине Южной Америки тянутся Анды?",
+      "options": [
+        {
+          "id": "a",
+          "text": "На западной"
+        },
+        {
+          "id": "b",
+          "text": "На восточной"
+        },
+        {
+          "id": "c",
+          "text": "На северо-восточной"
+        },
+        {
+          "id": "d",
+          "text": "В устье Амазонки"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Сравни горную полосу с побережьями двух океанов.",
+      "explanation": "Анды образуют длинный пояс вдоль Тихоокеанского берега материка.",
+      "evidence": "",
+      "material": {
+        "mapId": "south_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/samerica/"
+      ],
+      "difficulty": "intro"
+    },
+    {
+      "id": "south_america_02",
+      "dedupeKey": "south_america_amazon_atlantic",
+      "prompt": "В какой океан впадает Амазонка?",
+      "options": [
+        {
+          "id": "a",
+          "text": "В Тихий"
+        },
+        {
+          "id": "b",
+          "text": "В Атлантический"
+        },
+        {
+          "id": "c",
+          "text": "В Индийский"
+        },
+        {
+          "id": "d",
+          "text": "В Северный Ледовитый"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Проследи реку от запада к устью на востоке.",
+      "explanation": "Амазонка достигает восточного побережья Южной Америки у Атлантики.",
+      "evidence": "",
+      "material": {
+        "mapId": "south_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/samerica/"
+      ],
+      "difficulty": "intro"
+    },
+    {
+      "id": "south_america_03",
+      "dedupeKey": "south_america_orinoco_north",
+      "prompt": "Какая река проходит по северной части материка и впадает в Атлантический океан севернее устья Амазонки?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Парана"
+        },
+        {
+          "id": "b",
+          "text": "Уругвай"
+        },
+        {
+          "id": "c",
+          "text": "Ориноко"
+        },
+        {
+          "id": "d",
+          "text": "Сан-Франсиску"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди устье Амазонки и осмотри берег севернее него.",
+      "explanation": "Ориноко впадает в Атлантику севернее устья Амазонки; остальные реки текут на юге и востоке материка.",
+      "evidence": "",
+      "material": {
+        "mapId": "south_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/samerica/"
+      ],
+      "difficulty": "core"
+    },
+    {
+      "id": "south_america_04",
+      "dedupeKey": "south_america_atacama_coast",
+      "prompt": "Какая пустыня тянется вдоль тихоокеанского побережья на севере Чили?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Патагонская"
+        },
+        {
+          "id": "b",
+          "text": "Сечура"
+        },
+        {
+          "id": "c",
+          "text": "Монте"
+        },
+        {
+          "id": "d",
+          "text": "Атакама"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Просмотри узкую полосу у западного берега.",
+      "explanation": "Пустыня Атакама тянется вдоль побережья на севере Чили. Пустыня Сечура лежит дальше к северу, в Перу.",
+      "evidence": "",
+      "material": {
+        "mapId": "south_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/samerica/"
+      ],
+      "difficulty": "core"
+    },
+    {
+      "id": "south_america_05",
+      "dedupeKey": "south_america_titicaca_andes",
+      "prompt": "Какое озеро в Андах пересекает граница между Перу и Боливией?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Титикака"
+        },
+        {
+          "id": "b",
+          "text": "Маракайбо"
+        },
+        {
+          "id": "c",
+          "text": "Поопо"
+        },
+        {
+          "id": "d",
+          "text": "Архентино"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ищи озеро прямо на границе Перу и Боливии; Поопо находится южнее, внутри Боливии.",
+      "mapHint": {
+        "type": "area",
+        "mapId": "south_america_physical",
+        "bounds": [
+          0.2925,
+          0.376773,
+          0.42,
+          0.436613
+        ]
+      },
+      "explanation": "Граница между Перу и Боливией проходит через озеро Титикака. Обеим странам принадлежит часть озера.",
+      "evidence": "",
+      "material": {
+        "mapId": "south_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/samerica/"
+      ],
+      "difficulty": "core"
+    },
+    {
+      "id": "south_america_06",
+      "dedupeKey": "south_america_pampas_east",
+      "prompt": "Какая равнина расположена к востоку от южных Анд, в бассейне Параны и Уругвая?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Амазонская"
+        },
+        {
+          "id": "b",
+          "text": "Ла-Платская"
+        },
+        {
+          "id": "c",
+          "text": "Оринокская"
+        },
+        {
+          "id": "d",
+          "text": "Западно-Сибирская"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Смотри между нижним течением Параны и океаном.",
+      "explanation": "Ла-Платская низменность находится в юго-восточной части материка восточнее Анд.",
+      "evidence": "",
+      "material": {
+        "mapId": "south_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/samerica/"
+      ],
+      "difficulty": "core"
+    },
+    {
+      "id": "south_america_07",
+      "dedupeKey": "south_america_cape_horn",
+      "prompt": "Какой мыс находится на небольшом острове к югу от главного острова Огненной Земли?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Париньяс"
+        },
+        {
+          "id": "b",
+          "text": "Сан-Роки"
+        },
+        {
+          "id": "c",
+          "text": "Горн"
+        },
+        {
+          "id": "d",
+          "text": "Фроуард"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди архипелаг у южного края материка.",
+      "explanation": "Мыс Горн находится на острове Горн, в южной части архипелага Огненная Земля.",
+      "evidence": "",
+      "material": {
+        "mapId": "south_america_physical",
+        "viewport": [
+          0.27,
+          0.81,
+          0.57,
+          0.99
+        ]
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/samerica/"
+      ],
+      "difficulty": "star"
+    },
+    {
+      "id": "south_america_08",
+      "dedupeKey": "south_america_country_inland",
+      "prompt": "Какая из этих стран Южной Америки не имеет выхода к океану?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Чили"
+        },
+        {
+          "id": "b",
+          "text": "Перу"
+        },
+        {
+          "id": "c",
+          "text": "Уругвай"
+        },
+        {
+          "id": "d",
+          "text": "Парагвай"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Проследи границы каждой страны до морского берега.",
+      "explanation": "Парагвай расположен внутри материка; остальные три страны имеют океанское побережье.",
+      "evidence": "",
+      "material": {
+        "mapId": "south_america_political",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/samerica/"
+      ],
+      "difficulty": "core"
+    },
+    {
+      "id": "south_america_09",
+      "dedupeKey": "south_america_estuary_laplata",
+      "prompt": "Какой залив-эстуарий находится у устья Параны и Уругвая?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ла-Плата"
+        },
+        {
+          "id": "b",
+          "text": "Гуаякиль"
+        },
+        {
+          "id": "c",
+          "text": "Венесуэльский"
+        },
+        {
+          "id": "d",
+          "text": "Паранагуа"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Следуй вниз по руслам обеих рек к Атлантике.",
+      "explanation": "Парана и Уругвай соединяются у эстуария Ла-Плата.",
+      "evidence": "",
+      "material": {
+        "mapId": "south_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/samerica/"
+      ],
+      "difficulty": "star"
+    },
+    {
+      "id": "south_america_10",
+      "dedupeKey": "south_america_cold_warm_currents_equator",
+      "prompt": "Какое течение уносит буй к экватору?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Оба течения"
+        },
+        {
+          "id": "b",
+          "text": "Перуанское"
+        },
+        {
+          "id": "c",
+          "text": "Бразильское"
+        },
+        {
+          "id": "d",
+          "text": "Ни одно"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Из Южного полушария к экватору движутся на север; сравни направления двух течений.",
+      "explanation": "Перуанское течение направлено к северу вдоль западного берега, в сторону экватора; Бразильское движется к югу, от экватора.",
+      "evidence": "Оба течения находятся к югу от экватора. У западного берега Южной Америки Перуанское течение идёт на север, а у восточного берега Бразильское течение идёт на юг.",
+      "material": null,
+      "sourceUrls": [
+        "https://www.geomania.net/samerica/"
+      ],
+      "difficulty": "star"
+    },
+    {
+      "id": "australia_oceania_01",
+      "dedupeKey": "australia_range_east",
+      "prompt": "У какого побережья Австралии проходит Большой Водораздельный хребет?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Западного"
+        },
+        {
+          "id": "b",
+          "text": "Северного"
+        },
+        {
+          "id": "c",
+          "text": "Восточного"
+        },
+        {
+          "id": "d",
+          "text": "Юго-западного"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди полосу возвышенностей на материке и сравни расстояние от неё до восточного и западного берегов.",
+      "explanation": "Большой Водораздельный хребет вытянут вдоль восточной части Австралии.",
+      "evidence": "",
+      "material": {
+        "mapId": "australia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/australia/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "australia_physical",
+        "bounds": [
+          0.4225,
+          0.36214242239805233,
+          0.5425,
+          0.8673158855751674
+        ]
+      }
+    },
+    {
+      "id": "australia_oceania_02",
+      "dedupeKey": "australia_nullarbor_north_bight",
+      "prompt": "Какая равнина лежит севернее западной части Большого Австралийского залива?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Центральная низменность"
+        },
+        {
+          "id": "b",
+          "text": "низменность Карпентария"
+        },
+        {
+          "id": "c",
+          "text": "равнина Риверина"
+        },
+        {
+          "id": "d",
+          "text": "Налларбор"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Найди Большой Австралийский залив. Проследи берег его западной части и посмотри, какая равнина выходит к морю.",
+      "explanation": "Равнина Налларбор выходит к южному берегу Австралии у западной части Большого Австралийского залива.",
+      "evidence": "",
+      "material": {
+        "mapId": "australia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/australia/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "australia_physical",
+        "bounds": [
+          0.0875,
+          0.7060255629945222,
+          0.3325,
+          0.888618381010347
+        ]
+      }
+    },
+    {
+      "id": "australia_oceania_03",
+      "dedupeKey": "australia_coral_sea_east",
+      "prompt": "Какое море расположено к северо-востоку от австралийского берега у Квинсленда?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Коралловое"
+        },
+        {
+          "id": "b",
+          "text": "Тасманово"
+        },
+        {
+          "id": "c",
+          "text": "Арафурское"
+        },
+        {
+          "id": "d",
+          "text": "Тиморское"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Найди Квинсленд на северо-востоке Австралии. Какое море омывает его восточный берег?",
+      "explanation": "Коралловое море лежит к северо-востоку от Австралии; Тасманово — дальше на юге.",
+      "evidence": "",
+      "material": {
+        "mapId": "australia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/australia/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "australia_physical",
+        "bounds": [
+          0.3625,
+          0.33475349969567864,
+          0.5625,
+          0.5964698721850273
+        ]
+      }
+    },
+    {
+      "id": "australia_oceania_04",
+      "dedupeKey": "australia_tasman_between",
+      "prompt": "Какое море лежит между Австралией и Новой Зеландией?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Арафурское"
+        },
+        {
+          "id": "b",
+          "text": "Тасманово"
+        },
+        {
+          "id": "c",
+          "text": "Тиморское"
+        },
+        {
+          "id": "d",
+          "text": "Соломоново"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Найди Новую Зеландию на юго-востоке карты.",
+      "explanation": "Тасманово море разделяет Австралию и Новую Зеландию.",
+      "evidence": "",
+      "material": {
+        "mapId": "australia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/australia/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "point",
+        "mapId": "australia_physical",
+        "x": 0.49375,
+        "y": 0.7501521606816799
+      }
+    },
+    {
+      "id": "australia_oceania_05",
+      "dedupeKey": "australia_new_guinea_north",
+      "prompt": "Какой большой остров расположен непосредственно к северу от Австралии за Торресовым проливом?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Тасмания"
+        },
+        {
+          "id": "b",
+          "text": "Новая Зеландия"
+        },
+        {
+          "id": "c",
+          "text": "Новая Гвинея"
+        },
+        {
+          "id": "d",
+          "text": "Новая Каледония"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди Торресов пролив у северного берега Австралии и посмотри на большую сушу по другую сторону.",
+      "explanation": "Новая Гвинея находится по другую сторону Торресова пролива, севернее Австралии.",
+      "evidence": "",
+      "material": {
+        "mapId": "australia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/australia/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "australia_physical",
+        "bounds": [
+          0.32,
+          0.2282410225197809,
+          0.51,
+          0.48995739500912966
+        ]
+      }
+    },
+    {
+      "id": "australia_oceania_06",
+      "dedupeKey": "australia_tasmania_south",
+      "prompt": "Какой остров находится к югу от юго-восточной части Австралии?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Новая Гвинея"
+        },
+        {
+          "id": "b",
+          "text": "Новая Каледония"
+        },
+        {
+          "id": "c",
+          "text": "Фиджи"
+        },
+        {
+          "id": "d",
+          "text": "Тасмания"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Ищи остров по ту сторону Бассова пролива.",
+      "explanation": "Тасмания лежит южнее Австралии, за Бассовым проливом.",
+      "evidence": "",
+      "material": {
+        "mapId": "australia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/australia/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "australia_physical",
+        "bounds": [
+          0.3925,
+          0.7668898356664637,
+          0.555,
+          0.9616555082166768
+        ]
+      }
+    },
+    {
+      "id": "australia_oceania_07",
+      "dedupeKey": "oceania_fiji_east_new_caledonia",
+      "prompt": "Какой архипелаг расположен восточнее и севернее Новой Каледонии, а также севернее Новой Зеландии?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Фиджи"
+        },
+        {
+          "id": "b",
+          "text": "Кермадек"
+        },
+        {
+          "id": "c",
+          "text": "Чатем"
+        },
+        {
+          "id": "d",
+          "text": "Оклендские острова"
+        }
+      ],
+      "answerId": "a",
+      "hint": "От Новой Каледонии проверь положение каждого архипелага сразу по двум направлениям: восточнее и севернее.",
+      "explanation": "Фиджи находятся восточнее и севернее Новой Каледонии и севернее Новой Зеландии. Кермадек лежат восточнее Новой Каледонии, но южнее неё; Чатем и Оклендские острова тоже южнее.",
+      "evidence": "",
+      "material": {
+        "mapId": "australia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/australia/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "point",
+        "mapId": "australia_physical",
+        "x": 0.665,
+        "y": 0.5508216676810712
+      }
+    },
+    {
+      "id": "australia_oceania_08",
+      "dedupeKey": "oceania_vanuatu_near_caledonia",
+      "prompt": "Какая из этих групп островов лежит ближе всего к Новой Каледонии с севера?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Соломоновы острова"
+        },
+        {
+          "id": "b",
+          "text": "Вануату"
+        },
+        {
+          "id": "c",
+          "text": "Фиджи"
+        },
+        {
+          "id": "d",
+          "text": "Самоа"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Найди Новую Каледонию и посмотри, какие острова лежат к северу от неё.",
+      "explanation": "К северу от Новой Каледонии лежат острова Вануату. Острова Фиджи находятся дальше к востоку.",
+      "evidence": "",
+      "material": {
+        "mapId": "australia_political",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/australia/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "australia_political",
+        "bounds": [
+          0.4339622641509434,
+          0.5185185185185185,
+          0.5974842767295597,
+          0.7037037037037037
+        ]
+      }
+    },
+    {
+      "id": "australia_oceania_09",
+      "dedupeKey": "australia_westerly_current_arrow",
+      "prompt": "В какую сторону направлено течение Западных Ветров к югу от Тасмании?",
+      "options": [
+        {
+          "id": "a",
+          "text": "На север"
+        },
+        {
+          "id": "b",
+          "text": "На юг"
+        },
+        {
+          "id": "c",
+          "text": "На восток"
+        },
+        {
+          "id": "d",
+          "text": "На запад"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди Тасманию и проверь, в какую сторону указывают наконечники стрелок южнее неё.",
+      "explanation": "К югу от Тасмании течение Западных Ветров несёт воду с запада на восток.",
+      "evidence": "",
+      "material": {
+        "mapId": "australia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/australia/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "australia_physical",
+        "bounds": [
+          0.3325,
+          0.8703590992087644,
+          0.5575,
+          0.9951308581862447
+        ]
+      }
+    },
+    {
+      "id": "australia_oceania_10",
+      "dedupeKey": "australia_direction_data",
+      "prompt": "Какой город окажется крайним к юго-западу в этой цепочке?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Сидней"
+        },
+        {
+          "id": "b",
+          "text": "Канберра"
+        },
+        {
+          "id": "c",
+          "text": "Брисбен"
+        },
+        {
+          "id": "d",
+          "text": "Мельбурн"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Запиши цепочку из двух одинаковых шагов от Сиднея, сохраняя порядок городов.",
+      "explanation": "Два последовательных шага на юго-запад приводят от Сиднея через Канберру к Мельбурну.",
+      "evidence": "Канберра лежит юго-западнее Сиднея, а Мельбурн юго-западнее Канберры.",
+      "material": null,
+      "sourceUrls": [
+        "https://www.geomania.net/australia/"
+      ],
+      "difficulty": "star",
+      "textEmphasis": "юго-западнее Сиднея"
+    },
+    {
+      "id": "russia_overview_01",
+      "dedupeKey": "russia_ural_plain_east",
+      "prompt": "Какая равнина начинается у восточного подножия Уральских гор?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Западно-Сибирская"
+        },
+        {
+          "id": "b",
+          "text": "Восточно-Европейская"
+        },
+        {
+          "id": "c",
+          "text": "Прикаспийская"
+        },
+        {
+          "id": "d",
+          "text": "Туранская"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Найди Уральские горы и посмотри, какая равнина лежит сразу к востоку от них.",
+      "explanation": "Западно-Сибирская равнина расположена к востоку от Урала.",
+      "evidence": "",
+      "material": {
+        "mapId": "russia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "russia_physical",
+        "bounds": [
+          0.18840579710144928,
+          0.29545454545454547,
+          0.4492753623188406,
+          0.6818181818181818
+        ]
+      }
+    },
+    {
+      "id": "russia_overview_02",
+      "dedupeKey": "russia_arctic_seas",
+      "prompt": "К какому морю у северного побережья России выходит устье Лены?",
+      "options": [
+        {
+          "id": "a",
+          "text": "К Карскому морю"
+        },
+        {
+          "id": "b",
+          "text": "К морю Лаптевых"
+        },
+        {
+          "id": "c",
+          "text": "К Восточно-Сибирскому морю"
+        },
+        {
+          "id": "d",
+          "text": "К Чукотскому морю"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Проследи русло до северного берега, не перепутай с соседними реками.",
+      "explanation": "Лена впадает в море Лаптевых; Карское лежит западнее, Восточно-Сибирское и Чукотское — восточнее.",
+      "evidence": "",
+      "material": {
+        "mapId": "russia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "russia_physical",
+        "bounds": [
+          0.6057971014492753,
+          0.2863636363636364,
+          0.6985507246376812,
+          0.5909090909090909
+        ]
+      }
+    },
+    {
+      "id": "russia_overview_03",
+      "dedupeKey": "russia_baikal_relative",
+      "prompt": "Какое озеро расположено непосредственно южнее Среднесибирского плоскогорья, у Иркутска?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Телецкое"
+        },
+        {
+          "id": "b",
+          "text": "Таймыр"
+        },
+        {
+          "id": "c",
+          "text": "Байкал"
+        },
+        {
+          "id": "d",
+          "text": "Ханка"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди Иркутск, затем посмотри на крупное озеро рядом и сравни его с плоскогорьем к северу.",
+      "explanation": "Байкал расположен у Иркутска, непосредственно к югу от Среднесибирского плоскогорья. Телецкое озеро находится значительно западнее, Таймыр севернее, Ханка далеко на востоке.",
+      "evidence": "",
+      "material": {
+        "mapId": "russia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "point",
+        "mapId": "russia_physical",
+        "x": 0.5657971014492753,
+        "y": 0.79
+      }
+    },
+    {
+      "id": "russia_overview_04",
+      "dedupeKey": "russia_okhotsk_east",
+      "prompt": "Какое море омывает западный берег Камчатки между полуостровом и материковой Россией?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Берингово"
+        },
+        {
+          "id": "b",
+          "text": "Японское"
+        },
+        {
+          "id": "c",
+          "text": "Чукотское"
+        },
+        {
+          "id": "d",
+          "text": "Охотское"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Посмотри на воду между Камчаткой и материковым берегом.",
+      "explanation": "Охотское море лежит западнее Камчатки, у восточного побережья России.",
+      "evidence": "",
+      "material": {
+        "mapId": "russia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "russia_physical",
+        "bounds": [
+          0.863768115942029,
+          0.3931818181818182,
+          0.9536231884057971,
+          0.5772727272727273
+        ]
+      }
+    },
+    {
+      "id": "russia_overview_05",
+      "dedupeKey": "russia_caspian_south",
+      "prompt": "В какое море впадает Волга?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Каспийское"
+        },
+        {
+          "id": "b",
+          "text": "Азовское"
+        },
+        {
+          "id": "c",
+          "text": "Чёрное"
+        },
+        {
+          "id": "d",
+          "text": "Аральское"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Следуй по Волге вниз по течению.",
+      "explanation": "Волга заканчивается в Каспийском море.",
+      "evidence": "",
+      "material": {
+        "mapId": "russia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "russia_physical",
+        "bounds": [
+          0.02318840579710145,
+          0.4636363636363636,
+          0.2144927536231884,
+          0.8045454545454546
+        ]
+      }
+    },
+    {
+      "id": "russia_overview_06",
+      "dedupeKey": "russia_chukotka_north_sea",
+      "prompt": "Какое море лежит к северу от Чукотского полуострова?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Берингово"
+        },
+        {
+          "id": "b",
+          "text": "Чукотское"
+        },
+        {
+          "id": "c",
+          "text": "Восточно-Сибирское"
+        },
+        {
+          "id": "d",
+          "text": "Охотское"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Найди Чукотский полуостров. Какие моря омывают его северный и южный берега?",
+      "explanation": "Чукотское море лежит к северу от полуострова, Берингово — к югу.",
+      "evidence": "",
+      "material": {
+        "mapId": "russia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "russia_physical",
+        "bounds": [
+          0.8405797101449275,
+          0.08409090909090909,
+          0.9333333333333333,
+          0.2590909090909091
+        ]
+      }
+    },
+    {
+      "id": "russia_overview_07",
+      "dedupeKey": "russia_two_highlands",
+      "prompt": "Какая из этих горных систем находится к югу от Западно-Сибирской равнины?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Урал"
+        },
+        {
+          "id": "b",
+          "text": "Хибины"
+        },
+        {
+          "id": "c",
+          "text": "Алтай"
+        },
+        {
+          "id": "d",
+          "text": "Верхоянский хребет"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди Западно-Сибирскую равнину и проследи её южную границу до гор.",
+      "explanation": "Алтай расположен к югу от Западно-Сибирской равнины, остальные горы в других направлениях.",
+      "evidence": "",
+      "material": {
+        "mapId": "russia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "russia_physical",
+        "bounds": [
+          0.36231884057971014,
+          0.5454545454545454,
+          0.553623188405797,
+          0.7772727272727272
+        ]
+      }
+    },
+    {
+      "id": "russia_overview_08",
+      "dedupeKey": "russia_sakhalin_sea",
+      "prompt": "Какое море расположено к востоку от острова Сахалин?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Японское"
+        },
+        {
+          "id": "b",
+          "text": "Берингово"
+        },
+        {
+          "id": "c",
+          "text": "Чукотское"
+        },
+        {
+          "id": "d",
+          "text": "Охотское"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Найди вытянутый остров напротив дальневосточного берега.",
+      "explanation": "Охотское море лежит к востоку от Сахалина; Японское море — западнее и южнее острова.",
+      "evidence": "",
+      "material": {
+        "mapId": "russia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "point",
+        "mapId": "russia_physical",
+        "x": 0.8782608695652174,
+        "y": 0.7068181818181818
+      }
+    },
+    {
+      "id": "russia_overview_09",
+      "dedupeKey": "russia_sea_north_kola",
+      "prompt": "Какое море лежит у северного берега Кольского полуострова?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Баренцево"
+        },
+        {
+          "id": "b",
+          "text": "Белое"
+        },
+        {
+          "id": "c",
+          "text": "Карское"
+        },
+        {
+          "id": "d",
+          "text": "Норвежское"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Найди полуостров у северо-западного побережья.",
+      "explanation": "Севернее Кольского полуострова находится Баренцево море, Белое — к юго-востоку.",
+      "evidence": "",
+      "material": {
+        "mapId": "russia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "russia_physical",
+        "bounds": [
+          0.2579710144927536,
+          0.08409090909090909,
+          0.32463768115942027,
+          0.21363636363636362
+        ]
+      }
+    },
+    {
+      "id": "russia_overview_10",
+      "dedupeKey": "russia_city_meridian_proximity",
+      "prompt": "Какой город ближе всего к меридиану 100° в. д.?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Омск"
+        },
+        {
+          "id": "b",
+          "text": "Иркутск"
+        },
+        {
+          "id": "c",
+          "text": "Красноярск"
+        },
+        {
+          "id": "d",
+          "text": "Новосибирск"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Для каждого города найди разницу между его долготой и 100°. Где разница меньше всего?",
+      "explanation": "От Иркутска до 100° всего 4°; от Красноярска 7°, от Новосибирска 17°, от Омска 27°.",
+      "evidence": "Долготы городов: Омск — 73° в. д., Новосибирск — 83° в. д., Красноярск — 93° в. д., Иркутск — 104° в. д.",
+      "material": null,
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "star",
+      "textEmphasis": "Долготы городов"
+    },
+    {
+      "id": "russia_regions_01",
+      "dedupeKey": "regions_plain_ladoga_onega",
+      "prompt": "Какие два крупных озера находятся по соседству на северо-западе Восточно-Европейской равнины?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Имандра и Пяозеро"
+        },
+        {
+          "id": "b",
+          "text": "Чудское и Ильмень"
+        },
+        {
+          "id": "c",
+          "text": "Ладожское и Онежское"
+        },
+        {
+          "id": "d",
+          "text": "Таймыр и Лама"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ищи озёра возле Карелии, не у Каспия.",
+      "explanation": "Ладожское и Онежское озёра находятся на северо-западе Восточно-Европейской равнины. Их соединяет река Свирь.",
+      "evidence": "",
+      "material": {
+        "mapId": "east_european_plain_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/russia-regions/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "east_european_plain_physical",
+        "bounds": [
+          0.15773809523809523,
+          0.32158590308370044,
+          0.36904761904761907,
+          0.4669603524229075
+        ]
+      }
+    },
+    {
+      "id": "russia_regions_02",
+      "dedupeKey": "regions_ural_ob_east",
+      "prompt": "Какая из этих рек течёт к востоку от Уральских гор?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Волга"
+        },
+        {
+          "id": "b",
+          "text": "Печора"
+        },
+        {
+          "id": "c",
+          "text": "Кама"
+        },
+        {
+          "id": "d",
+          "text": "Обь"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Найди Урал и посмотри, какая из четырёх рек течёт по Западно-Сибирской равнине.",
+      "explanation": "Обь течёт по территории к востоку от Урала; Волга — к западу.",
+      "evidence": "",
+      "material": {
+        "mapId": "urals_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/russia-regions/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "urals_physical",
+        "bounds": [
+          0.42105263157894735,
+          0.4375,
+          0.7302631578947368,
+          0.7375
+        ]
+      }
+    },
+    {
+      "id": "russia_regions_03",
+      "dedupeKey": "regions_west_siberia_ob_irtysh",
+      "prompt": "Какой город находится рядом с местом, где Иртыш впадает в Обь?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ханты-Мансийск"
+        },
+        {
+          "id": "b",
+          "text": "Омск"
+        },
+        {
+          "id": "c",
+          "text": "Тюмень"
+        },
+        {
+          "id": "d",
+          "text": "Новосибирск"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Найди Омск и проследи Иртыш вниз по течению до места, где он соединяется с Обью.",
+      "explanation": "Иртыш впадает в Обь у Ханты-Мансийска.",
+      "evidence": "",
+      "material": {
+        "mapId": "western_siberia_physical",
+        "viewport": [
+          0.21,
+          0.46,
+          0.5,
+          0.67
+        ]
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/russia-regions/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "western_siberia_physical",
+        "bounds": [
+          0.21195652173913043,
+          0.46311475409836067,
+          0.3695652173913043,
+          0.5778688524590164
+        ]
+      }
+    },
+    {
+      "id": "russia_regions_04",
+      "dedupeKey": "regions_west_siberia_yamal",
+      "prompt": "Какой полуостров на западе от Обской губы вытянут на север?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Таймыр"
+        },
+        {
+          "id": "b",
+          "text": "Ямал"
+        },
+        {
+          "id": "c",
+          "text": "Камчатка"
+        },
+        {
+          "id": "d",
+          "text": "Кольский"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Найди Обскую губу и посмотри на её западный берег.",
+      "explanation": "Ямал расположен к западу от Обской губы; Таймыр значительно восточнее.",
+      "evidence": "",
+      "material": {
+        "mapId": "western_siberia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/russia-regions/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "point",
+        "mapId": "western_siberia_physical",
+        "x": 0.4532608695652174,
+        "y": 0.25204918032786885
+      }
+    },
+    {
+      "id": "russia_regions_05",
+      "dedupeKey": "regions_east_siberia_putorana",
+      "prompt": "Какое плато находится рядом с Норильском?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Анабарское плато"
+        },
+        {
+          "id": "b",
+          "text": "Вилюйское плато"
+        },
+        {
+          "id": "c",
+          "text": "Путорана"
+        },
+        {
+          "id": "d",
+          "text": "Приленское плато"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди Норильск и посмотри, какое плато начинается к востоку от города.",
+      "explanation": "Норильск находится у западного края плато Путорана. Анабарское плато лежит значительно дальше к востоку.",
+      "evidence": "",
+      "material": {
+        "mapId": "eastern_siberia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/russia-regions/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "point",
+        "mapId": "eastern_siberia_physical",
+        "x": 0.26902173913043476,
+        "y": 0.37936507936507935
+      }
+    },
+    {
+      "id": "russia_regions_06",
+      "dedupeKey": "regions_east_siberia_aldan",
+      "prompt": "Какой приток подходит к Лене с юго-востока ниже Якутска?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ангара"
+        },
+        {
+          "id": "b",
+          "text": "Вилюй"
+        },
+        {
+          "id": "c",
+          "text": "Енисей"
+        },
+        {
+          "id": "d",
+          "text": "Алдан"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Найди Якутск. Проследи Лену вниз по течению, в сторону её устья. Ниже Якутска найди место, где к Лене подходит река с юго-востока, и проследи этот приток вверх по течению.",
+      "mapHint": {
+        "type": "point",
+        "mapId": "eastern_siberia_physical",
+        "x": 0.868478,
+        "y": 0.60119
+      },
+      "explanation": "Алдан впадает в Лену ниже Якутска, подходя с юго-востока; Вилюй подходит с запада, другие реки текут в иных бассейнах.",
+      "evidence": "",
+      "material": {
+        "mapId": "eastern_siberia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/russia-regions/"
+      ],
+      "difficulty": "core"
+    },
+    {
+      "id": "russia_regions_07",
+      "dedupeKey": "regions_far_east_chukotka",
+      "prompt": "Какой из этих полуостровов находится севернее Камчатки?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Чукотский"
+        },
+        {
+          "id": "b",
+          "text": "Таймыр"
+        },
+        {
+          "id": "c",
+          "text": "Кольский"
+        },
+        {
+          "id": "d",
+          "text": "Ямал"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Найди Камчатку у восточного берега, затем поднимись вдоль материка к соседнему полуострову.",
+      "explanation": "Чукотский полуостров расположен севернее Камчатки; остальные лежат гораздо западнее.",
+      "evidence": "",
+      "material": {
+        "mapId": "far_east_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/russia-regions/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "far_east_physical",
+        "bounds": [
+          0.6727272727272727,
+          0.3320610687022901,
+          0.9515151515151515,
+          0.5954198473282443
+        ]
+      }
+    },
+    {
+      "id": "russia_regions_08",
+      "dedupeKey": "regions_far_east_amur_downstream",
+      "prompt": "Какой из этих городов стоит на Амуре ниже Хабаровска по течению?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Благовещенск"
+        },
+        {
+          "id": "b",
+          "text": "Комсомольск-на-Амуре"
+        },
+        {
+          "id": "c",
+          "text": "Чита"
+        },
+        {
+          "id": "d",
+          "text": "Улан-Удэ"
+        }
+      ],
+      "answerId": "b",
+      "hint": "От Хабаровска следуй вниз по руслу Амура к северо-востоку.",
+      "explanation": "Комсомольск-на-Амуре расположен на Амуре ниже Хабаровска; Благовещенск выше по течению.",
+      "evidence": "",
+      "material": {
+        "mapId": "far_east_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/russia-regions/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "point",
+        "mapId": "far_east_physical",
+        "x": 0.6315151515151515,
+        "y": 0.8248091603053435
+      }
+    },
+    {
+      "id": "russia_regions_09",
+      "dedupeKey": "regions_urals_direction",
+      "prompt": "В каком направлении тянутся Уральские горы?",
+      "options": [
+        {
+          "id": "a",
+          "text": "С запада на восток"
+        },
+        {
+          "id": "b",
+          "text": "С северо-запада на юго-восток"
+        },
+        {
+          "id": "c",
+          "text": "С севера на юг"
+        },
+        {
+          "id": "d",
+          "text": "С северо-востока на юго-запад"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Проследи горную полосу через несколько широт на региональной карте и сравни её концы.",
+      "explanation": "Уральская горная полоса в целом простирается с севера на юг.",
+      "evidence": "",
+      "material": {
+        "mapId": "urals_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/russia-regions/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "urals_physical",
+        "bounds": [
+          0.4144736842105263,
+          0.17916666666666667,
+          0.6578947368421053,
+          0.7125
+        ]
+      }
+    },
+    {
+      "id": "russia_regions_10",
+      "dedupeKey": "regions_city_nearest_latitude",
+      "prompt": "Какой город ближе всего к параллели 60° с. ш.?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Новосибирск"
+        },
+        {
+          "id": "b",
+          "text": "Тюмень"
+        },
+        {
+          "id": "c",
+          "text": "Салехард"
+        },
+        {
+          "id": "d",
+          "text": "Сургут"
+        }
+      ],
+      "answerId": "d",
+      "hint": "На сколько градусов широта каждого города отличается от 60°? Найди самую маленькую разницу.",
+      "explanation": "Сургут удалён от 60-й параллели примерно на 1°, Тюмень на 3°, Новосибирск на 5°, Салехард на 6°.",
+      "evidence": "Широты городов: Новосибирск — 55° с. ш., Тюмень — 57° с. ш., Сургут — 61° с. ш., Салехард — 66° с. ш.",
+      "material": null,
+      "sourceUrls": [
+        "https://www.geomania.net/russia-regions/"
+      ],
+      "difficulty": "star",
+      "textEmphasis": "Широты городов"
+    },
+    {
+      "id": "rivers_lakes_01",
+      "dedupeKey": "rivers_amazon_tributary_madeira",
+      "prompt": "Какая из этих рек впадает в Амазонку с юга?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Мадейра"
+        },
+        {
+          "id": "b",
+          "text": "Ориноко"
+        },
+        {
+          "id": "c",
+          "text": "Парана"
+        },
+        {
+          "id": "d",
+          "text": "Магдалена"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Проследи реку от района Боливии к северу.",
+      "explanation": "Мадейра впадает в Амазонку с юга; остальные перечисленные реки относятся к другим бассейнам.",
+      "evidence": "",
+      "material": {
+        "mapId": "south_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/samerica/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "south_america_physical",
+        "bounds": [
+          0.53,
+          0.20390070921985815,
+          0.64,
+          0.2637411347517731
+        ]
+      }
+    },
+    {
+      "id": "rivers_lakes_02",
+      "dedupeKey": "rivers_africa_zambezi_ocean",
+      "prompt": "В какой океан впадает Замбези?",
+      "options": [
+        {
+          "id": "a",
+          "text": "В Атлантический"
+        },
+        {
+          "id": "b",
+          "text": "В Индийский"
+        },
+        {
+          "id": "c",
+          "text": "В Тихий"
+        },
+        {
+          "id": "d",
+          "text": "В Северный Ледовитый"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Найди Замбези к югу от озера Ньяса и проследи реку до восточного побережья Африки.",
+      "explanation": "Замбези течёт к восточному побережью Африки и впадает в Индийский океан.",
+      "evidence": "",
+      "material": {
+        "mapId": "africa_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/africa/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "point",
+        "mapId": "africa_physical",
+        "x": 0.7377777777777778,
+        "y": 0.6643508467216674
+      }
+    },
+    {
+      "id": "rivers_lakes_03",
+      "dedupeKey": "rivers_don_azov",
+      "prompt": "Какая река направляется к Азовскому морю?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Днепр"
+        },
+        {
+          "id": "b",
+          "text": "Волга"
+        },
+        {
+          "id": "c",
+          "text": "Дон"
+        },
+        {
+          "id": "d",
+          "text": "Терек"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди Азовское море и проследи вверх по течению крупную реку, выходящую к его северо-восточному берегу.",
+      "explanation": "Дон впадает в Таганрогский залив Азовского моря; Днепр выходит к Чёрному морю.",
+      "evidence": "",
+      "material": {
+        "mapId": "russia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "point",
+        "mapId": "russia_physical",
+        "x": 0.05652173913043478,
+        "y": 0.43636363636363634
+      }
+    },
+    {
+      "id": "rivers_lakes_04",
+      "dedupeKey": "rivers_yenisei_arctic",
+      "prompt": "К какому океану направлено нижнее течение Енисея?",
+      "options": [
+        {
+          "id": "a",
+          "text": "К Атлантическому"
+        },
+        {
+          "id": "b",
+          "text": "К Индийскому"
+        },
+        {
+          "id": "c",
+          "text": "К Тихому"
+        },
+        {
+          "id": "d",
+          "text": "К Северному Ледовитому"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Следуй по реке к её северному устью.",
+      "explanation": "Енисей впадает через Карское море в Северный Ледовитый океан.",
+      "evidence": "",
+      "material": {
+        "mapId": "russia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "russia_physical",
+        "bounds": [
+          0.4579710144927536,
+          0.16818181818181818,
+          0.5507246376811594,
+          0.5545454545454546
+        ]
+      }
+    },
+    {
+      "id": "rivers_lakes_05",
+      "dedupeKey": "rivers_lena_vilyuy",
+      "prompt": "Какая из этих рек впадает в Лену с запада?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Вилюй"
+        },
+        {
+          "id": "b",
+          "text": "Ангара"
+        },
+        {
+          "id": "c",
+          "text": "Иртыш"
+        },
+        {
+          "id": "d",
+          "text": "Уссури"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Найди Лену и проследи русла рек, которые подходят к ней с запада.",
+      "explanation": "Вилюй течёт с запада и впадает в Лену; остальные реки принадлежат другим бассейнам.",
+      "evidence": "",
+      "material": {
+        "mapId": "eastern_siberia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/russia-regions/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "eastern_siberia_physical",
+        "bounds": [
+          0.625,
+          0.503968253968254,
+          0.8586956521739131,
+          0.6984126984126984
+        ]
+      }
+    },
+    {
+      "id": "rivers_lakes_06",
+      "dedupeKey": "rivers_lake_baikal_angara",
+      "prompt": "Какая река вытекает из Байкала?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Селенга"
+        },
+        {
+          "id": "b",
+          "text": "Ангара"
+        },
+        {
+          "id": "c",
+          "text": "Баргузин"
+        },
+        {
+          "id": "d",
+          "text": "Иртыш"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Найди Байкал: входящие в него реки отдели от единственного русла, уходящего из озера.",
+      "explanation": "Ангара вытекает из Байкала, Селенга и Баргузин впадают в него.",
+      "evidence": "",
+      "material": {
+        "mapId": "russia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "russia_physical",
+        "bounds": [
+          0.5565217391304348,
+          0.6636363636363637,
+          0.6115942028985507,
+          0.8045454545454546
+        ]
+      }
+    },
+    {
+      "id": "rivers_lakes_07",
+      "dedupeKey": "rivers_lake_bear_slave",
+      "prompt": "Какое крупное озеро Северной Америки лежит севернее Большого Невольничьего озера?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Атабаска"
+        },
+        {
+          "id": "b",
+          "text": "Виннипег"
+        },
+        {
+          "id": "c",
+          "text": "Большое Медвежье"
+        },
+        {
+          "id": "d",
+          "text": "Верхнее"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди Большое Невольничье озеро, затем сравни широты.",
+      "explanation": "Большое Медвежье озеро лежит к северу от Большого Невольничьего; остальные из списка находятся южнее.",
+      "evidence": "",
+      "material": {
+        "mapId": "north_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/namerica/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "north_america_physical",
+        "bounds": [
+          0.398970398970399,
+          0.2675,
+          0.5598455598455598,
+          0.3075
+        ]
+      }
+    },
+    {
+      "id": "rivers_lakes_08",
+      "dedupeKey": "rivers_onega_ladoga_svir",
+      "prompt": "Какая река соединяет Онежское озеро с Ладожским?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Нева"
+        },
+        {
+          "id": "b",
+          "text": "Волхов"
+        },
+        {
+          "id": "c",
+          "text": "Вуокса"
+        },
+        {
+          "id": "d",
+          "text": "Свирь"
+        }
+      ],
+      "answerId": "d",
+      "hint": "На фрагменте найди Онежское и Ладожское озёра и проследи только русло между ними.",
+      "explanation": "Свирь вытекает из Онежского озера и впадает в Ладожское; Нева вытекает уже из Ладожского.",
+      "evidence": "",
+      "material": {
+        "mapId": "east_european_plain_physical",
+        "viewport": [
+          0.13,
+          0.29,
+          0.4,
+          0.49
+        ]
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/russia-regions/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "east_european_plain_physical",
+        "bounds": [
+          0.15773809523809523,
+          0.31497797356828194,
+          0.37202380952380953,
+          0.47577092511013214
+        ]
+      }
+    },
+    {
+      "id": "rivers_lakes_09",
+      "dedupeKey": "rivers_north_america_colorado_gulf",
+      "prompt": "К какому заливу течёт река Колорадо?",
+      "options": [
+        {
+          "id": "a",
+          "text": "К Калифорнийскому"
+        },
+        {
+          "id": "b",
+          "text": "К Гудзонову"
+        },
+        {
+          "id": "c",
+          "text": "К Мексиканскому"
+        },
+        {
+          "id": "d",
+          "text": "К заливу Аляска"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Проследи русло на карте к северной оконечности полуострова Калифорния.",
+      "explanation": "Колорадо направляется к северной части Калифорнийского залива, хотя фактический сток до моря сейчас может не доходить.",
+      "evidence": "",
+      "material": {
+        "mapId": "north_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/namerica/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "north_america_physical",
+        "bounds": [
+          0.2799227799227799,
+          0.4875,
+          0.41827541827541825,
+          0.7275
+        ]
+      }
+    },
+    {
+      "id": "rivers_lakes_10",
+      "dedupeKey": "rivers_baikal_to_kara_sequence",
+      "prompt": "По каким двум рекам вода из Байкала попадает в Карское море?",
+      "options": [
+        {
+          "id": "a",
+          "text": "По Лене и Оби"
+        },
+        {
+          "id": "b",
+          "text": "По Ангаре и Енисею"
+        },
+        {
+          "id": "c",
+          "text": "По Ангаре и Лене"
+        },
+        {
+          "id": "d",
+          "text": "По Селенге и Оби"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Проследи единственную реку, вытекающую из Байкала, а затем более крупную реку до северного берега.",
+      "explanation": "Из Байкала вытекает Ангара. Она впадает в Енисей, который несёт воду в Карское море; Лена и Обь относятся к другим путям стока.",
+      "evidence": "",
+      "material": {
+        "mapId": "russia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "russia_physical",
+        "bounds": [
+          0.5565217391304348,
+          0.6636363636363637,
+          0.6115942028985507,
+          0.8045454545454546
+        ]
+      }
+    },
+    {
+      "id": "mountains_islands_01",
+      "dedupeKey": "mountains_africa_kilimanjaro_kenya",
+      "prompt": "Какая из этих вершин находится южнее горы Кения?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Рас-Дашэн"
+        },
+        {
+          "id": "b",
+          "text": "Тубкаль"
+        },
+        {
+          "id": "c",
+          "text": "Килиманджаро"
+        },
+        {
+          "id": "d",
+          "text": "Камерун"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди гору Кения рядом с экватором. Сравни её широту с широтой каждой из четырёх вершин.",
+      "explanation": "Килиманджаро расположена южнее горы Кения; остальные вершины находятся в других районах.",
+      "evidence": "",
+      "material": {
+        "mapId": "africa_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/africa/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "africa_physical",
+        "bounds": [
+          0.6844444444444444,
+          0.4646113764654798,
+          0.7911111111111111,
+          0.5601389491966999
+        ]
+      }
+    },
+    {
+      "id": "mountains_islands_02",
+      "dedupeKey": "mountains_america_mckinley_denali",
+      "prompt": "Какая из этих вершин находится в Аляскинском хребте?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Робсон"
+        },
+        {
+          "id": "b",
+          "text": "Элберт"
+        },
+        {
+          "id": "c",
+          "text": "Уитни"
+        },
+        {
+          "id": "d",
+          "text": "Мак-Кинли (Денали)"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Найди Аляску на северо-западе Северной Америки. Ищи вершину в горной дуге на юге штата.",
+      "explanation": "Мак-Кинли (Денали) — высочайшая вершина Аляскинского хребта. Её высота — 6190 м.",
+      "evidence": "",
+      "material": {
+        "mapId": "north_america_physical",
+        "viewport": [
+          0.07,
+          0.09,
+          0.46,
+          0.39
+        ]
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/namerica/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "north_america_physical",
+        "bounds": [
+          0.09652509652509653,
+          0.1475,
+          0.38288288288288286,
+          0.2775
+        ]
+      }
+    },
+    {
+      "id": "mountains_islands_03",
+      "dedupeKey": "mountains_europe_alps",
+      "prompt": "Какие горы проходят у северного основания Апеннинского полуострова?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Альпы"
+        },
+        {
+          "id": "b",
+          "text": "Пиренеи"
+        },
+        {
+          "id": "c",
+          "text": "Карпаты"
+        },
+        {
+          "id": "d",
+          "text": "Скандинавские горы"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Найди на карте Апеннинский полуостров: он похож на сапог. Посмотри, какие горы проходят у его основания.",
+      "explanation": "Альпы расположены у северного основания Апеннинского полуострова. Пиренеи — у Пиренейского полуострова, Карпаты — дальше на востоке, Скандинавские горы — далеко на севере.",
+      "evidence": "",
+      "material": {
+        "mapId": "europe_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/europe/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "europe_physical",
+        "bounds": [
+          0.36538461538461536,
+          0.5817307692307693,
+          0.6602564102564102,
+          0.8509615384615384
+        ]
+      }
+    },
+    {
+      "id": "mountains_islands_04",
+      "dedupeKey": "mountains_eurasia_himalayas",
+      "prompt": "Какие горы тянутся вдоль северного края Индо-Гангской равнины?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Альпы"
+        },
+        {
+          "id": "b",
+          "text": "Гималаи"
+        },
+        {
+          "id": "c",
+          "text": "Урал"
+        },
+        {
+          "id": "d",
+          "text": "Тянь-Шань"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ищи горную дугу на северной окраине равнины.",
+      "explanation": "Гималаи проходят вдоль северной окраины Индо-Гангской равнины; Тянь-Шань расположен значительно дальше на северо-западе.",
+      "evidence": "",
+      "material": {
+        "mapId": "asia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/asia/"
+      ],
+      "difficulty": "intro",
+      "mapHint": {
+        "type": "area",
+        "mapId": "asia_physical",
+        "bounds": [
+          0.28413284132841327,
+          0.3854748603351955,
+          0.5461254612546126,
+          0.6089385474860335
+        ]
+      }
+    },
+    {
+      "id": "mountains_islands_05",
+      "dedupeKey": "mountains_russia_elbrus_caucasus",
+      "prompt": "В какой горной системе находится Эльбрус?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Алтай"
+        },
+        {
+          "id": "b",
+          "text": "Урал"
+        },
+        {
+          "id": "c",
+          "text": "Кавказ"
+        },
+        {
+          "id": "d",
+          "text": "Сихотэ-Алинь"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди Чёрное и Каспийское моря. Эльбрус находится в горном поясе между ними.",
+      "explanation": "Эльбрус находится на Кавказе; другие системы расположены дальше на востоке.",
+      "evidence": "",
+      "material": {
+        "mapId": "russia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "russia_physical",
+        "bounds": [
+          0.014492753623188406,
+          0.5636363636363636,
+          0.18840579710144928,
+          0.8318181818181818
+        ]
+      }
+    },
+    {
+      "id": "mountains_islands_06",
+      "dedupeKey": "islands_antarctica_peninsula",
+      "prompt": "Какой участок материка Антарктиды вытягивается в сторону Южной Америки?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Земля Виктории"
+        },
+        {
+          "id": "b",
+          "text": "Земля Уилкса"
+        },
+        {
+          "id": "c",
+          "text": "Земля Королевы Мод"
+        },
+        {
+          "id": "d",
+          "text": "Антарктический полуостров"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Найди в полярном круге длинный выступ суши к морю Уэдделла и сравни его направление с Южной Америкой.",
+      "explanation": "Антарктический полуостров тянется к Южной Америке на север от основного ледникового массива.",
+      "evidence": "",
+      "material": {
+        "mapId": "antarctica_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/antarctida/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "antarctica_physical",
+        "bounds": [
+          0.13802950975725845,
+          0.23934771173066807,
+          0.447405997144217,
+          0.5260389268805892
+        ]
+      }
+    },
+    {
+      "id": "mountains_islands_07",
+      "dedupeKey": "islands_russia_novaya_zemlya",
+      "prompt": "Какой архипелаг разделяет Баренцево и Карское моря?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Новая Земля"
+        },
+        {
+          "id": "b",
+          "text": "Земля Франца-Иосифа"
+        },
+        {
+          "id": "c",
+          "text": "Северная Земля"
+        },
+        {
+          "id": "d",
+          "text": "Новосибирские острова"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Найди Баренцево и Карское моря у северного побережья России.",
+      "explanation": "Архипелаг Новая Земля лежит между Баренцевым и Карским морями.",
+      "evidence": "",
+      "material": {
+        "mapId": "russia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.sharada.ru/katalog/maps/rossija/fizika-i-landshaft/rossijskaja-federacija-fizicheskaja-karta-2636"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "russia_physical",
+        "bounds": [
+          0.2985507246376812,
+          0.15454545454545454,
+          0.4579710144927536,
+          0.36363636363636365
+        ]
+      }
+    },
+    {
+      "id": "mountains_islands_08",
+      "dedupeKey": "islands_russia_kurils_chain",
+      "prompt": "Какая цепь островов тянется от Камчатки в сторону Японии?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Командорские острова"
+        },
+        {
+          "id": "b",
+          "text": "Курильские острова"
+        },
+        {
+          "id": "c",
+          "text": "Алеутские острова"
+        },
+        {
+          "id": "d",
+          "text": "Новая Земля"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ищи дугу островов к югу от Камчатки.",
+      "explanation": "Курильские острова тянутся дугой от Камчатки к японскому острову Хоккайдо.",
+      "evidence": "",
+      "material": {
+        "mapId": "far_east_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/russia-regions/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "far_east_physical",
+        "bounds": [
+          0.7878787878787878,
+          0.4541984732824427,
+          0.9575757575757575,
+          0.6755725190839694
+        ]
+      }
+    },
+    {
+      "id": "mountains_islands_09",
+      "dedupeKey": "mountains_australia_kosciuszko",
+      "prompt": "В каких горах Австралии находится вершина Косцюшко?",
+      "options": [
+        {
+          "id": "a",
+          "text": "В хребте Макдоннелл"
+        },
+        {
+          "id": "b",
+          "text": "В хребте Флиндерс"
+        },
+        {
+          "id": "c",
+          "text": "В Австралийских Альпах"
+        },
+        {
+          "id": "d",
+          "text": "В хребте Хамерсли"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Найди гору Косцюшко на юго-востоке Австралии и проследи хребет, частью которого она является.",
+      "explanation": "Гора Косцюшко находится в Австралийских Альпах на юго-востоке материка.",
+      "evidence": "",
+      "material": {
+        "mapId": "australia_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/australia/"
+      ],
+      "difficulty": "core",
+      "mapHint": {
+        "type": "area",
+        "mapId": "australia_physical",
+        "bounds": [
+          0.42,
+          0.6482045039561777,
+          0.5275,
+          0.8064516129032258
+        ]
+      }
+    },
+    {
+      "id": "mountains_islands_10",
+      "dedupeKey": "mountains_america_peak_height_difference",
+      "prompt": "Высота Мак-Кинли (Денали) — 6190 м, а горы Робсон — 3959 м. Какова приблизительная разница высот вершин?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Около 1000 м"
+        },
+        {
+          "id": "b",
+          "text": "Около 4000 м"
+        },
+        {
+          "id": "c",
+          "text": "Около 6200 м"
+        },
+        {
+          "id": "d",
+          "text": "Около 2200 м"
+        }
+      ],
+      "answerId": "d",
+      "hint": "Найди исходные отметки высот двух вершин, вычти меньшую из большей и округли до сотен метров.",
+      "explanation": "Разница высот составляет 6190 − 3959 = 2231 м. При округлении до сотен получаем 2200 м.",
+      "evidence": "",
+      "material": {
+        "mapId": "north_america_physical",
+        "viewport": null
+      },
+      "sourceUrls": [
+        "https://www.geomania.net/namerica/"
+      ],
+      "difficulty": "star",
+      "mapHint": {
+        "type": "area",
+        "mapId": "north_america_physical",
+        "bounds": [
+          0.13835263835263836,
+          0.165,
+          0.40540540540540543,
+          0.41
+        ]
+      }
+    }
+  ]
+}

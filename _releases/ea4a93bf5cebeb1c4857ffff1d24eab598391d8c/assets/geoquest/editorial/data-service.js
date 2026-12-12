@@ -1,0 +1,69 @@
+import {geoStore} from "./storage.js";
+
+// Only interactive tasks load the standalone Dart controller.
+let service;
+function ready() {
+  if (service) return service;
+  globalThis.geoRead = key => geoStore.getItem(key);
+  globalThis.geoWrite = (key, value) => value == null ?
+    geoStore.removeItem(key) : geoStore.setItem(key, value);
+  globalThis.geoShortName = name => typeof Intl.Segmenter === "function" ?
+    [...new Intl.Segmenter("ru").segment(name)].slice(0,30).map(x=>x.segment).join("") :
+    Array.from(name).slice(0,30).join("");
+  globalThis.geoAsset = async path => {
+    const response = await fetch(resource(path), {signal: AbortSignal.timeout(35000)});
+    if (!response.ok) throw Error("Не удалось загрузить материал.");
+    return response.text();
+  };
+  service = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    const timeout = setTimeout(fail, 35000);
+    function fail() {
+      clearTimeout(timeout);
+      script.remove();
+      service = null;
+      reject(Error("Не удалось загрузить задание. Попробуй ещё раз."));
+    }
+    script.onerror = fail;
+    globalThis.connectGeoData = handler => {
+      clearTimeout(timeout);
+      resolve(handler);
+    };
+    script.src = "geo-model.js";
+    document.head.append(script);
+  });
+  return service;
+}
+export function resetService() { service = null; }
+export async function call(mode, op = "read", params = {}) {
+  const run = await ready();
+  const result = JSON.parse(await run(JSON.stringify({ mode, op, ...params })));
+  if (!result.ok) throw Error(result.message);
+  return result.value;
+}
+const cache = new Map();
+export function json(path) {
+  if (!cache.has(path))
+    cache.set(
+      path,
+      fetch(path)
+        .then((r) => {
+          if (!r.ok) throw Error("Не удалось загрузить материал.");
+          return r.json();
+        })
+        .catch((e) => {
+          cache.delete(path);
+          throw e;
+        }),
+    );
+  return cache.get(path);
+}
+export const escape = (x) =>
+  String(x ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+export const resource = (path) => "assets/" + path;
