@@ -1,0 +1,35 @@
+VAT geographic outline · OpenStreetMap attribution and data access
+
+The geographic VAT outline (Vatican City State boundary) is derived from
+OpenStreetMap relation 36989, version 117 (2026-07-31).
+© OpenStreetMap contributors. Database licence: Open Database License 1.0
+(ODbL): https://opendatacommons.org/licenses/odbl/1-0/
+Contributor attribution and source information: https://www.openstreetmap.org/copyright
+Source relation: https://www.openstreetmap.org/relation/36989
+Attribution guidance for interactive maps:
+https://osmfoundation.org/wiki/Licence/Attribution_Guidelines#Interactive_maps
+OSMF licensing FAQ §1.7 (Public Use, Produced Work, Derivative/Collective Database):
+https://osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ#1.7._Are_there_any_special_conditions_to_be_aware_of?
+
+Machine-readable distributed geometry is already inside this application's
+APK (a ZIP archive). Its exact ZIP entry is:
+assets/flutter_assets/assets/mail_redesign_probe/countries.geo.json
+This is the unchanged WGS84 lon/lat JSON shipped with the application.
+Within its top-level "countries" array, select exactly the record whose
+"countryId" is "vat"; its "polygons" contain the complete accepted OSM VAT
+outline. Other records in that same file have their own, separate provenance
+and are NOT relabelled ODbL by this notice. The postcard packet's
+assets/traveler_mail_packs/queue_09_countries.json references that exact
+VAT record; its nine newly extracted country outlines are Natural Earth, not
+OSM. The catalogue name "Holy See" is not a claim that it and the geographic
+Vatican City State are the same legal entity.
+
+To obtain the unchanged JSON, open the APK with any standard ZIP utility and
+extract the single ZIP entry above. For a VAT-only UTF-8 JSON file, an optional
+Python 3 standard-library command (no application dependency) is:
+python3 -c "import json,sys,zipfile,pathlib; d=json.loads(zipfile.ZipFile(sys.argv[1]).read('assets/flutter_assets/assets/mail_redesign_probe/countries.geo.json')); v=[c for c in d['countries'] if c.get('countryId')=='vat']; assert len(v)==1; pathlib.Path(sys.argv[2]).write_text(json.dumps({'coordinateSystem':d['coordinateSystem'],'countries':v},ensure_ascii=False),encoding='utf-8')" GeoQuest.apk vat-osm.json
+
+ODbL 4.2–4.6 and applicable attribution/availability terms should be reviewed
+for the actual distribution. This notice describes an accessible existing
+machine-readable record; it is not a legal conclusion about substantiality or
+a licence declaration for Natural Earth data, flags, code or the whole app.

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" font-family="Arial, DejaVu Sans, sans-serif">
+<title>Побережье Намиба. Влажный воздух, холодная вода и капли тумана.</title><defs>
+ <linearGradient id="sea" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#8acace"/><stop offset="1" stop-color="#337f8b"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#c7dee0"/><stop offset="1" stop-color="#f4eddb"/></linearGradient>
+ <linearGradient id="sand" x1="0" y1="0" x2="1" y2=".8" gradientUnits="objectBoundingBox"><stop stop-color="#e8c284"/><stop offset="1" stop-color="#c98148"/></linearGradient>
+ <linearGradient id="rock" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#949781"/><stop offset="1" stop-color="#d1b18a"/></linearGradient>
+ <linearGradient id="grass" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#9dad72"/><stop offset="1" stop-color="#637e57"/></linearGradient>
+ <linearGradient id="cloud" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fffdf1"/><stop offset="1" stop-color="#d6e4df"/></linearGradient>
+ <linearGradient id="mist"><stop stop-color="#fbf8e9" stop-opacity=".1"/><stop offset=".45" stop-color="#fbf8e9" stop-opacity=".96"/><stop offset="1" stop-color="#fbf8e9" stop-opacity=".25"/></linearGradient>
+ <pattern id="waves" width="86" height="43" patternUnits="userSpaceOnUse"><path d="M5 12q11-5 23 0t24 0m3 18q9-5 24 0" fill="none" stroke="#e5f5e9" stroke-width="1.7" opacity=".48"/></pattern>
+ <pattern id="stip" width="42" height="37" patternUnits="userSpaceOnUse"><path d="M7 5h.6m18 8h.6m7 13h.6m-23 4h.6" fill="none" stroke="#705843" stroke-width="1.8" stroke-linecap="round" opacity=".3"/></pattern>
+ <pattern id="earth" width="68" height="34" patternUnits="userSpaceOnUse"><path d="M1 9q10-6 25-2m7 6q13 2 27-3M12 25q12-3 22 2m13-4 13 1" fill="none" stroke="#794c36" stroke-width="1.5" opacity=".32"/></pattern>
+ <pattern id="masonry" width="52" height="33" patternUnits="userSpaceOnUse"><path d="M0 16.5h52M0 0h52M26 0v16.5M13 16.5V33" fill="none" stroke="#545c53" stroke-width="1.3" opacity=".37"/></pattern>
+ <marker id="aqua" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto" overflow="visible"><path d="M1 1 10 6 1 11" fill="none" stroke="#207479" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+ <marker id="air" viewBox="0 0 16 16" refX="13" refY="8" markerWidth="21" markerHeight="21" markerUnits="userSpaceOnUse" orient="auto" overflow="visible"><path d="M2 2 13 8 2 14" fill="none" stroke="#076476" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+ <marker id="route" viewBox="0 0 16 16" refX="13" refY="8" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto" overflow="visible"><path d="M2 2 13 8 2 14" fill="none" stroke="#a5523f" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs><rect x="0" y="0" width="1200" height="760" fill="#faf7ec"/><defs><clipPath id="scene"><rect x="34" y="37" width="1132" height="575" fill="#fff" rx="14"/></clipPath></defs><g clip-path="url(#scene)"><rect x="34" y="37" width="1132" height="575" fill="url(#sky)"/>
+<g><circle cx="1044" cy="172" r="34" fill="#edc775" stroke="#eddfaa" stroke-width="5"/>
+<line x1="1090" y1="172" x2="1097" y2="172" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="1083.84" y1="195" x2="1089.9" y2="198.5" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="1067" y1="211.84" x2="1070.5" y2="217.9" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="1044" y1="218" x2="1044" y2="225" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="1021" y1="211.84" x2="1017.5" y2="217.9" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="1004.16" y1="195" x2="998.1" y2="198.5" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="998" y1="172" x2="991" y2="172" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="1004.16" y1="149" x2="998.1" y2="145.5" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="1021" y1="132.16" x2="1017.5" y2="126.1" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="1044" y1="126" x2="1044" y2="119" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="1067" y1="132.16" x2="1070.5" y2="126.1" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="1083.84" y1="149" x2="1089.9" y2="145.5" stroke="#d7a75d" stroke-width="2.2"/></g>
+<g transform="translate(197 107) scale(0.7)"><path d="M0 52C0 35 17 26 31 29 35 10 51-2 70 1 87 1 99 12 103 26 121 15 146 26 149 40 172 34 191 44 194 62H4Z" fill="url(#cloud)" stroke="#b5cdca" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M12 55h116m-72-12c20-5 41-5 62-2" fill="none" stroke="#fffaf1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/></g>
+<g transform="translate(841 96) scale(0.7)"><path d="M0 52C0 35 17 26 31 29 35 10 51-2 70 1 87 1 99 12 103 26 121 15 146 26 149 40 172 34 191 44 194 62H4Z" fill="url(#cloud)" stroke="#b5cdca" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M12 55h116m-72-12c20-5 41-5 62-2" fill="none" stroke="#fffaf1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/></g>
+<path d="M34 376Q217 362 420 381 575 394 728 432L816 611H34Z" fill="url(#sea)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M34 375Q265 360 420 382 627 407 728 432L816 611H34Z" fill="url(#waves)" stroke-linejoin="round" stroke-linecap="round"/>
+<g><path d="M398 460C482 448 510 432 547 402 589 374 636 416 681 406 789 384 830 289 913 326 967 349 990 372 1040 362 1075 355 1107 333 1165 348V615H398Z" fill="#e9c69b" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M464 499C570 486 590 475 646 449 699 425 718 450 753 446 841 437 862 388 927 384 1002 381 1036 426 1087 411 1126 401 1143 385 1165 395V615H464Z" fill="url(#sand)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M446 550C495 515 546 501 605 494 687 488 726 478 792 454 868 429 912 462 965 469 1053 481 1105 443 1165 457V615H446Z" fill="#f0cc92" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M446 550C495 515 546 501 605 494 687 488 726 478 792 454 868 429 912 462 965 469 1053 481 1105 443 1165 457V615H446Z" fill="url(#stip)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M913 326c-61 36-78 85-152 111m166-53c33 25-49 45-63 57m-64 13c-71 43-168 77-240 80 48 3 108 0 167-13 67-14 112-14 157-10 119 12 204-31 271-28m-609 80c119-17 237-33 337-24 109 11 170-3 235-21" fill="none" stroke="#b97648" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity=".63"/>
+<path d="M907 330c-68 25-81 75-140 93m-169 72c-59 13-89 23-125 50m402-71c86 19 170 24 254-4" fill="none" stroke="#fff0c7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/></g>
+<path d="M362 613c78-28 106-46 154-79s83-29 119-63 60-46 103-47c-54 18-57 47-93 62s-67 34-94 64-61 43-110 63Z" fill="#fae0a6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M358 608c70-30 116-48 155-80s100-38 117-60 62-35 91-42" fill="none" stroke="#f5f5df" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M367 589c64-24 106-46 139-68s67-26 101-46m46-21q27-19 54-23" fill="none" stroke="#d8ebdb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>
+<g transform="translate(996 529) scale(0.77)"><path d="M1 0Q-5-33-2-65m4 63Q12-34 29-53M0-5Q-14-24-30-28" fill="none" stroke="#637a4f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-3-41Q-26-62-20-74-2-68 0-48ZM0-60Q5-83 11-86 18-71 0-60ZM13-32Q18-56 35-61 34-42 13-32ZM-13-23Q-37-25-46-38-27-43-13-23ZM-1-30Q-16-40-17-53-3-49-1-30ZM3-15Q16-29 31-29 25-15 3-15Z" fill="#637a4f" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-17-69-3-48M10-78 0-61m28 10-15 18m-49-1 19 8M26-26l-20 9" fill="none" stroke="#9e9f61" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(1064 495) scale(0.53)"><path d="M1 0Q-5-33-2-65m4 63Q12-34 29-53M0-5Q-14-24-30-28" fill="none" stroke="#637a4f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-3-41Q-26-62-20-74-2-68 0-48ZM0-60Q5-83 11-86 18-71 0-60ZM13-32Q18-56 35-61 34-42 13-32ZM-13-23Q-37-25-46-38-27-43-13-23ZM-1-30Q-16-40-17-53-3-49-1-30ZM3-15Q16-29 31-29 25-15 3-15Z" fill="#637a4f" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-17-69-3-48M10-78 0-61m28 10-15 18m-49-1 19 8M26-26l-20 9" fill="none" stroke="#9e9f61" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(1109 536) scale(0.96)"><path d="M1 0Q-5-33-2-65m4 63Q12-34 29-53M0-5Q-14-24-30-28" fill="none" stroke="#637a4f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-3-41Q-26-62-20-74-2-68 0-48ZM0-60Q5-83 11-86 18-71 0-60ZM13-32Q18-56 35-61 34-42 13-32ZM-13-23Q-37-25-46-38-27-43-13-23ZM-1-30Q-16-40-17-53-3-49-1-30ZM3-15Q16-29 31-29 25-15 3-15Z" fill="#637a4f" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-17-69-3-48M10-78 0-61m28 10-15 18m-49-1 19 8M26-26l-20 9" fill="none" stroke="#9e9f61" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g>
+<path d="M266 387C320 358 382 360 436 359 479 341 568 338 624 349 690 332 771 332 838 366 799 383 734 383 676 395 605 408 511 403 443 410 376 415 307 415 266 387Z" fill="url(#mist)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M312 384q109-25 255-19t208-8m-379 42q91-15 178-15t148-10" fill="none" stroke="#f7f7eb" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".83"/>
+<path d="M86 285C225 260 365 274 487 311" fill="none" stroke="#076476" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#air)"/>
+<path d="M524 320Q583 339 649 332" fill="none" stroke="#076476" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#air)"/>
+<text x="86" y="245" fill="#17383b" font-size="39" font-weight="700" text-anchor="start" stroke="#faf7ec" stroke-width="6" stroke-linejoin="round" paint-order="stroke fill">Влажный воздух с океана</text>
+<text x="91" y="487" fill="#17383b" font-size="39" font-weight="700" text-anchor="start" stroke="#faf7ec" stroke-width="6" stroke-linejoin="round" paint-order="stroke fill">Холодная вода</text>
+<text x="90" y="533" fill="#17383b" font-size="32" font-weight="400" text-anchor="start" stroke="#faf7ec" stroke-width="6" stroke-linejoin="round" paint-order="stroke fill">Атлантический океан</text>
+<text x="1116" y="334" fill="#17383b" font-size="39" font-weight="700" text-anchor="end" stroke="#faf7ec" stroke-width="6" stroke-linejoin="round" paint-order="stroke fill">Намиб</text></g><rect x="34" y="37" width="1132" height="575" fill="none" rx="14" stroke="#8d9e91" stroke-width="2"/><path d="M678 390 785 466" fill="none" stroke="#17383b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 8"/><circle cx="677" cy="391" r="6" fill="#faf7ec" stroke="#17383b" stroke-width="2"/><circle cx="820" cy="495" r="74" fill="#faf7ec" stroke="#17383b" stroke-width="3"/><circle cx="820" cy="495" r="62" fill="#dbe9e3"/><g transform="translate(800 477) scale(1.1)"><path d="M0-14C-4-6-9 0-9 6a9 9 0 0 0 18 0C9 0 4-6 0-14Z" fill="#388d94" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(844 501) scale(0.9)"><path d="M0-14C-4-6-9 0-9 6a9 9 0 0 0 18 0C9 0 4-6 0-14Z" fill="#388d94" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(813 524) scale(0.66)"><path d="M0-14C-4-6-9 0-9 6a9 9 0 0 0 18 0C9 0 4-6 0-14Z" fill="#388d94" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(848 465) scale(0.45)"><path d="M0-14C-4-6-9 0-9 6a9 9 0 0 0 18 0C9 0 4-6 0-14Z" fill="#388d94" stroke-linejoin="round" stroke-linecap="round"/></g><line x1="35" y1="646" x2="1165" y2="646" stroke="#b5b8a4" stroke-width="2"/><text x="60" y="698" fill="#17383b" font-size="40" font-weight="700" text-anchor="start">Туман</text><text x="215" y="698" fill="#17383b" font-size="35" font-weight="400" text-anchor="start">Мельчайшие капли воды в воздухе</text>
+</svg>

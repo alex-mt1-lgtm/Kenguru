@@ -1,0 +1,13 @@
+Карты для заданий «Почты путешественника» и «Микса»
+
+Данные Natural Earth (общественное достояние) — https://www.naturalearthdata.com/
+Границы и береговые линии, 1:10 000 000
+https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip
+Реки и озёра, 1:50 000 000
+https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_rivers_lake_centerlines.zip
+https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_lakes.zip
+Отмывка рельефа, 1:10 000 000
+https://naturalearth.s3.amazonaws.com/10m_raster/SR_HR.zip
+
+Сборка слоёв из распакованных данных — tools/build_mail_atlas.py (Python, GDAL).
+Интерактивные контуры загружаются из исходных наборов заданий.

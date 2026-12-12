@@ -1,0 +1,214 @@
+geo-session:is([mode=quest],[mode=challenge]) .fieldbook {
+  padding-block: clamp(12px,2vh,26px) 36px;
+}
+geo-session:is([mode=quest],[mode=challenge]) .runbar {
+  margin: 6px 0 18px;
+  padding-bottom: 12px;
+}
+geo-session:is([mode=quest],[mode=challenge]) h1 {
+  font-size: clamp(30px,2.65vw,42px);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+geo-session:is([mode=quest],[mode=challenge]) .task-side h2 {
+  font-size: clamp(25px,2vw,34px);
+  line-height: 1.16;
+  text-wrap: pretty;
+}
+.question-context {
+  margin-top: 12px;
+  font-size: clamp(16px,1.16vw,19px);
+  color: #394e4b;
+  line-height: 1.46;
+}
+.option { font-size: max(1rem,1.06vw); }
+.option.solution { background: #e5f1e7; border-color: #3c7263; }
+.option.solution .letter { color: white; background: #215c51; }
+.map-switch { display: flex; gap: 6px; flex-wrap: wrap; }
+.map-switch button {
+  padding: 9px 14px;
+  border: 1px solid #b8c9c0;
+  border-radius: 5px;
+  font-size: 15px;
+  background: #fffdf6;
+}
+.map-switch [aria-pressed=true] { color: white; background:#225852; border-color:#225852; }
+.map-panel[hidden] { display: none; }
+.map-panel .sheet-tools {
+  flex: none;
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  position: static;
+}
+.map-panel .sheet-tools output { font-size: 14px; }
+.map-panel .sheet-tools button { color: white; }
+.map-panel .sheet-action { margin:0; border-left:1px solid #ffffff55; padding-left:10px; width:40px; }
+.map-panel .sheet-tools button:hover, .map-panel .sheet-action:hover { background: #ffffff24; }
+.map-panel .sheet-tools button:disabled { opacity: .45; }
+.map-panel .sheet figcaption { padding: 6px 10px 6px 15px; font-size: 1rem; }
+.map-panel .sheet-stage { background:#f5f3e8; }
+.map-panel geo-sheet:not(:fullscreen):not(.sheet-expanded) .sheet-stage {
+  aspect-ratio: var(--map-ratio);
+  width: 100%;
+  max-height: max(250px, calc(100dvh - 277px));
+  min-height: 0;
+}
+.map-panel geo-sheet:is(:fullscreen,.sheet-expanded) .sheet {
+  height: 100%; display: flex; flex-direction: column;
+}
+.map-panel geo-sheet:is(:fullscreen,.sheet-expanded) .sheet-stage {
+  flex: 1; min-height: 0; aspect-ratio: auto;
+}
+.atlas-credit { font-size: .84rem; color: var(--muted); }
+.atlas-credit summary, .review summary, .study-resume summary { cursor: pointer; }
+.atlas-credit a, .empty a { text-decoration: underline; text-underline-offset: 3px; }
+.material-side > .atlas-credit { margin-top: 8px; }
+.answer-actions { scroll-margin-bottom: 18px; }
+.review, .first-score { margin-top:16px; }
+.review > div { border-top:1px solid var(--line); padding: 16px 0; }
+.review h3 { font: 600 1.25rem/1.2 var(--serif); margin: 0 0 6px; }
+.review summary, .first-score b { color:#23594f; font-weight:650; }
+.study-resume h2 { margin-bottom: 18px; }
+.resume-item {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  gap: 12px; border:1px solid var(--line); background:#fffdf8; border-radius:6px;
+  padding:16px 20px; margin:12px 0;
+}
+.resume-item strong { font:600 1.45rem/1.2 var(--serif); }
+.resume-item span { color:#245b51; }
+.resume-item:hover { border-color:#437668; }
+@media (min-width: 900px) and (max-height: 820px) {
+  geo-session:is([mode=quest],[mode=challenge]) .option { min-height:42px; padding:8px 12px; }
+  geo-session:is([mode=quest],[mode=challenge]) .task-side fieldset { margin-top:14px; }
+  geo-session:is([mode=quest],[mode=challenge]) .answer-actions { margin-top:12px; }
+  .map-switch + .map-panel geo-sheet:not(:fullscreen):not(.sheet-expanded) .sheet-stage,
+  .map-switch ~ .map-panel geo-sheet:not(:fullscreen):not(.sheet-expanded) .sheet-stage {
+    max-height:max(240px,calc(100dvh - 310px));
+  }
+}
+@media (max-width: 900px) {
+  .map-panel .sheet figcaption { flex-wrap:wrap; column-gap:5px; row-gap:0; padding:5px 8px; font-size: .89rem; }
+  .map-panel .sheet figcaption > .ico {display:none}
+  .map-panel .sheet figcaption > span { width:100%; padding:4px 6px; }
+  .map-panel .sheet-tools { margin-left:0; }
+  .map-panel .sheet-action { margin-left:auto; }
+  .map-switch button { padding: 8px; font-size:14px; }
+  .map-panel geo-sheet:not(:fullscreen):not(.sheet-expanded) .sheet-stage {max-height:none;}
+}
+@media (max-width: 680px) {
+  geo-session:is([mode=quest],[mode=challenge]) h1 {font-size:27px}
+  geo-session:is([mode=quest],[mode=challenge]) .runbar {margin-bottom:12px}
+  geo-session:is([mode=quest],[mode=challenge]) .task-side h2 {font-size:24px}
+  .question-context {margin-top:8px}
+}
+.map-legend { display:none; }
+@media (min-width:901px) {
+  .map-panel geo-sheet:not(:fullscreen,.sheet-expanded,.zoomed) .sheet-stage:has(.map-legend) {
+    display:grid; grid-template-columns:57% 43%; grid-template-rows:100%;
+  }
+  geo-sheet:not(:fullscreen,.sheet-expanded,.zoomed) .map-legend {
+    display:grid; align-content:center; justify-items:center; gap:12px;
+    padding:10px; text-align:center; background:#fffdf7; border-left:1px solid var(--line);
+    font-size:clamp(14px,1.16vw,18px); font-weight:600;
+  }
+  .map-legend svg { width:min(100%,215px,25vh); background:white; }
+  .map-legend small { font-size:.9rem; font-weight:400; color:var(--muted); }
+}
+@media (max-width:900px) {
+  .map-panel geo-sheet:not(:fullscreen,.sheet-expanded) .sheet-stage:has(.map-legend) {max-height:48svh}
+}
+.sheet-error:empty { display:none; }
+
+/* The opening and the last page share the expedition's compass and portrait. */
+.quest-intro {
+  display:grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap:clamp(32px, 5vw, 80px);
+  align-items:center;
+  max-width:1100px;
+  margin:clamp(28px, 6vh, 84px) auto;
+}
+.quest-medallion {
+  position:relative;
+  width:min(100%, 54vh, 456px);
+  aspect-ratio:1;
+  justify-self:end;
+  isolation:isolate;
+  background:var(--paper);
+}
+.quest-medallion svg {
+  position:absolute; inset:0; width:100%;
+  color:#729589;
+  font:650 14px Roboto, sans-serif;
+}
+.scene-map {
+  position:absolute;
+  inset:6.5%;
+  width:87%; height:87%;
+  border-radius:50%;
+  object-fit:cover;
+  opacity:.74;
+  filter:saturate(.78) blur(1.25px);
+  mask-image:radial-gradient(circle,transparent 22%,#0001 41%,#0009 64%,black 82%);
+}
+.scene-bunny {
+  position:absolute; inset:12%;
+  width:76%; height:76%;
+  object-fit:contain;
+  mix-blend-mode:multiply;
+}
+.scene-bunny[src$="baikal_bunny.jpg"] { inset:12% 2%; width:96%; }
+.scene-bunny[src$="namib_pink_outfit.jpg"] { filter:brightness(1.04); }
+.quest-place {
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  font-size:14px; color:var(--green); font-weight:650;
+}
+.quest-place .ico { width:18px; height:18px; }
+.quest-place span {display:flex; align-items:center; gap:12px; color:var(--muted); font-weight:450;}
+.quest-place span::before {content:""; width:4px; height:4px; border-radius:50%; margin-left:4px; background:#85a398;}
+geo-session[mode=quest] .quest-copy h1 {
+  font-size:clamp(38px, 3.9vw, 60px); line-height:1.04;
+  margin:14px 0 18px; text-wrap:balance;
+}
+.quest-copy > p {
+  max-width:52ch;
+  font-size:clamp(17px, 1.32vw, 20px); line-height:1.58;
+  text-wrap:pretty;
+}
+.quest-quote {
+  border-left:3px solid #69988a;
+  padding:1px 0 1px 19px;
+  margin:24px 0 0;
+  color:var(--green);
+}
+.quest-quote figcaption { font-size:14px; font-weight:650; }
+.quest-quote blockquote {
+  margin:4px 0 0;
+  font:600 clamp(21px,1.65vw,26px)/1.27 var(--serif);
+  letter-spacing:-.02em;
+  text-wrap:pretty;
+}
+.quest-copy .desk-bar {margin-top:28px}
+.quest-copy .btn {min-height:48px; border-radius:6px; font-size:16px}
+.quest-copy .btn .ico {width:20px; height:20px}
+.quest-finish:has(.review[open]) {align-items:start}
+.quest-finish .review {max-width:55ch}
+@media (max-width:760px) {
+  .quest-intro {grid-template-columns:1fr; gap:18px; max-width:510px; margin:14px auto 28px}
+  .quest-medallion {width:min(59vw,29svh,240px);justify-self:center}
+  geo-session[mode=quest] .quest-copy h1 {font-size:clamp(31px,7.8vw,40px);margin:9px 0 11px}
+  .quest-copy > p {font-size:16px; line-height:1.47}
+  .quest-quote {margin-top:16px; padding-left:14px;}
+  .quest-quote blockquote {font-size:20px}
+  .quest-copy .desk-bar {margin-top:20px}
+  .quest-copy .btn {flex:auto}
+}
+@media (max-width:380px) and (max-height:760px) {
+  .quest-medallion {width:min(48vw,20svh)}
+  .quest-intro {gap:12px;margin-block:8px 14px}
+  .quest-quote {margin-top:12px}
+  .quest-quote blockquote {font-size:19px}
+  .quest-copy .desk-bar {margin-top:14px}
+}

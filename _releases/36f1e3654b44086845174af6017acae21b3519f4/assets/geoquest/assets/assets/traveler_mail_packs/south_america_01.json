@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "packId": "south_america_01",
+  "catalogueVersion": "complete-v2",
+  "template": "postage-v2-front-back",
+  "countries": [
+    {"countryId": "arg", "illustrationTag": "horizon", "accent": "#397F81"},
+    {"countryId": "bol", "illustrationTag": "ribbons", "accent": "#B46250"},
+    {"countryId": "chl", "illustrationTag": "waves", "accent": "#467C99"},
+    {"countryId": "col", "illustrationTag": "sun", "accent": "#B78341"},
+    {"countryId": "ecu", "illustrationTag": "ribbons", "accent": "#648468"},
+    {"countryId": "guy", "illustrationTag": "sun", "accent": "#A86953"},
+    {"countryId": "per", "illustrationTag": "horizon", "accent": "#98627B"},
+    {"countryId": "pry", "illustrationTag": "waves", "accent": "#7279A2"},
+    {"countryId": "sur", "illustrationTag": "ribbons", "accent": "#738A63"},
+    {"countryId": "ury", "illustrationTag": "sun", "accent": "#5A80A4"}
+  ]
+}

@@ -1,0 +1,22 @@
+Equal Earth physical raster packaged as assets/equal_earth.jpg
+
+Title: "Equal Earth projection SW.jpg"
+Author: Strebe
+Source: https://commons.wikimedia.org/wiki/File:Equal_Earth_projection_SW.jpg
+Original: https://upload.wikimedia.org/wikipedia/commons/6/61/Equal_Earth_projection_SW.jpg
+License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+License terms: https://creativecommons.org/licenses/by-sa/4.0/
+
+The packaged 2060 x 1008 JPEG is byte-for-byte identical to the Commons
+original (SHA-1 6b9d5d28e8a6eddad68898f78fdcc61c921ad161). The app
+displays it at responsive sizes with the exterior white projection corners
+clipped, and overlays interactive Russian geographic labels and a selection
+marker. No source pixels are cropped, recolored or redrawn. Images adapted
+from this map (including the visual composite) remain subject to CC BY-SA 4.0
+share-alike; this notice does not claim the entire application is licensed
+under CC BY-SA 4.0. Geographic question hits use the independent approximate
+Natural Earth-based land geometry and educational ocean basin rules.
+
+Ocean hit test mask: Natural Earth 1:10m Ocean 5.1.1, public domain.
+https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/
+Educational basin boundaries and scan conversion: tools/build_oceans.py.

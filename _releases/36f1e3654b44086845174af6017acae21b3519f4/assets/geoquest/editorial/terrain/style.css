@@ -1,0 +1,291 @@
+/* Keep the question, map and controls together in short desktop windows. */
+geo-session .fieldbook:has(.terrain-task) {
+  width: min(100%, calc(max(940px, 186svh - 396px) + 2 * var(--pad)), 1570px);
+  padding-block: 14px 32px;
+}
+geo-session:has(.terrain-task) .fieldbook .runbar {
+  align-items: center;
+  margin: 3px 0 12px;
+  padding-bottom: 9px;
+}
+geo-session:has(.terrain-task) .fieldbook .runbar h1 {
+  font:
+    650 15px/1.25 Roboto,
+    Arial,
+    sans-serif;
+  color: #32665d;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+geo-session:has(.terrain-task) .mix-banner {
+  padding-block: 6px;
+  margin: 0 0 10px;
+}
+geo-session:has(.terrain-task) .mix-banner h2 {
+  font-size: 23px;
+}
+.terrain-task,
+.terrain-head > div,
+.terrain-note {
+  min-width: 0;
+}
+.terrain-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  margin: 0 0 12px;
+}
+.fieldbook .terrain-head h2 {
+  font: 600 clamp(25px, 2.1vw, 36px)/1.13 var(--serif);
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+  hyphens: none;
+  overflow-wrap: normal;
+}
+.terrain-head p {
+  color: #486560;
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.32;
+}
+.terrain-mode {
+  display: flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 9px;
+  background: #e5ebe2;
+  flex-shrink: 0;
+}
+.terrain-mode button {
+  background: none;
+  border: none;
+  font-weight: 550;
+  font-size: 15px;
+  min-width: 108px;
+  border-radius: 7px;
+  padding: 9px 12px;
+}
+.terrain-mode button[aria-pressed="true"] {
+  background: #21554e;
+  color: white;
+}
+.terrain-mode button:enabled[aria-pressed="false"]:hover {
+  background: #d4e2d5;
+}
+.terrain-mode button:disabled,
+.terrain-option:disabled {
+  opacity: 1;
+}
+.terrain-scroll {
+  max-width: 100%;
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid #c6d4c5;
+  border-radius: 11px;
+  background: #deebe3;
+}
+.terrain-frame {
+  position: relative;
+  min-width: 845px;
+}
+.terrain-frame > img,
+.terrain-frame > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  max-width: none;
+  user-select: none;
+}
+.terrain-frame > svg {
+  overflow: hidden;
+  isolation: isolate;
+}
+.terrain-tag[data-act] {
+  cursor: pointer;
+  outline: none !important;
+}
+.terrain-tag[data-act]:is(:hover, :focus-visible) .terrain-face {
+  stroke: #153e39;
+  stroke-width: 3;
+  fill: #e6f6ec;
+}
+.terrain-tag[data-act]:focus-visible .terrain-face {
+  filter: drop-shadow(0 0 4px #fff);
+}
+.terrain-task .terrain-tag[aria-pressed="true"] .terrain-face,
+.terrain-tag.right .terrain-face {
+  fill: #10554b;
+  stroke: #fff;
+  stroke-width: 2.8;
+}
+.terrain-tag.wrong .terrain-face {
+  fill: #87384e;
+  stroke: #fff;
+  stroke-width: 2.8;
+}
+.terrain-tag:is([aria-pressed="true"], .right, .wrong) .terrain-type {
+  fill: #fff;
+}
+.terrain-tag:is([aria-pressed="true"], .right, .wrong)
+  .terrain-pin
+  circle[stroke] {
+  r: 8;
+  stroke-width: 3;
+}
+.terrain-tag.wrong .terrain-pin circle[stroke] {
+  fill: #87384e;
+}
+.terrain-tag:is(:hover, :focus-visible, [aria-pressed="true"], .right)
+  .terrain-pin
+  path:nth-of-type(even) {
+  stroke-width: 3;
+}
+.terrain-tag:is(:hover, :focus-visible, [aria-pressed="true"])
+  .terrain-pin
+  path:nth-of-type(odd) {
+  stroke-width: 6;
+}
+.terrain-stream.marked {
+  stroke: #123864;
+  stroke-width: 5;
+}
+.terrain-options {
+  display: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 10px;
+}
+.terrain-task.below .terrain-options {
+  display: grid;
+}
+.terrain-option {
+  display: flex;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid #b0c5b8;
+  border-radius: 8px;
+  background: #fffef9;
+  text-align: left;
+  line-height: 1.25;
+  align-items: center;
+  font-size: 16px;
+}
+.terrain-option b {
+  color: #376a5e;
+}
+.terrain-option:enabled:hover {
+  border-color: #20554e;
+  background: #edf2eb;
+}
+.terrain-options .terrain-option[aria-pressed="true"],
+.terrain-options .terrain-option.right {
+  color: white;
+  background: #18594d;
+}
+.terrain-options .terrain-option.wrong {
+  color: white;
+  background: #87384e;
+}
+.terrain-option:is(.right, .wrong, [aria-pressed="true"]) b {
+  color: white;
+}
+.terrain-task .answer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 14px;
+  margin-top: 11px;
+}
+.terrain-note {
+  font-size: 16px;
+  line-height: 1.45;
+  color: #345b53;
+}
+.terrain-note .feedback {
+  margin: 0;
+  font-size: 16px;
+  padding: 9px 14px;
+  line-height: 1.4;
+}
+.terrain-note .feedback strong {
+  display: inline;
+  margin-right: 4px;
+}
+.terrain-task .answer-actions .btn {
+  flex-shrink: 0;
+  min-width: 174px;
+}
+.terrain-credit {
+  display: flex;
+  justify-content: space-between;
+  color: #526963;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.terrain-credit a {
+  color: #275b53;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 980px) {
+  .terrain-head {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .terrain-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .terrain-mode button {
+    min-height: 40px;
+  }
+  .terrain-task .answer-actions {
+    flex-wrap: wrap;
+  }
+  .terrain-head p {
+    font-size: 15px;
+  }
+  .terrain-credit {
+    gap: 6px;
+  }
+}
+@media (max-width: 600px) {
+  .terrain-task .answer-actions .btn {
+    width: 100%;
+  }
+  .terrain-option {
+    font-size: 15px;
+    gap: 6px;
+    padding: 9px;
+    overflow-wrap: anywhere;
+  }
+  .terrain-frame {
+    min-width: 780px;
+  }
+  .terrain-head .terrain-mode {
+    width: 100%;
+  }
+  .terrain-mode button {
+    flex: 1;
+  }
+  geo-session .fieldbook:has(.terrain-task) .runbar {
+    gap: 8px;
+    align-items: start;
+  }
+  geo-session .fieldbook:has(.terrain-task) .runbar h1 {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .fieldbook:has(.terrain-task) .runmeter {
+    min-width: 120px;
+  }
+}
+.terrain-task.paired .terrain-pin {
+  pointer-events: none;
+}

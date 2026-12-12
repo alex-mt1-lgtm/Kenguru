@@ -1,0 +1,7474 @@
+{
+  "head" : {
+    "vars" : [ "iso", "country", "countryLabel", "capital", "capitalLabel", "capitalEnLabel" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3070"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "San José"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q800"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CRI"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Коста-Рика"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сан-Хосе"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Washington, D.C."
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "USA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "США"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Вашингтон"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3110"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "San Salvador"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q792"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SLV"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сальвадор"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сан-Сальвадор"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q269"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tashkent"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q265"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "UZB"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Узбекистан"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ташкент"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q270"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Warsaw"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "POL"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Польша"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Варшава"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q334"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Singapore"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q334"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SGP"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сингапур"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сингапур"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3551"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rabat"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1028"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MAR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Марокко"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Рабат"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q85"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cairo"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "EGY"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Египет"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Каир"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q384"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Skopje"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MKD"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Северная Македония"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Скопье"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3306"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Panama City"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q804"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PAN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Панама"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Панама"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3604"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Djibouti"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1450765"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "AFI"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Французская территория афаров и исса"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Джибути"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3604"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Djibouti"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q977"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "DJI"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Джибути"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Джибути"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q84"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "London"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q145"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GBR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Великобритания"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Лондон"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3561"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Algiers"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q262"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "DZA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Алжир"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Алжир"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3616"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tehran"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q794"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "IRN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Иран"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Тегеран"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3114"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Canberra"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q408"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "AUS"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Австралия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Канберра"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3630"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jakarta"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q252"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "IDN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Индонезия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Джакарта"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Berlin"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "DEU"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Германия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Берлин"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3238"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tegucigalpa"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q783"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "HND"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гондурас"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Тегусигальпа"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q216"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vilnius"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q37"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LTU"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Литва"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Вильнюс"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3674"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Niamey"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1032"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "NER"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Нигер"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ниамей"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3572"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tunis"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "TUN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Тунис"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Тунис"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3274"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Managua"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q811"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "NIC"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Никарагуа"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Манагуа"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3579"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tripoli"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1016"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LBY"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ливия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Триполи"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Addis Ababa"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ETH"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Эфиопия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Аддис-Абеба"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q70"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bern"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q39"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CHE"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Швейцария"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Берн"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q472"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sofia"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q219"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BGR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Болгария"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "София"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q220"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rome"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ITA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Италия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Рим"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q437"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ljubljana"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q215"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SVN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Словения"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Любляна"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3640"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ankara"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "TUR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Турция"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Анкара"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q226"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nuuk"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q223"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GRL"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гренландия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Нуук"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3659"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "N'Djamena"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q657"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "TCD"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Чад"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Нджамена"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3642"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Asmara"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q986"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ERI"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Эритрея"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Асмэра"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q235"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Monaco"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q235"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MCO"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Монако"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Монако"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3703"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bamako"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q912"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MLI"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мали"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бамако"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31026"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yaren District"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q697"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "NRU"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Науру"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ярен"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q34112"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gustavia"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25362"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BLM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сен-Бартелеми"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Густавия"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q212429"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "FXX"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "метрополия Франции"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Париж"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "FRA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Франция"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Париж"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3748"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Monrovia"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1014"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LBR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Либерия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Монровия"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q239"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brussels"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BEL"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бельгия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Брюссель"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30994"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "The Valley"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25228"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "AIA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ангилья"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Валли"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31002"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mata-Utu"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35555"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "WLF"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Уоллис и Футуна"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мата-Уту"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30990"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Plymouth"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13353"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MSR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Монтсеррат"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Плимут"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q987"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Delhi"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q668"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "IND"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Индия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Нью-Дели"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3692"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Riyadh"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q851"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SAU"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Саудовская Аравия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Эр-Рияд"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Beijing"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q148"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CHN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Китай"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Пекин"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3718"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dakar"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1041"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SEN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сенегал"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Дакар"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3711"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belgrade"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q838261"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "YUG"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Союзная Республика Югославия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Белград"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3711"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belgrade"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q83286"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "YUG"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Социалистическая Федеративная Республика Югославия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Белград"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3711"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belgrade"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q37024"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SCG"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сербия и Черногория"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Белград"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3711"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belgrade"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q403"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SRB"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сербия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Белград"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q597"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lisbon"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q45"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PRT"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Португалия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Лиссабон"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31006"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brades"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13353"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MSR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Монтсеррат"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Брейдс"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q237"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vatican City"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q237"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "VAT"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ватикан"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ватикан"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q727"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Amsterdam"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29999"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "NLD"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Королевство Нидерландов"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Амстердам"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q649"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Moscow"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15180"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SUN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "СССР"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Москва"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q649"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Moscow"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q159"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "RUS"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Россия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Москва"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30988"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hagåtña"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16635"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GUM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гуам"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Хагатна"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q994"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tbilisi"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q230"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GEO"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Грузия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Тбилиси"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3739"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bissau"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1007"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GNB"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гвинея-Бисау"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бисау"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3726"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Banjul"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1005"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GMB"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гамбия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Банжул"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3688"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nouakchott"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1025"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MRT"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мавритания"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Нуакшот"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3766"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Damascus"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q858"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SYR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сирия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Дамаск"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3733"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Conakry"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1006"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GIN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гвинея"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Конакри"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1486"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Buenos Aires"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q414"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ARG"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Аргентина"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Буэнос-Айрес"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q34205"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cockburn Town"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18221"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "TCA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Тёркс и Кайкос"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Коберн-Таун"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3761"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Accra"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q117"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GHA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гана"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Аккра"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1335"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Montevideo"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "URY"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Уругвай"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Монтевидео"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3787"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Abuja"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1033"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "NGA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Нигерия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Абуджа"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3751"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Praia"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1011"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CPV"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кабо-Верде"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Прая"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3808"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yaoundé"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1009"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CMR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Камерун"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Яунде"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1354"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dhaka"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q902"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BGD"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бангладеш"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Дакка"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1435"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Zagreb"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q224"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "HRV"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Хорватия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Загреб"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q34126"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Funafuti"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q672"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "TUV"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Тувалу"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Фунафути"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q34820"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Santo Domingo"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q786"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "DOM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Доминиканская Республика"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Санто-Доминго"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35178"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kuwait City"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q817"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "KWT"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кувейт"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Эль-Кувейт"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3792"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lomé"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q945"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "TGO"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Того"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ломе"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3768"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yamoussoukro"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1008"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CIV"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кот-д’Ивуар"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ямусукро"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3780"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Freetown"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1044"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SLE"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сьерра-Леоне"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Фритаун"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1218"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jerusalem"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q801"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ISR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Израиль"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Иерусалим"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36260"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Apia"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q683"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "WSM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Самоа"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Апиа"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1362"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Islamabad"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q843"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PAK"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Пакистан"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Исламабад"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35381"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Colombo"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q854"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LKA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Шри-Ланка"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Коломбо"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1410"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gibraltar"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1410"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GIB"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гибралтар"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гибралтар"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1489"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mexico City"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q96"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MEX"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мексика"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мехико"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1085"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prague"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q33946"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CSK"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Чехословакия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Прага"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1085"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prague"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q213"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CZE"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Чехия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Прага"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q34261"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port-au-Prince"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q790"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "HTI"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гаити"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Порт-о-Пренс"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1461"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manila"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q928"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PHL"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Филиппины"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Манила"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3777"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ouagadougou"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q797422"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "HVO"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Республика Верхняя Вольта"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Уагадугу"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3777"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ouagadougou"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q965"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BFA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Буркина-Фасо"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Уагадугу"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1520"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Astana"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q232"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "KAZ"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Казахстан"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Астана"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36281"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Roseau"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q784"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "DMA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Доминика"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Розо"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q34692"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingston"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q766"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "JAM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ямайка"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кингстон"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3799"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Porto-Novo"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q798431"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "DHY"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Республика Дагомея"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Порто-Ново"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3799"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Porto-Novo"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q962"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BEN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бенин"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Порто-Ново"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1533"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Caracas"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q717"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "VEN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Венесуэла"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Каракас"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36526"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port Moresby"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q691"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PNG"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Папуа — Новая Гвинея"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Порт-Морсби"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36168"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bridgetown"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q244"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BRB"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Барбадос"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бриджтаун"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1555"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Guatemala City"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q774"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GTM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гватемала"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гватемала"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3832"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bangui"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q929"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CAF"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Центральноафриканская Республика"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Банги"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1563"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Havana"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q241"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CUB"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Куба"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гавана"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3805"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Amman"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q810"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "JOR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Иордания"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Амман"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q37400"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Naypyidaw"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q836"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MMR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мьянма"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Нейпьидо"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3844"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brazzaville"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q971"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "COG"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Республика Конго"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Браззавиль"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1490"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tokyo"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "JPN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Япония"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Токио"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q39178"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port of Spain"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q754"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "TTO"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Тринидад и Тобаго"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Порт-оф-Спейн"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1524"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Athens"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GRC"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Греция"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Афины"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3826"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Muscat"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q842"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "OMN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Оман"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Маскат"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q37806"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port Vila"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q686"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "VUT"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Вануату"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Порт-Вила"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q37806"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port Vila"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q752431"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "NHB"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Новые Гебриды"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Порт-Вила"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3820"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Beirut"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q822"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LBN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ливан"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бейрут"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3838"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kinshasa"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q974"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "COD"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Демократическая Республика Конго"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Киншаса"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3861"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Doha"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q846"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "QAT"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Катар"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Доха"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1530"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Baghdad"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q796"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "IRQ"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ирак"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Багдад"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q40921"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Honiara"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q685"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SLB"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Соломоновы Острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Хониара"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q37701"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bloemfontein"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q258"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ZAF"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "ЮАР"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Блумфонтейн"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3856"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nicosia"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q229"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CYP"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кипр"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Никосия"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1491"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "La Paz"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q750"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BOL"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Боливия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ла-Пас"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1754"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stockholm"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q34"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SWE"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Швеция"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Стокгольм"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1519"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Abu Dhabi"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q878"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ARE"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Объединённые Арабские Эмираты"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Абу-Даби"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3876"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lilongwe"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1020"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MWI"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Малави"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Лилонгве"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1741"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vienna"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q40"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "AUT"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Австрия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Вена"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38834"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nukuʻalofa"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q678"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "TON"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Тонга"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Нукуалофа"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3859"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kigali"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1037"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "RWA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Руанда"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кигали"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1781"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Budapest"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "HUN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Венгрия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Будапешт"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3881"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lusaka"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q953"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ZMB"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Замбия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Лусака"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3825"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Libreville"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1000"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GAB"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Габон"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Либревиль"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1761"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dublin"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q27"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "IRL"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ирландия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Дублин"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3882"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manama"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q398"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BHR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бахрейн"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Манама"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3866"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dodoma"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "TZA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Танзания"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Додома"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1748"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Copenhagen"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "DNK"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Дания"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Копенгаген"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38807"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Suva"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q712"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "FJI"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Фиджи"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сува"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1842"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Luxembourg"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LUX"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Люксембург"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Люксембург"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1764"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Reykjavík"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ISL"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Исландия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Рейкьявик"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41474"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingstown"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q757"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "VCT"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сент-Винсент и Гренадины"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кингстаун"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3870"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nairobi"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q114"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "KEN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кения"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Найроби"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1757"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Helsinki"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q33"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "FIN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Финляндия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Хельсинки"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42751"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Palikir"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q702"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "FSM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Федеративные Штаты Микронезии"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Паликир"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3909"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Maseru"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1013"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LSO"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Лесото"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Масеру"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41295"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Basseterre"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q763"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "KNA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сент-Китс и Невис"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бастер"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41699"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Castries"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q760"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LCA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сент-Люсия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кастри"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1773"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Riga"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q211"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LVA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Латвия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Рига"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1770"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tallinn"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q191"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "EST"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Эстония"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Таллин"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41211"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "San Juan"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1183"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PRI"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Пуэрто-Рико"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сан-Хуан"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q51681"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Charlotte Amalie"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11703"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "VIR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Американские Виргинские Острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Шарлотта-Амалия"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3897"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Luanda"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q916"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "AGO"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ангола"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Луанда"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41963"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sri Jayawardenepura Kotte"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q854"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LKA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Шри-Ланка"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Шри-Джаяварденепура-Котте"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41547"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "St. George's"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q769"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GRD"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гренада"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сент-Джорджес"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1780"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bratislava"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q214"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SVK"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Словакия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Братислава"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3889"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Maputo"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1029"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MOZ"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мозамбик"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мапуту"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3901"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Moroni"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q970"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "COM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Коморы"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Морони"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1844"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vaduz"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q347"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LIE"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Лихтенштейн"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Вадуц"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3935"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Windhoek"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1030"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "NAM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Намибия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Виндхук"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3915"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Antananarivo"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1019"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MDG"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мадагаскар"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Антананариву"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48329"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mariehamn"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5689"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ALA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Аландские острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мариехамн"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1963"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Khartoum"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1049"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SDN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Судан"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Хартум"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47045"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint-Denis"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17070"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "REU"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Реюньон"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сен-Дени"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3904"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mbabane"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1050"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SWZ"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Эсватини"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мбабане"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3929"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port Louis"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1027"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MUS"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Маврикий"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Порт-Луи"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1848"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "San Marino"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q238"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SMR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сан-Марино"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сан-Марино"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3926"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pretoria"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q258"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ZAF"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "ЮАР"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Претория"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q51678"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pago Pago"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16641"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ASM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Американское Самоа"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Паго-Паго"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3894"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kampala"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1036"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "UGA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Уганда"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кампала"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1858"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q881"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "VNM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Вьетнам"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ханой"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1850"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Phnom Penh"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q424"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "KHM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Камбоджа"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Пномпень"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48675"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "West Island"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36004"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CCK"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кокосовые острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Уэст-Айленд"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q44401"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cayenne"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3769"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GUF"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Французская Гвиана"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кайенна"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3919"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gaborone"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q963"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BWA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ботсвана"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Габороне"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3932"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "São Tomé"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1039"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "STP"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сан-Томе и Принсипи"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сан-Томе"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1865"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kuala Lumpur"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q833"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MYS"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Малайзия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Куала-Лумпур"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56037"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "East Berlin"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16957"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "DDR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "ГДР"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Восточный Берлин"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48273"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Adamstown"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35672"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PCN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Острова Питкэрн"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Адамстаун"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1863"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Andorra la Vella"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q228"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "AND"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Андорра"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Андорра-ла-Велья"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Seoul"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q884"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "KOR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Республика Корея"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сеул"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q51679"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saipan"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129237"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PCI"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Подопечная территория Тихоокеанские острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сайпан"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1861"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bangkok"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q869"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "THA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Таиланд"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бангкок"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5465"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cape Town"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q258"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ZAF"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "ЮАР"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кейптаун"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3940"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Victoria"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1042"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SYC"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сейшельские Острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Виктория"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3921"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Harare"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q954"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ZWE"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Зимбабве"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Хараре"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ottawa"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CAN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Канада"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Оттава"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2807"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Madrid"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ESP"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Испания"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мадрид"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9733"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nouméa"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q33788"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "NCL"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Новая Каледония"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Нумеа"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2467"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nassau"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q778"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BHS"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Багамские Острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Нассау"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9270"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thimphu"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q917"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BTN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бутан"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Тхимпху"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2844"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brasília"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q155"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BRA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бразилия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бразилиа"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2471"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sanaa"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q805"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "YEM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Йемен"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сана"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9279"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bandar Seri Begawan"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q921"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BRN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бруней"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бандар-Сери-Бегаван"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9248"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Baku"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q227"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "AZE"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Азербайджан"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Баку"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9326"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vientiane"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q819"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LAO"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Лаос"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Вьентьян"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1953"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yerevan"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q399"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ARM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Армения"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ереван"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9361"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bishkek"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q813"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "KGZ"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кыргызстан"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бишкек"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1899"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kyiv"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q212"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "UKR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Украина"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Киев"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2449"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mogadishu"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1045"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SOM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сомали"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Могадишо"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9347"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Malé"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q826"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MDV"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мальдивы"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мале"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10717"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Georgetown"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q734"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GUY"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гайана"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Джорджтаун"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2887"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Santiago"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q298"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CHL"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Чили"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сантьяго"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9310"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dili"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q574"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "TLS"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Восточный Тимор"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Дили"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2841"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bogotá"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q739"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "COL"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Колумбия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Богота"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5838"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kabul"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q889"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "AFG"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Афганистан"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кабул"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1867"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Taipei"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q865"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "TWN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Китайская Республика (Тайвань)"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Тайбэй"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18569"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Douglas"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9676"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "IMN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Остров Мэн"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Дуглас"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10704"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tórshavn"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4628"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "FRO"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Фарерские острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Торсхавн"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2280"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Minsk"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2895"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BYS"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Белорусская ССР"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Минск"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2280"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Minsk"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q184"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BLR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Беларусь"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Минск"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12245"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stanley"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9648"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "FLK"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Фолклендские острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Порт-Стэнли"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1947"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Juba"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q958"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SSD"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Южный Судан"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Джуба"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18808"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pyongyang"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q423"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PRK"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "КНДР"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Пхеньян"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11194"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sarajevo"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q225"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BIH"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Босния и Герцеговина"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сараево"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q147738"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Helier"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q785"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "JEY"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Джерси"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сент-Хелиер"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2868"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lima"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q419"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PER"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Перу"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Лима"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3043"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belmopan"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q242"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BLZ"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Белиз"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бельмопан"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2907"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sucre"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q750"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BOL"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Боливия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сукре"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23564"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Podgorica"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q236"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MNE"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Черногория"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Подгорица"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23661"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Wellington"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q664"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "NZL"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Новая Зеландия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Веллингтон"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30970"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jamestown"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q192184"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SHN"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Острова Святой Елены, Вознесения и Тристан-да-Кунья"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Джеймстаун"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12919"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Majuro"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q709"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MHL"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Маршалловы Острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Маджуро"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q170482"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Avarua"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q26988"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "COK"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Острова Кука"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Аваруа"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131233"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "South Tarawa"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q710"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "KIR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кирибати"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Южная Тарава"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131233"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "South Tarawa"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1050859"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GEL"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Острова Гилберта и Эллис"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Южная Тарава"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q132676"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mamoudzou"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17063"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MYT"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Майотта"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мамуцу"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2933"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Asunción"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q733"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PRY"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Парагвай"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Асунсьон"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131243"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Oranjestad"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q21203"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ABW"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Аруба"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ораньестад"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30980"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Flying Fish Cove"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31063"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CXR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Остров Рождества"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Флайинг-Фиш-Коув"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131694"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Aden"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q805"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "YEM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Йемен"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Аден"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19660"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bucharest"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q218"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ROU"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Румыния"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бухарест"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q172996"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "George Town"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5785"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CYM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Каймановы Острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Джорджтаун"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2900"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quito"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q736"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ECU"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Эквадор"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кито"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3001"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Paramaribo"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q730"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SUR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Суринам"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Парамарибо"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9365"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dushanbe"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q863"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "TJK"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Таджикистан"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Душанбе"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q132679"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Willemstad"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25227"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ANT"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Нидерландские Антильские острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Виллемстад"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q132679"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Willemstad"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25279"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CUW"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кюрасао"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Виллемстад"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23800"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Valletta"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q233"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MLT"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мальта"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Валлетта"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130800"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Papeete"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30971"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PYF"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Французская Полинезия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Папеэте"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30985"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hamilton"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23635"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BMU"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бермудские Острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гамильтон"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23430"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ulaanbaatar"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q711"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MNG"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Монголия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Улан-Батор"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q158119"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ramallah"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q219060"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PSE"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Государство Палестина"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Рамалла"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3037"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kathmandu"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q837"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "NPL"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Непал"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Катманду"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23438"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ashgabat"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q874"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "TKM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Туркменистан"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ашхабад"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q200605"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Marigot"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126125"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MAF"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сен-Мартен"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мариго"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25270"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pristina"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1246"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "XKS"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Республика Косово"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Приштина"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30958"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Philipsburg"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q26273"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SXM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Синт-Мартен"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Филипсбург"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q212938"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "East Jerusalem"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q219060"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PSE"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Государство Палестина"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Восточный Иерусалим"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q393878"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "King Edward Point"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35086"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SGS"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Южная Георгия и Южные Сандвичевы острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кинг Эдуард Пойнт"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30963"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingston"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31057"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "NFK"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Норфолк"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кингстон"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30966"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alofi"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q34020"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "NIU"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ниуэ"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Алофи"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19689"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tirana"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q222"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ALB"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Албания"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Тирана"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q167551"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gitega"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q967"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BDI"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бурунди"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гитега"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q515229"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ngerulmud"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q695"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PLW"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Палау"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Нгерулмуд"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1140136"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ciudad de la Paz"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q983"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GNQ"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Экваториальная Гвинея"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сьюдад-де-ла-Пас"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q179431"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Road Town"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25305"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "VGB"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Британские Виргинские Острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Род-Таун"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q184851"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Diego Garcia"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43448"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "IOT"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Британская территория в Индийском океане"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Диего-Гарсия"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q21197"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chișinău"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q217"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MDA"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Молдова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Кишинёв"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1635867"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rothera Research Station"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q165783"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ATB"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Британская антарктическая территория"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Ротера (антарктическая станция)"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q49755159"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saipan"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16644"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MNP"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Северные Марианские Острова"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saipan"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81621"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Fort-de-France"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17054"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MTQ"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Мартиника"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Фор-де-Франс"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q167024"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Basse-Terre"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17012"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GLP"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гваделупа"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Бас-Тер"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q174262"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Peter Port"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25230"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GGY"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Гернси"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сент-Питер-Порт"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q185678"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint-Pierre"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q34617"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SPM"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сен-Пьер и Микелон"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сен-Пьер"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q93230"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rawalpindi"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q843"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PAK"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Пакистан"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Равалпинди"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q695774"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Georgetown"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31890709"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ASC"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Остров Вознесения"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Джорджтаун"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q839559"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port-aux-Français"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129003"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ATF"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Французские Южные и Антарктические территории"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Порт-о-Франсэ"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q101418"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lobamba"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1050"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SWZ"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Эсватини"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Лобамба"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q846048"
+      },
+      "capitalEnLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dzaoudzi"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17063"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MYT"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Майотта"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Дзаудзи"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q585"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "NOR"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Норвегия"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Осло"
+      }
+    }, {
+      "capital" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36262"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q781"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ATG"
+      },
+      "countryLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Антигуа и Барбуда"
+      },
+      "capitalLabel" : {
+        "xml:lang" : "ru",
+        "type" : "literal",
+        "value" : "Сент-Джонс"
+      }
+    } ]
+  }
+}

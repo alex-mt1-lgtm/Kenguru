@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "packId": "queue_19",
+  "catalogueVersion": "complete-v2",
+  "template": "postage-v2-front-back",
+  "countries": [
+    {"countryId": "swz", "illustrationTag": "ribbons", "accent": "#9C6F70"},
+    {"countryId": "dji", "illustrationTag": "horizon", "accent": "#688A82"},
+    {"countryId": "com", "illustrationTag": "waves", "accent": "#51859C"},
+    {"countryId": "cpv", "illustrationTag": "sun", "accent": "#C08757"},
+    {"countryId": "stp", "illustrationTag": "ribbons", "accent": "#588875"},
+    {"countryId": "syc", "illustrationTag": "waves", "accent": "#647DB0"},
+    {"countryId": "vut", "illustrationTag": "horizon", "accent": "#AA725D"},
+    {"countryId": "wsm", "illustrationTag": "sun", "accent": "#A56C83"},
+    {"countryId": "kir", "illustrationTag": "waves", "accent": "#4C91A0"},
+    {"countryId": "fsm", "illustrationTag": "ribbons", "accent": "#6386A7"}
+  ]
+}
