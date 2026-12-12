@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "worlds": [
+    {
+      "id": "lotr",
+      "title": "Властелин колец",
+      "description": "Карта Средиземья с русскими названиями земель и поселений.",
+      "maps": [
+        {
+          "id": "lotr",
+          "title": "Средиземье",
+          "asset": "assets/book_worlds/middle_earth_web.webp",
+          "width": 6000,
+          "height": 5010,
+          "sourceLabel": "Толкинисты — Карта Средиземья на русском языке",
+          "sourceUrl": "https://tolkienists.ru/gallery/jhon_ronald_ruel_tolkien/karty_sredizemya/432/",
+          "author": "ELVENSTAR",
+          "language": "ru"
+        }
+      ]
+    },
+    {
+      "id": "narnia",
+      "title": "Хроники Нарнии",
+      "description": "Нарния и соседние страны на карте Паулины Бейнс; подписи на английском.",
+      "maps": [
+        {
+          "id": "narnia",
+          "title": "Нарния и соседние страны",
+          "asset": "assets/book_worlds/narnia.webp",
+          "width": 1080,
+          "height": 1600,
+          "sourceLabel": "Предоставленная пользователем карта Нарнии и соседних стран",
+          "author": "Pauline Baynes",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "chasodei",
+      "title": "Часодеи",
+      "description": "Эфлара с отдельными вставками Осталы и Расколотого Замка.",
+      "maps": [
+        {
+          "id": "chasodei",
+          "title": "Карта Часодейного мира",
+          "asset": "assets/book_worlds/chasodei.webp",
+          "width": 2560,
+          "height": 1724,
+          "sourceLabel": "Предоставленная пользователем карта Часодейного мира",
+          "language": "ru"
+        }
+      ]
+    },
+    {
+      "id": "ankh_morpork",
+      "title": "Анк-Морпорк",
+      "description": "Подробная карта города Анк-Морпорк с русской легендой по краям.",
+      "maps": [
+        {
+          "id": "ankh_morpork",
+          "title": "Улицы Анк-Морпорка",
+          "asset": "assets/book_worlds/ankh_morpork_web.webp",
+          "width": 4050,
+          "height": 3071,
+          "sourceLabel": "Предоставленный пользователем файл «анкморпорк.jpg»",
+          "language": "ru"
+        }
+      ]
+    },
+    {
+      "id": "echo_city",
+      "title": "Город Ехо",
+      "description": "Карта улиц и районов города Ехо с русскими подписями.",
+      "maps": [
+        {
+          "id": "echo_city",
+          "title": "Город Ехо",
+          "asset": "assets/book_worlds/echo_city_deep_4k_redraw_v1_web.webp",
+          "width": 3840,
+          "height": 2991,
+          "sourceLabel": "Предоставленная иллюстрированная интерпретация города Ехо · 3840 px · DEEP; нативный 4K или апскейл не установлен",
+          "language": "ru"
+        }
+      ]
+    },
+    {
+      "id": "echo_world",
+      "title": "Мир Ехо",
+      "description": "Отдельная карта мира Ехо с русскими названиями земель.",
+      "maps": [
+        {
+          "id": "echo_world",
+          "title": "Карта мира Ехо",
+          "asset": "assets/book_worlds/echo_world_4k_redraw_v1_web.webp",
+          "width": 3840,
+          "height": 2977,
+          "sourceLabel": "Предоставленная иллюстрированная интерпретация мира Ехо · 3840 px; нативный 4K или апскейл не установлен",
+          "language": "ru"
+        }
+      ]
+    },
+    {
+      "id": "echo_kingdom",
+      "title": "Соединённое Королевство Ехо",
+      "description": "Отдельная карта земель Соединённого Королевства Ехо.",
+      "maps": [
+        {
+          "id": "echo_kingdom",
+          "title": "Соединённое Королевство Ехо",
+          "asset": "assets/book_worlds/echo_kingdom_4k_redraw_v1_web.webp",
+          "width": 3840,
+          "height": 2975,
+          "sourceLabel": "Предоставленная иллюстрированная интерпретация Королевства Ехо · 3840 px; нативный 4K или апскейл не установлен",
+          "language": "ru"
+        }
+      ]
+    }
+  ]
+}

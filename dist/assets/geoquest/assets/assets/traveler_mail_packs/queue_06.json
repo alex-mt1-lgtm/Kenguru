@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "packId": "queue_06",
+  "catalogueVersion": "complete-v2",
+  "template": "postage-v2-front-back",
+  "countries": [
+    {"countryId": "prt", "illustrationTag": "waves", "accent": "#397F81"},
+    {"countryId": "swe", "illustrationTag": "horizon", "accent": "#648468"},
+    {"countryId": "grc", "illustrationTag": "sun", "accent": "#B78341"},
+    {"countryId": "hun", "illustrationTag": "ribbons", "accent": "#98627B"},
+    {"countryId": "aut", "illustrationTag": "horizon", "accent": "#7279A2"},
+    {"countryId": "blr", "illustrationTag": "waves", "accent": "#467C99"},
+    {"countryId": "che", "illustrationTag": "sun", "accent": "#A86953"},
+    {"countryId": "srb", "illustrationTag": "ribbons", "accent": "#738A63"},
+    {"countryId": "bgr", "illustrationTag": "horizon", "accent": "#5A80A4"},
+    {"countryId": "dnk", "illustrationTag": "waves", "accent": "#B46250"}
+  ]
+}

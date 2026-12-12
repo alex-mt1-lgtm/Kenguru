@@ -1,0 +1,441 @@
+import { flagDescription } from "./flag-description.js";
+import { shuffled, attemptSeed } from "./order.js";
+import { isMapQuestion, useLayout, terrainAction, terrainTask } from "./terrain/index.js";
+import { storyCover } from "./fieldguide.js";
+import { questMaterial } from "./quest-material.js";
+import { recordStudy, review } from "./study-log.js";
+import { call, json, escape as h, resource } from "./data-service.js";
+import { icon } from "./sheet.js";
+import { renderExtra, actExtra, afterExtra } from "./sessions-extra.js";
+const BASE = "assets/assets/";
+export const button = (act, txt, primary = false) =>
+  `<button type="button" class="btn ${primary ? "primary" : ""}" data-act="${act}">${h(txt)}</button>`;
+export const link = (url, txt) =>
+  `<a class="btn" href="${h(url)}">${h(txt)}</a>`;
+export const notice = (s) => `<p class="hint-content">${h(s)}</p>`;
+export const labels = ["А", "Б", "В", "Г", "Д", "Е"];
+export const flag = (c) =>
+  `<img class="flag-choice" src="${h(resource(c.flag.asset))}" alt="${h(flagDescription(c.id))}">`;
+export const choiceList = (items, selected, locked = false, wrong = false, revealId = null) =>
+  '<fieldset><legend class="sr">Варианты ответа</legend><div class="options">' +
+  items
+    .map(
+      (item, i) =>
+        `<label class="option ${revealId === item.id ? "solution" : ""} ${wrong && selected === item.id ? "rejected" : ""}"><input type="radio" name="geo-answer" value="${h(item.id)}" ${selected === item.id ? "checked" : ""} ${locked ? "disabled" : ""}><span class="letter">${labels[i] || i + 1}</span><span>${item.html || h(item.text)}</span></label>`,
+    )
+    .join("") +
+  "</div></fieldset>";
+export const feedback = (correct, explanation) =>
+  `<div class="feedback ${correct ? "" : "bad"}" role="status"><strong>${correct ? "Верно!" : "Пока неверно"}</strong>${h(explanation || "Попробуйте ещё раз.")}</div>`;
+export class GeoSession extends HTMLElement {
+  connectedCallback() {
+    this.mode = this.getAttribute("mode");
+    this.id = this.getAttribute("entry") || "";
+    this.local = {};
+    this.sheetData = [];
+    this.innerHTML =
+      '<div class="shell desk-loader"><p>Загружаем задание…</p><progress aria-label="Загрузка"></progress></div>';
+    this.onclick = (e) => {
+      const panel = e.target.closest("[data-panel]");
+      if (panel) {
+        this.selectedPanel = Number(panel.dataset.panel);
+        this.showPanel();
+        return;
+      }
+      this.interact(e);
+    };
+    this.onchange = (e) => this.changed(e);
+    this.addEventListener("map-ready", () => this.enable());
+    this.refresh();
+  }
+  showPanel() {
+    this.querySelectorAll("[data-panel]").forEach((button, index) =>
+      button.setAttribute("aria-pressed", String(index === this.selectedPanel)));
+    this.querySelectorAll(".map-panel").forEach((panel, index) => {
+      panel.hidden = index !== this.selectedPanel;
+    });
+    this.enable();
+  }
+  async load() {
+    if (!this.maps) {
+      const m = await json(BASE + "maps/catalog.json");
+      this.maps = new Map(m.maps.map((v) => [v.id, v]));
+    }
+    if (this.mode === "challenge") {
+      const data = await json(BASE + "challenges/catalog.json");
+      this.bank ??= {...data, questions:data.questions.map(useLayout)};
+      this.pack = this.bank.packs.find((p) => p.id === this.id);
+      this.s = await call("challenge", "read", { id: this.id });
+    }
+    if (this.mode === "quest") {
+      const d = await json("editorial/quest-assets/catalog.json");
+      this.photo = (await json("editorial/story-photos/index.json").catch(()=>[])).find(item=>item.id===this.id);
+      this.story = d.stories.find((s) => s.id === this.id);
+      this.s = await call("quest", "read", { id: this.id });
+    }
+  }
+  async refresh() {
+    try {
+      await this.load();
+      if (this.isConnected) await this.paint();
+    } catch (e) {
+      this.fail(e);
+    }
+  }
+  fail(e) {
+    if (!this.isConnected) return;
+    this.innerHTML = `<div class="shell fieldbook"><a href="#/trials">К испытаниям</a><div class="desk-panel"><p role="alert">${h(e.message)}</p>${button("reload", "Повторить")}</div></div>`;
+  }
+  layout(
+    title,
+    content,
+    index,
+    total,
+    parent = "#/trials",
+    parentName = "Испытания",
+  ) {
+    const meter = total
+      ? `<div class="runmeter"><span>Задание <b>${Math.min(index + 1, total)} из ${total}</b></span><progress max="${total}" value="${index}" aria-label="Пройдено заданий"></progress></div>`
+      : "";
+    document.title = title + " · Геоквест";
+    const heading = this.mode === "quest" && !total ? "" :
+      `<div class="runbar"><h1>${h(title)}</h1>${meter}</div>`;
+    return `<div class="shell fieldbook"><a class="trail" href="${h(parent)}">${icon("back")}${h(parentName)}</a>${heading}${content}<div class="session-error" aria-live="polite"></div></div>`;
+  }
+  sheet(mapId, viewport = null, hint = null, locator = null) {
+    const map = this.maps.get(mapId);
+    if (!map) throw Error("Карта не найдена в каталоге.");
+    const n = this.sheetData.push({ map, viewport, hint, locator }) - 1;
+    return '<geo-sheet data-sheet="' + n + '"></geo-sheet>';
+  }
+  materials(q) {
+    if (this.mode === "quest") {
+      const pic=this.photo;
+      const observation=pic?.question===q.id?`<figure class="field-photo"><a href="${h(pic.src)}" target="_blank" rel="noopener"><img src="${h(pic.src)}" alt="${h(pic.alt)}" loading="lazy"></a><figcaption><strong>Полевое наблюдение</strong>${h(pic.caption)}<a href="${h(pic.url)}" target="_blank" rel="noopener">${h(pic.credit)}</a></figcaption></figure>`:"";
+      return questMaterial(this,q)+observation;
+    }
+    if (isMapQuestion(q)) return "";
+    let result = "";
+    if (q.material)
+      result += this.sheet(q.material.mapId, q.material.viewport, q.mapHint);
+    if (q.evidence)
+      result +=
+        '<div class="evidence-panel"><h3>Данные для решения</h3><p class="evidence">' +
+        h(q.evidence) +
+        "</p></div>";
+    return result;
+  }
+  question(
+    q,
+    items,
+    answered,
+    correct,
+    materials,
+    { next = "Дальше", hint = q.hint, reveal = false } = {},
+  ) {
+    this.q = q;
+    const chosen = answered ?? this.local.pick ?? null;
+    this.answered = answered != null;
+    const choices = q.flowChain
+      ? this.flow(q)
+      : choiceList(items, chosen, this.answered, this.answered && !correct, reveal && this.answered ? q.answerId : null);
+    const context = this.mode === "quest" && q.reference
+      ? '<p class="question-context">' + h(q.reference) + '</p>' : "";
+    const message = correct || reveal ? q.explanation : hint || "Попробуйте ещё раз.";
+    const action = this.answered
+      ? correct || reveal
+        ? button("next", next, true)
+        : button("again", "Попробовать ещё раз", true)
+      : button("check", "Проверить ответ", true);
+    if (isMapQuestion(q)) return terrainTask(this,q,items,chosen,correct,action,hint);
+    return `<div class="workbench"><div class="material-side">${materials || '<div class="evidence-panel"><h3>Наблюдение</h3><p class="evidence">' + h(q.teaser || q.reference || "Прочитайте условие и сравните варианты ответа.") + "</p></div>"}</div><section class="task-side" aria-label="Задание"><h2>${h(q.prompt)}</h2>${context}${choices}${this.answered ? feedback(correct, message) : ""}<div class="answer-actions">${action}${hint && !this.answered ? `<button type="button" class="hint-toggle" data-act="hint" aria-expanded="${!!this.local.hint}">${icon("light")}${this.local.hint ? "Скрыть подсказку" : "Подсказка"}</button>` : ""}</div>${this.local.hint && !this.answered ? notice([hint, q.textEmphasis].filter(Boolean).join(" ")) : ""}</section></div>`;
+  }
+  flow(q) {
+    const a = this.s.draft || [];
+    return (
+      '<div class="flow-buttons desk-bar">' +
+      q.flowChain.cards
+        .map(
+          (x) =>
+            `<button class="btn" data-act="flow" data-value="${h(x.id)}" ${a.includes(x.id) || this.answered ? "disabled" : ""}>${h(x.label)}</button>`,
+        )
+        .join("") +
+      "</div><p>" +
+      h(
+        a
+          .map((id) => q.flowChain.cards.find((x) => x.id === id).label)
+          .join(" → "),
+      ) +
+      "</p>" +
+      (!this.answered && a.length
+        ? button("clearflow", "Очистить порядок")
+        : "")
+    );
+  }
+  async paint() {
+    const views = new Map(
+      [...this.querySelectorAll("geo-sheet")]
+        .filter((s) => s.info)
+        .map((s) => [
+          s.info.map.id,
+          { scale: s.scale, center: s.center.slice() },
+        ]),
+    );
+    const before = this.viewKey;
+    this.sheetData = [];
+    this.q = null;
+    let html;
+    if (this.mode === "challenge") {
+      const { s, pack } = this;
+      if (s.index >= s.order.length) {
+        html = this.layout(
+          pack.title,
+          '<div class="desk-panel"><h2>Испытание пройдено</h2><p>Все ' +
+            pack.questionIds.length +
+            ' заданий завершены.</p>' +
+            review(this, s.order.map(id => this.bank.questions.find(q => q.id === id))) +
+            '<div class="desk-bar">' +
+            button("restart", "Пройти снова", true) +
+            link("#/trials", "Выбрать тему") +
+            "</div></div>",
+        );
+      } else {
+        const q = this.bank.questions.find((x) => x.id === s.order[s.index]);
+        let m = this.materials(q);
+        if (!isMapQuestion(q) && this.id === "south_america" && q.material && q.id !== "south_america_08") {
+          const { studyMaterial } = await import("./study-material.js");
+          m = await studyMaterial(q, m, this.local);
+        }
+        html = this.layout(
+          pack.title,
+          this.question(q, shuffled(q.options, attemptSeed(this.mode, this.id) + q.id), s.answer, s.answer === q.answerId, m, {
+            next:
+              s.index === s.order.length - 1
+                ? "Завершить испытание"
+                : "Следующее задание",
+          }),
+          s.index,
+          s.order.length,
+        );
+      }
+    } else if (this.mode === "quest") {
+      const s = this.story,
+        step = this.s.step;
+      let content;
+      if (step === -1 || step >= s.questions.length) {
+        content = this.storyPage(s, step !== -1);
+      } else {
+        const q = s.questions[step];
+        content = this.question(
+          q,
+          shuffled(q.options.map((text, i) => ({ text, id: String(i) })), attemptSeed(this.mode, this.id) + q.id),
+          this.local.answer,
+          this.local.correct,
+          this.materials(q),
+          {
+            next:
+              step === s.questions.length - 1
+                ? "Открыть итог"
+                : "Следующее задание",
+          },
+        );
+      }
+      html = this.layout(
+        s.displayTitle,
+        content,
+        step,
+        step >= 0 && step < s.questions.length ? s.questions.length : 0,
+        "#/quests",
+        "Приключения с Зайкой",
+      );
+    } else html = await renderExtra(this);
+    if (!this.isConnected) return;
+    this.viewKey = JSON.stringify([
+      this.mode,
+      this.id,
+      this.q?.id ?? this.q?.prompt,
+      this.s?.index,
+      this.s?.step,
+      this.local.chapter,
+    ]);
+    if (before !== this.viewKey) this.selectedPanel = 0;
+    const scroll = this.querySelector(".terrain-scroll");
+    const oldX = before === this.viewKey && scroll ? scroll.scrollLeft : null;
+    this.innerHTML = html;
+    const scroller = this.querySelector(".terrain-scroll");
+    if (scroller) {
+      scroller.scrollLeft = oldX ?? (scroller.scrollWidth-scroller.clientWidth)/2;
+      const relief = scroller.querySelector("img");
+      relief.onerror = () => {
+        const host = scroller.closest(".terrain-task");
+        host.classList.add("below");
+        scroller.innerHTML = '<p role="alert">Карта не загрузилась. Откройте исходную карту из атласа под заданием.</p>';
+      };
+    }
+    if (this.querySelector(".map-switch")) this.showPanel();
+    if (this.mode === "quest" || this.mode === "challenge") recordStudy(this);
+    for (const sheet of this.querySelectorAll("geo-sheet")) {
+      const d = this.sheetData[Number(sheet.dataset.sheet)];
+      if (d) {
+        sheet.material = d;
+        const view = before === this.viewKey && views.get(d.map.id);
+        if (view) {
+          sheet.scale = view.scale;
+          sheet.center = view.center;
+          sheet.update();
+        }
+        sheet.hint = this.local.hint ? d.hint : null;
+      }
+    }
+    this.enable();
+    afterExtra(this);
+  }
+  storyPage(story, finished) {
+
+    const [place, title] = story.displayTitle.split(" · ");
+    const count = story.questions.length;
+    const status = finished ? "Исследование завершено" :
+      `${count} ${count === 4 ? "задания" : "заданий"}`;
+    return `<div class="quest-intro${finished ? ' quest-finish' : ''}">
+      <img class="quest-landscape" src="${storyCover(this.id)}" width="762" height="508" alt="">
+      <div class="quest-copy">
+        <div class="quest-place">${icon(finished ? "check" : "pin")}${h(place)}<span>${status}</span></div>
+        <h1>${h(title)}</h1>
+        <p>${h(finished ? story.research : story.intro)}</p>
+        ${finished ? review(this, story.questions) :
+          `<figure class="quest-quote"><figcaption>Зайка</figcaption><blockquote>«${h(story.dialogue)}»</blockquote></figure>`}
+        <div class="desk-bar">${finished ?
+          `<a class="btn primary" href="#/quests">Все приключения ${icon("arrow")}</a>${button("restart", "Пройти ещё раз")}` :
+          `<button type="button" class="btn primary" data-act="begin">Начать исследование ${icon("arrow")}</button>`}</div>
+      </div>
+    </div>`;
+  }
+  changed(e) {
+    if (e.target.name === "geo-answer") {
+      this.local.pick = e.target.value;
+      this.enable();
+    }
+  }
+  enable() {
+    const b = this.querySelector("[data-act=check]");
+    if (!b) return;
+    const ready = [...this.querySelectorAll("geo-sheet")].every(
+      (s) => s.closest("[hidden]") || s.dataset.ready === "true",
+    );
+    b.disabled =
+      this.busy ||
+      !ready ||
+      (!this.local.pick &&
+        this.local.pick !== 0 &&
+        !(
+          this.q?.flowChain &&
+          this.s?.draft?.length === this.q.flowChain.cards.length
+        ));
+  }
+  async interact(e) {
+    const b = e.target.closest("[data-act]");
+    if (!b || this.busy || b.disabled) return;
+    const op = b.dataset.act;
+    if (terrainAction(this,op,b)) return;
+    if (op === "map-mode") { await this.paint(); return; }
+    if (op === "reload") {
+      this.local = {};
+      this.s = null;
+      await this.refresh();
+      return;
+    }
+    this.busy = true;
+    try {
+      if (this.mode === "challenge") {
+        const at = this.s.order[this.s.index];
+        if (op === "study") {
+          this.local.study = !this.local.study;
+        } else if (op === "hint") {
+          if (!this.s.hint)
+            this.s = await call(this.mode, "hint", { id: this.id, at });
+          this.local.hint = !this.local.hint;
+        } else {
+          const cmd = {
+            check: "answer",
+            again: "retry",
+            next: "next",
+            restart: "restart",
+          }[op];
+          if (!cmd) return;
+          this.s = await call(this.mode, cmd, {
+            id: this.id,
+            at,
+            value: this.local.pick,
+          });
+          if (op === "check") recordStudy(this, this.s.answer === this.q.answerId);
+          if (op === "restart") { attemptSeed(this.mode, this.id, true); recordStudy(this, undefined, true); }
+          this.local = {};
+        }
+      } else if (this.mode === "quest") {
+        const q = this.q;
+        if (op === "hint") {
+          this.local.hint = !this.local.hint;
+        } else if (op === "check") {
+          const good = q.flowChain
+            ? JSON.stringify(this.s.draft) ===
+              JSON.stringify(q.flowChain.correct)
+            : Number(this.local.pick) === q.correct;
+          this.local.answer = this.local.pick ?? "flow";
+          this.local.correct = good;
+          recordStudy(this, good);
+        } else if (op === "again") {
+          this.local = {};
+          if (q.flowChain)
+            this.s = await call("quest", "flow", { id: this.id, value: [] });
+        } else if (op === "flow" || op === "clearflow") {
+          this.s = await call("quest", "flow", {
+            id: this.id,
+            value:
+              op === "clearflow"
+                ? []
+                : [...(this.s.draft || []), b.dataset.value],
+          });
+        } else if (["next", "begin", "restart"].includes(op)) {
+          this.s = await call("quest", "move", {
+            id: this.id,
+            from: this.s.step,
+            to: op === "restart" ? 0 : this.s.step + 1,
+          });
+          if (op === "restart" || op === "begin") { attemptSeed(this.mode, this.id, true); recordStudy(this, undefined, true); }
+          this.local = {};
+        }
+      } else {
+        await actExtra(this, op, b);
+      }
+      if (this.isConnected) {
+        if (isMapQuestion(this.q) && op === "check") this.extraFocus=".feedback";
+        await this.paint();
+        if (["next", "begin", "restart"].includes(op))
+          {
+            const bar=this.querySelector(".runbar, .quest-intro");
+            if(bar && bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:"start",behavior:"instant"});
+          }
+        if (["hint","check","again"].includes(op)) {
+          const review = this.querySelector(".postcard-review");
+          if (review) {
+            if (review.getBoundingClientRect().top < 0 || matchMedia("(max-width: 680px)").matches)
+              review.scrollIntoView({block:"start", behavior:"instant"});
+          } else this.querySelector(".answer-actions")?.scrollIntoView({block:"nearest",behavior:"instant"});
+        }
+      }
+    } catch (err) {
+      const node = this.querySelector(".session-error");
+      if (node)
+        node.innerHTML =
+          '<p class="notice" role="alert">' +
+          h(err.message) +
+          "</p>" +
+          button("reload", "Обновить");
+      else this.fail(err);
+    } finally {
+      this.busy = false;
+      this.enable();
+    }
+  }
+}
+customElements.define("geo-session", GeoSession);

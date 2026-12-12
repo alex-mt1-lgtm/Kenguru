@@ -40,7 +40,7 @@ function showArchiveGrade() {
     ? 'Выбери год конкурса и класс.' : mathIntro;
   for (const link of document.querySelectorAll('footer [data-subject]')) link.hidden = link.dataset.subject !== subject;
   const contestLesson = contest && (document.getElementById(contest.id + '-' + selectedYear)?.querySelector('.archive-open') ?? contest.querySelector('.archive-open'));
-  const russianLesson = russian && (document.getElementById('russian-' + lastRussianYear)?.querySelector('.archive-open') ?? russianEditions.querySelector('.archive-open'));
+  const russianLesson = russian ? (document.getElementById('russian-' + lastRussianYear)?.querySelector('.archive-open') ?? russianEditions.querySelector('.archive-open')) : null;
   const lessonUrl = (contestLesson || russianLesson)?.getAttribute('href')?.replace('./#', '/#') ?? '/';
   document.querySelector('.archive-back').href = lessonUrl;
   document.querySelector('.archive-header .site-brand').href = lessonUrl;

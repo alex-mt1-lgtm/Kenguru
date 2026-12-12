@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "catalogueVersion": "complete-v2",
+  "packetSize": 10,
+  "totalCountryIds": 195,
+  "packets": [
+    {
+      "id": "south_america_01",
+      "countryIds": [
+        "arg",
+        "bol",
+        "chl",
+        "col",
+        "ecu",
+        "guy",
+        "per",
+        "pry",
+        "sur",
+        "ury"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/south_america_01.json",
+      "geometryAsset": "assets/traveler_mail_packs/south_america_01_countries.json"
+    },
+    {
+      "id": "queue_02",
+      "countryIds": [
+        "ind",
+        "chn",
+        "usa",
+        "idn",
+        "pak",
+        "nga",
+        "bra",
+        "bgd",
+        "rus",
+        "eth"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_02.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_02_countries.json"
+    },
+    {
+      "id": "queue_03",
+      "countryIds": [
+        "mex",
+        "jpn",
+        "egy",
+        "phl",
+        "cod",
+        "vnm",
+        "irn",
+        "tur",
+        "deu",
+        "tha"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_03.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_03_countries.json"
+    },
+    {
+      "id": "queue_04",
+      "countryIds": [
+        "tza",
+        "gbr",
+        "fra",
+        "ita",
+        "can",
+        "gtm",
+        "hti",
+        "ven",
+        "aus",
+        "png"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_04.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_04_countries.json"
+    },
+    {
+      "id": "queue_05",
+      "countryIds": [
+        "nzl",
+        "fji",
+        "slb",
+        "esp",
+        "ukr",
+        "pol",
+        "rou",
+        "nld",
+        "bel",
+        "cze"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_05.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_05_countries.json"
+    },
+    {
+      "id": "queue_06",
+      "countryIds": [
+        "prt",
+        "swe",
+        "grc",
+        "hun",
+        "aut",
+        "blr",
+        "che",
+        "srb",
+        "bgr",
+        "dnk"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_06.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_06_countries.json"
+    },
+    {
+      "id": "queue_07",
+      "countryIds": [
+        "fin",
+        "nor",
+        "svk",
+        "irl",
+        "hrv",
+        "bih",
+        "ltu",
+        "mda",
+        "alb",
+        "svn"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_07.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_07_countries.json"
+    },
+    {
+      "id": "queue_08",
+      "countryIds": [
+        "lva",
+        "mkd",
+        "est",
+        "lux",
+        "mne",
+        "mlt",
+        "isl",
+        "and",
+        "lie",
+        "mco"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_08.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_08_countries.json"
+    },
+    {
+      "id": "queue_09",
+      "countryIds": [
+        "smr",
+        "vat",
+        "dom",
+        "cub",
+        "hnd",
+        "nic",
+        "slv",
+        "cri",
+        "pan",
+        "jam"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_09.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_09_countries.json"
+    },
+    {
+      "id": "queue_10",
+      "countryIds": [
+        "tto",
+        "blz",
+        "bhs",
+        "brb",
+        "lca",
+        "grd",
+        "vct",
+        "atg",
+        "dma",
+        "kna"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_10.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_10_countries.json"
+    },
+    {
+      "id": "queue_11",
+      "countryIds": [
+        "mmr",
+        "kor",
+        "irq",
+        "afg",
+        "yem",
+        "uzb",
+        "mys",
+        "sau",
+        "npl",
+        "prk"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_11.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_11_countries.json"
+    },
+    {
+      "id": "queue_12",
+      "countryIds": [
+        "syr",
+        "lka",
+        "kaz",
+        "khm",
+        "jor",
+        "are",
+        "tjk",
+        "aze",
+        "isr",
+        "lao"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_12.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_12_countries.json"
+    },
+    {
+      "id": "queue_13",
+      "countryIds": [
+        "tkm",
+        "kgz",
+        "sgp",
+        "lbn",
+        "pse",
+        "omn",
+        "kwt",
+        "geo",
+        "mng",
+        "arm"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_13.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_13_countries.json"
+    },
+    {
+      "id": "queue_14",
+      "countryIds": [
+        "qat",
+        "bhr",
+        "tls",
+        "cyp",
+        "btn",
+        "mdv",
+        "brn",
+        "zaf",
+        "ken",
+        "sdn"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_14.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_14_countries.json"
+    },
+    {
+      "id": "queue_15",
+      "countryIds": [
+        "uga",
+        "dza",
+        "mar",
+        "ago",
+        "moz",
+        "gha",
+        "mdg",
+        "civ",
+        "cmr",
+        "ner"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_15.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_15_countries.json"
+    },
+    {
+      "id": "queue_16",
+      "countryIds": [
+        "mli",
+        "bfa",
+        "mwi",
+        "zmb",
+        "tcd",
+        "som",
+        "sen",
+        "zwe",
+        "gin",
+        "ben"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_16.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_16_countries.json"
+    },
+    {
+      "id": "queue_17",
+      "countryIds": [
+        "rwa",
+        "bdi",
+        "tun",
+        "ssd",
+        "sle",
+        "tgo",
+        "lby",
+        "cog",
+        "lbr",
+        "caf"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_17.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_17_countries.json"
+    },
+    {
+      "id": "queue_18",
+      "countryIds": [
+        "mrt",
+        "eri",
+        "nam",
+        "gmb",
+        "gab",
+        "bwa",
+        "lso",
+        "gnb",
+        "gnq",
+        "mus"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_18.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_18_countries.json"
+    },
+    {
+      "id": "queue_19",
+      "countryIds": [
+        "swz",
+        "dji",
+        "com",
+        "cpv",
+        "stp",
+        "syc",
+        "vut",
+        "wsm",
+        "kir",
+        "fsm"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_19.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_19_countries.json"
+    },
+    {
+      "id": "queue_20",
+      "countryIds": [
+        "ton",
+        "mhl",
+        "plw",
+        "nru",
+        "tuv"
+      ],
+      "status": "candidate",
+      "postcardsAsset": "assets/traveler_mail_packs/queue_20.json",
+      "geometryAsset": "assets/traveler_mail_packs/queue_20_countries.json"
+    }
+  ]
+}

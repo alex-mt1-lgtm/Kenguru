@@ -26,13 +26,17 @@ function createAccountProgress(user, onChange) {
     // Synchronization also works when browser storage is unavailable.
   }
 
+  let cached = false;
   function cache() {
+    cached = false;
     try {
-      globalThis.sessionStorage?.setItem(cacheKey, JSON.stringify({progress: remote, pending, firstAnswers}));
+      globalThis.sessionStorage.setItem(cacheKey, JSON.stringify({progress: remote, pending, firstAnswers}));
+      cached = true;
     } catch {
       try {
         // On large profiles, give unsent changes priority over the server snapshot.
-        globalThis.sessionStorage?.setItem(cacheKey, JSON.stringify({pending, firstAnswers}));
+        globalThis.sessionStorage.setItem(cacheKey, JSON.stringify({pending, firstAnswers}));
+        cached = true;
       } catch {
         // Keep changes in memory until the server accepts them.
       }
@@ -192,7 +196,7 @@ function createAccountProgress(user, onChange) {
     hasChanges,
     status() {
       if (blocked) return {state: 'blocked', code: blocked};
-      if (retryTimer !== undefined || (hasChanges() && globalThis.navigator?.onLine === false)) return {state: 'local'};
+      if (retryTimer !== undefined || (hasChanges() && globalThis.navigator?.onLine === false)) return {state: 'local', cached: cached && hasChanges()};
       if (hasChanges()) return {state: 'sending'};
       return {state: loading ? 'loading' : 'saved'};
     },

@@ -1,0 +1,160 @@
+ГеоКвест. Источники карточек стран
+
+Состав — 193 государства — члена ООН и два государства-наблюдателя.
+https://www.un.org/en/about-us/member-states
+https://www.un.org/en/about-us/non-member-states
+
+Идентификаторы стран, русские названия, столицы и флаги — имеющийся каталог
+GeoQuest /assets/assets/traveler_mail/catalogue.json. Сам каталог содержит
+снимок источников по каждой стране и сведения о происхождении каждого флага.
+По умолчанию на карте отмечена первая столица из каталога. Для государств с
+несколькими столицами и другими особыми случаями в карточке уточнены их роли.
+Координаты — свойство P625 элемента города в Wikidata, округление до 4 знаков.
+Проверка координат — Natural Earth 1:10m Populated Places.
+https://www.wikidata.org/wiki/Property:P625
+https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/
+
+Особые случаи столиц
+Боливия — Конституция, ст. 6. https://www.constituteproject.org/constitution/Bolivia_2009
+Бенин — Конституция, ст. 1. https://www.constituteproject.org/constitution/Benin_1990
+Экваториальная Гвинея — декрет-закон № 1/2026 от 2 января 2026 года.
+https://www.guineaecuatorialpress.com/noticias/decreto_ley_por_el_que_se_declara_la_ciudad_de_la_paz_djibloho_capital_de_la_republica_de_guinea_ecuatorial
+Израиль и Палестина — резолюция ГА ООН 52/53, сообщения палестинского агентства WAFA.
+https://www.un.org/unispal/document/auto-insert-185787/
+https://english.wafa.ps/Pages/Details/175017
+https://english.wafa.ps/Pages/Details/150964
+Науру, Эсватини и Шри-Ланка — Секретариат Содружества.
+https://thecommonwealth.org/our-member-countries/nauru
+https://thecommonwealth.org/our-member-countries/kingdom-eswatini
+https://thecommonwealth.org/our-member-countries/sri-lanka
+ЮАР — Правительство ЮАР. https://www.gov.za/about-sa/south-africas-provinces
+Йемен — текст конституции и сообщение правительственного агентства Saba.
+https://www.constituteproject.org/constitution/Yemen_2015
+https://www.sabanew.net/story/ar/153145
+
+Население — World Bank WDI, показатель SP.POP.TOTL, снимок за 2024 год,
+CC BY 4.0. Снимок в каталоге получен 28 сентября 2026 года.
+https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2024&format=json&per_page=350
+https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.TOTL
+Для Святого Престола указано население города-государства Ватикан: 882 жителя
+на 31 декабря 2024 года по статистике Государства-город Ватикан.
+https://www.vaticanstate.va/en/state-and-government/general-informations/population.html
+
+Соседи — государства из этого каталога с общей сухопутной границей,
+в том числе по рекам и озёрам, с учётом заморских территорий. Исходные данные
+mledoze/countries, сверка с Natural Earth 1:10m Admin 0 Map Units и архивным
+World Factbook. Примеры границ через заморские территории: Канада и Дания
+(Тартупалук), Франция и Нидерланды (остров Святого Мартина), Франция и Бразилия
+или Суринам (Французская Гвиана), Великобритания и Испания (Гибралтар),
+Великобритания и Кипр (британские суверенные военные базы). Морские границы,
+мосты через проливы и арендованные объекты в список не входят. В спорных
+случаях список служит географическим справочником и не устанавливает
+международно-правовой статус территорий.
+https://github.com/mledoze/countries/tree/c8015eebdd94c533358406b0d709f441389e1f2e
+https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-details/
+https://www.gov.uk/government/publications/cyprus-sovereign-base-areas-a-guide
+
+Рельеф и факты — русскоязычные редакционные справки по географическим разделам
+архива The World Factbook (публичное достояние) и дополнительным источникам ниже.
+Индекс сообщает путь к архивной странице каждого государства после базового URL.
+Для Палестины использованы разделы по Западному берегу и сектору Газа.
+https://github.com/factbook/factbook.json/tree/144d6977b2b01ac1cbd220de754c0a005616760b
+
+Дополнительные источники фактов
+Белиз — https://whc.unesco.org/en/list/764
+Кот-д’Ивуар — https://whc.unesco.org/en/list/155
+Алжир — https://whc.unesco.org/en/list/179
+Доминика — https://whc.unesco.org/en/list/814
+Габон — https://whc.unesco.org/en/list/1147
+Греция — https://whc.unesco.org/en/list/455
+Хорватия — https://whc.unesco.org/en/list/98
+Индонезия — https://whc.unesco.org/en/list/609
+Япония — https://whc.unesco.org/en/list/1418
+Сент-Люсия — https://whc.unesco.org/en/list/1161
+Литва — https://whc.unesco.org/en/list/994
+Мальта — https://whc.unesco.org/en/list/132
+Черногория — https://whc.unesco.org/en/list/100
+Малави — https://whc.unesco.org/en/list/289
+Намибия — https://whc.unesco.org/en/list/1430
+Перу — https://whc.unesco.org/en/list/274
+Палау — https://whc.unesco.org/en/list/1386
+Румыния — https://whc.unesco.org/en/list/588
+Россия — https://whc.unesco.org/en/list/754
+Соломоновы Острова — https://whc.unesco.org/en/list/854
+Сан-Марино — https://whc.unesco.org/en/list/1245
+Словения — https://whc.unesco.org/en/list/390
+Сейшельские Острова — https://whc.unesco.org/en/list/185
+Танзания — https://whc.unesco.org/en/list/403
+Ватикан — https://whc.unesco.org/en/list/286
+Венесуэла — https://whc.unesco.org/en/list/701
+Вьетнам — https://whc.unesco.org/en/list/951
+Йемен — https://whc.unesco.org/en/list/1263
+Замбия и Зимбабве — https://whc.unesco.org/en/list/509
+Финляндия — https://www.britannica.com/place/Lake-Saimaa
+Гайана — https://www.britannica.com/place/Kaieteur-Falls
+Ирландия — https://www.cliffsofmoher.ie/
+
+Индекс страниц The World Factbook по идентификаторам карточек
+
+africa/
+  ago=ao.json  bdi=by.json  ben=bn.json  bfa=uv.json  bwa=bc.json
+  caf=ct.json  civ=iv.json  cmr=cm.json  cod=cg.json  cog=cf.json
+  com=cn.json  cpv=cv.json  dji=dj.json  dza=ag.json  egy=eg.json
+  eri=er.json  eth=et.json  gab=gb.json  gha=gh.json  gin=gv.json
+  gmb=ga.json  gnb=pu.json  gnq=ek.json  ken=ke.json  lbr=li.json
+  lby=ly.json  lso=lt.json  mar=mo.json  mdg=ma.json  mli=ml.json
+  moz=mz.json  mrt=mr.json  mus=mp.json  mwi=mi.json  nam=wa.json
+  ner=ng.json  nga=ni.json  rwa=rw.json  sdn=su.json  sen=sg.json
+  sle=sl.json  som=so.json  ssd=od.json  stp=tp.json  swz=wz.json
+  syc=se.json  tcd=cd.json  tgo=to.json  tun=ts.json  tza=tz.json
+  uga=ug.json  zaf=sf.json  zmb=za.json  zwe=zi.json
+
+australia-oceania/
+  aus=as.json  fji=fj.json  fsm=fm.json  kir=kr.json  mhl=rm.json
+  nru=nr.json  nzl=nz.json  plw=ps.json  slb=bp.json  ton=tn.json
+  tuv=tv.json  vut=nh.json  wsm=ws.json
+
+central-america-n-caribbean/
+  atg=ac.json  bhs=bf.json  blz=bh.json  brb=bb.json  cri=cs.json
+  cub=cu.json  dma=do.json  dom=dr.json  grd=gj.json  gtm=gt.json
+  hnd=ho.json  hti=ha.json  jam=jm.json  kna=sc.json  lca=st.json
+  nic=nu.json  pan=pm.json  slv=es.json  tto=td.json  vct=vc.json
+
+central-asia/
+  arm=am.json  aze=aj.json  geo=gg.json  kaz=kz.json  kgz=kg.json
+  rus=rs.json  tjk=ti.json  tkm=tx.json  uzb=uz.json
+
+east-n-southeast-asia/
+  brn=bx.json  chn=ch.json  idn=id.json  jpn=ja.json  khm=cb.json
+  kor=ks.json  lao=la.json  mmr=bm.json  mng=mg.json  mys=my.json
+  phl=rp.json  png=pp.json  prk=kn.json  sgp=sn.json  tha=th.json
+  tls=tt.json  vnm=vm.json
+
+europe/
+  alb=al.json  and=an.json  aut=au.json  bel=be.json  bgr=bu.json
+  bih=bk.json  blr=bo.json  che=sz.json  cyp=cy.json  cze=ez.json
+  deu=gm.json  dnk=da.json  esp=sp.json  est=en.json  fin=fi.json
+  fra=fr.json  gbr=uk.json  grc=gr.json  hrv=hr.json  hun=hu.json
+  irl=ei.json  isl=ic.json  ita=it.json  lie=ls.json  ltu=lh.json
+  lux=lu.json  lva=lg.json  mco=mn.json  mda=md.json  mkd=mk.json
+  mlt=mt.json  mne=mj.json  nld=nl.json  nor=no.json  pol=pl.json
+  prt=po.json  rou=ro.json  smr=sm.json  srb=ri.json  svk=lo.json
+  svn=si.json  swe=sw.json  ukr=up.json  vat=vt.json
+
+middle-east/
+  are=ae.json  bhr=ba.json  irn=ir.json  irq=iz.json  isr=is.json
+  jor=jo.json  kwt=ku.json  lbn=le.json  omn=mu.json  pse=we.json
+  qat=qa.json  sau=sa.json  syr=sy.json  tur=tu.json  yem=ym.json
+  pse=gz.json
+
+north-america/
+  can=ca.json  mex=mx.json  usa=us.json
+
+south-america/
+  arg=ar.json  bol=bl.json  bra=br.json  chl=ci.json  col=co.json
+  ecu=ec.json  guy=gy.json  per=pe.json  pry=pa.json  sur=ns.json
+  ury=uy.json  ven=ve.json
+
+south-asia/
+  afg=af.json  bgd=bg.json  btn=bt.json  ind=in.json  lka=ce.json
+  mdv=mv.json  npl=np.json  pak=pk.json

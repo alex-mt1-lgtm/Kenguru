@@ -1,4 +1,5 @@
 'use strict';
+const study = globalThis.Study;
 const streamedEditions = globalThis.KenguruEditions;
 const CATALOG = [];
 let EXTRA_ARCHIVES = [];
@@ -95,6 +96,7 @@ function switchProfile(id, {resume = false, preferredTask = -1} = {}) {
   pause();
   fruitByProfile.set(activeProfileId, {...FRUIT_WORK});
   activeProfileId = id;
+  study?.profile();
   const signedInProfile = id === accountProfile?.id;
   resetFruitWorkspace();
   if (fruitByProfile.has(id)) Object.assign(FRUIT_WORK, fruitByProfile.get(id));
@@ -107,16 +109,17 @@ function switchProfile(id, {resume = false, preferredTask = -1} = {}) {
   renderProfile();
   const position = signedInProfile || resume ? savedTaskIndex() : -1;
   const next = preferredTask >= 0 ? preferredTask : position >= 0 ? position : resume ? 0 : task;
-  selectTask(next, 'replaceState', !signedInProfile);
+  if (!study?.routeProfile()) selectTask(next, 'replaceState', !signedInProfile);
   if ($('profileRatingDialog').open) renderRatingDialog();
 }
 
 function readProfileValue(profileId, key) {
-  return profileId ? accountProgress?.read(key) : globalThis.sessionStorage?.getItem(progressPrefix + key);
+  return profileId ? accountProgress?.read(key) : study ? study.guestRead(key) : globalThis.sessionStorage?.getItem(progressPrefix + key);
 }
 
 function writeProfileValue(profileId, key, value, firstAnswer) {
   if (profileId) accountProgress?.write(key, value, firstAnswer);
+  else if (study) study.guestWrite(key,value);
   else globalThis.sessionStorage?.setItem(progressPrefix + key, value);
 }
 
@@ -175,13 +178,13 @@ function restoreProgress(changed) {
 }
 
 function renderSyncStatus() {
-  const {state: sync, code} = accountProgress?.status() ?? {};
+  const {state: sync, code, cached} = accountProgress?.status() ?? {};
   const notice = $('progressStatus');
   const retry = $('retryProgress');
   if (['sending', 'local', 'blocked'].includes(sync)) announcedSync = true;
   notice.textContent = !announcedSync ? '' :
-    sync === 'sending' ? 'Прогресс пока на этом устройстве. Сохраняем в аккаунте…' :
-    sync === 'local' ? 'Прогресс пока на этом устройстве. Повторим сохранение при подключении.' :
+    sync === 'sending' ? 'Сохраняем ответ в аккаунте…' :
+    sync === 'local' ? (cached ? 'Ответ сохранён в этой вкладке. Сервер пока недоступен. Повторим автоматически.' : 'Сервер недоступен. Не закрывай вкладку до сохранения.') :
     sync === 'blocked' ? (code === 413 ? 'Сервер отклонил сохранение из-за размера данных. Изменения остаются в этой вкладке.' :
       'Не удалось сохранить прогресс в аккаунте. Изменения остаются в этой вкладке. Повтори сохранение.') :
     sync === 'saved' ? 'Прогресс сохранён в аккаунте.' : '';
@@ -201,6 +204,7 @@ function refreshAccountProgress(changed) {
   renderSyncStatus();
   const resume = accountResume;
   if (activeProfileId !== accountProfile?.id || !changed.size) return;
+  if (study?.isolated()) { renderRatingSummary(); return; }
   const currentChanged = changed.has(lessonKey(LESSONS[task]));
   if (currentChanged) {
     finishMark();
@@ -209,7 +213,8 @@ function refreshAccountProgress(changed) {
   restoreProgress(changed);
   const recent = resume && changed.has('current') ? savedTaskIndex() : -1;
   if (resume) accountResume = false;
-  if (recent >= 0 && recent !== task) selectTask(recent, 'replaceState', false);
+  if (study?.onDesk()) study.home();
+  else if (recent >= 0 && recent !== task) selectTask(recent, 'replaceState', false);
   else if (currentChanged) render();
   else renderPicker();
   renderRatingSummary();
@@ -241,7 +246,7 @@ function changeAccount({user, restored, clearLocal}) {
   if (user) {
     accountProfile = {id, name: user.username};
     accountProgress = createAccountProgress(user, refreshAccountProgress);
-    const preferredTask = restored ? linkedTask : -1;
+    const preferredTask = restored ? (study ? taskInUrl() : linkedTask) : -1;
     accountResume = preferredTask < 0;
     switchProfile(id, {preferredTask, resume: wasAccount});
     accountProgress.refresh();
@@ -260,6 +265,8 @@ function changeAccount({user, restored, clearLocal}) {
 }
 
 function saveLessonProgress(index = task) {
+  study?.updateCheck();
+  if (study?.isolated()) return study.saveAnswer(index);
   const key = lessonKey(LESSONS[index]);
   const {step, selected, seen} = states[index];
   const previous = readProgress(key);
@@ -807,20 +814,23 @@ function render() {
   $('sourceNote').textContent = `${activeSet().sources.contest ?? 'Кенгуру'} ${lesson.year} · ${activeSet().label} · задача №${lesson.number}`
     + (lesson.author ? ' · ' + lesson.author : '');
   playLabel();
+  study?.decorate();
 }
 function sceneDuration(t,s){if(s===0)return 1500;if(t>=8)return s===lastStep(t)?4500:6500;if(t===6)return s===7?4000:s===8?4200:6500;if(t===1&&(s===2||s===3)){const length=s===2?FIRE_DISTANCES[FIRE_SPLIT]:FIRE_DISTANCES.at(-1)-FIRE_DISTANCES[FIRE_SPLIT];return length/FIRE_SPEED*1000+400}if(t===3)return[0,1600,3000,3600,2600][s];if((t===0||t===6)&&s===3)return 3600;if(t===7)return[0,1800,2100,4200,2800][s];return s===4?3000:s===1?3000:4200}
 function pause(){playing=false;if(clock!==null)cancelAnimationFrame(clock);clock=null;lastTimestamp=null;playLabel()}
 function resetPosition(st){st.frame=0;st.elapsed=0}
 function showLessonStep(step) {
+  if (study?.exam()) return;
   const parts = matchingParts();
-  if (step > 0 && current().step === 0 && parts.some(i => states[i].selected === null)) {
+  if (!study?.submitted() && step > 0 && current().step === 0 && parts.some(i => states[i].selected === null)) {
     $('feedback').textContent = 'Выбери ответ для каждого рисунка.';
     if (playing) pause();
     return;
   }
   const awards = [];
   for (const index of parts.length ? parts : [task]) {
-    const points = recordRatedTransition(step, index);
+    if (step > 0 && states[index].step === 0) study?.record(index);
+    const points = study?.isolated() ? 0 : recordRatedTransition(step, index);
     if (points) awards.push({key: 'rating:' + lessonKey(LESSONS[index]), points});
     if (index === task) continue;
     states[index].step = step;
@@ -847,6 +857,7 @@ function selectTask(n, historyMethod = 'pushState', savePosition = true) {
     const set = CATALOG.find(item => item.id === lesson.datasetId);
     const index = lesson.matching ? set.indices.find(i => LESSONS[i].number === lesson.matching.start) : n;
     activateTask(index, historyMethod, savePosition);
+    if (study) $('lessonPage').classList.remove('lesson-initializing');
     if (streamedEditions && !ready) {
       ready = true;
       $('lessonPage').classList.remove('lesson-initializing');
@@ -859,6 +870,7 @@ function selectTask(n, historyMethod = 'pushState', savePosition = true) {
     return;
   }
   pause();
+  study?.loading();
   $('lessonLoadStatus').textContent = 'Загружаем задачу…';
   return loadEdition(lesson.datasetId).then(activate, () => {
     if (request !== navigationRequest) return;
@@ -887,12 +899,13 @@ function activateTask(n, historyMethod, savePosition) {
   selectedDataset = lesson.datasetId;
   datasetLast[selectedDataset] = n;
   lastSubjectTask.set(subjectOf(activeSet()), n);
-  const hash = taskHash(n);
+  study?.activate();
+  const hash = study?.isolated() ? '#study' : taskHash(n);
   if (globalThis.location && location.hash !== hash) {
     const path = location.pathname ? location.pathname + location.search : '';
     globalThis.history?.[historyMethod](null, '', path + hash);
   }
-  if (savePosition) {
+  if (savePosition && !study?.isolated()) {
     accountResume = false;
     writeProgress('current', lessonKey(lesson));
     writeProgress('current:' + subjectOf(activeSet()), lessonKey(lesson));
@@ -914,7 +927,7 @@ function selectYear(year) {
 }
 function animate(timestamp){if(!playing)return;const delta=lastTimestamp===null?0:Math.min(Math.max(0,timestamp-lastTimestamp),80);lastTimestamp=timestamp;const st=current();st.elapsed+=delta;st.frame=st.elapsed/FRAME_MS;renderScene();
 if(st.elapsed>=sceneDuration(task,st.step)){if(st.step<lastStep()){showLessonStep(st.step+1)}else{pause();render();return}}if(playing)clock=requestAnimationFrame(animate)}
-function start(){if(LESSONS[task].paperEdition)return;finishMark();if(playing){pause();return}if(current().step===0&&current().selected===null){$('feedback').textContent='Сначала выбери свой ответ. Затем нажми «Далее» или «Смотреть».';return}if(current().elapsed>=sceneDuration(task,current().step))resetPosition(current());showTaskDrawing();playing=true;lastTimestamp=null;playLabel();clock=requestAnimationFrame(animate)}
+function start(){if(study?.exam())return;if(LESSONS[task].paperEdition)return;finishMark();if(playing){pause();return}if(current().step===0&&current().selected===null){$('feedback').textContent='Сначала выбери свой ответ. Затем нажми «Далее» или «Смотреть».';return}if(current().elapsed>=sceneDuration(task,current().step))resetPosition(current());showTaskDrawing();playing=true;lastTimestamp=null;playLabel();clock=requestAnimationFrame(animate)}
 function closeEditionMenu() {
   $('editionMenu').open = false;
   $('editionToggle').focus?.();
@@ -926,6 +939,7 @@ $('subjectPicker').addEventListener('change', () => {
   if (!first) { location.assign('/archive.html#' + subject); return; }
   const saved = savedTaskIndex('current:' + subject);
   const savedSet = saved >= 0 && CATALOG.find(set => set.id === LESSONS[saved].datasetId);
+  if (study?.grade()) return selectDataset(StudyCore.choose(CATALOG,subject,study.grade()).id);
   selectTask(lastSubjectTask.get(subject) ?? (savedSet && subjectOf(savedSet) === subject ? saved : first.indices[0]));
 });
 $('yearPicker').addEventListener('change', () => {
@@ -1290,12 +1304,12 @@ function arrangeOpeningScene(lesson, step) {
       if (scene.parentElement !== $('lessonSupplement')) paper.before(scene);
       if (controls.nextElementSibling !== $('stage')) $('stage').before(controls);
     } else {
-      if (scene.parentElement === $('lessonSupplement')) $('openChoiceZoom').before(scene);
+      if (scene.parentElement === $('lessonSupplement')) $('studyMaterial').append(scene);
       if (controls.previousElementSibling !== $('stage')) $('stage').after(controls);
     }
   } else if (draft.parentElement !== controls) {
-    if (scene.parentElement === $('lessonSupplement')) $('openChoiceZoom').before(scene);
-    scene.before(title, explanation);
+    if (scene.parentElement === $('lessonSupplement')) $('studyMaterial').append(scene);
+    $('studyResponse').prepend(title, explanation);
     controls.prepend(draft);
     $('sceneWorkbench').prepend(controls);
     $('sceneWorkbench').append(paper);
@@ -1306,7 +1320,7 @@ function arrangeOpeningScene(lesson, step) {
 function arrangeNavigation() {
   const compact = compactNavigation.matches;
   $('chapterNavigation').open = !compact;
-  $(compact ? 'chapterSlot' : 'lessonAside').append($('chapterNavigation'));
+  $('chapterSlot').append($('chapterNavigation'));
   arrangeOpeningScene(LESSONS[task], current().step);
 }
 if (compactNavigation) {
@@ -1315,6 +1329,7 @@ if (compactNavigation) {
 }
 
 function selectAdjacentTask(offset) {
+  if (study?.isolated()) return study.move(offset);
   const indices = visibleTasks(activeSet());
   const destination = indices[indices.indexOf(task) + offset];
   if (destination !== undefined) return selectTask(destination);
@@ -1329,6 +1344,7 @@ $('taskSectionPicker').addEventListener('change', event => {
 $('taskPicker').addEventListener('click', async e => {
   const button = e.target.closest('[data-task]');
   if (!button) return;
+  if (study?.isolated()) return;
   await selectTask(Number(button.dataset.task));
   $('taskNavigation').open = false;
   $('taskNavigationToggle').focus();
@@ -1384,12 +1400,14 @@ $('answers').addEventListener('click', e => {
   }
   renderAnswers();
   const followUp = LESSONS[task].paperEdition ? 'Сверь его с официальным ключом.' : 'Проверим его в разборе.';
-  $('feedback').textContent = `Твой выбор — ${answerLetter(current().selected)}. ${followUp}`;
+  if (study) $('feedback').textContent = study.exam()?'Ответ можно изменить до сдачи.':'';
+  else $('feedback').textContent = `Твой выбор — ${answerLetter(current().selected)}. ${followUp}`;
   saveLessonProgress();
 });
-$('next').onclick = () => navigate(current().step + 1);
+$('next').onclick = () => study?.exam() ? study.move(1) : navigate(current().step + 1);
 $('back').onclick = () => navigate(current().step - 1);
 $('nextTask').onclick = async () => {
+  if (study?.finishStep()) return;
   await selectTask(nextTaskIndex());
   $('taskTitle').focus?.();
   $('lesson').scrollIntoView?.({block: 'start'});
@@ -1436,7 +1454,7 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (lessonMenus.some(menu => menu.open && menu.contains(e.target))) return;
-  if (streamedEditions && !ready) return;
+  if (study?.onDesk() || (streamedEditions && !ready)) return;
   if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.altKey || e.ctrlKey || e.metaKey ||
     e.target.closest?.('.lesson-header, .task-navigation, .draft-controls')) return;
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
@@ -1449,6 +1467,7 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('visibilitychange', () => {if (document.hidden) pause()});
 globalThis.addEventListener?.('hashchange', () => {
+  if (study) return study.route();
   const linkedTask = taskInUrl();
   if (linkedTask !== -1) selectTask(linkedTask, 'replaceState');
 });
@@ -1468,4 +1487,9 @@ if (globalThis.KenguruAccount) globalThis.KenguruAccount.flushProgress = () => {
   finishMark();
   return accountProgress?.flush() ?? true;
 };
-selectTask(linkedTask === -1 ? Math.max(savedTaskIndex(), 0) : linkedTask, 'replaceState');
+if (study) {
+  ready = true;
+  study.init();
+  if (queuedAccount) changeAccount(queuedAccount);
+  queuedAccount = undefined;
+} else selectTask(linkedTask === -1 ? Math.max(savedTaskIndex(), 0) : linkedTask, 'replaceState');

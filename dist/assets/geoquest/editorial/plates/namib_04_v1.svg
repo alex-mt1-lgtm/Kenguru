@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" font-family="Arial, DejaVu Sans, sans-serif">
+<title>Наблюдения у моря утром и в полдень. Запись осадкомера за день.</title><defs>
+ <linearGradient id="sea" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#8acace"/><stop offset="1" stop-color="#337f8b"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#c7dee0"/><stop offset="1" stop-color="#f4eddb"/></linearGradient>
+ <linearGradient id="sand" x1="0" y1="0" x2="1" y2=".8" gradientUnits="objectBoundingBox"><stop stop-color="#e8c284"/><stop offset="1" stop-color="#c98148"/></linearGradient>
+ <linearGradient id="rock" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#949781"/><stop offset="1" stop-color="#d1b18a"/></linearGradient>
+ <linearGradient id="grass" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#9dad72"/><stop offset="1" stop-color="#637e57"/></linearGradient>
+ <linearGradient id="cloud" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fffdf1"/><stop offset="1" stop-color="#d6e4df"/></linearGradient>
+ <linearGradient id="mist"><stop stop-color="#fbf8e9" stop-opacity=".1"/><stop offset=".45" stop-color="#fbf8e9" stop-opacity=".96"/><stop offset="1" stop-color="#fbf8e9" stop-opacity=".25"/></linearGradient>
+ <pattern id="waves" width="86" height="43" patternUnits="userSpaceOnUse"><path d="M5 12q11-5 23 0t24 0m3 18q9-5 24 0" fill="none" stroke="#e5f5e9" stroke-width="1.7" opacity=".48"/></pattern>
+ <pattern id="stip" width="42" height="37" patternUnits="userSpaceOnUse"><path d="M7 5h.6m18 8h.6m7 13h.6m-23 4h.6" fill="none" stroke="#705843" stroke-width="1.8" stroke-linecap="round" opacity=".3"/></pattern>
+ <pattern id="earth" width="68" height="34" patternUnits="userSpaceOnUse"><path d="M1 9q10-6 25-2m7 6q13 2 27-3M12 25q12-3 22 2m13-4 13 1" fill="none" stroke="#794c36" stroke-width="1.5" opacity=".32"/></pattern>
+ <pattern id="masonry" width="52" height="33" patternUnits="userSpaceOnUse"><path d="M0 16.5h52M0 0h52M26 0v16.5M13 16.5V33" fill="none" stroke="#545c53" stroke-width="1.3" opacity=".37"/></pattern>
+ <marker id="aqua" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto" overflow="visible"><path d="M1 1 10 6 1 11" fill="none" stroke="#207479" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+ <marker id="air" viewBox="0 0 16 16" refX="13" refY="8" markerWidth="21" markerHeight="21" markerUnits="userSpaceOnUse" orient="auto" overflow="visible"><path d="M2 2 13 8 2 14" fill="none" stroke="#076476" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+ <marker id="route" viewBox="0 0 16 16" refX="13" refY="8" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto" overflow="visible"><path d="M2 2 13 8 2 14" fill="none" stroke="#a5523f" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs><rect x="0" y="0" width="1200" height="760" fill="#faf7ec"/><defs><clipPath id="n40"><rect x="35" y="121" width="550" height="399" fill="white" rx="12"/></clipPath></defs><g clip-path="url(#n40)"><g transform="translate(35 121)"><rect x="0" y="0" width="550" height="399" fill="#d7ddd2"/>
+<g><circle cx="139" cy="159" r="38" fill="#edc775" stroke="#eddfaa" stroke-width="5"/>
+<line x1="189" y1="159" x2="196" y2="159" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="182.3" y1="184" x2="188.36" y2="187.5" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="164" y1="202.3" x2="167.5" y2="208.36" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="139" y1="209" x2="139" y2="216" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="114" y1="202.3" x2="110.5" y2="208.36" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="95.7" y1="184" x2="89.64" y2="187.5" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="89" y1="159" x2="82" y2="159" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="95.7" y1="134" x2="89.64" y2="130.5" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="114" y1="115.7" x2="110.5" y2="109.64" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="139" y1="109" x2="139" y2="102" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="164" y1="115.7" x2="167.5" y2="109.64" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="182.3" y1="134" x2="188.36" y2="130.5" stroke="#d7a75d" stroke-width="2.2"/></g>
+<path d="M0 179C95 175 196 184 274 200 348 216 373 236 424 270V398H0Z" fill="url(#sea)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 179C95 175 196 184 274 200 348 216 373 236 424 270V398H0Z" fill="url(#waves)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M177 400C264 343 267 231 348 220 421 168 483 188 550 155V400Z" fill="#e6bd88" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M251 400C313 328 347 260 423 243 495 227 514 193 550 194V400Z" fill="url(#sand)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M243 400c70-68 110-112 179-132 31-9 85-22 127-50m-250 182c43-44 115-72 167-90 45-15 71-26 84-36m-193 125q67-43 179-71" fill="none" stroke="#a96a45" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity=".5"/>
+<path d="M170 399c66-66 72-136 128-165 16-8 39-12 65-15m-216 170c42-47 66-92 89-121" fill="none" stroke="#f9edc7" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M249 393C319 328 348 260 423 243 495 227 513 193 550 194V400H249Z" fill="url(#stip)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 165C95 137 168 148 236 157 323 145 422 153 550 184V238C399 223 332 235 231 224 116 214 66 236 0 217Z" fill="url(#mist)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-20 180q109-21 217-5t194-3m-390 28q114-14 175-5t212-4" fill="none" stroke="#faf6e4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity=".86"/>
+<g transform="translate(440 375) scale(1.68)"><path d="M1 0Q-5-33-2-65m4 63Q12-34 29-53M0-5Q-14-24-30-28" fill="none" stroke="#637a4f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-3-41Q-26-62-20-74-2-68 0-48ZM0-60Q5-83 11-86 18-71 0-60ZM13-32Q18-56 35-61 34-42 13-32ZM-13-23Q-37-25-46-38-27-43-13-23ZM-1-30Q-16-40-17-53-3-49-1-30ZM3-15Q16-29 31-29 25-15 3-15Z" fill="#637a4f" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-17-69-3-48M10-78 0-61m28 10-15 18m-49-1 19 8M26-26l-20 9" fill="none" stroke="#9e9f61" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(520 323) scale(0.88)"><path d="M1 0Q-5-33-2-65m4 63Q12-34 29-53M0-5Q-14-24-30-28" fill="none" stroke="#637a4f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-3-41Q-26-62-20-74-2-68 0-48ZM0-60Q5-83 11-86 18-71 0-60ZM13-32Q18-56 35-61 34-42 13-32ZM-13-23Q-37-25-46-38-27-43-13-23ZM-1-30Q-16-40-17-53-3-49-1-30ZM3-15Q16-29 31-29 25-15 3-15Z" fill="#637a4f" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-17-69-3-48M10-78 0-61m28 10-15 18m-49-1 19 8M26-26l-20 9" fill="none" stroke="#9e9f61" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(464 266) scale(0.74)"><path d="M0-14C-4-6-9 0-9 6a9 9 0 0 0 18 0C9 0 4-6 0-14Z" fill="#377c86" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(408 294) scale(0.67)"><path d="M0-14C-4-6-9 0-9 6a9 9 0 0 0 18 0C9 0 4-6 0-14Z" fill="#377c86" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(458 315) scale(0.6)"><path d="M0-14C-4-6-9 0-9 6a9 9 0 0 0 18 0C9 0 4-6 0-14Z" fill="#377c86" stroke-linejoin="round" stroke-linecap="round"/></g></g></g><rect x="35" y="121" width="550" height="399" fill="none" rx="14" stroke="#8d9e91" stroke-width="2"/><text x="49" y="85" fill="#17383b" font-size="42" font-weight="700" text-anchor="start">Утро</text><text x="49" y="576" fill="#17383b" font-size="34" font-weight="400" text-anchor="start">Туман, капли на листьях</text><defs><clipPath id="n41"><rect x="615" y="121" width="550" height="399" fill="white" rx="12"/></clipPath></defs><g clip-path="url(#n41)"><g transform="translate(615 121)"><rect x="0" y="0" width="550" height="399" fill="#c7e1dd"/>
+<g><circle cx="391" cy="74" r="45" fill="#edc775" stroke="#eddfaa" stroke-width="5"/>
+<line x1="448" y1="74" x2="455" y2="74" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="440.36" y1="102.5" x2="446.43" y2="106" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="419.5" y1="123.36" x2="423" y2="129.43" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="391" y1="131" x2="391" y2="138" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="362.5" y1="123.36" x2="359" y2="129.43" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="341.64" y1="102.5" x2="335.57" y2="106" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="334" y1="74" x2="327" y2="74" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="341.64" y1="45.5" x2="335.57" y2="42" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="362.5" y1="24.64" x2="359" y2="18.57" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="391" y1="17" x2="391" y2="10" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="419.5" y1="24.64" x2="423" y2="18.57" stroke="#d7a75d" stroke-width="2.2"/>
+<line x1="440.36" y1="45.5" x2="446.43" y2="42" stroke="#d7a75d" stroke-width="2.2"/></g>
+<path d="M0 179C95 175 196 184 274 200 348 216 373 236 424 270V398H0Z" fill="url(#sea)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 179C95 175 196 184 274 200 348 216 373 236 424 270V398H0Z" fill="url(#waves)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M177 400C264 343 267 231 348 220 421 168 483 188 550 155V400Z" fill="#e6bd88" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M251 400C313 328 347 260 423 243 495 227 514 193 550 194V400Z" fill="url(#sand)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M243 400c70-68 110-112 179-132 31-9 85-22 127-50m-250 182c43-44 115-72 167-90 45-15 71-26 84-36m-193 125q67-43 179-71" fill="none" stroke="#a96a45" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity=".5"/>
+<path d="M170 399c66-66 72-136 128-165 16-8 39-12 65-15m-216 170c42-47 66-92 89-121" fill="none" stroke="#f9edc7" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M249 393C319 328 348 260 423 243 495 227 513 193 550 194V400H249Z" fill="url(#stip)" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(440 375) scale(1.68)"><path d="M1 0Q-5-33-2-65m4 63Q12-34 29-53M0-5Q-14-24-30-28" fill="none" stroke="#637a4f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-3-41Q-26-62-20-74-2-68 0-48ZM0-60Q5-83 11-86 18-71 0-60ZM13-32Q18-56 35-61 34-42 13-32ZM-13-23Q-37-25-46-38-27-43-13-23ZM-1-30Q-16-40-17-53-3-49-1-30ZM3-15Q16-29 31-29 25-15 3-15Z" fill="#637a4f" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-17-69-3-48M10-78 0-61m28 10-15 18m-49-1 19 8M26-26l-20 9" fill="none" stroke="#9e9f61" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(520 323) scale(0.88)"><path d="M1 0Q-5-33-2-65m4 63Q12-34 29-53M0-5Q-14-24-30-28" fill="none" stroke="#637a4f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-3-41Q-26-62-20-74-2-68 0-48ZM0-60Q5-83 11-86 18-71 0-60ZM13-32Q18-56 35-61 34-42 13-32ZM-13-23Q-37-25-46-38-27-43-13-23ZM-1-30Q-16-40-17-53-3-49-1-30ZM3-15Q16-29 31-29 25-15 3-15Z" fill="#637a4f" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-17-69-3-48M10-78 0-61m28 10-15 18m-49-1 19 8M26-26l-20 9" fill="none" stroke="#9e9f61" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g></g></g><rect x="615" y="121" width="550" height="399" fill="none" rx="14" stroke="#8d9e91" stroke-width="2"/><text x="629" y="85" fill="#17383b" font-size="42" font-weight="700" text-anchor="start">Полдень</text><text x="629" y="576" fill="#17383b" font-size="34" font-weight="400" text-anchor="start">Туман рассеялся</text><line x1="35" y1="616" x2="1165" y2="616" stroke="#b5b8a4" stroke-width="2"/><g transform="translate(52 641)"><path d="M13 57V6h41v51a8 8 0 0 1-8 8H21a8 8 0 0 1-8-8Z" fill="#e2eeea" stroke="#207479" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M38 19h15m-15 12h15m-15 12h15m-15 12h15M7 6h53" fill="none" stroke="#207479" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><text x="131" y="688" fill="#17383b" font-size="37" font-weight="700" text-anchor="start">Осадкомер за день</text><text x="1137" y="689" fill="#17383b" font-size="37" font-weight="700" text-anchor="end">Дождевая вода · 0 мм</text>
+</svg>

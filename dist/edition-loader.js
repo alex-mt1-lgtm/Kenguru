@@ -12,7 +12,7 @@ const LESSONS = [];
   preload.rel = 'preload';
   preload.as = 'script';
   preload.href = address(linked?.[1] ?? '2024-3-4');
-  document.head.append(preload);
+  if (linked) document.head.append(preload);
 
   globalThis.KenguruEditions = {
     register(edition, layouts, descriptions) {

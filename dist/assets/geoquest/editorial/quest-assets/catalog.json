@@ -1,0 +1,2240 @@
+{
+  "schemaVersion": 1,
+  "stories": [
+    {
+      "id": "baikal",
+      "title": "Байкал · Куда уходит вода?",
+      "displayTitle": "Байкал · Куда уходит вода?",
+      "placeLabel": null,
+      "intro": "В Байкал впадают сотни рек и ручьёв. Зайка хочет узнать, как капля воды из озера может добраться до Северного Ледовитого океана.",
+      "dialogue": "Я нашла на карте столько рек! По какой из них мы сможем выплыть из Байкала?",
+      "research": "Селенга приносит воду в Байкал. Из озера вытекает только одна река — Ангара. Она впадает в Енисей, а тот несёт воду в Карское море, часть Северного Ледовитого океана. За льдом на Байкале лучше наблюдать с берега. По виду льда нельзя судить о его прочности.",
+      "questions": [
+        {
+          "id": "b1_v3",
+          "reference": "Найди Иркутск и Байкал. Меридианы помогут сравнить их долготу.",
+          "prompt": "Восточнее или западнее Иркутска расположена основная часть Байкала?",
+          "options": [
+            "Западнее",
+            "Восточнее",
+            "Примерно на той же долготе"
+          ],
+          "correct": 1,
+          "hint": "Найди Иркутск. В какую сторону от него растут значения восточной долготы?",
+          "explanation": "Основная часть Байкала находится восточнее Иркутска: её долгота больше.",
+          "mapId": "eurasia_physical",
+          "viewport": [
+            0.51,
+            0.22,
+            0.73,
+            0.41
+          ],
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/eurasia/",
+            "https://whc.unesco.org/en/list/754/",
+            "https://www.britannica.com/place/Lake-Baikal"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "eurasia_physical",
+              "bounds": [
+                0.55,
+                0.27,
+                0.69,
+                0.39
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "b2_v2",
+          "reference": "Стрелки показывают направление течения рек.",
+          "prompt": "Расставь карточки по течению воды. Начни с Байкала.",
+          "options": [],
+          "correct": -1,
+          "hint": "Начни у юго-западного берега Байкала. Какая река здесь берёт начало?",
+          "explanation": "Ангара вытекает из Байкала и впадает в Енисей. Стрелки показывают направление воды.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.britannica.com/place/Lake-Baikal",
+            "https://www.britannica.com/place/Yenisey-River"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": "b2_v2",
+          "diagram": {
+            "asset": "editorial/quest-assets/b2_v2.webp",
+            "alt": "Куда течёт вода. Учебная схема стока. Селенга → Байкал. Байкал → Ангара. Ангара → Енисей",
+            "hintedAsset": "editorial/quest-assets/b2_v2_hint.webp"
+          },
+          "diagramHint": "baikal_angara",
+          "mapHints": [],
+          "flowChain": {
+            "cards": [
+              {
+                "id": "yenisei",
+                "label": "Енисей"
+              },
+              {
+                "id": "baikal",
+                "label": "Байкал"
+              },
+              {
+                "id": "angara",
+                "label": "Ангара"
+              }
+            ],
+            "correct": [
+              "baikal",
+              "angara",
+              "yenisei"
+            ]
+          }
+        },
+        {
+          "id": "b3_v2",
+          "reference": "За неделю Селенга принесла 7 условных единиц воды, а по Ангаре ушло 5. Для расчёта учтём только эти два потока.",
+          "prompt": "Как изменился запас воды в озере за неделю?",
+          "options": [
+            "Уменьшился на 2 условные единицы",
+            "Увеличился на 12 условных единиц",
+            "Увеличился на 2 условные единицы"
+          ],
+          "correct": 2,
+          "hint": "Из 7 единиц воды, которые принесла Селенга, вычти столько, сколько унесла Ангара.",
+          "explanation": "В озеро поступило 7 условных единиц воды, а вытекло 5. В озере стало на 2 единицы больше.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": "b3_v2",
+          "diagram": {
+            "asset": "editorial/quest-assets/b3_v2.webp",
+            "alt": "Вода за неделю. Учебная модель, условные единицы; другие потоки не учтены. Селенга: приход 7. Озеро: запас воды. Ангара: расход 5",
+            "hintedAsset": "editorial/quest-assets/b3_v2_hint.webp"
+          },
+          "diagramHint": "inlet_7",
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "b4_v2",
+          "reference": "Начни с Байкала. Карское море — часть Северного Ледовитого океана.",
+          "prompt": "По скольким рекам вода из Байкала течёт до Карского моря?",
+          "options": [
+            "По двум",
+            "По одной",
+            "По трём"
+          ],
+          "correct": 0,
+          "hint": "Считай только реки на пути от озера. Море и океан — другие звенья.",
+          "explanation": "Сначала вода течёт по Ангаре, затем по Енисею. Енисей впадает в Карское море. Селенга впадает в сам Байкал, поэтому её не считаем.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.britannica.com/place/Lake-Baikal",
+            "https://www.britannica.com/place/Yenisey-River"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": "b4_v2",
+          "diagram": {
+            "asset": "editorial/quest-assets/b4_v2.webp",
+            "alt": "Цепь стока. Учебная схема движения воды. Байкал → Ангара. Ангара → Енисей. Енисей → Карское море. Карское море → Северный Ледовитый океан",
+            "hintedAsset": null
+          },
+          "diagramHint": null,
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "b5_v2",
+          "reference": "Зайка нашла в дневнике рисунок льда с пузырьками. Место и дата неизвестны. Как провести своё наблюдение, меняя только время съёмки?",
+          "prompt": "Какой набор снимков поможет проверить, как меняется лёд от зимы к весне?",
+          "options": [
+            "Два разных озера, оба сняты в январе",
+            "Один берег, но даты снимков неизвестны",
+            "Один берег, снятый в январе и марте"
+          ],
+          "correct": 2,
+          "hint": "Какие различия могут быть связаны с сезоном, а какие — с разными местами съёмки?",
+          "explanation": "Известные место и даты позволяют сравнить один берег в разные месяцы. Иначе различия могут быть связаны с разными местами съёмки. Внешний вид льда не подтверждает его безопасность: наблюдать можно с берега.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": "b5_v2",
+          "diagram": {
+            "asset": "editorial/quest-assets/b5_v2.webp",
+            "alt": "Лёд с пузырьками. Условная иллюстрация к описанию снимка, не фотография Байкала. Видно: прозрачный лёд и пузырьки. Не указаны: место и дата. Не измерена: толщина льда",
+            "hintedAsset": "editorial/quest-assets/b5_v2_hint.webp"
+          },
+          "diagramHint": "ice_bubbles",
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "b6_v3",
+          "reference": "Проследи линию берега от северной оконечности озера до южной.",
+          "prompt": "Какую форму имеет Байкал?",
+          "options": [
+            "Длинное узкое озеро с изгибом",
+            "Широкое озеро с почти прямыми берегами",
+            "Небольшое почти круглое озеро"
+          ],
+          "correct": 0,
+          "hint": "Начни с северной оконечности. Сравни длину озера с его шириной и посмотри, как изгибаются берега.",
+          "explanation": "Байкал вытянут с юго-запада на северо-восток. Его очертания напоминают полумесяц.",
+          "mapId": "eurasia_physical",
+          "viewport": [
+            0.51,
+            0.22,
+            0.73,
+            0.41
+          ],
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/eurasia/",
+            "https://whc.unesco.org/en/list/754/",
+            "https://www.britannica.com/place/Lake-Baikal"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "eurasia_physical",
+              "bounds": [
+                0.55,
+                0.27,
+                0.69,
+                0.39
+              ]
+            }
+          ],
+          "flowChain": null
+        }
+      ]
+    },
+    {
+      "id": "karelia",
+      "title": "Карелия · Следы на камне",
+      "displayTitle": "Карелия · Следы на камне",
+      "placeLabel": null,
+      "intro": "На берегу карельского озера Зайка заметила на скалах длинные царапины и рисунки. Кто оставил эти следы и как сюда попал огромный валун?",
+      "dialogue": "Смотри, тут все бороздки тянутся в одну сторону. А тут я вижу людей и зверей!",
+      "research": "Двигаясь, ледник тащил за собой камни. Они царапали скалы и оставляли параллельные борозды. Когда лёд растаял, на берегу остались принесённые издалека валуны. А рисунки на скалах высекли люди. Такие изображения называют петроглифами.",
+      "questions": [
+        {
+          "id": "k1_v3",
+          "reference": "Найди Ладожское и Онежское озёра.",
+          "prompt": "В каком порядке ты увидишь эти озёра, если поедешь с запада на восток?",
+          "options": [
+            "Онежское → Ладожское",
+            "Ладожское → Онежское",
+            "Порядок не важен: оба озера на одной долготе"
+          ],
+          "correct": 1,
+          "hint": "Сначала найди более западное озеро. На этой карте запад слева.",
+          "explanation": "Ладожское западнее Онежского, значит движение на восток ведёт к Онежскому.",
+          "mapId": "east_european_plain_physical",
+          "viewport": [
+            0.03,
+            0.24,
+            0.46,
+            0.54
+          ],
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/russia-regions/"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "east_european_plain_physical",
+              "bounds": [
+                0.08,
+                0.27,
+                0.4,
+                0.51
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "k2_v3",
+          "reference": "Сравни положение Белого моря и Онежского озера.",
+          "prompt": "Какой из двух водоёмов находится севернее?",
+          "options": [
+            "Белое море",
+            "Онежское озеро",
+            "Они лежат на одной широте"
+          ],
+          "correct": 0,
+          "hint": "Чем больше северная широта, тем ближе водоём к Северному полюсу.",
+          "explanation": "Белое море находится севернее Онежского озера: его северная широта больше.",
+          "mapId": "east_european_plain_physical",
+          "viewport": [
+            0.03,
+            0.16,
+            0.52,
+            0.54
+          ],
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/russia-regions/"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "east_european_plain_physical",
+              "bounds": [
+                0.16,
+                0.2,
+                0.43,
+                0.49
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "k3_v2",
+          "reference": "Посмотри на следы на двух скалах. Ледник может тащить за собой обломки камней.",
+          "prompt": "Какую скалу стоит изучить в поисках следов ледника?",
+          "options": [
+            "Скалу А",
+            "Скалу Б",
+            "Обе скалы"
+          ],
+          "correct": 0,
+          "hint": "Какой след больше похож на истирание при движении?",
+          "explanation": "Параллельные царапины мог оставить лёд с обломками. Фигуры людей и животных — след человеческой резьбы.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.britannica.com/science/glacial-landform"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": "k3_v2",
+          "diagram": {
+            "asset": "editorial/plates/k3_v2.svg",
+            "alt": "Посмотри на следы на двух скалах. Ледник может тащить за собой обломки камней.",
+            "hintedAsset": null
+          },
+          "diagramHint": null,
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "k4_v2",
+          "reference": "Камни, вмёрзшие в лёд, оставили на скале параллельные борозды.",
+          "prompt": "Что можно узнать по этим бороздам?",
+          "options": [
+            "Вдоль какой линии двигался лёд",
+            "К какому концу этой линии двигался лёд",
+            "С какой скоростью двигался лёд"
+          ],
+          "correct": 0,
+          "hint": "Представь, что протаскиваешь камешек по скале. Что останется видно в царапине после движения?",
+          "explanation": "Борозды показывают линию, вдоль которой двигались обломки. Но сами линии не говорят, с какого конца началось движение и как быстро шёл лёд. Направления борозд можно сравнить и на соседних скалах.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.britannica.com/science/glacial-landform"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": "k4_v2",
+          "diagram": {
+            "asset": "editorial/plates/k4_v2.svg",
+            "alt": "Камни, вмёрзшие в лёд, оставили на скале параллельные борозды.",
+            "hintedAsset": null
+          },
+          "diagramHint": "known_scratches",
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "k5_v2",
+          "reference": "Ледник принёс валун издалека. Зайка хочет выяснить, от какой скалы он откололся.",
+          "prompt": "Что для этого стоит сравнить?",
+          "options": [
+            "Размер валуна с глубиной ближайшего озера",
+            "Породу валуна с породами скал в разных местах",
+            "Длину борозд на скале с размером валуна"
+          ],
+          "correct": 1,
+          "hint": "Перенос не превращает одну породу в другую. Ищи, с чем можно сопоставить сам камень.",
+          "explanation": "Сходная порода поможет искать возможный источник валуна. Одного совпадения мало: нужно проверить и другие признаки переноса. Следы льда не объясняют происхождение всех озёр Карелии.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.britannica.com/science/erratic"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": "k5_v2",
+          "diagram": {
+            "asset": "editorial/plates/k5_v2.svg",
+            "alt": "Ледник принёс валун издалека. Зайка хочет выяснить, от какой скалы он откололся.",
+            "hintedAsset": null
+          },
+          "diagramHint": "erratic_boulder",
+          "mapHints": [],
+          "flowChain": null
+        }
+      ]
+    },
+    {
+      "id": "kamchatka",
+      "title": "Камчатка · Пар среди снегов",
+      "displayTitle": "Камчатка · Пар среди снегов",
+      "placeLabel": null,
+      "intro": "На Камчатке мороз. Вокруг лежит снег, а над ручьём поднимается пар. Помоги Зайке выяснить, откуда берётся горячая вода и почему иногда она бьёт фонтаном.",
+      "dialogue": "Я думала, в такой мороз ручей замёрзнет. Кто же греет воду под снегом?",
+      "research": "Вода просачивается вглубь земли, нагревается от горячих горных пород и поднимается на поверхность. Так появляются горячие источники. Если вода и пар время от времени вырываются фонтаном, это гейзер. Наблюдать за ним безопаснее со смотровой площадки.",
+      "questions": [
+        {
+          "id": "m1_v3",
+          "reference": "Найди Камчатку. Сравни, что находится у её западного и восточного берегов.",
+          "prompt": "С какой стороны Камчатку омывает Охотское море?",
+          "options": [
+            "С востока",
+            "С юга",
+            "С запада"
+          ],
+          "correct": 2,
+          "hint": "Север на карте вверху. Вспомни, где тогда запад и восток.",
+          "explanation": "Охотское море находится к западу от Камчатки; к востоку от полуострова воды Тихого океана.",
+          "mapId": "far_east_physical",
+          "viewport": [
+            0.64,
+            0.29,
+            0.99,
+            0.66
+          ],
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/russia-regions/"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "far_east_physical",
+              "bounds": [
+                0.66,
+                0.34,
+                0.95,
+                0.63
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "m2_v2",
+          "reference": "Оба потока горячие. Посмотри, из чего они состоят.",
+          "prompt": "Какой поток после остывания превратится в твёрдую горную породу?",
+          "options": [
+            "Поток А",
+            "Поток Б",
+            "Оба потока"
+          ],
+          "correct": 1,
+          "hint": "Важно, что именно течёт, а не только высокая температура.",
+          "explanation": "Поток Б — лава: расплавленная горная порода, вышедшая на поверхность. Остывая, она затвердевает и образует вулканическую породу. Горячая вода тоже может остыть, но от этого не становится горной породой.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.britannica.com/science/igneous-rock"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": "m2_v2",
+          "diagram": {
+            "asset": "editorial/plates/m2_v2.svg",
+            "alt": "Оба потока горячие. Посмотри, из чего они состоят.",
+            "hintedAsset": null
+          },
+          "diagramHint": null,
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "m3_v2",
+          "reference": "Гейзер время от времени выбрасывает струю горячей воды.",
+          "prompt": "Какой источник похож на гейзер?",
+          "options": [
+            "Источник А",
+            "Источник Б",
+            "Оба источника"
+          ],
+          "correct": 1,
+          "hint": "Горячей воды недостаточно: нужен особый ритм выбросов.",
+          "explanation": "Повторяющаяся струя отличает гейзер от источника, который просто течёт.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.britannica.com/science/geyser"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": "m3_v2",
+          "diagram": {
+            "asset": "editorial/plates/m3_v2.svg",
+            "alt": "Гейзер время от времени выбрасывает струю горячей воды.",
+            "hintedAsset": null
+          },
+          "diagramHint": null,
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "m4_v2",
+          "reference": "Днём мороз усилился, но вода в источнике осталась горячей.",
+          "prompt": "Что нагревает воду в источнике?",
+          "options": [
+            "Солнце над источником",
+            "Нагретые породы под землёй",
+            "Тёплый воздух над водой"
+          ],
+          "correct": 1,
+          "hint": "Отдельно оцени погоду и температуру воды.",
+          "explanation": "Вода нагревается от горячих пород под землёй и выходит на поверхность. Поэтому источник может оставаться горячим даже в мороз: тепло приходит снизу, а не из воздуха.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": "m4_v2",
+          "diagram": {
+            "asset": "editorial/plates/m4_v2.svg",
+            "alt": "Днём мороз усилился, но вода в источнике осталась горячей.",
+            "hintedAsset": null
+          },
+          "diagramHint": "ground_heat_arrow",
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "m5_v3",
+          "reference": "Сравни положение вулкана и города по параллелям.",
+          "prompt": "Где находится Ключевская Сопка по отношению к Петропавловску-Камчатскому?",
+          "options": [
+            "Севернее",
+            "Южнее",
+            "Примерно на той же широте"
+          ],
+          "correct": 0,
+          "hint": "Проследи параллели: у северного объекта северная широта больше.",
+          "explanation": "Ключевская Сопка находится севернее Петропавловска-Камчатского: её северная широта больше.",
+          "mapId": "far_east_physical",
+          "viewport": [
+            0.64,
+            0.29,
+            0.99,
+            0.66
+          ],
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/russia-regions/",
+            "https://www.britannica.com/place/Klyuchevskaya-Volcano"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "far_east_physical",
+              "bounds": [
+                0.66,
+                0.35,
+                0.93,
+                0.63
+              ]
+            }
+          ],
+          "flowChain": null
+        }
+      ]
+    },
+    {
+      "id": "iceland",
+      "title": "Исландия · Лёд над вулканом",
+      "displayTitle": "Исландия · Лёд над вулканом",
+      "placeLabel": null,
+      "intro": "В Исландии под толстым слоем льда скрывается вулкан. В долине у его подножия река вдруг вышла из берегов. Помоги Зайке выяснить, мог ли вулкан стать причиной паводка.",
+      "dialogue": "Вчера здесь можно было перейти ручей вброд. Откуда за одну ночь взялось столько воды?",
+      "research": "На леднике год за годом накапливается снег, а глубоко под ним может находиться вулкан. При извержении часть льда тает. Если скопившаяся подо льдом вода вырывается в долину, уровень реки быстро поднимается. У паводков бывают и другие причины.",
+      "questions": [
+        {
+          "id": "i1_v3",
+          "reference": "Найди в Северной Атлантике Исландию и Фарерские острова.",
+          "prompt": "Исландия лежит восточнее или западнее Фарерских островов?",
+          "options": [
+            "Восточнее",
+            "Западнее",
+            "На той же долготе"
+          ],
+          "correct": 1,
+          "hint": "Здесь западная долгота. Чем больше число, тем западнее лежит остров.",
+          "explanation": "Исландия расположена западнее Фарерских островов. Это видно по меридианам западной долготы.",
+          "mapId": "europe_physical",
+          "viewport": [
+            0.07,
+            0.14,
+            0.47,
+            0.39
+          ],
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/europe/",
+            "https://www.britannica.com/place/Iceland"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "europe_physical",
+              "bounds": [
+                0.08,
+                0.15,
+                0.43,
+                0.38
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "i2_v2",
+          "reference": "Снег пополняет ледник, а в оттепель часть снега тает.",
+          "prompt": "В какую зиму на леднике могло сохраниться больше снега?",
+          "options": [
+            "Зимой Б",
+            "Зимой А",
+            "Условия двух зим одинаковы"
+          ],
+          "correct": 0,
+          "hint": "Проверь оба процесса на схеме: пополнение и таяние. Не сравнивай только снегопады.",
+          "explanation": "Зимой Б снега прибавилось больше, а оттепелей было меньше. Значит, больше снега могло остаться на леднике.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.britannica.com/science/glacier"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": "i2_v2",
+          "diagram": {
+            "asset": "editorial/plates/i2_v2.svg",
+            "alt": "Снег пополняет ледник, а в оттепель часть снега тает.",
+            "hintedAsset": null
+          },
+          "diagramHint": "snowfall_arrows",
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "i3_v2",
+          "reference": "Под ледником просыпается вулкан. По трещине поднимается горячая магма.",
+          "prompt": "Где лёд начнёт таять в первую очередь?",
+          "options": [
+            "На верхней поверхности ледника",
+            "У основания ледника",
+            "Во всём леднике одновременно"
+          ],
+          "correct": 1,
+          "hint": "Проследи путь тепла от магмы к льду: какая часть ледника окажется ближе?",
+          "explanation": "Магма подходит из недр, поэтому сначала нагревается лёд у основания ледника. Там может начаться таяние, хотя верхняя поверхность ещё покрыта снегом. Вулкан бывает и под ледником.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.britannica.com/place/Vatnajokull"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": "i3_v2",
+          "diagram": {
+            "asset": "editorial/plates/i3_v2.svg",
+            "alt": "Под ледником просыпается вулкан. По трещине поднимается горячая магма.",
+            "hintedAsset": null
+          },
+          "diagramHint": null,
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "i4_v2",
+          "reference": "Под ледником скопилась талая вода. Проследи её путь к реке.",
+          "prompt": "Когда уровень воды в реке может резко подняться?",
+          "options": [
+            "Когда накопившаяся вода выходит мощным потоком",
+            "Когда вода только начала собираться подо льдом",
+            "Когда лёд ещё не начал таять"
+          ],
+          "correct": 0,
+          "hint": "Для подъёма реки вода должна попасть в её русло. Найди этот этап, не останавливаясь на начале таяния.",
+          "explanation": "Выход накопившейся воды может резко увеличить приток в реку ниже ледника. Извержение подо льдом способно вызвать такой паводок, но не всякий паводок связан с вулканом.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.britannica.com/place/Vatnajokull",
+            "https://www.antarcticglaciers.org/glacier-processes/glacial-lakes/glacial-lake-outburst-floods/"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": "i4_v2",
+          "diagram": {
+            "asset": "editorial/plates/i4_v2.svg",
+            "alt": "Под ледником скопилась талая вода. Проследи её путь к реке.",
+            "hintedAsset": null
+          },
+          "diagramHint": "eruption_arrow",
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "i5_v3",
+          "reference": "Найди Акурейри. Проследи путь по фьорду от города до открытого моря.",
+          "prompt": "У какого побережья острова находится Акурейри?",
+          "options": [
+            "У северного побережья",
+            "У южного побережья",
+            "У восточного побережья"
+          ],
+          "correct": 0,
+          "hint": "С какой стороны в остров вдаётся фьорд, у которого стоит Акурейри?",
+          "explanation": "Акурейри стоит на берегу фьорда, который вдаётся в Исландию с севера.",
+          "mapId": "europe_physical",
+          "viewport": [
+            0.07,
+            0.15,
+            0.3,
+            0.33
+          ],
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/europe/",
+            "https://www.britannica.com/place/Akureyri"
+          ],
+          "materialStatus": null,
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "europe_physical",
+              "bounds": [
+                0.08,
+                0.17,
+                0.29,
+                0.32
+              ]
+            }
+          ],
+          "flowChain": null
+        }
+      ]
+    },
+    {
+      "id": "ural",
+      "title": "Горы между двумя частями света",
+      "displayTitle": "Урал · Горы между двумя частями света",
+      "placeLabel": "Урал",
+      "intro": "Зайка едет из Перми в Екатеринбург. В путеводителе сказано, что по дороге она пересечёт границу Европы и Азии. Означает ли это, что она окажется на другом материке?",
+      "dialogue": "Оба города в России. Как же за одну поездку побывать в двух частях света?",
+      "research": "Пермь находится к западу от Уральских гор, а Екатеринбург — к востоку. По Уралу проходит часть условной границы Европы и Азии. Это две части света на одном материке — Евразии. Сравнить высоту гор и равнин помогает шкала высот на физической карте.",
+      "questions": [
+        {
+          "id": "ural_01_v1",
+          "reference": "Найди Пермь и Екатеринбург.",
+          "prompt": "Что находится между этими городами?",
+          "options": [
+            "Уральские горы",
+            "Предуралье",
+            "Западно-Сибирская равнина"
+          ],
+          "correct": 0,
+          "hint": "Сравни цвета высот между городами и прочитай название этой полосы рельефа.",
+          "explanation": "Между Пермью и Екатеринбургом проходит полоса Уральских гор. Горы отделяют Предуралье от Зауралья.",
+          "mapId": "urals_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/russia-regions/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "urals_physical",
+              "bounds": [
+                0.18,
+                0.5,
+                0.68,
+                0.82
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "ural_02_v1",
+          "reference": "Переключай карты и сравни, что обозначают цвета.",
+          "prompt": "Какая карта поможет сравнить высоты по обе стороны хребта?",
+          "options": [
+            "Административная карта России",
+            "Любая из двух",
+            "Физическая карта Урала"
+          ],
+          "correct": 2,
+          "hint": "Найди легенды обеих карт. Проверь, где цвет связан с высотой, а где — с делением территории.",
+          "explanation": "Шкала высот физической карты помогает сравнить горы и равнины. Цвета административной карты обозначают территории, а не высоту.",
+          "mapId": "urals_physical",
+          "viewport": null,
+          "additionalMapIds": [
+            "russia_political"
+          ],
+          "sourceUrls": [
+            "https://www.geomania.net/russia-regions/",
+            "https://www.geomania.net/russia/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "point",
+              "mapId": "urals_physical",
+              "x": 0.92,
+              "y": 0.93
+            },
+            {
+              "type": "point",
+              "mapId": "russia_political",
+              "x": 0.23,
+              "y": 0.9
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "ural_03_v1",
+          "reference": "Через Уральские горы проходит часть условной границы Европы и Азии.",
+          "prompt": "На каком материке находятся оба склона Уральских гор?",
+          "options": [
+            "Европа",
+            "Евразия",
+            "Азия"
+          ],
+          "correct": 1,
+          "hint": "Не путай название всего материка с названиями его частей света.",
+          "explanation": "По обе стороны Урала — материк Евразия. Европа и Азия — его части света. Такой переход сам по себе не означает ни смены материка, ни пересечения государственной границы.",
+          "mapId": "eurasia_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/eurasia/",
+            "https://www.geomania.net/russia-regions/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "eurasia_physical",
+              "bounds": [
+                0.17,
+                0.09,
+                0.5,
+                0.37
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "ural_04_v1",
+          "reference": "Представь, что идёшь от западной точки к вершине хребта.",
+          "prompt": "На сколько метров ты поднимешься?",
+          "options": [
+            "1140 м",
+            "700 м",
+            "740 м"
+          ],
+          "correct": 1,
+          "hint": "Вычти высоту западной точки из высоты гребня.",
+          "explanation": "920 − 220 = 700 м; высота восточной точки нужна для другого участка.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/russia-regions/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": "ural_04_v1",
+          "diagram": {
+            "asset": "editorial/plates/ural_04_v1.svg",
+            "alt": "Представь, что идёшь от западной точки к вершине хребта.",
+            "hintedAsset": null
+          },
+          "diagramHint": "west_220",
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "ural_05_v1",
+          "reference": "Найди на карте Южный Урал и Полярный Урал.",
+          "prompt": "В каком направлении ты будешь идти от Южного Урала к Полярному?",
+          "options": [
+            "На восток",
+            "На запад",
+            "На север"
+          ],
+          "correct": 2,
+          "hint": "Сравни широту двух участков хребта.",
+          "explanation": "Полярный Урал находится севернее Южного. Если идти вдоль хребта к Полярному Уралу, бо́льшую часть пути ты будешь двигаться на север.",
+          "mapId": "urals_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/russia-regions/",
+            "https://www.geomania.net/eurasia/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "urals_physical",
+              "bounds": [
+                0.32,
+                0.43,
+                0.69,
+                0.79
+              ]
+            }
+          ],
+          "flowChain": null
+        }
+      ]
+    },
+    {
+      "id": "volga_delta",
+      "title": "Река потеряла дорогу",
+      "displayTitle": "Дельта Волги · Река потеряла дорогу",
+      "placeLabel": "Дельта Волги",
+      "intro": "Зайка ведёт карандашом по карте вдоль Волги. За Астраханью линия начинает ветвиться. Проследи, куда уходят рукава реки и как между ними делится вода.",
+      "dialogue": "Была одна широкая река, а теперь их столько, что я сбилась со счёта! Где же Волга?",
+      "research": "У Каспийского моря Волга разделяется на множество рукавов и проток. Вместе они образуют дельту. Вода из разных рукавов попадает в Каспий. Из него реки не вытекают, а часть воды испаряется.",
+      "questions": [
+        {
+          "id": "volga_delta_01_v1",
+          "reference": "Найди Волгоград, Астрахань и Каспийское море.",
+          "prompt": "В каком порядке ты встретишь эти места, если поплывёшь вниз по Волге?",
+          "options": [
+            "Астрахань → Волгоград → Каспий",
+            "Волгоград → Астрахань → Каспий",
+            "Каспий → Астрахань → Волгоград"
+          ],
+          "correct": 1,
+          "hint": "Найди, где река подходит к морю, и проследи русло обратно к городам.",
+          "explanation": "Волга идёт от Волгограда к Астрахани и впадает в Каспийское море. Ближе к устью русло делится на рукава: дальше разберём их на учебной схеме.",
+          "mapId": "east_european_plain_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/russia-regions/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "east_european_plain_physical",
+              "bounds": [
+                0.46,
+                0.61,
+                0.91,
+                0.94
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "volga_delta_02_v1",
+          "reference": "Проследи течение Волги от Саратова до Каспия.",
+          "prompt": "Какой из этих городов находится ближе всего к устью Волги?",
+          "options": [
+            "Саратов",
+            "Волгоград",
+            "Астрахань"
+          ],
+          "correct": 2,
+          "hint": "Проследи Волгу от каждого города до Каспийского моря. От какого города путь по реке короче всего?",
+          "explanation": "Из трёх городов Астрахань лежит ниже всех по течению Волги, ближе всего к её устью. Чтобы разглядеть отдельные рукава дельты, понадобится более подробная карта.",
+          "mapId": "east_european_plain_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/russia-regions/",
+            "https://science.nasa.gov/earth/earth-observatory/volga-delta-and-the-caspian-sea-2129/",
+            "https://www.esa.int/Applications/Observing_the_Earth/Earth_from_Space_Volga_Delta"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "east_european_plain_physical",
+              "bounds": [
+                0.48,
+                0.69,
+                0.91,
+                0.95
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "volga_delta_03_v1",
+          "reference": "Сравни направление течения у точек А и Б.",
+          "prompt": "Где Волга разделяется на рукава?",
+          "options": [
+            "В точке А",
+            "В точке Б",
+            "В обеих точках"
+          ],
+          "correct": 0,
+          "hint": "Посчитай, сколько стрелок направлено к каждой точке и сколько — от неё.",
+          "explanation": "У А одна входящая линия и две выходящие — рукава дельты. У Б две линии соединяются: приток пополняет реку. Развилка и слияние — разные узлы речной сети.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.nationalgeographic.org/encyclopedia/delta/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": "volga_delta_03_v1",
+          "diagram": {
+            "asset": "editorial/plates/volga_delta_03_v1.svg",
+            "alt": "Сравни направление течения у точек А и Б.",
+            "hintedAsset": null
+          },
+          "diagramHint": null,
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "volga_delta_04_v1",
+          "reference": "К развилке поступило 12 условных единиц воды. Вся вода разошлась по двум рукавам. В первый попало 7 единиц.",
+          "prompt": "Сколько единиц получает второй рукав в этой модели?",
+          "options": [
+            "19",
+            "7",
+            "5"
+          ],
+          "correct": 2,
+          "hint": "Вычти из общего количества воды то, что ушло в первый рукав.",
+          "explanation": "12 − 7 = 5 условных единиц получает второй рукав.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.nationalgeographic.org/encyclopedia/delta/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": "volga_delta_04_v1",
+          "diagram": {
+            "asset": "editorial/plates/volga_delta_04_v1.svg",
+            "alt": "К развилке поступило 12 условных единиц воды. Вся вода разошлась по двум рукавам. В первый попало 7 единиц.",
+            "hintedAsset": null
+          },
+          "diagramHint": "input_12",
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "volga_delta_05_v1",
+          "reference": "Из Каспия вода не стекает в океан. Представь, что за год реки принесли больше воды, чем испарилось. Учтём только эти два процесса.",
+          "prompt": "Как изменится запас воды в Каспии?",
+          "options": [
+            "Увеличится",
+            "Уменьшится",
+            "Не изменится"
+          ],
+          "correct": 0,
+          "hint": "Сравни, сколько воды прибыло и сколько убыло.",
+          "explanation": "Если поступило больше воды, чем испарилось, запас увеличится. Каспий называют морем, но он бессточный: вода не уходит из него рекой в океан. Настоящие изменения уровня зависят от полного водного баланса.",
+          "mapId": "eurasia_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/eurasia/",
+            "https://www.nationalgeographic.org/encyclopedia/basin/",
+            "https://www.nationalgeographic.org/encyclopedia/delta/",
+            "https://science.nasa.gov/earth/earth-observatory/volga-delta-and-the-caspian-sea-2129/",
+            "https://www.esa.int/Applications/Observing_the_Earth/Earth_from_Space_Volga_Delta"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "eurasia_physical",
+              "bounds": [
+                0.17,
+                0.1,
+                0.48,
+                0.37
+              ]
+            }
+          ],
+          "flowChain": null
+        }
+      ]
+    },
+    {
+      "id": "altai",
+      "title": "Два берега, две разные истории",
+      "displayTitle": "Алтай · Два берега, две разные истории",
+      "placeLabel": "Алтай",
+      "intro": "Зайке нужно перебраться на другой берег горной реки. На карте до него совсем близко, но рядом нет моста. Сравни тропы и выясни, сколько придётся пройти.",
+      "dialogue": "Вот он, другой берег, рукой подать! А сколько идти, если пойти через мост?",
+      "research": "К югу от Барнаула равнина сменяется предгорьями Алтая. Из-за крутых склонов и рек даже близкие на карте места может разделять долгий путь. Мост и тропы в задаче вымышленные. Перед настоящим походом важно узнать у местных служб, какие переправы открыты.",
+      "questions": [
+        {
+          "id": "altai_01_v1",
+          "reference": "Найди Новосибирск, Барнаул и Алтайские горы.",
+          "prompt": "В каком направлении от Новосибирска лежат горы Алтая?",
+          "options": [
+            "К северу через район Томска",
+            "К югу через район Барнаула",
+            "К западу через район Омска"
+          ],
+          "correct": 1,
+          "hint": "В какую сторону от Новосибирска лежит Барнаул? Посмотри на рельеф за городом.",
+          "explanation": "Горы Алтая лежат к югу от Барнаула. Барнаул, в свою очередь, южнее Новосибирска.",
+          "mapId": "western_siberia_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/russia-regions/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "western_siberia_physical",
+              "bounds": [
+                0.48,
+                0.68,
+                0.92,
+                0.96
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "altai_02_v1",
+          "reference": "По очереди открой три карты. Сравни масштаб и условные обозначения.",
+          "prompt": "Где лучше видна разница высот между равниной у Барнаула и горами Алтая?",
+          "options": [
+            "На административной карте России",
+            "На физической карте всей Евразии",
+            "На физической карте Западной Сибири"
+          ],
+          "correct": 2,
+          "hint": "Найди шкалу высот. На какой из карт со шкалой лучше видны окрестности Барнаула?",
+          "explanation": "Региональная физическая карта показывает нужный район подробнее карты всего материка и имеет шкалу высот. Административная карта полезна для границ территорий, а не для сравнения рельефа.",
+          "mapId": "western_siberia_physical",
+          "viewport": null,
+          "additionalMapIds": [
+            "russia_political",
+            "eurasia_physical"
+          ],
+          "sourceUrls": [
+            "https://www.geomania.net/russia-regions/",
+            "https://www.geomania.net/russia/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "point",
+              "mapId": "western_siberia_physical",
+              "x": 0.08,
+              "y": 0.95
+            },
+            {
+              "type": "point",
+              "mapId": "russia_political",
+              "x": 0.22,
+              "y": 0.9
+            },
+            {
+              "type": "point",
+              "mapId": "eurasia_physical",
+              "x": 0.09,
+              "y": 0.98
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "altai_03_v1",
+          "reference": "Мост М — единственная переправа. Двигайся по дорожкам от А к Б.",
+          "prompt": "Сколько километров придётся пройти?",
+          "options": [
+            "7 км",
+            "3 км",
+            "4 км"
+          ],
+          "correct": 0,
+          "hint": "Проследи путь от начала до конца. Достаточно ли одного из двух участков?",
+          "explanation": "Нужны оба участка: 3 + 4 = 7 км. Близость точек на рисунке не заменяет переход через реку.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/russia-regions/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": "altai_03_v1",
+          "diagram": {
+            "asset": "editorial/plates/altai_03_v1.svg",
+            "alt": "Мост М — единственная переправа. Двигайся по дорожкам от А к Б.",
+            "hintedAsset": null
+          },
+          "diagramHint": null,
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "altai_04_v1",
+          "reference": "Теперь сравни высоты моста и берегов над уровнем моря.",
+          "prompt": "На сколько метров мост выше берега А?",
+          "options": [
+            "На 50 м",
+            "На 100 м",
+            "На 500 м"
+          ],
+          "correct": 1,
+          "hint": "У каждой отметки одна точка отсчёта — уровень моря. Найди разницу двух нужных отметок.",
+          "explanation": "500 − 400 = 100 м. Мост выше берега А на сто метров.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/russia-regions/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": "altai_04_v1",
+          "diagram": {
+            "asset": "editorial/plates/altai_04_v1.svg",
+            "alt": "Теперь сравни высоты моста и берегов над уровнем моря.",
+            "hintedAsset": null
+          },
+          "diagramHint": null,
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "altai_05_v1",
+          "reference": "Мост М из прошлого задания вымышленный. Теперь Зайка планирует настоящее путешествие.",
+          "prompt": "Какие сведения помогут выбрать переправу через реку сегодня?",
+          "options": [
+            "Подробная карта рельефа",
+            "Старая карта дорог без сведений о нынешнем состоянии мостов",
+            "Актуальная официальная карта дорог и сведения об открытых переправах"
+          ],
+          "correct": 2,
+          "hint": "Нужно проверить не только положение перехода, но и его нынешнюю доступность.",
+          "explanation": "Рельеф не подтверждает наличие открытого моста, а старый маршрут мог измениться. Для настоящего перехода нужны актуальные официальные сведения и местные правила; учебный мост нельзя переносить на местность.",
+          "mapId": "western_siberia_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/russia-regions/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "point",
+              "mapId": "western_siberia_physical",
+              "x": 0.08,
+              "y": 0.95
+            }
+          ],
+          "flowChain": null
+        }
+      ]
+    },
+    {
+      "id": "namib",
+      "title": "Пустыня у океана",
+      "displayTitle": "Намиб · Пустыня у океана",
+      "placeLabel": "Намиб",
+      "intro": "Утром над песками Намиба стелется густой туман. Рядом плещется Атлантический океан. Почему же на этом берегу так редко идёт дождь?",
+      "dialogue": "На травинках висят капли, а в дождемере сухо. Давай разберёмся, откуда взялась вода!",
+      "research": "Холодное Бенгельское течение охлаждает влажный воздух у берега. Появляются крошечные капли воды — туман. Выше воздух обычно теплее, и холодный слой у поверхности почти не поднимается. Поэтому дождевые облака образуются редко, а капли тумана дают влагу растениям.",
+      "questions": [
+        {
+          "id": "namib_01_v1",
+          "reference": "Представь, что буй дрейфует у пустыни Намиб вместе с Бенгельским течением.",
+          "prompt": "Куда течение уносит буй?",
+          "options": [
+            "К экватору",
+            "От экватора",
+            "Вдоль одной и той же широты"
+          ],
+          "correct": 0,
+          "hint": "Найди экватор и проследи, куда указывают стрелки у берега Намиба.",
+          "explanation": "У Намиба Бенгельское течение направлено на север, к экватору из Южного полушария. Это холодное течение влияет на прибрежный воздух; дальше разберём, как рядом с океаном может быть сухо.",
+          "mapId": "africa_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/africa/",
+            "https://whc.unesco.org/en/list/1430/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "africa_physical",
+              "bounds": [
+                0.17,
+                0.59,
+                0.53,
+                0.91
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "namib_02_v1",
+          "reference": "Найди пустыни Намиб и Сахару. По какую сторону от экватора расположена каждая из них?",
+          "prompt": "В каком направлении нужно двигаться от Намиба к основной части Сахары?",
+          "options": [
+            "На юг",
+            "На север",
+            "На восток"
+          ],
+          "correct": 1,
+          "hint": "Сравни широты двух пустынь.",
+          "explanation": "От Намиба к основной части Сахары нужно двигаться на север, через экватор. Намиб — прибрежная пустыня юго-запада, Сахара занимает большой район севера Африки.",
+          "mapId": "africa_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/africa/",
+            "https://www.nationalgeographic.org/encyclopedia/desert/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "namib_03_v1",
+          "reference": "У берега Намиба вода холодная. Представь, что она потеплела, а к берегу приходит такой же влажный воздух, как раньше. Ветер тоже не изменился.",
+          "prompt": "Как потепление воды повлияет на появление тумана у берега?",
+          "options": [
+            "Туман будет образовываться легче",
+            "Условия для тумана не изменятся",
+            "Туман будет образовываться труднее"
+          ],
+          "correct": 2,
+          "hint": "Сравни, как холодная и более тёплая вода охлаждают один и тот же воздух.",
+          "explanation": "Более тёплая вода слабее охлаждает влажный воздух. Поэтому при тех же условиях водяному пару труднее превратиться в капли тумана. Туман всё ещё может появиться: для него важны и другие погодные условия.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.nationalgeographic.org/encyclopedia/desert/",
+            "https://whc.unesco.org/en/list/1430/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": "namib_03_v1",
+          "diagram": {
+            "asset": "editorial/plates/namib_03_v1.svg",
+            "alt": "У берега Намиба вода холодная. Представь, что она потеплела, а к берегу приходит такой же влажный воздух, как раньше. Ветер тоже не изменился.",
+            "hintedAsset": null
+          },
+          "diagramHint": null,
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "namib_04_v1",
+          "reference": "В учебном наблюдении утром на листьях растения у берега появились капли. Сверь эту находку с дневником погоды на схеме.",
+          "prompt": "Какая версия происхождения утренних капель лучше согласуется с дневником?",
+          "options": [
+            "Капли осели на листьях из тумана",
+            "Капли выпали с утренним дождём",
+            "Капли выпали с полуденным дождём"
+          ],
+          "correct": 0,
+          "hint": "Проверь и время появления капель, и запись осадкомера. Туман состоит из мельчайших капель воды.",
+          "explanation": "Капли тумана могли осесть на листьях. Утром туман был, а дождь осадкомер не записал. Так растения у сухого берега могут получать влагу даже без дождя.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://whc.unesco.org/en/list/1430/",
+            "https://www.nationalgeographic.org/encyclopedia/desert/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": "namib_04_v1",
+          "diagram": {
+            "asset": "editorial/plates/namib_04_v1.svg",
+            "alt": "В учебном наблюдении утром на листьях растения у берега появились капли. Сверь эту находку с дневником погоды на схеме.",
+            "hintedAsset": null
+          },
+          "diagramHint": null,
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "namib_05_v1",
+          "reference": "Сравни количество осадков и число туманных дней за год.",
+          "prompt": "Где на побережье мало осадков, но часто бывают туманы?",
+          "options": [
+            "Пункт Б",
+            "Пункт А",
+            "Пункт В"
+          ],
+          "correct": 1,
+          "hint": "Ищи место, где дождь идёт редко, а туман бывает часто.",
+          "explanation": "А сочетает меньше всего осадков и больше всего туманных дней: 20 мм и 90 дней. Здесь «сухо» и «часто бывает туман» не противоречат друг другу.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://whc.unesco.org/en/list/1430/",
+            "https://www.nationalgeographic.org/encyclopedia/desert/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": "namib_05_v1",
+          "diagram": {
+            "asset": "editorial/plates/namib_05_v1.svg",
+            "alt": "Сравни количество осадков и число туманных дней за год.",
+            "hintedAsset": null
+          },
+          "diagramHint": null,
+          "mapHints": [],
+          "flowChain": null
+        }
+      ]
+    },
+    {
+      "id": "andes",
+      "title": "Погода по другую сторону гор",
+      "displayTitle": "Анды · Погода по другую сторону гор",
+      "placeLabel": "Анды",
+      "intro": "По разные стороны южных Анд стоят две метеостанции. На одной часто идут дожди, на другой почти всегда сухо. Помоги Зайке проследить путь облаков от океана.",
+      "dialogue": "Горы одни и те же. Почему же с одной стороны мне нужен дождевик, а с другой — нет?",
+      "research": "В южных Андах ветер часто дует с Тихого океана. На западных склонах влажный воздух поднимается и охлаждается. Выпадают осадки. За хребтом воздух опускается и прогревается, поэтому на востоке гораздо суше. Так возникает дождевая тень.",
+      "questions": [
+        {
+          "id": "andes_01_v1",
+          "reference": "Найди Патагонию, Анды и побережье Тихого океана.",
+          "prompt": "В каком направлении нужно пересечь южные Анды, чтобы попасть из Патагонии к Тихому океану?",
+          "options": [
+            "На запад",
+            "На восток",
+            "На юг"
+          ],
+          "correct": 0,
+          "hint": "Сравни долготы Патагонии и океанского берега.",
+          "explanation": "Патагония лежит восточнее южных Анд, а Тихий океан — западнее. Значит, такой переход направлен на запад.",
+          "mapId": "south_america_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/samerica/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "south_america_physical",
+              "bounds": [
+                0.14,
+                0.54,
+                0.6,
+                0.9
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "andes_02_v1",
+          "reference": "В южных Андах влажный ветер дует с Тихого океана.",
+          "prompt": "Где поставить станцию, чтобы изучить влажный воздух до его подъёма в горы?",
+          "options": [
+            "У восточного подножия",
+            "У западного подножия",
+            "На гребне хребта"
+          ],
+          "correct": 1,
+          "hint": "Найди начало пути воздуха и сторону хребта, к которой он подходит.",
+          "explanation": "Влажный поток с Тихого океана сначала подходит к западному подножию южных Анд. При дальнейшем подъёме воздух охлаждается, и часть влаги выпадает в виде осадков.",
+          "mapId": "south_america_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/samerica/",
+            "https://www.nationalgeographic.org/encyclopedia/rain-shadow/",
+            "https://www.antarcticglaciers.org/glaciers-and-climate/climate/southern-annular-mode/",
+            "https://science.nasa.gov/earth/earth-observatory/snow-in-the-shadow-of-the-andes/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "south_america_physical",
+              "bounds": [
+                0.15,
+                0.55,
+                0.56,
+                0.9
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "andes_03_v1",
+          "reference": "Сравни годовое количество осадков по обе стороны южных Анд.",
+          "prompt": "На сколько миллиметров больше осадков выпало на западе?",
+          "options": [
+            "На 1440 мм",
+            "На 240 мм",
+            "На 960 мм"
+          ],
+          "correct": 2,
+          "hint": "Нужна разница между двумя записями, а не их сумма.",
+          "explanation": "1200 − 240 = 960 мм. В модели западная точка получила больше осадков. Дальше проверим, как горы могут создавать такую разницу.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.nationalgeographic.org/encyclopedia/rain-shadow/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": "andes_03_v1",
+          "diagram": {
+            "asset": "editorial/plates/andes_03_v1.svg",
+            "alt": "Сравни годовое количество осадков по обе стороны южных Анд.",
+            "hintedAsset": null
+          },
+          "diagramHint": "west_1200",
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "andes_04_v1",
+          "reference": "На рисунке ветер дует с запада. Представь, что он сменил направление на противоположное.",
+          "prompt": "Какой склон теперь первым встретит влажный воздух?",
+          "options": [
+            "Восточный",
+            "Западный",
+            "Оба одновременно"
+          ],
+          "correct": 0,
+          "hint": "Мысленно разверни стрелки на схеме. Определи, с какой стороны воздух теперь подойдёт к горам.",
+          "explanation": "В этом опыте воздух первым встретит восточный склон. Наветренная сторона меняется вместе с направлением ветра. В южных Андах умеренных широт влажный ветер обычно приходит с запада, поэтому восточнее гор в среднем суше.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.nationalgeographic.org/encyclopedia/rain-shadow/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": "andes_04_v1",
+          "diagram": {
+            "asset": "editorial/plates/andes_04_v1.svg",
+            "alt": "На рисунке ветер дует с запада. Представь, что он сменил направление на противоположное.",
+            "hintedAsset": null
+          },
+          "diagramHint": "windward_rise",
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "andes_05_v1",
+          "reference": "Найди Ла-Пас, Боготу и Сантьяго. Сравни их положение относительно экватора.",
+          "prompt": "Какой из этих городов находится в Северном полушарии?",
+          "options": [
+            "Ла-Пас",
+            "Богота",
+            "Сантьяго"
+          ],
+          "correct": 1,
+          "hint": "Найди экватор и сравни с ним положение каждого города.",
+          "explanation": "Богота находится севернее экватора, а Ла-Пас и Сантьяго — южнее. На северный участок нельзя просто переносить выводы о погоде южных Анд: сначала надо узнать местные ветры и осадки.",
+          "mapId": "south_america_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/samerica/",
+            "https://www.nationalgeographic.org/encyclopedia/rain-shadow/",
+            "https://science.nasa.gov/earth/earth-observatory/snow-in-the-shadow-of-the-andes/",
+            "https://researchconnect.suny.edu/en/publications/variability-of-the-southern-andes-rain-shadow/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "south_america_physical",
+              "bounds": [
+                0.15,
+                0.52,
+                0.62,
+                0.91
+              ]
+            }
+          ],
+          "flowChain": null
+        }
+      ]
+    },
+    {
+      "id": "amazonia",
+      "title": "Лес с водными улицами",
+      "displayTitle": "Амазония · Лес с водными улицами",
+      "placeLabel": "Амазония",
+      "intro": "Зайка везёт почту по рекам Амазонии. По дороге нужно забрать ещё один мешок писем. Найди на карте притоки Амазонки и посчитай, сколько километров пройдёт лодка.",
+      "dialogue": "На моей карте вместо улиц сплошные реки. Где же повернуть за почтой?",
+      "research": "Амазонка и её притоки собирают воду с огромной территории и несут её в Атлантический океан. Вся эта территория называется бассейном реки. В Амазонии по рекам перевозят людей и грузы. Чтобы узнать, сколько километров прошла лодка, нужно сложить длины всех участков её пути по реке.",
+      "questions": [
+        {
+          "id": "amazonia_01_v1",
+          "reference": "Найди Анды, Амазонку и океаны по обе стороны материка.",
+          "prompt": "Как вода с горных склонов попадает в океан?",
+          "options": [
+            "Атлантика → система Амазонки → Анды",
+            "Анды → система Амазонки → Атлантика",
+            "Анды → система Амазонки → Тихий океан"
+          ],
+          "correct": 1,
+          "hint": "Найди устье главной реки и проверь, к какому океанскому берегу оно подходит.",
+          "explanation": "Притоки из района Анд пополняют систему Амазонки, которая несёт воду к Атлантике.",
+          "mapId": "south_america_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/samerica/",
+            "https://www.nationalgeographic.org/encyclopedia/basin/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "south_america_physical",
+              "bounds": [
+                0.2,
+                0.13,
+                0.78,
+                0.45
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "amazonia_02_v1",
+          "reference": "Проследи, где Риу-Негру, Жапура и Мадейра впадают в Амазонку.",
+          "prompt": "Какой из этих притоков подходит к Амазонке с юга?",
+          "options": [
+            "Риу-Негру",
+            "Жапура",
+            "Мадейра"
+          ],
+          "correct": 2,
+          "hint": "Найди устье каждого притока и проследи его русло вверх по течению. Так ты увидишь, с какой стороны река подходит к Амазонке.",
+          "explanation": "Мадейра подходит с юга; Риу-Негру и Жапура — с севера. Притоки собирают воду с разных частей суши в одну речную систему.",
+          "mapId": "south_america_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/samerica/",
+            "https://www.nationalgeographic.org/encyclopedia/basin/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "south_america_physical",
+              "bounds": [
+                0.24,
+                0.14,
+                0.82,
+                0.51
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "amazonia_03_v1",
+          "reference": "Бассейн реки — вся территория, с которой вода стекает в реку и её притоки.",
+          "prompt": "Что можно сказать об участке земли, с которого ручей течёт в приток Амазонки?",
+          "options": [
+            "Он относится к бассейну речной системы",
+            "Он обязательно лежит в русле Амазонки",
+            "Он обязательно покрыт сплошным лесом"
+          ],
+          "correct": 0,
+          "hint": "Проследи, куда в конце концов попадает вода из ручья.",
+          "explanation": "Водосбор включает сушу и притоки, а не только русло; лесной покров этим фактом не определяется.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.nationalgeographic.org/encyclopedia/basin/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": "amazonia_03_v1",
+          "diagram": {
+            "asset": "editorial/plates/amazonia_03_v1.svg",
+            "alt": "Бассейн реки — вся территория, с которой вода стекает в реку и её притоки.",
+            "hintedAsset": null
+          },
+          "diagramHint": "creek_link",
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "amazonia_04_v1",
+          "reference": "Лодка идёт по реке. В пункте Б нужно забрать почту.",
+          "prompt": "Сколько километров пройдёт лодка из А в В через Б?",
+          "options": [
+            "18 км",
+            "30 км",
+            "12 км"
+          ],
+          "correct": 1,
+          "hint": "Проследи весь рейс и учти каждый его участок один раз.",
+          "explanation": "18 + 12 = 30 км: лодке нужны оба участка пути через Б.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.nationalgeographic.org/encyclopedia/river/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": "amazonia_04_v1",
+          "diagram": {
+            "asset": "editorial/plates/amazonia_04_v1.svg",
+            "alt": "Лодка идёт по реке. В пункте Б нужно забрать почту.",
+            "hintedAsset": null
+          },
+          "diagramHint": "a_b",
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "amazonia_05_v1",
+          "reference": "Найди на карте три пункта доставки почты — Икитос, Манаус и Белен.",
+          "prompt": "Какой из этих городов находится ближе всего к Атлантическому океану?",
+          "options": [
+            "Икитос",
+            "Манаус",
+            "Белен"
+          ],
+          "correct": 2,
+          "hint": "Проследи речную сеть к океану и сравни положение трёх городов.",
+          "explanation": "Белен находится у атлантического побережья, в районе устья речной системы. Манаус и Икитос расположены дальше в глубине материка.",
+          "mapId": "south_america_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/samerica/",
+            "https://www.nationalgeographic.org/encyclopedia/river/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "south_america_physical",
+              "bounds": [
+                0.24,
+                0.14,
+                0.82,
+                0.51
+              ]
+            }
+          ],
+          "flowChain": null
+        }
+      ]
+    },
+    {
+      "id": "panama",
+      "title": "Короткий путь между океанами",
+      "displayTitle": "Панама · Короткий путь между океанами",
+      "placeLabel": "Панама",
+      "intro": "Корабль может пройти через Панамский канал или обогнуть Южную Америку. Зайка выбрала короткий путь, но у входа в канал выстроилась очередь.",
+      "dialogue": "Если мы несколько дней прождём у шлюза, успеем ли мы обогнать корабль, который пошёл в обход?",
+      "research": "Шлюзы поднимают судно до уровня озера Гатун, а затем опускают к другому океану. В нашей задаче путь через канал занял бы 3 суток, а ожидание — ещё 8. В обход корабль дошёл бы за 10 суток и прибыл на день раньше.",
+      "questions": [
+        {
+          "id": "panama_01_v1",
+          "reference": "Проследи Панамский канал от одного берега перешейка до другого.",
+          "prompt": "Какие водоёмы находятся по разные стороны Панамского канала?",
+          "options": [
+            "Карибское море и Тихий океан",
+            "Мексиканский залив и Тихий океан",
+            "Карибское море и Атлантический океан"
+          ],
+          "correct": 0,
+          "hint": "Найди оба входа в канал. В какое море или океан выйдет судно у каждого из них?",
+          "explanation": "Панамский канал соединяет Карибское море с Тихим океаном. Карибское море относится к Атлантическому океану, поэтому суда через канал переходят из одного океана в другой.",
+          "mapId": "north_america_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/namerica/",
+            "https://pancanal.com/en/history-of-the-panama-canal/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "north_america_physical",
+              "bounds": [
+                0.59,
+                0.77,
+                0.93,
+                0.94
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "panama_02_v1",
+          "reference": "Проследи путь судна по продольному профилю канала. Озеро Гатун лежит выше обоих океанов.",
+          "prompt": "Как судно проходит через шлюзы по пути от одного океана к другому?",
+          "options": [
+            "Сначала судно опускается, затем поднимается",
+            "Сначала судно поднимается, затем опускается",
+            "Судно весь путь остаётся на одной высоте"
+          ],
+          "correct": 1,
+          "hint": "Сравни уровень воды у первого берега, на озере и у второго берега. Проследи весь путь.",
+          "explanation": "Шлюзы сначала поднимают судно к озеру, а на другой стороне опускают к океану. Поэтому канал — не просто прорезь в суше на уровне моря.",
+          "mapId": "north_america_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/namerica/",
+            "https://pancanal.com/en/history-of-the-panama-canal/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": "panama_02_v1",
+          "diagram": {
+            "asset": "editorial/plates/panama_02_v1.svg",
+            "alt": "Проследи путь судна по продольному профилю канала. Озеро Гатун лежит выше обоих океанов.",
+            "hintedAsset": null
+          },
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "north_america_physical",
+              "bounds": [
+                0.59,
+                0.77,
+                0.93,
+                0.94
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "panama_03_v1",
+          "reference": "Из-за засухи озеро Гатун получает меньше воды. Шлюзы берут из него одинаковое количество воды на каждый проход.",
+          "prompt": "Как сберечь воду в озере?",
+          "options": [
+            "Сократить путь судов по озеру",
+            "Сократить ожидание судов перед каналом",
+            "Сократить число проходов за сутки"
+          ],
+          "correct": 2,
+          "hint": "Выясни, с каким событием на схеме связан расход воды.",
+          "explanation": "Если каждый проход расходует воду, меньше проходов за сутки означает меньший суточный расход. Это помогает беречь запас, когда дожди слабо пополняют озеро.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://pancanal.com/en/history-of-the-panama-canal/",
+            "https://pancanal.com/en/the-panama-canal-adapts-strategic-measures-for-water-savings/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": "panama_03_v1",
+          "diagram": {
+            "asset": "editorial/plates/panama_03_v1.svg",
+            "alt": "Из-за засухи озеро Гатун получает меньше воды. Шлюзы берут из него одинаковое количество воды на каждый проход.",
+            "hintedAsset": null
+          },
+          "diagramHint": "rain_to_lake",
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "panama_04_v1",
+          "reference": "Сравни длину двух условных маршрутов корабля.",
+          "prompt": "На сколько километров короче путь через канал?",
+          "options": [
+            "4800 км",
+            "9200 км",
+            "2200 км"
+          ],
+          "correct": 0,
+          "hint": "Нужна разница двух расстояний, а не их сумма.",
+          "explanation": "7000 − 2200 = 4800 км. Для этого учебного рейса канал сокращает расстояние. Но километры ещё не говорят, сколько дней займёт путь: проверим это в последнем задании.",
+          "mapId": null,
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://pancanal.com/en/history-of-the-panama-canal/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": "panama_04_v1",
+          "diagram": {
+            "asset": "editorial/plates/panama_04_v1.svg",
+            "alt": "Сравни длину двух условных маршрутов корабля.",
+            "hintedAsset": null
+          },
+          "diagramHint": "detour_7000",
+          "mapHints": [],
+          "flowChain": null
+        },
+        {
+          "id": "panama_05_v1",
+          "reference": "Через канал корабль идёт 3 суток, но перед входом ждёт ещё 8. В обход он идёт 10 суток без остановок.",
+          "prompt": "Каким путём корабль доберётся быстрее?",
+          "options": [
+            "Через канал: рейс займёт 3 суток",
+            "В обход: рейс займёт 10 суток",
+            "Оба маршрута займут по 10 суток"
+          ],
+          "correct": 1,
+          "hint": "Для каждого маршрута сложи время движения и ожидания. Затем сравни результаты.",
+          "explanation": "Через канал: 3 + 8 = 11 суток, в обход — 10. Здесь более длинный путь быстрее из-за ожидания. Более короткий маршрут не гарантирует меньшего времени или расходов: для цены нужны ещё данные о топливе, сборах и других затратах.",
+          "mapId": "north_america_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/namerica/",
+            "https://pancanal.com/en/history-of-the-panama-canal/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": null,
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [],
+          "flowChain": null
+        }
+      ]
+    },
+    {
+      "id": "signal_ocean",
+      "title": "Сигнал из океана",
+      "displayTitle": "Мировой океан · Сигнал из океана",
+      "placeLabel": "Мировой океан",
+      "intro": "Зайка поймала радиосигнал с корабля. Сквозь помехи ей удалось расслышать лишь несколько названий. Хватит ли этих подсказок, чтобы определить, в каком океане плывёт корабль?",
+      "dialogue": "Я записала названия острова, полуостровов и города. Какой океан омывает все эти берега?",
+      "research": "Сигнал пришёл из Индийского океана. К западу от него лежит Африка, к северу — Азия, а к востоку — Австралия. Остров Мадагаскар, полуостров Индостан и австралийский город Перт помогли определить океан, хотя точное место корабля осталось неизвестным.",
+      "questions": [
+        {
+          "id": "signal_ocean_01_v1",
+          "reference": "Первая запись: у западной границы искомого океана есть большой остров Мадагаскар. Найди остров и ближайшее к нему побережье Африки.",
+          "prompt": "Какой берег Африки обращён к Мадагаскару?",
+          "options": [
+            "Западный",
+            "Северный",
+            "Восточный"
+          ],
+          "correct": 2,
+          "hint": "Сравни остров и материк по градусной сетке. С какой стороны суши находится остров?",
+          "explanation": "Мадагаскар лежит у восточного берега Африки. Запишем первую подсказку: этот берег ограничивает искомый океан с запада.",
+          "mapId": "africa_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/africa/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": "africa",
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "africa_physical",
+              "bounds": [
+                0.59,
+                0.38,
+                0.84,
+                0.72
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "signal_ocean_02_v1",
+          "reference": "Вторая запись в дневнике Зайки посвящена двум полуостровам на севере океана. Найди Аравийский полуостров и Индостан.",
+          "prompt": "Какой из двух полуостровов расположен восточнее?",
+          "options": [
+            "Индостан",
+            "Аравийский",
+            "Оба на одной долготе"
+          ],
+          "correct": 0,
+          "hint": "Найди оба полуострова и сравни их долготы.",
+          "explanation": "Индостан восточнее Аравийского полуострова. Оба выступают из южной части Евразии. Приметы совпали: второй берег — юг Азии.",
+          "mapId": "eurasia_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/eurasia/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": "eurasia",
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "eurasia_physical",
+              "bounds": [
+                0.3,
+                0.6,
+                0.69,
+                0.87
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "signal_ocean_03_v1",
+          "reference": "Третья запись: у восточной границы океана находится австралийский город. Найди на карте Сидней, Перт и Брисбен.",
+          "prompt": "Какой из этих городов находится на западном побережье Австралии?",
+          "options": [
+            "Сидней",
+            "Перт",
+            "Брисбен"
+          ],
+          "correct": 1,
+          "hint": "На этой карте запад слева. Найди все три города и сравни их положение.",
+          "explanation": "Перт находится на западном побережье Австралии, Сидней и Брисбен — на восточном. Западный берег материка — третья примета искомого океана.",
+          "mapId": "australia_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/australia/"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": "australia",
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [
+            {
+              "type": "area",
+              "mapId": "australia_physical",
+              "bounds": [
+                0.04,
+                0.44,
+                0.3,
+                0.78
+              ]
+            }
+          ],
+          "flowChain": null
+        },
+        {
+          "id": "signal_ocean_04_v1",
+          "reference": "Собери три подсказки Зайки. Африка должна быть к западу от океана, Азия — к северу, Австралия — к востоку.",
+          "prompt": "Какой океан расположен между Африкой, югом Азии и Австралией?",
+          "options": [
+            "Тихий океан",
+            "Индийский океан",
+            "Атлантический океан"
+          ],
+          "correct": 1,
+          "hint": "Найди водное пространство, которое подходит ко всем трём берегам. Одного совпадения недостаточно.",
+          "explanation": "Это Индийский океан: все три берега подходят. Африка ограничивает его с запада, юг Азии — с севера, Австралия — с востока.",
+          "mapId": "world_physical",
+          "viewport": null,
+          "additionalMapIds": [],
+          "sourceUrls": [
+            "https://www.geomania.net/world/#&gid=1&pid=1"
+          ],
+          "materialStatus": "ready",
+          "legacyPlaceId": "indian",
+          "diagramId": null,
+          "diagram": null,
+          "diagramHint": null,
+          "mapHints": [],
+          "flowChain": null
+        }
+      ]
+    }
+  ]
+}
