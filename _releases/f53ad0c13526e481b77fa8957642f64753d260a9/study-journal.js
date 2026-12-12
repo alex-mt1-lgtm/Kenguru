@@ -28,14 +28,48 @@ globalThis.StudyJournal = class {
       this.pending.set(key,{previous,value});
     }
   }
+  mergeEntries(latest,before,data){
+    // Apply just this tab's changed entries. In particular never replace another
+    // lesson's progress or the entire day when recording a single answer.
+    for(const name of ['guest','results','errors','history']){
+      const dest=latest[name]??={};
+      for(const [k,v] of Object.entries(data[name]||{})){
+        const old=before[name]?.[k];
+        if(JSON.stringify(old)===JSON.stringify(v))continue;
+        if(name!=='history'||!dest[k])dest[k]=v;
+        else for(const [q,counts] of Object.entries(v)){
+          if(JSON.stringify(old?.[q])===JSON.stringify(counts))continue;
+          const now=dest[k][q]||[];
+          dest[k][q]=counts.map((n,i)=>(now[i]||0)+n-(old?.[q]?.[i]||0));
+        }
+      }
+      for(const k of Object.keys(before[name]||{}))if(!(k in (data[name]||{})))delete dest[k];
+    }
+    if(data.lastRegular!==before.lastRegular)latest.lastRegular=data.lastRegular;
+  }
   flush(){
     for(const [key,{previous,value}] of this.pending){
       try {
         const current=localStorage.getItem(key);
         if(current!==value){
-          // Never overwrite a newer copy from a different tab.
-          if(previous===undefined || previous!==current)return false;
-          localStorage.setItem(key,value);
+          // Attempts and grade have their own keys. Only the shared journal
+          // can be rebased, and only while the profile still exists.
+          if(previous===undefined)return false;
+          if(previous===current)localStorage.setItem(key,value);
+          else {
+            if(key!==this.key || current===null)return false;
+            const before=JSON.parse(previous)||{}, data=JSON.parse(value), latest=JSON.parse(current);
+            this.mergeEntries(latest,before,data);
+            if(JSON.stringify(data.run)!==JSON.stringify(before.run)){
+              const mirror=latest.run;
+              if(!mirror || JSON.stringify(mirror)===JSON.stringify(before.run) ||
+                 (mirror.id===data.run?.id && mirror.revision<data.run.revision)){
+                latest.run=data.run;
+              }
+            }
+            latest.grade=this.read(this.key+':grade')??latest.grade??data.grade;
+            localStorage.setItem(key,JSON.stringify(latest));
+          }
         }
         this.pending.delete(key);
       } catch { break; }
@@ -118,23 +152,7 @@ globalThis.StudyJournal = class {
     const {grade:prev,...before}=this.base;
     if(!mirror && JSON.stringify(data)===JSON.stringify(before))return true;
     const latest=this.read(this.key)||{};
-    // Apply just this tab's changed entries. In particular never replace another
-    // lesson's progress or the entire day when recording a single answer.
-    for(const name of ['guest','results','errors','history']){
-      const dest=latest[name]??={};
-      for(const [k,v] of Object.entries(data[name])){
-        const old=before[name]?.[k];
-        if(JSON.stringify(old)===JSON.stringify(v))continue;
-        if(name!=='history'||!dest[k])dest[k]=v;
-        else for(const [q,counts] of Object.entries(v)){
-          if(JSON.stringify(old?.[q])===JSON.stringify(counts))continue;
-          const now=dest[k][q]||[];
-          dest[k][q]=counts.map((n,i)=>(now[i]||0)+n-(old?.[q]?.[i]||0));
-        }
-      }
-      for(const k of Object.keys(before[name]||{}))if(!(k in data[name]))delete dest[k];
-    }
-    if(data.lastRegular!==before.lastRegular)latest.lastRegular=data.lastRegular;
+    this.mergeEntries(latest,before,data);
     if(mirror){
       // Keep the most recent unfinished attempt available after a rollback.
       latest.run=run.submitted ? this.runs().find(a=>!a.submitted) || run : run;

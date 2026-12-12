@@ -1485,7 +1485,7 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('visibilitychange', () => {if (document.hidden) pause()});
 globalThis.addEventListener?.('hashchange', () => {
-  if (study) return study.route();
+  if (study) return ready && study.route();
   const linkedTask = taskInUrl();
   if (linkedTask !== -1) selectTask(linkedTask, 'replaceState');
 });
@@ -1497,6 +1497,12 @@ renderProfile();
 restoreProgress();
 const linkedTask = taskInUrl();
 globalThis.addEventListener?.('kenguru:accountchange', event => changeAccount(event.detail));
+globalThis.addEventListener?.('kenguru:profilelocked', () => {
+  ready = false;
+  pause();
+  accountProgress?.close();
+  accountProgress = null;
+});
 globalThis.addEventListener?.('online', () => accountProgress?.refresh());
 globalThis.addEventListener?.('offline', renderSyncStatus);
 globalThis.addEventListener?.('focus', () => accountProgress?.refresh());
@@ -1506,8 +1512,14 @@ if (globalThis.KenguruAccount) globalThis.KenguruAccount.flushProgress = () => {
   return accountProgress?.flush() ?? true;
 };
 if (study) {
-  ready = true;
-  study.init();
-  if (queuedAccount) changeAccount(queuedAccount);
-  queuedAccount = undefined;
+  const openStudy = () => {
+    if (globalThis.KenguruAccount?.locked) return;
+    ready = true;
+    study.init(Boolean(queuedAccount?.user));
+    if (queuedAccount) changeAccount(queuedAccount);
+    queuedAccount = undefined;
+  };
+  if (/^#geoquest(?:\/|$)/.test(location.hash)) study.route();
+  else if (globalThis.KenguruAccount?.ready) globalThis.KenguruAccount.ready.then(openStudy);
+  else openStudy();
 } else selectTask(linkedTask === -1 ? Math.max(savedTaskIndex(), 0) : linkedTask, 'replaceState');

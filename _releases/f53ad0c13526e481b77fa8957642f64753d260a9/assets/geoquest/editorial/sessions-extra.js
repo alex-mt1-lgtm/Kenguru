@@ -1,3 +1,4 @@
+import { clearStudyDrafts } from "./study-log.js";
 import { geoStore as localStorage } from "./storage.js";
 import { flagDescription } from "./flag-description.js";
 import { worldAsset, worldWidth, worldHeight, worldGrid, project } from "./world-geometry.js";
@@ -957,6 +958,7 @@ export async function actExtra(s, op, b) {
   }
   if (op === "reset-confirm" && s.local.confirmReset) {
     await call("reset", "confirm");
+    clearStudyDrafts();
     for (const key of localStorage.keys()) {
       if (key.startsWith("geoquest.study.") || key.startsWith("geoquest.order.") || ["geoquest.explore.v1","geoquest-fieldwork-v1"].includes(key)) localStorage.removeItem(key);
     }

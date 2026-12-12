@@ -1,9 +1,10 @@
+import { runStudyAction } from "./storage.js";
 import { flagDescription } from "./flag-description.js";
 import { shuffled, attemptSeed } from "./order.js";
 import { isMapQuestion, useLayout, terrainAction, terrainTask } from "./terrain/index.js";
 import { storyCover } from "./fieldguide.js";
 import { questMaterial } from "./quest-material.js";
-import { recordStudy, review, restoreCheck } from "./study-log.js";
+import { bindStudy, currentStudy, retryStudy, recordStudy, review, restoreCheck } from "./study-log.js";
 import { resetService, call, json, escape as h, resource } from "./data-service.js";
 import { icon } from "./sheet.js";
 import { renderExtra, actExtra, afterExtra } from "./sessions-extra.js";
@@ -57,6 +58,7 @@ export class GeoSession extends HTMLElement {
     this.enable();
   }
   async load() {
+    bindStudy(this);
     if (!this.maps) {
       const m = await json(BASE + "maps/catalog.json");
       this.maps = new Map(m.maps.map((v) => [v.id, v]));
@@ -82,7 +84,9 @@ export class GeoSession extends HTMLElement {
   async refresh() {
     try {
       await this.load();
-      if (this.isConnected) await this.paint();
+      if (!this.isConnected) return;
+      if (this.studyKey) recordStudy(this);
+      await this.paint();
     } catch (e) {
       this.fail(e);
     }
@@ -278,7 +282,6 @@ export class GeoSession extends HTMLElement {
       };
     }
     if (this.querySelector(".map-switch")) this.showPanel();
-    if (this.mode === "quest" || this.mode === "challenge") recordStudy(this);
     for (const sheet of this.querySelectorAll("geo-sheet")) {
       const d = this.sheetData[Number(sheet.dataset.sheet)];
       if (d) {
@@ -352,97 +355,114 @@ export class GeoSession extends HTMLElement {
       return;
     }
     this.busy = true;
-    try {
-      if (this.mode === "challenge") {
-        const at = this.s.order[this.s.index];
-        if (op === "study") {
-          this.local.study = !this.local.study;
-        } else if (op === "hint") {
-          if (!this.s.hint)
-            this.s = await call(this.mode, "hint", { id: this.id, at });
-          this.local.hint = !this.local.hint;
-        } else {
-          const cmd = {
-            check: "answer",
-            again: "retry",
-            next: "next",
-            restart: "restart",
-          }[op];
-          if (!cmd) return;
-          this.s = await call(this.mode, cmd, {
-            id: this.id,
-            at,
-            value: this.local.pick,
-          });
-          if (op === "check") recordStudy(this, this.s.answer === this.q.answerId);
-          if (op === "restart") { attemptSeed(this.mode, this.id, true); recordStudy(this, undefined, true); }
-          this.local = {};
+    const perform = async () => {
+      try {
+        if (!this.isConnected) return;
+        if (!currentStudy(this)) {
+          this.fail(new Error("Занятие изменилось в другой вкладке. Открой последнюю сохранённую версию."));
+          return;
         }
-      } else if (this.mode === "quest") {
-        const q = this.q;
-        if (op === "hint") {
-          this.local.hint = !this.local.hint;
-        } else if (op === "check") {
-          const good = q.flowChain
-            ? JSON.stringify(this.s.draft) ===
-              JSON.stringify(q.flowChain.correct)
-            : Number(this.local.pick) === q.correct;
-          this.local.answer = this.local.pick ?? "flow";
-          this.local.correct = good;
-          recordStudy(this, good);
-        } else if (op === "again") {
-          this.local = {};
-          if (q.flowChain)
-            this.s = await call("quest", "flow", { id: this.id, value: [] });
-        } else if (op === "flow" || op === "clearflow") {
-          this.s = await call("quest", "flow", {
-            id: this.id,
-            value:
-              op === "clearflow"
-                ? []
-                : [...(this.s.draft || []), b.dataset.value],
-          });
-        } else if (["next", "begin", "restart"].includes(op)) {
-          this.s = await call("quest", "move", {
-            id: this.id,
-            from: this.s.step,
-            to: op === "restart" ? 0 : this.s.step + 1,
-          });
-          if (op === "restart" || op === "begin") { attemptSeed(this.mode, this.id, true); recordStudy(this, undefined, true); }
-          this.local = {};
-        }
+        if (this.studyKey) retryStudy();
+        await this.perform(op, b);
+      } catch (err) {
+        this.showError(err);
+      } finally {
+        this.busy = false;
+        this.enable();
+      }
+    };
+    if (this.studyKey) await runStudyAction(this.studyKey, perform);
+    else await perform();
+  }
+  async perform(op, b) {
+    if (this.mode === "challenge") {
+      const at = this.s.order[this.s.index];
+      if (op === "study") {
+        this.local.study = !this.local.study;
+      } else if (op === "hint") {
+        if (!this.s.hint)
+          this.s = await call(this.mode, "hint", { id: this.id, at });
+        this.local.hint = !this.local.hint;
       } else {
-        await actExtra(this, op, b);
+        const cmd = {
+          check: "answer",
+          again: "retry",
+          next: "next",
+          restart: "restart",
+        }[op];
+        if (!cmd) return;
+        this.s = await call(this.mode, cmd, {
+          id: this.id,
+          at,
+          value: this.local.pick,
+        });
+        if (op === "check") recordStudy(this, this.s.answer === this.q.answerId);
+        if (op === "restart") { attemptSeed(this.mode, this.id, true); recordStudy(this, undefined, true); }
+        this.local = {};
       }
-      if (this.isConnected) {
-        if (isMapQuestion(this.q) && op === "check") this.extraFocus=".feedback";
-        await this.paint();
-        if (["next", "begin", "restart"].includes(op))
-          {
-            const bar=this.querySelector(".runbar, .quest-intro");
-            if(bar && bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:"start",behavior:"instant"});
-          }
-        if (["hint","check","again"].includes(op)) {
-          const review = this.querySelector(".postcard-review");
-          if (review) {
-            if (review.getBoundingClientRect().top < 0 || matchMedia("(max-width: 680px)").matches)
-              review.scrollIntoView({block:"start", behavior:"instant"});
-          } else this.querySelector(".answer-actions")?.scrollIntoView({block:"nearest",behavior:"instant"});
-        }
+    } else if (this.mode === "quest") {
+      const q = this.q;
+      if (op === "hint") {
+        this.local.hint = !this.local.hint;
+      } else if (op === "check") {
+        const good = q.flowChain
+          ? JSON.stringify(this.s.draft) ===
+            JSON.stringify(q.flowChain.correct)
+          : Number(this.local.pick) === q.correct;
+        this.local.answer = this.local.pick ?? "flow";
+        this.local.correct = good;
+        recordStudy(this, good);
+      } else if (op === "again") {
+        this.local = {};
+        if (q.flowChain)
+          this.s = await call("quest", "flow", { id: this.id, value: [] });
+      } else if (op === "flow" || op === "clearflow") {
+        this.s = await call("quest", "flow", {
+          id: this.id,
+          value:
+            op === "clearflow"
+              ? []
+              : [...(this.s.draft || []), b.dataset.value],
+        });
+      } else if (["next", "begin", "restart"].includes(op)) {
+        this.s = await call("quest", "move", {
+          id: this.id,
+          from: this.s.step,
+          to: op === "restart" ? 0 : this.s.step + 1,
+        });
+        if (op === "restart" || op === "begin") { attemptSeed(this.mode, this.id, true); recordStudy(this, undefined, true); }
+        this.local = {};
       }
-    } catch (err) {
-      const node = this.querySelector(".session-error");
-      if (node)
-        node.innerHTML =
-          '<p class="notice" role="alert">' +
-          h(err.message) +
-          "</p>" +
-          button("reload", "Обновить");
-      else this.fail(err);
-    } finally {
-      this.busy = false;
-      this.enable();
+    } else {
+      await actExtra(this, op, b);
     }
+    if (this.studyKey && (op === "next" || op === "again")) recordStudy(this);
+    if (this.isConnected) {
+      if (isMapQuestion(this.q) && op === "check") this.extraFocus=".feedback";
+      await this.paint();
+      if (["next", "begin", "restart"].includes(op))
+        {
+          const bar=this.querySelector(".runbar, .quest-intro");
+          if(bar && bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:"start",behavior:"instant"});
+        }
+      if (["hint","check","again"].includes(op)) {
+        const review = this.querySelector(".postcard-review");
+        if (review) {
+          if (review.getBoundingClientRect().top < 0 || matchMedia("(max-width: 680px)").matches)
+            review.scrollIntoView({block:"start", behavior:"instant"});
+        } else this.querySelector(".answer-actions")?.scrollIntoView({block:"nearest",behavior:"instant"});
+      }
+    }
+  }
+  showError(err) {
+    const node = this.querySelector(".session-error");
+    if (node)
+      node.innerHTML =
+        '<p class="notice" role="alert">' +
+        h(err.message) +
+        "</p>" +
+        button("reload", "Обновить");
+    else this.fail(err);
   }
 }
 customElements.define("geo-session", GeoSession);

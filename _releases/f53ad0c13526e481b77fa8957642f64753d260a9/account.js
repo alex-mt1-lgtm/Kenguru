@@ -6,6 +6,44 @@
   let csrf;
   let user;
   let pendingSession;
+  let unlock;
+  const ready = new Promise(resolve => { unlock = resolve; });
+  const sessionKey = 'olympiads:session';
+  let locked = false;
+  let marker;
+
+  function storedProfile() {
+    try { return localStorage.getItem(sessionKey); } catch { return undefined; }
+  }
+
+  function checkIdentity(current = storedProfile()) {
+    if (locked || user === undefined) return locked;
+    if (current === undefined || current === marker) return false;
+    locked = true;
+    document.documentElement.classList.add('profile-locked');
+    window.dispatchEvent(new Event('kenguru:profilelocked'));
+    for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+    document.getElementById('gateTitle').textContent = 'Профиль изменился';
+    document.getElementById('gateMessage').textContent = 'В другой вкладке сменился профиль. Открой страницу заново, чтобы продолжить в текущем профиле.';
+    document.getElementById('gateGuest').hidden = true;
+    const retry = document.getElementById('gateRetry');
+    retry.disabled = false;
+    retry.textContent = 'Открыть заново';
+    retry.onclick = () => location.reload();
+    document.getElementById('profileGate').showModal();
+    return true;
+  }
+
+  window.addEventListener('storage', e => {
+    if (e.key === sessionKey || e.key === null) checkIdentity(e.newValue);
+  });
+  window.addEventListener('pageshow', () => checkIdentity());
+  window.addEventListener('focus', () => checkIdentity());
+  document.addEventListener('visibilitychange', () => checkIdentity());
+  try {
+    const channel = new BroadcastChannel(sessionKey);
+    channel.onmessage = e => checkIdentity(e.data);
+  } catch { /* Storage events also signal a profile change. */ }
 
   // Capture a mail link before the lesson script restores its own fragment.
   function takeAccountFragment() {
@@ -61,7 +99,8 @@
     return payload;
   }
 
-  function setUser(next, restored = false, clearLocal = false) {
+  function setUser(next, restored = false, clearLocal = false, localGuest = false) {
+    if (checkIdentity()) return;
     if (next !== null && !(Number.isInteger(next?.id) && typeof next.username === 'string')) {
       throw new Error(unavailable);
     }
@@ -69,14 +108,21 @@
     user = next;
     // Notify open Geoquest tabs even if this is a fresh page after sign-in.
     const identity = String(user?.id ?? 'guest');
-    try {
-      window.localStorage.setItem('olympiads:session', identity);
-    } catch {
+    // Opting into local guest work during an outage must not sign out other tabs.
+    marker = identity;
+    if (localGuest) {
+      marker = storedProfile();
+    } else {
       try {
-        const channel = new BroadcastChannel('olympiads:session');
-        channel.postMessage(identity);
-        channel.close();
-      } catch { /* Geoquest also checks the session on focus. */ }
+        window.localStorage.setItem(sessionKey, identity);
+      } catch {
+        marker = storedProfile();
+        try {
+          const channel = new BroadcastChannel(sessionKey);
+          channel.postMessage(identity);
+          channel.close();
+        } catch { /* No cross-tab messaging available. */ }
+      }
     }
     if (clearLocal && previous && previous.id !== user?.id) {
       try { window.sessionStorage.removeItem(`kenguru:account-progress:${encodeURIComponent(previous.id)}`); }
@@ -87,12 +133,17 @@
         previous?.pendingEmail !== user?.pendingEmail) {
       window.dispatchEvent(new CustomEvent('kenguru:accountchange', {detail: {user, restored, clearLocal}}));
     }
+    unlock();
   }
 
   function loadSession() {
     if (!pendingSession) {
+      const before = storedProfile();
       pendingSession = send('session', undefined, 'GET').then(payload => {
-        if (!csrf) throw new Error(unavailable);
+        // A slow response must never reinstate a profile replaced while in flight.
+        const current = storedProfile();
+        if (!csrf || (current !== before && current !== String(payload.user?.id ?? 'guest')))
+          throw new Error(unavailable);
         setUser(payload.user, true);
       }).finally(() => { pendingSession = undefined; });
     }
@@ -103,7 +154,7 @@
     const options = typeof methodOrOptions === 'string' ? {method: methodOrOptions} : methodOrOptions ?? {};
     const {method = data === undefined ? 'GET' : 'POST', signal, accountId, page} = options;
     const body = method === 'POST' && accountId !== undefined ? {...data, accountId} : data;
-    const isCurrentAccount = () => !signal?.aborted && (accountId === undefined || user?.id === accountId);
+    const isCurrentAccount = () => !checkIdentity() && !signal?.aborted && (accountId === undefined || user?.id === accountId);
     const sendScoped = () => {
       if (!isCurrentAccount()) throw new DOMException('Request aborted', 'AbortError');
       return send(action, body, method, signal, accountId, page);
@@ -125,7 +176,7 @@
     }
   }
 
-  window.KenguruAccount = {request};
+  window.KenguruAccount = {request, ready, get locked() { return checkIdentity(); }};
 
   document.addEventListener('DOMContentLoaded', () => {
     const byId = id => document.getElementById(id);
@@ -385,6 +436,27 @@
       openAccountLink(incomingLink);
       incomingLink = null;
     }
-    loadSession().catch(() => renderMenu(unavailable));
+    const gate = byId('profileGate');
+    gate.oncancel = event => event.preventDefault();
+    const retry = byId('gateRetry');
+    const guest = byId('gateGuest');
+    guest.onclick = () => {
+      gate.close();
+      setUser(null, true, false, true);
+    };
+    async function verifyProfile() {
+      retry.disabled = guest.disabled = true;
+      try {
+        await loadSession();
+        if (!locked) gate.close();
+      } catch {
+        renderMenu(unavailable);
+        if (user === undefined && !gate.open) gate.showModal();
+      } finally {
+        retry.disabled = guest.disabled = false;
+      }
+    }
+    retry.onclick = verifyProfile;
+    if (!/^#geoquest(?:\/|$)/.test(location.hash)) verifyProfile();
   }, {once: true});
 })();

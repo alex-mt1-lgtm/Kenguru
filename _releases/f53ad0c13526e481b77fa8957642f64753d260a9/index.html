@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><base href="/_releases/10e45398d1b7217c1b6e1fa2f14731cc846ab278/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Школьные олимпиады по предметам. Выбирай конкурс, класс и год, решай задачи и проверяй ответы."><title>Olympiads.pro</title><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg"><script src="account.js?v=profile-layout"></script><script src="edition-loader.js" defer></script><link rel="stylesheet" href="style.css?v=compact-figure-viewer"><link rel="stylesheet" href="account.css?v=profile-layout"><link rel="stylesheet" href="leaderboard.css?v=profile-layout"><link rel="stylesheet" href="study.css"></head><body>
+<!doctype html><html lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><base href="/_releases/f53ad0c13526e481b77fa8957642f64753d260a9/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Школьные олимпиады по предметам. Выбирай конкурс, класс и год, решай задачи и проверяй ответы."><title>Olympiads.pro</title><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg"><script src="account.js?v=profile-layout"></script><script src="edition-loader.js" defer></script><link rel="stylesheet" href="style.css?v=compact-figure-viewer"><link rel="stylesheet" href="account.css?v=profile-layout"><link rel="stylesheet" href="leaderboard.css?v=profile-layout"><link rel="stylesheet" href="study.css"></head><body>
 <div class="page-art" aria-hidden="true"><span></span></div>
 <header class="lesson-header"><a class="site-brand" href="/" aria-label="olympiads.pro — на главную"><span class="site-brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>olympiads.pro</a>
 <div class="header-menus"><button id="studyHome" type="button">Главная</button><a class="homeArchive" href="/archive.html" hidden>Архив</a>
@@ -140,6 +140,12 @@
 </details>
 <nav class="previous-editions" aria-label="Выпуски олимпиад"><a href="/archive.html" id="allEditions">Все выпуски предмета</a></nav>
 </main>
+<dialog id="profileGate" class="account-dialog" aria-labelledby="gateTitle" aria-describedby="gateMessage">
+  <h2 id="gateTitle">Не удалось проверить профиль</h2>
+  <p id="gateMessage">Повтори проверку, чтобы открыть свои работы. Если продолжишь как гость, результаты будут видны всем, кто пользуется этим браузером.</p>
+  <button id="gateRetry" class="account-primary" type="button">Повторить проверку</button>
+  <button id="gateGuest" type="button">Продолжить как гость</button>
+</dialog>
 <dialog id="accountDialog" class="account-dialog" aria-labelledby="accountTitle">
   <div class="account-heading">
     <h2 id="accountTitle">Вход в аккаунт</h2>
