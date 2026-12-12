@@ -10,7 +10,7 @@ with sync_playwright() as playwright:
     errors = []
     page.on('pageerror', lambda err:errors.append(err.stack))
     page.on('dialog', lambda dialog:dialog.accept())
-    page.route("**/api/auth.php*",lambda route:route.fulfill(json={"user":None}))
+    page.route("**/api/auth.php*",lambda route:route.fulfill(json={"user":None,"csrf":"test"}))
     click = page.click
     element = page.locator
     def action(name):
@@ -139,6 +139,7 @@ with sync_playwright() as playwright:
     click('.ol-home')
     expect(element('.subject-card')).to_have_count(6)
     page.goto(base+'#geoquest/atlas')
+    page.wait_for_url(base+'assets/geoquest/#/atlas')
     expect(element('main')).to_contain_text('Книжные миры')
     page.goto(base+'archive.html')
     expect(element('.archive-grades [aria-current]')).to_have_count(1)

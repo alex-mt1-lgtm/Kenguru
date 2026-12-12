@@ -184,3 +184,32 @@ test('old and new releases can resume the same attempt without removing the othe
   assert.equal(updated.flags.a,true);
   assert.equal(journal.save(book,{...run,pos:0}),false);
 });
+
+test('quota retry preserves another lesson, grade and daily totals without a false trial conflict',()=>{
+  const {open,quota,store}=journalFixture();
+  const a=open(),one=a.load();
+  const run={id:'trial',keys:['a','b'],pos:0,answers:{},flags:{}};
+  a.save(one,run);
+  const b=open(),two=b.load();
+  quota(true);
+  run.answers.a=4;
+  run.flags.a=true;
+  run.pos=1;
+  core.record(one,'a','correct',4,false,3);
+  a.save(one,run);
+  quota(false);
+  two.grade=9;
+  two.guest.b='saved';
+  core.record(two,'b','wrong',0,false,3);
+  b.save(two);
+  assert.ok(a.save(one,run));
+  assert.ok(a.save(one,run));
+  assert.equal(a.pending.size,0);
+  const other=open(),book=other.load();
+  assert.equal(book.grade,9);
+  assert.equal(book.guest.b,'saved');
+  assert.deepEqual([...book.history[3].a],[1,1]);
+  assert.deepEqual([...book.history[3].b],[1,0]);
+  assert.deepEqual(structuredClone(other.runs()[0]),run);
+  assert.deepEqual(JSON.parse(store.student).run,run);
+});

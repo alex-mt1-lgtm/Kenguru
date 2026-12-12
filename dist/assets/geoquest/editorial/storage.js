@@ -36,8 +36,25 @@ function notice(title, message, retry, guest) {
 }
 
 let stopped = false;
+let resumeAction;
+
+// A focus check can pause the page while a click waits for another tab.
+// Release the lock while paused. Only the verified original profile can resume.
+export function runStudyAction(name, action) {
+  const run = () => {
+    if (stopped) return;
+    if (paused) {
+      resumeAction = () => runStudyAction(name, action);
+      return;
+    }
+    return action();
+  };
+  return navigator.locks ? navigator.locks.request(name, run) : run();
+}
+
 function stop() {
   stopped = paused = true;
+  resumeAction = undefined;
   notice("Профиль изменился", "Мы приостановили занятие. Открой Геоквест заново, чтобы продолжить в текущем профиле.");
 }
 
@@ -87,6 +104,9 @@ export async function identify() {
       paused = false;
       content.inert = false;
       dialog.close();
+      const resume = resumeAction;
+      resumeAction = undefined;
+      resume?.();
     } catch {
       if (stopped) return;
       paused = true;

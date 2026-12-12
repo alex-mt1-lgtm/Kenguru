@@ -4,42 +4,120 @@ import {escape as h} from "./data-service.js";
 const prefix = "geoquest.study.";
 const key = (mode, id) => prefix + mode + "." + id;
 
+// One snapshot per controller. Repainting the same step does not create a
+// revision. Even a restart on step zero must invalidate older controllers.
+const pending = new Map();
+const changed = "Занятие изменилось в другой вкладке. Открой последнюю сохранённую версию.";
+function disk(name) {
+  const value = localStorage.getItem(name);
+  try { return JSON.parse(value); } catch { return null; }
+}
+const version = log => log?.revision ?? log?.time ?? null;
+
 function read(name) {
-  try {
-    return JSON.parse(localStorage.getItem(name));
-  } catch {
-    return null;
+  const saved = disk(name);
+  const draft = pending.get(name);
+  return draft && draft.base === version(saved) ? draft.log : saved;
+}
+
+export function bindStudy(session) {
+  if (!["quest", "challenge"].includes(session.mode)) return;
+  session.studyKey = key(session.mode, session.id);
+  session.studyVersion = version(read(session.studyKey));
+}
+
+export function currentStudy(session) {
+  return !session.studyKey || version(read(session.studyKey)) === session.studyVersion;
+}
+
+function warnBeforeLeaving(event) {
+  event.preventDefault();
+  event.returnValue = true;
+}
+
+function status() {
+  let notice = document.getElementById("geo-save-warning");
+  if (!pending.size) {
+    notice?.remove();
+    window.removeEventListener("beforeunload", warnBeforeLeaving);
+    return;
   }
+  if (notice) return;
+  notice = document.createElement("div");
+  notice.id = "geo-save-warning";
+  notice.className = "shell notice";
+  notice.setAttribute("role", "status");
+  notice.innerHTML = 'Часть результатов пока хранится только в этой вкладке. Освободи место и повтори сохранение перед выходом. <button type="button" class="btn">Повторить сохранение</button>';
+  notice.querySelector("button").onclick = retryStudy;
+  document.getElementById("content").before(notice);
+  window.addEventListener("beforeunload", warnBeforeLeaving);
+}
+
+function persist(name) {
+  const draft = pending.get(name);
+  if (version(disk(name)) !== draft.base) {
+    pending.delete(name);
+    status();
+    return false;
+  }
+  try {
+    localStorage.setItem(name, JSON.stringify(draft.log));
+    pending.delete(name);
+  } catch { /* Keep the whole attempt in memory until storage recovers. */ }
+  status();
+  return true;
+}
+
+export function retryStudy() {
+  for (const name of pending.keys()) {
+    if (!persist(name)) {
+      const session = document.querySelector("geo-session");
+      if (session?.studyKey === name) session.fail(new Error(changed));
+    }
+  }
+}
+
+export function clearStudyDrafts() {
+  pending.clear();
+  status();
 }
 
 // The game owns progress. Keep a separate record of first attempts for the review.
 export function recordStudy(session, firstTry, restart = false) {
-  const {mode, id, s, pack, story} = session;
+  const {mode, s, pack, story, studyKey: name} = session;
   const quest = mode === "quest";
   const position = quest ? s.step : s.index;
   if (position < 0) return;
-  const name = key(mode, id);
+  const previous = read(name);
+  if (session.studyVersion !== version(previous) || (!restart && previous?.position > position))
+    throw new Error(changed);
   const total = quest ? story.questions.length : s.order.length;
-  const previous = restart ? null : read(name);
-  const attempts = previous?.attempts || {};
+  const attempts = restart ? {} : {...previous?.attempts};
   if (firstTry !== undefined && session.q) attempts[session.q.id] ??= firstTry;
-  try {
-    localStorage.setItem(name, JSON.stringify({
-      title: quest ? story.displayTitle : pack.title,
-      position, total, attempts, time: Date.now(),
-      checked: quest && !restart && session.local?.answer != null ?
-        {id: story.questions[position]?.id, answer: session.local.answer,
-          correct: session.local.correct, pick: session.local.pick} : null,
-    }));
-  } catch {
-    // Reading and answering still work when the extra journal is unavailable.
+  const checked = quest && !restart && session.local?.answer != null ?
+    {id: story.questions[position]?.id, answer: session.local.answer,
+      correct: session.local.correct, pick: session.local.pick} : null;
+  if (!restart && previous?.position === position && previous.total === total &&
+      JSON.stringify(attempts) === JSON.stringify(previous.attempts) &&
+      JSON.stringify(checked) === JSON.stringify(previous.checked ?? null)) {
+    if (pending.has(name) && !persist(name)) throw new Error(changed);
+    return;
   }
+  const log = {
+    title: quest ? story.displayTitle : pack.title,
+    position, total, attempts, time: Date.now(), checked,
+    revision: crypto.randomUUID?.() ?? Date.now() + "-" + Math.random().toString(36).slice(2),
+  };
+  const base = pending.has(name) ? pending.get(name).base : session.studyVersion;
+  pending.set(name, {base, log});
+  session.studyVersion = log.revision;
+  if (!persist(name)) throw new Error(changed);
 }
 
 export function continueStudy() {
   const active = [];
   try {
-    for (const name of localStorage.keys()) {
+    for (const name of new Set([...localStorage.keys(), ...pending.keys()])) {
       if (!name.startsWith(prefix)) continue;
       const [mode, id] = name.slice(prefix.length).split(".");
       const log = read(name);

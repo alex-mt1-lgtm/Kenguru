@@ -18,6 +18,8 @@ def context(browser, fixture):
     ctx.set_default_timeout(9000)
 
     def respond(route):
+        if fixture.get('progress_down') and 'action=progress' in route.request.url:
+            return route.fulfill(status=503, json={})
         if fixture.get('offline') and 'action=session' in route.request.url:
             return route.fulfill(status=503, json={})
         return route.fulfill(json={'user': fixture.get('user'), 'csrf': 'test',
@@ -93,14 +95,7 @@ def storage(browser, user):
     p.select_option('#studySet', '2024-3-4')
     action(p, 'begin')
     p.wait_for_selector('[data-answer="4"]')
-    p.evaluate("""() => {
-        const write = Storage.prototype.setItem;
-        Storage.prototype.setItem = function(k,v) {
-          if (this === localStorage) throw new DOMException('Full','QuotaExceededError');
-          write.call(this,k,v);
-        };
-        window.restoreWrites = () => { Storage.prototype.setItem = write; };
-    }""")
+    block_writes(p)
     p.click('[data-answer="4"]')
     action(p, 'flag')
     p.click('#next')
@@ -166,9 +161,160 @@ def rating(browser):
     ctx.close()
 
 
+def block_writes(p):
+    p.evaluate("""() => {
+        const write = Storage.prototype.setItem;
+        Storage.prototype.setItem = function(k,v) {
+          if (this === localStorage) throw new DOMException('Full','QuotaExceededError');
+          write.call(this,k,v);
+        };
+        window.restoreWrites = () => { Storage.prototype.setItem = write; };
+    }""")
+
+
+def trial(p):
+    action(p, 'exam')
+    p.select_option('#studySet', '2024-3-4')
+    action(p, 'begin')
+    p.wait_for_selector('[data-answer="4"]')
+
+
+def main_profiles(browser):
+    fixture = {'user': A}
+    ctx = context(browser, fixture)
+    p = ctx.new_page()
+    p.goto(BASE)
+    trial(p)
+    p.click('[data-answer="4"]')
+    action(p, 'flag')
+    attempt = p.evaluate("Object.keys(localStorage).find(k=>k.includes(':run:'))")
+    saved = p.evaluate('k=>localStorage.getItem(k)', attempt)
+    fixture['offline'] = True
+    p.reload()
+    expect(p.locator('#profileGate')).to_be_visible()
+    p.keyboard.press('Escape')
+    expect(p.locator('#profileGate')).to_be_visible()
+    assert not p.evaluate("Object.keys(localStorage).some(k=>k.startsWith('olympiads:study:1:guest'))")
+    fixture['offline'] = False
+    p.click('#gateRetry')
+    expect(p.locator('[data-answer="4"]')).to_have_attribute('aria-pressed', 'true')
+    q = ctx.new_page()
+    fixture['offline'] = True
+    q.goto(BASE)
+    q.click('#gateGuest')
+    expect(q.locator('.subjects')).to_be_visible()
+    assert q.evaluate("localStorage.getItem('olympiads:session')") == str(A['id'])
+    expect(p.locator('#profileGate')).not_to_be_visible()
+    fixture.update(user=B, offline=False, progress_down=True)
+    q.reload()
+    expect(q.locator('#profileToggle')).to_contain_text(B['username'])
+    p.bring_to_front()
+    expect(p.locator('#profileGate')).to_contain_text('Профиль изменился')
+    expect(p.locator('#gateGuest')).not_to_be_visible()
+    expect(p.locator('#studyBar')).not_to_be_visible()
+    assert p.evaluate('k=>localStorage.getItem(k)', attempt) == saved
+    p.click('#gateRetry')
+    expect(p.locator('#profileToggle')).to_contain_text(B['username'])
+    expect(p.locator('.subjects')).to_be_visible()
+    ctx.close()
+
+
+def delayed_session(browser):
+    fixture = {'user': A}
+    ctx = context(browser, fixture)
+    p = ctx.new_page()
+    held = []
+    p.route('**/api/auth.php?action=session', lambda route: held.append(route))
+    p.goto(BASE)
+    p.wait_for_function('()=>document.readyState==="complete"')
+    assert held
+    fixture['user'] = B
+    q = ctx.new_page()
+    q.goto(BASE)
+    expect(q.locator('#profileToggle')).to_contain_text(B['username'])
+    held[0].fulfill(json={'user': A, 'csrf': 'outdated'})
+    expect(p.locator('#profileGate')).to_be_visible()
+    expect(q.locator('#profileGate')).not_to_be_visible()
+    assert q.evaluate("localStorage.getItem('olympiads:session')") == str(B['id'])
+    p.unroute('**/api/auth.php?action=session')
+    p.click('#gateRetry')
+    expect(p.locator('#profileToggle')).to_contain_text(B['username'])
+    ctx.close()
+
+
+def separate_edits(browser):
+    ctx = context(browser, {})
+    p, q = ctx.new_page(), ctx.new_page()
+    p.goto(BASE)
+    trial(p)
+    q.goto(BASE + '#zadacha=2024-3-4/2')
+    q.wait_for_selector('[data-answer="2"]')
+    block_writes(p)
+    p.click('[data-answer="4"]')
+    action(p, 'flag')
+    p.click('#next')
+    q.click('[data-answer="2"]')
+    q.click('#next')
+    expect(p.locator('#studyWarning')).to_be_visible()
+    p.evaluate('restoreWrites()')
+    p.click('#retryStudySave')
+    expect(p.locator('#studyWarning')).not_to_be_visible()
+    expect(p.locator('#studyDialog')).not_to_be_visible()
+    p.reload()
+    expect(p.locator('#studyBar')).to_contain_text('2 / 24')
+    action(p, 'prev')
+    expect(p.locator('#studyBar')).to_contain_text('Отмечено')
+    expect(p.locator('[data-answer="4"]')).to_have_attribute('aria-pressed', 'true')
+    assert q.evaluate("JSON.parse(localStorage['olympiads:study:1:guest']).results['2024-3-4/2']")
+    ctx.close()
+
+
+def geo_journal(browser):
+    ctx = context(browser, {})
+    p, q = ctx.new_page(), ctx.new_page()
+    p.goto(QUEST)
+    p.click('[data-act=begin]')
+    p.wait_for_selector('.option')
+    q.goto(QUEST)
+    q.wait_for_selector('.option')
+    p.bring_to_front()
+    cur = p.locator('geo-session')
+    for i in range(6):
+        cur.locator('[data-act=check]').wait_for()
+        item = cur.evaluate('s=>s.q')
+        if item.get('flowChain'):
+            for v in item['flowChain']['correct']:
+                cur.locator(f'[data-act=flow][data-value="{v}"]').click()
+        else:
+            cur.locator(f'.option:has(input[value="{item["correct"]}"])').click()
+        if i == 0:
+            block_writes(p)
+        cur.locator('[data-act=check]').click()
+        expect(cur.locator('.feedback')).to_contain_text('Верно!')
+        if i == 0:
+            expect(p.locator('#geo-save-warning')).to_be_visible()
+            p.evaluate('restoreWrites()')
+        cur.locator('[data-act=next]').click()
+        expect(p.locator('#geo-save-warning')).not_to_be_visible()
+    expect(cur.locator('.first-score')).to_contain_text('6 из 6')
+    q.bring_to_front()
+    q.get_by_text('Западнее', exact=True).first.click()
+    q.click('[data-act=check]')
+    expect(q.locator('geo-session')).to_contain_text('изменилось в другой вкладке')
+    log = "JSON.parse(localStorage['geoquest.study.quest.baikal'])"
+    assert q.evaluate(log + '.position') == 6
+    q.click('[data-act=reload]')
+    expect(q.locator('.first-score')).to_contain_text('6 из 6')
+    q.click('[data-act=restart]')
+    q.wait_for_selector('.option')
+    assert q.evaluate(log + '.position') == 0
+    assert q.evaluate(log + '.attempts') == {}
+    ctx.close()
+
+
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=shutil.which('chromium'))
-    for case in (profiles, failure, rating, lesson):
+    for case in (main_profiles, delayed_session, separate_edits, geo_journal, profiles, failure, rating, lesson):
         case(browser)
         print(case.__name__, 'OK', flush=True)
     for user in (None, A):

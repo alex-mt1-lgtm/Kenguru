@@ -32,7 +32,7 @@ globalThis.Study = (() => {
     panel('Работа изменилась в другой вкладке','<p>Чтобы сохранить ответы из другой вкладки, мы остановили запись здесь. Открой последнюю сохранённую версию.</p>'+btn('Обновить работу','refresh','','solid')+btn('На главную','home'));
   }
   function save(){
-    if(conflict)return false;
+    if(conflict || globalThis.KenguruAccount?.locked)return false;
     try {
       if(!journal.save(book,run)){changedElsewhere();return false;}
       storageStatus();
@@ -578,13 +578,22 @@ globalThis.Study = (() => {
     const url='https://github.com/alex-mt1-lgtm/Kenguru/issues/new?'+new URLSearchParams({title:'Задание '+keyAt(task),body:body+'\n\nЧто нужно исправить?\n'});
     panel('Сообщить об ошибке','<p>Скопируй данные задания или открой форму на GitHub. Сообщение будет публичным. Не указывай личные данные.</p><pre>'+escape(body)+'</pre><a target="_blank" rel="noopener noreferrer" href="'+escape(url)+'">Открыть форму на GitHub →</a>');
   }
-  function init(){
+  function init(switchingProfile=false){
     indices=new Map(LESSONS.map((l,i)=>[lessonKey(l),i]));
     editions=new Map(CATALOG.map(s=>[s.id,s]));
-    profile();
+    // An authenticated start routes only after switchProfile selects its journal.
+    if(!switchingProfile)profile();
+    window.addEventListener('kenguru:profilelocked',()=>{
+      generation++;
+      navigationRequest++;
+      conflict=true;
+      clearInterval(timer);
+      clearTimeout(expiryTimer);
+    });
     $('studyHome').onclick=toHome;
     $('retryStudySave').onclick=()=>save();
     window.addEventListener('beforeunload',event=>{
+      if(globalThis.KenguruAccount?.locked)return;
       for(const store of journals.values()){
         if(store.pending.size)store.flush();
         if(store.pending.size){
@@ -669,15 +678,16 @@ globalThis.Study = (() => {
 
       }
     });
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!globalThis.KenguruAccount?.locked)tick();});
     window.addEventListener('storage',event=>{
+      if(globalThis.KenguruAccount?.locked)return;
       if(event.key!==storageKey&&!event.key?.startsWith(storageKey+':'))return;
       if(run && !run.submitted && event.key===journal.prefix+run.id && journal.changed(run))changedElsewhere();
       else if(onDesk() && !run){readBook();home();}
     });
     $('studyDialog').addEventListener('cancel',e=>{if(conflict)e.preventDefault();});
-    window.addEventListener('pageshow',e=>{if(e.persisted&&onDesk()){readBook();home();}});
-    route();
+    window.addEventListener('pageshow',e=>{if(e.persisted&&!globalThis.KenguruAccount?.locked&&onDesk()){readBook();home();}});
+    if(!switchingProfile)route();
   }
   return {attemptId:()=>run?.id,init,profile,home,onDesk,route,updateCheck,saveAnswer,record,decorate,exam,finishStep,
     routeProfile(){if(taskInUrl()>=0)return false;route();return true;},

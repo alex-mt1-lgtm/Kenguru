@@ -328,6 +328,7 @@ with sync_playwright() as playwright:
     for width, height in ((320, 740), (390, 844), (1280, 900)):
         mobile = width < 500
         page = browser.new_page(viewport={"width": width, "height": height}, is_mobile=mobile, has_touch=mobile)
+        page.route("**/api/auth.php*", lambda route: route.fulfill(json={"user": None, "csrf": "test"}))
         page.set_default_timeout(10000)
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
