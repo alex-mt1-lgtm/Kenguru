@@ -1,3 +1,4 @@
+import { geoStore as localStorage } from "../storage.js";
 import { layouts } from "./layouts.js";
 import { escape as h, resource } from "../data-service.js";
 
@@ -85,7 +86,7 @@ function pin(a, idx, chosen, answer, locked, arrow) {
         `<text x="11" y="${(i - (a.lines.length - 1) / 2) * 21 + 6}" font-size="18">${h(l)}</text>`,
     )
     .join("");
-  return `<g class="terrain-tag${good ? " right" : bad ? " wrong" : ""}" ${action} aria-label="${h(a.lines.join(" "))}${good ? ", правильный ответ" : bad ? ", ваш ответ" : ""}">
+  return `<g class="terrain-tag${good ? " right" : bad ? " wrong" : ""}" ${action} aria-label="${h(a.lines.join(" "))}${good ? ", правильный ответ" : bad ? ", твой ответ" : ""}">
  <g class="terrain-pin">${a.pts.map(([x, y]) => `<path d="${leader(a, x, y)}" stroke="white" stroke-width="4"/><path d="${leader(a, x, y)}" stroke="#204941" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="6" stroke="white" stroke-width="2.2" fill="#154941"/><circle cx="${x}" cy="${y}" r="12" fill="#fff" fill-opacity="0"/>`).join("")}</g>
  <g transform="translate(${a.x} ${a.y})"><rect class="terrain-face" x="${-a.w / 2}" y="${-a.h / 2}" width="${a.w}" height="${a.h}" rx="9" fill="#fffef7" stroke="#356456" stroke-width="1.5"/>
  <g fill="#163a39" class="terrain-type"><text x="${20 - a.w / 2}" y="5" font-size="${arrow ? 21 : 16}">${good ? "✓" : bad ? "×" : arrow || letters[idx]}</text>${txt}</g></g></g>`;
@@ -130,12 +131,12 @@ export function terrainTask(session, q, items, chosen, correct, action, hint) {
     ? `<div class="terrain-mode" role="group" aria-label="Способ ответа">${["map", "memory"].map((key, i) => `<button type="button" data-act="map-mode" data-value="${key}" aria-pressed="${i === Number(memory)}" ${locked ? "disabled" : ""}>${i ? "По памяти" : "На карте"}</button>`).join("")}</div>`
     : "";
   const instructions = memory
-    ? "Выберите ответ под картой. Подписи появятся после проверки."
+    ? "Выбери ответ под картой. Подписи появятся после проверки."
     : !possible
-      ? "Изучите карту и выберите ответ под ней."
+      ? "Изучи карту и выбери ответ под ней."
       : scene.pair
-        ? "У каждой пары две точки. Выберите подходящую пару на карте."
-        : "Выберите ответ прямо на карте.";
+        ? "У каждой пары две точки. Выбери подходящую пару на карте."
+        : "Выбери ответ прямо на карте.";
   const expanded = !!session.local.hint && !locked;
   const mode = memory || !possible ? " below" : "";
   const choices = items
@@ -159,7 +160,7 @@ export function terrainTask(session, q, items, chosen, correct, action, hint) {
       ? `<button class="hint-toggle" data-act="hint" aria-expanded="${expanded}">${expanded ? "Скрыть подсказку" : "Подсказка"}</button>${expanded ? `<p role="status">${h(hint)}</p>` : ""}`
       : "";
   return `<section class="terrain-task${scene.pair ? " paired" : ""}${mode}${locked ? " reviewed" : ""}" aria-label="Задание с картой">
- <div class="terrain-head"><div><h2>${h(q.prompt)}</h2><p>${locked ? "Сверьте ответ с картой." : instructions}</p></div>${toggle}</div>
+ <div class="terrain-head"><div><h2>${h(q.prompt)}</h2><p>${locked ? "Сверь ответ с картой." : instructions}</p></div>${toggle}</div>
  <div class="terrain-scroll"><div class="terrain-frame" style="aspect-ratio:1120 / ${scene.height}">
  <img src="editorial/terrain/${scene.frame}.webp" alt="" width="1120" height="${scene.height}" decoding="sync" fetchpriority="high">${material}</div></div>
  <div class="terrain-options" role="group" aria-label="Варианты ответа">${choices}</div>

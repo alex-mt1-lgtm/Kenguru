@@ -1,3 +1,4 @@
+import { geoStore as localStorage } from "./storage.js";
 import {escape as h} from "./data-service.js";
 
 const prefix = "geoquest.study.";
@@ -26,6 +27,9 @@ export function recordStudy(session, firstTry, restart = false) {
     localStorage.setItem(name, JSON.stringify({
       title: quest ? story.displayTitle : pack.title,
       position, total, attempts, time: Date.now(),
+      checked: quest && !restart && session.local?.answer != null ?
+        {id: story.questions[position]?.id, answer: session.local.answer,
+          correct: session.local.correct, pick: session.local.pick} : null,
     }));
   } catch {
     // Reading and answering still work when the extra journal is unavailable.
@@ -35,7 +39,7 @@ export function recordStudy(session, firstTry, restart = false) {
 export function continueStudy() {
   const active = [];
   try {
-    for (const name of Object.keys(localStorage)) {
+    for (const name of localStorage.keys()) {
       if (!name.startsWith(prefix)) continue;
       const [mode, id] = name.slice(prefix.length).split(".");
       const log = read(name);
@@ -70,4 +74,14 @@ export function review(session, questions) {
       return '<div><h3>' + h(q.prompt) + '</h3><b>' + h(answer) +
         '</b><p>' + h(q.explanation) + '</p></div>';
     }).join("") + '</details>';
+}
+
+export function restoreCheck(session) {
+  const log = read(key("quest", session.id));
+  const step = session.s.step;
+  const q = session.story.questions[step];
+  if (q && log?.position === step && log.checked?.id === q.id) {
+    const {pick, answer, correct} = log.checked;
+    Object.assign(session.local, {pick, answer, correct});
+  }
 }

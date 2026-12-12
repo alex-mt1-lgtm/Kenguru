@@ -3,8 +3,8 @@ import { shuffled, attemptSeed } from "./order.js";
 import { isMapQuestion, useLayout, terrainAction, terrainTask } from "./terrain/index.js";
 import { storyCover } from "./fieldguide.js";
 import { questMaterial } from "./quest-material.js";
-import { recordStudy, review } from "./study-log.js";
-import { call, json, escape as h, resource } from "./data-service.js";
+import { recordStudy, review, restoreCheck } from "./study-log.js";
+import { resetService, call, json, escape as h, resource } from "./data-service.js";
 import { icon } from "./sheet.js";
 import { renderExtra, actExtra, afterExtra } from "./sessions-extra.js";
 const BASE = "assets/assets/";
@@ -26,7 +26,7 @@ export const choiceList = (items, selected, locked = false, wrong = false, revea
     .join("") +
   "</div></fieldset>";
 export const feedback = (correct, explanation) =>
-  `<div class="feedback ${correct ? "" : "bad"}" role="status"><strong>${correct ? "Верно!" : "Пока неверно"}</strong>${h(explanation || "Попробуйте ещё раз.")}</div>`;
+  `<div class="feedback ${correct ? "" : "bad"}" role="status"><strong>${correct ? "Верно!" : "Пока неверно"}</strong>${h(explanation || "Попробуй ещё раз.")}</div>`;
 export class GeoSession extends HTMLElement {
   connectedCallback() {
     this.mode = this.getAttribute("mode");
@@ -68,10 +68,15 @@ export class GeoSession extends HTMLElement {
       this.s = await call("challenge", "read", { id: this.id });
     }
     if (this.mode === "quest") {
-      const d = await json("editorial/quest-assets/catalog.json");
-      this.photo = (await json("editorial/story-photos/index.json").catch(()=>[])).find(item=>item.id===this.id);
-      this.story = d.stories.find((s) => s.id === this.id);
-      this.s = await call("quest", "read", { id: this.id });
+      const [catalog, photos, state] = await Promise.all([
+        json("editorial/quest-assets/catalog.json"),
+        json("editorial/story-photos/index.json").catch(()=>[]),
+        call("quest", "read", {id:this.id}),
+      ]);
+      this.photo = photos.find(item => item.id === this.id);
+      this.story = catalog.stories.find(story => story.id === this.id);
+      this.s = state;
+      restoreCheck(this);
     }
   }
   async refresh() {
@@ -84,7 +89,7 @@ export class GeoSession extends HTMLElement {
   }
   fail(e) {
     if (!this.isConnected) return;
-    this.innerHTML = `<div class="shell fieldbook"><a href="#/trials">К испытаниям</a><div class="desk-panel"><p role="alert">${h(e.message)}</p>${button("reload", "Повторить")}</div></div>`;
+    this.innerHTML = `<div class="shell fieldbook">${this.mode === "quest" ? '<a href="#/quests">К приключениям</a>' : '<a href="#/trials">К испытаниям</a>'}<div class="desk-panel"><p role="alert">${h(e.message)}</p>${button("reload", "Повторить")}</div></div>`;
   }
   layout(
     title,
@@ -141,14 +146,14 @@ export class GeoSession extends HTMLElement {
       : choiceList(items, chosen, this.answered, this.answered && !correct, reveal && this.answered ? q.answerId : null);
     const context = this.mode === "quest" && q.reference
       ? '<p class="question-context">' + h(q.reference) + '</p>' : "";
-    const message = correct || reveal ? q.explanation : hint || "Попробуйте ещё раз.";
+    const message = correct || reveal ? q.explanation : hint || "Попробуй ещё раз.";
     const action = this.answered
       ? correct || reveal
         ? button("next", next, true)
         : button("again", "Попробовать ещё раз", true)
       : button("check", "Проверить ответ", true);
     if (isMapQuestion(q)) return terrainTask(this,q,items,chosen,correct,action,hint);
-    return `<div class="workbench"><div class="material-side">${materials || '<div class="evidence-panel"><h3>Наблюдение</h3><p class="evidence">' + h(q.teaser || q.reference || "Прочитайте условие и сравните варианты ответа.") + "</p></div>"}</div><section class="task-side" aria-label="Задание"><h2>${h(q.prompt)}</h2>${context}${choices}${this.answered ? feedback(correct, message) : ""}<div class="answer-actions">${action}${hint && !this.answered ? `<button type="button" class="hint-toggle" data-act="hint" aria-expanded="${!!this.local.hint}">${icon("light")}${this.local.hint ? "Скрыть подсказку" : "Подсказка"}</button>` : ""}</div>${this.local.hint && !this.answered ? notice([hint, q.textEmphasis].filter(Boolean).join(" ")) : ""}</section></div>`;
+    return `<div class="workbench"><div class="material-side">${materials || '<div class="evidence-panel"><h3>Наблюдение</h3><p class="evidence">' + h(q.teaser || q.reference || "Прочитай условие и сравни варианты ответа.") + "</p></div>"}</div><section class="task-side" aria-label="Задание"><h2>${h(q.prompt)}</h2>${context}${choices}${this.answered ? feedback(correct, message) : ""}<div class="answer-actions">${action}${hint && !this.answered ? `<button type="button" class="hint-toggle" data-act="hint" aria-expanded="${!!this.local.hint}">${icon("light")}${this.local.hint ? "Скрыть подсказку" : "Подсказка"}</button>` : ""}</div>${this.local.hint && !this.answered ? notice([hint, q.textEmphasis].filter(Boolean).join(" ")) : ""}</section></div>`;
   }
   flow(q) {
     const a = this.s.draft || [];
@@ -269,7 +274,7 @@ export class GeoSession extends HTMLElement {
       relief.onerror = () => {
         const host = scroller.closest(".terrain-task");
         host.classList.add("below");
-        scroller.innerHTML = '<p role="alert">Карта не загрузилась. Откройте исходную карту из атласа под заданием.</p>';
+        scroller.innerHTML = '<p role="alert">Карта не загрузилась. Открой исходную карту из атласа под заданием.</p>';
       };
     }
     if (this.querySelector(".map-switch")) this.showPanel();
@@ -339,6 +344,8 @@ export class GeoSession extends HTMLElement {
     if (terrainAction(this,op,b)) return;
     if (op === "map-mode") { await this.paint(); return; }
     if (op === "reload") {
+      resetService();
+      this.innerHTML = '<div class="shell desk-loader" role="status">Снова загружаем задание…<progress></progress></div>';
       this.local = {};
       this.s = null;
       await this.refresh();

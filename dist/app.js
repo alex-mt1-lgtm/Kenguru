@@ -900,7 +900,7 @@ function activateTask(n, historyMethod, savePosition) {
   datasetLast[selectedDataset] = n;
   lastSubjectTask.set(subjectOf(activeSet()), n);
   study?.activate();
-  const hash = study?.isolated() ? '#study' : taskHash(n);
+  const hash = study?.isolated() ? '#study=' + study.attemptId() : taskHash(n);
   if (globalThis.location && location.hash !== hash) {
     const path = location.pathname ? location.pathname + location.search : '';
     globalThis.history?.[historyMethod](null, '', path + hash);
@@ -1360,7 +1360,7 @@ $('chapters').addEventListener('click', e => {
 });
 $('matchingAnswers').addEventListener('change', event => {
   const select = event.target.closest('[data-match]');
-  if (!select || current().step !== 0) return;
+  if (study?.submitted() || !select || current().step !== 0) return;
   const index = Number(select.dataset.match);
   states[index].selected = select.value === '' ? null : Number(select.value);
   saveLessonProgress(index);
@@ -1376,6 +1376,7 @@ $('matchingAnswers').addEventListener('click', event => {
   openDetail(gallery, Number(button.dataset.matchImage), button);
 });
 $('numericAnswer').addEventListener('input', event => {
+  if (study?.submitted()) return;
   if (current().step !== 0) return;
   const value = event.target.value.trim();
   if (LESSONS[task].textAnswer !== undefined) {
@@ -1390,6 +1391,7 @@ $('numericAnswer').addEventListener('input', event => {
   saveLessonProgress();
 });
 $('answers').addEventListener('click', e => {
+  if (study?.submitted()) return;
   const button = e.target.closest('[data-answer]');
   if (!button) return;
   current().selected = Number(button.dataset.answer);

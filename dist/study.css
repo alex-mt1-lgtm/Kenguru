@@ -177,3 +177,27 @@
  .lesson-page .player .condition[open]{padding:10px 12px;margin-bottom:12px}
  .lesson-page .player .condition #question{font-size:18px;line-height:1.48;margin-top:6px}
 }
+
+.geo-card {
+  margin:22px 0; padding:26px 4%; border-radius:18px; color:#fffdf6;
+  background:linear-gradient(90deg,#113e3e 0%,#113e3ef7 30%,#113e3ebd 53%,transparent 85%),
+    url(assets/geoquest/editorial/cover-nansen.webp) right 45% / 72% auto no-repeat,#113e3e;
+}
+.geo-card h2 {margin:0}
+#studyDesk .geo-card h2 a {color:inherit;text-decoration:none;font:700 clamp(30px,3vw,40px)/1 Georgia,serif}
+.geo-card p {margin:9px 0 18px;max-width:57%;line-height:1.4}
+#studyDesk .geo-card .geo-start {background:#fff6d9;color:#164540;border-radius:10px;padding:12px 18px;text-decoration:none}
+#studyDesk .geo-card .geo-start:hover{background:white}
+#studyDesk .geo-card .geo-continue {background:#123f3eee;padding:12px;color:white;border-radius:10px}
+#answerVerdict:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;border-radius:12px;margin:0 0 12px;padding:12px 16px;background:#e0f2df;color:#155747}
+#answerVerdict.incorrect{background:#fae9df;color:#8a341c}
+#answerVerdict.viewed{background:#ecf0ec;color:#23474a}
+#themeGrade{padding:8px 12px;border:1px solid var(--study-border);border-radius:8px;margin-left:10px;font:inherit}
+@media(max-width:640px){
+ .geo-card {background-size:100% 100%,cover;background-image:linear-gradient(90deg,#103837f7,#10383780),url(assets/geoquest/editorial/cover-nansen.webp);padding:22px}
+ .geo-card p{max-width:100%}
+}
+@media(max-width:850px){
+  body:not(.desk-view) .lesson-header .site-brand::after {content:"Главная";font:600 12px/1.2 Arial;color:var(--forest)}
+  body:not(.desk-view) .lesson-header .site-brand {flex-wrap:wrap;justify-content:center;max-width:64px;font-size:0;gap:3px}
+}

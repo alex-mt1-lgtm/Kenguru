@@ -1,3 +1,4 @@
+import { geoStore as localStorage } from "./storage.js";
 // Shuffle presentation only. The engine and stored answers keep their original ids.
 const fallback = new Map();
 export function attemptSeed(mode, id, restart = false) {

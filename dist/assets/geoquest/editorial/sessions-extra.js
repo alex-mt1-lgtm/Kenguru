@@ -1,3 +1,4 @@
+import { geoStore as localStorage } from "./storage.js";
 import { flagDescription } from "./flag-description.js";
 import { worldAsset, worldWidth, worldHeight, worldGrid, project } from "./world-geometry.js";
 import { useLayout } from "./terrain/index.js";
@@ -103,7 +104,7 @@ async function legacy(s) {
     return entry(
       s,
       `<section class="extras-feature">
-    <div class="extras-lead"><h2>Материки и океаны</h2><p>Покажите на физической карте, где находятся шесть материков и пять океанов. Можно начать с заданий по описанию.</p>
+    <div class="extras-lead"><h2>Материки и океаны</h2><p>Покажи на физической карте, где находятся шесть материков и пять океанов. Можно начать с заданий по описанию.</p>
     ${actions(button("legacy-map", "Начать поиск", true), button("legacy-choices", "Выбрать по описанию"))}</div>
     ${art("front-tests.webp", "pin")}
   </section>`,
@@ -131,7 +132,7 @@ const worldFacts = {
   south_america: "Вдоль западного берега Южной Америки тянутся Анды. В них берут начало реки, которые питают Амазонку. Её воды пересекают материк и попадают в Атлантику.",
   australia: "Австралия — самый маленький материк. У её северо-восточного берега более чем на 2000 километров тянется Большой Барьерный риф.",
   antarctica: "Антарктида — материк под ледяным щитом. Если мысленно убрать лёд, под ним обнаружатся горы, долины и впадины, дно которых лежит ниже уровня моря.",
-  pacific: "Тихий океан виден с двух краёв карты. Представьте, что сворачиваете её в трубку. Воды у берегов Азии и Америки соединятся.",
+  pacific: "Тихий океан виден с двух краёв карты. Представь, что сворачиваешь её в трубку. Воды у берегов Азии и Америки соединятся.",
   atlantic: "Посередине Атлантики с севера на юг тянется подводный горный хребет. В Исландии он поднимается над водой, и по нему можно пройти пешком.",
   indian: "Индийский океан лежит между Африкой, Азией и Австралией. В северной части океана муссоны меняют направление ветра и морских течений по сезонам.",
   arctic: "Северный Ледовитый океан окружает Северный полюс. Если встать на льдину точно на полюсе, любой шаг будет шагом на юг.",
@@ -164,11 +165,11 @@ function legacyQuestion(s, p, mode, options, answer, mix = false) {
   const chosen = s.places.find(item => item.id === answer);
   const message =
     correct || mix
-      ? `${!correct && chosen ? "Ваш выбор — " + chosen.title + ". " : ""}${worldFacts[p.id] || location}`
-      : `Ориентир — ${p.location[0].toLocaleLowerCase("ru") + p.location.slice(1)}. Найдите это место на карте и укажите точку внутри.`;
+      ? `${!correct && chosen ? "Твой выбор — " + chosen.title + ". " : ""}${worldFacts[p.id] || location}`
+      : `Ориентир — ${p.location[0].toLocaleLowerCase("ru") + p.location.slice(1)}. Найди это место на карте и укажи точку внутри.`;
   return `<div class="workbench world-task"><div class="material-side">${worldMap(s, { revealed: s.answered && (correct || mix) ? p : null })}</div>
-    <section class="task-side"><h2>Укажите на карте</h2><p class="extras-map-target">${h(p.title)}</p>
-    ${!s.answered ? '<p class="world-help">Выберите точку мышью или переместите прицел стрелками и нажмите Enter.</p>' : ""}
+    <section class="task-side"><h2>Укажи на карте</h2><p class="extras-map-target">${h(p.title)}</p>
+    ${!s.answered ? '<p class="world-help">Выбери точку мышью или перемести прицел стрелками и нажми Enter.</p>' : ""}
     <p role="status" class="map-selection">${s.local.pick && !s.answered ? "Точка выбрана" : ""}</p>
     ${s.answered ? feedback(correct, message) : ""}
     ${
@@ -258,12 +259,12 @@ function mailPrompt(country, mode) {
   const ordinary = role === "столица";
   return {
     countryToCapital: ordinary
-      ? "Выберите столицу"
-      : `Укажите ${role?.includes("район") ? "район" : "город"}, о котором говорится на карточке`,
+      ? "Выбери столицу"
+      : `Укажи ${role?.includes("район") ? "район" : "город"}, о котором говорится на карточке`,
     capitalToCountry: ordinary
-      ? "Назовите страну по её столице"
+      ? "Назови страну по её столице"
       : "С какой страной связано это место?",
-    countryToFlag: "Выберите флаг этой страны",
+    countryToFlag: "Выбери флаг этой страны",
     flagToCountry: "Какой стране принадлежит этот флаг?",
   }[mode];
 }
@@ -274,9 +275,9 @@ function mailExplanation(c, wrong, mode) {
       .join(" ");
   if (mode === "findCountry")
     return wrong
-      ? `Ваш ответ — ${wrong.nameRu}. Правильный ответ — ${c.nameRu}.`
+      ? `Твой ответ — ${wrong.nameRu}. Правильный ответ — ${c.nameRu}.`
       : c.hintRu || `Это ${c.nameRu}.`;
-  return `Правильный ответ — ${c.nameRu}.${wrong ? ` Ваш вариант — ${wrong.nameRu}.` : ""}`;
+  return `Правильный ответ — ${c.nameRu}.${wrong ? ` Твой вариант — ${wrong.nameRu}.` : ""}`;
 }
 const flagPeriod = (c) =>
   c.flagScopeRu ? `<small class="flag-period">${h(c.flagScopeRu)}</small>` : "";
@@ -366,7 +367,7 @@ function postcardReview(t, all, stories, answer, correct, next, cities) {
       <span>${cities && t.mode === "countryToCapital"
         ? `${h(capital(c))}<small>${name(id)}</small>`
         : `${name(id)}${cities ? `<small>${h(capital(c))}</small>` : flagPeriod(c)}`}</span>
-      ${right || wrong ? `<b aria-hidden="true">${right ? "✓" : "×"}</b><span class="sr">${right ? "Правильный ответ" : "Ваш ответ"}</span>` : ""}
+      ${right || wrong ? `<b aria-hidden="true">${right ? "✓" : "×"}</b><span class="sr">${right ? "Правильный ответ" : "Твой ответ"}</span>` : ""}
     </button>`;
   }).join("");
   return `<div class="workbench postcard-review">
@@ -375,10 +376,10 @@ function postcardReview(t, all, stories, answer, correct, next, cities) {
     </section>
     <section class="task-side">
       <h2>${cities ? "Страны и столицы" : "Флаги из задания"}</h2>
-      <p class="story-hint">${cities ? "Выберите город, чтобы узнать о нём больше." : "Нажмите на любой флаг, чтобы узнать его историю."}</p>
+      <p class="story-hint">${cities ? "Выбери город, чтобы узнать о нём больше." : "Нажми на любой флаг, чтобы узнать его историю."}</p>
       <div class="options" role="group" aria-label="${cities ? "Города" : "Флаги"}">${rows}</div>
       <div role="status" class="feedback ${correct ? "" : "bad"}">
-        ${correct ? `<strong>Верно!</strong> ${label(t.target)}` : `<strong>Правильный ответ — ${label(t.target)}.</strong> Ваш вариант — ${label(answer)}.`}
+        ${correct ? `<strong>Верно!</strong> ${label(t.target)}` : `<strong>Правильный ответ — ${label(t.target)}.</strong> Твой вариант — ${label(answer)}.`}
       </div>
       <div class="answer-actions">${button("next", next, true)}</div>
     </section>
@@ -409,9 +410,9 @@ function mailMatching(s, t, all, result, mixed) {
   const standard = opts.every((id) =>
     all.get(id).capitals.every((city) => city.roleRu === "столица"),
   );
-  const title = `Сопоставьте страну, ${triplet ? "флаг и " : ""}${standard ? "столицу" : "место"}`;
+  const title = `Сопоставь страну, ${triplet ? "флаг и " : ""}${standard ? "столицу" : "место"}`;
   const select = (label, ids, kind, display) =>
-    `<label>${label}<select data-match="${kind}"><option value="">Выберите</option>${ids
+    `<label>${label}<select data-match="${kind}"><option value="">Выбери</option>${ids
       .filter((id) => !matched.includes(id))
       .map(
         (id) =>
@@ -429,7 +430,7 @@ function mailMatching(s, t, all, result, mixed) {
   return `<section class="extras-panel mail-match"><h2>${title}</h2>${visual}
     ${
       result
-        ? `<p role="status">${mixed && s.s.reason === "wrong" ? "Это сочетание завершило серию. Сверьте правильные пары." : "Все сочетания найдены."}</p><ul>${opts.map(fact).join("")}</ul>`
+        ? `<p role="status">${mixed && s.s.reason === "wrong" ? "Это сочетание завершило серию. Сверь правильные пары." : "Все сочетания найдены."}</p><ul>${opts.map(fact).join("")}</ul>`
         : `
     <p>Найдено <b>${matched.length} из ${opts.length}</b>.</p>
     ${matched.length ? `<ul>${matched.map(fact).join("")}</ul>` : ""}
@@ -510,8 +511,8 @@ async function mailQuestion(
     const contents = await mailMap(t, s.local.pick || answer, answer ? c.id : null, all);
     const index = t.options.indexOf(s.local.pick);
     return `<div class="workbench"><div class="material-side"><figure class="sheet"><figcaption>${icon("map")} Контуры стран</figcaption>${contents}</figure></div>
-      <section class="task-side"><h2>Найдите страну на карте</h2><p class="extras-map-target">${h(c.nameRu)}</p>
-      ${answer ? feedback(correct, q.explanation) : `<p role="status" class="map-selection">${index >= 0 ? `Выбрана страна № ${index + 1}.` : "Нажмите на страну или её номер."}</p>`}
+      <section class="task-side"><h2>Найди страну на карте</h2><p class="extras-map-target">${h(c.nameRu)}</p>
+      ${answer ? feedback(correct, q.explanation) : `<p role="status" class="map-selection">${index >= 0 ? `Выбрана страна № ${index + 1}.` : "Нажми на страну или её номер."}</p>`}
       ${actions(answer ? button("next", next, true) : button("check", "Проверить ответ", true))}</section></div>`;
   }
   const items = t.options.map((id) => {
@@ -545,7 +546,7 @@ function album(s, z, all) {
     ? `<div class="album-overview">${mailCollection(z)}${link("#/play/mail", "Перейти в Почту")}</div><div class="album-grid">${collection}</div>`
     : `
     <section class="extras-feature"><div class="extras-lead"><h2>Альбом пока пуст</h2>
-    <p>Чтобы получить открытку, выполните четыре задания о стране, её флаге и столице. За поиск страны на карте можно получить геоштемпель.</p>
+    <p>Чтобы получить открытку, выполни четыре задания о стране, её флаге и столице. За поиск страны на карте можно получить геоштемпель.</p>
     ${actions(primaryLink("#/play/mail", "Перейти в Почту"))}</div>${art("front-mail.webp", "book")}</section>`;
   return entry(s, body, "Альбом открыток", "mail");
 }
@@ -605,16 +606,16 @@ async function mail(s) {
     s,
     `<section class="extras-feature extras-feature--mail"><div class="extras-lead">
     <h2>${route && !round ? "Маршрут завершён" : "Почтовый маршрут"}</h2>
-    <p>${round ? `Вы остановились на задании ${route.position + 1} из ${route.rounds.length}.` : history?.length ? `Верных ответов с первой попытки — ${correct} из ${history.length}.` : "Доставляйте письма, узнавая страны по столицам, флагам и контурам."}</p>
+    <p>${round ? `Текущее задание — ${route.position + 1} из ${route.rounds.length}.` : history?.length ? `Верных ответов с первой попытки — ${correct} из ${history.length}.` : "Доставляй письма, узнавая страны по столицам, флагам и контурам."}</p>
     ${actions(round ? primaryLink("#/play/mail", "Продолжить доставку") : button("mail-start", route ? "Начать новый маршрут" : "Начать доставку", true))}</div>
     ${art("front-mail.webp", "pin")}</section>
     <div class="mail-overview"><section class="extras-panel"><h2>Коллекция</h2>${mailCollection(z)}
-    <p>Выполните четыре задания о стране, чтобы получить открытку.</p>${actions(link("#/play/album", "Открыть альбом"))}</section>
+    <p>Выполни четыре задания о стране, чтобы получить открытку.</p>${actions(link("#/play/album", "Открыть альбом"))}</section>
     <section class="extras-panel mail-tools" aria-label="Повторение и настройки">
       <details ${s.local.mailDetails === "repeat" ? "open" : ""}><summary>Повторить</summary>
         ${
           round
-            ? "<p>Завершите текущую доставку, чтобы начать повторение.</p>"
+            ? "<p>Заверши текущую доставку, чтобы начать повторение.</p>"
             : repeatOptions
               ? actions(
                   z.errors
@@ -751,9 +752,9 @@ async function atlasGuide(s) {
     s,
     `<div class="workbench atlas-guide">
     <div class="material-side">${worldMap(s, { active: p })}
-      <p class="atlas-help">Выберите точку на карте или место в списке. При увеличении карту можно перетаскивать.</p></div>
+      <p class="atlas-help">Выбери точку на карте или место в списке. При увеличении карту можно перетаскивать.</p></div>
     <section class="atlas-card" aria-labelledby="atlas-place-title">
-      <label class="extras-field">Выберите место<select data-place>${group("continent", "Материки")}${group("ocean", "Океаны")}</select></label>
+      <label class="extras-field">Выбери место<select data-place>${group("continent", "Материки")}${group("ocean", "Океаны")}</select></label>
       <div class="atlas-place-content"><span class="atlas-kind">${p.kind === "ocean" ? "Океан" : "Материк"}</span>
       <h2 id="atlas-place-title">${h(p.title)}</h2><p class="atlas-location">${h(p.location)}.</p><p>${h(p.description)}</p>
       <ul>${p.facts.map((fact) => `<li>${h(fact)}</li>`).join("")}</ul></div>
@@ -862,7 +863,7 @@ async function actMail(s, op) {
     s.local.matchDraft = picks;
     s.extraFocus = "[data-match=choice]";
     if (values.some((value) => !value)) {
-      s.local.matchError = "Выберите все части сочетания.";
+      s.local.matchError = "Выбери все части сочетания.";
       return;
     }
     if (!values.every((id) => id === picks.choice)) {
@@ -901,10 +902,10 @@ async function actMail(s, op) {
     s.local.mailError =
       {
         unavailableOrSpacing:
-          "Пока мало подходящих заданий для отдельного маршрута. Попробуйте вернуться к повторению после следующей доставки.",
+          "Пока мало подходящих заданий для отдельного маршрута. Попробуй вернуться к повторению после следующей доставки.",
         noErrors: "Сейчас нет заданий с ошибками.",
         noMasteredQuestions:
-          "Сначала выполните несколько заданий, чтобы было что закрепить.",
+          "Сначала выполни несколько заданий, чтобы было что закрепить.",
       }[error.message] || error.message;
     s.extraFocus = ".mail-tools details:first-child summary";
     return;
@@ -956,7 +957,7 @@ export async function actExtra(s, op, b) {
   }
   if (op === "reset-confirm" && s.local.confirmReset) {
     await call("reset", "confirm");
-    for (const key of Object.keys(localStorage)) {
+    for (const key of localStorage.keys()) {
       if (key.startsWith("geoquest.study.") || key.startsWith("geoquest.order.") || ["geoquest.explore.v1","geoquest-fieldwork-v1"].includes(key)) localStorage.removeItem(key);
     }
     location.reload();
@@ -1012,7 +1013,7 @@ export async function actExtra(s, op, b) {
     const value = op === "match" ? matchPicks(s) : { choice: s.local.pick };
     if (op === "match" && Object.values(value).some((v) => !v)) {
       s.local.matchDraft = value;
-      s.local.matchError = "Выберите все части сочетания.";
+      s.local.matchError = "Выбери все части сочетания.";
       s.extraFocus = ".feedback";
       return;
     }
@@ -1207,8 +1208,8 @@ function initWorld(s, world) {
         delete s.local.pick;
         stage.querySelector(".world-selection")?.remove();
         message.textContent = world.dataset.world === "ocean"
-          ? "Выберите точку в океане или в одном из его морей."
-          : "Выберите точку на суше внутри материка.";
+          ? "Выбери точку в океане или в одном из его морей."
+          : "Выбери точку на суше внутри материка.";
         return;
       }
       s.local.xy = { x: p.x, y: p.y, id };

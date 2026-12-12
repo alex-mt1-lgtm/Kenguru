@@ -1,39 +1,40 @@
-// The Dart controller owns writes and migrations. It never mounts a widget or game screen.
+import {geoStore} from "./storage.js";
+
+// Only interactive tasks load the standalone Dart controller.
 let service;
 function ready() {
   if (service) return service;
+  globalThis.geoRead = key => geoStore.getItem(key);
+  globalThis.geoWrite = (key, value) => value == null ?
+    geoStore.removeItem(key) : geoStore.setItem(key, value);
+  globalThis.geoShortName = name => typeof Intl.Segmenter === "function" ?
+    [...new Intl.Segmenter("ru").segment(name)].slice(0,30).map(x=>x.segment).join("") :
+    Array.from(name).slice(0,30).join("");
+  globalThis.geoAsset = async path => {
+    const response = await fetch(resource(path), {signal: AbortSignal.timeout(35000)});
+    if (!response.ok) throw Error("Не удалось загрузить материал.");
+    return response.text();
+  };
   service = new Promise((resolve, reject) => {
-    const frame = document.createElement("iframe");
-    frame.title = "Игровые данные";
-    frame.tabIndex = -1;
-    frame.setAttribute("aria-hidden", "true");
-    frame.className = "data-service";
-    const receive = (e) => {
-      if (
-        e.origin === location.origin &&
-        e.source === frame.contentWindow &&
-        e.data === "geoquest-data-ready"
-      ) {
-        clearTimeout(timer);
-        window.removeEventListener("message", receive);
-        resolve(frame.contentWindow.geoRequest);
-      }
-    };
+    const script = document.createElement("script");
+    const timeout = setTimeout(fail, 35000);
     function fail() {
-      window.removeEventListener("message", receive);
-      clearTimeout(timer);
-      frame.remove();
+      clearTimeout(timeout);
+      script.remove();
       service = null;
-      reject(Error("Не удалось загрузить игровые данные. Повторите попытку."));
+      reject(Error("Не удалось загрузить задание. Попробуй ещё раз."));
     }
-    const timer = setTimeout(fail, 45000);
-    window.addEventListener("message", receive);
-    frame.onerror = fail;
-    frame.src = "data.html";
-    document.body.append(frame);
+    script.onerror = fail;
+    globalThis.connectGeoData = handler => {
+      clearTimeout(timeout);
+      resolve(handler);
+    };
+    script.src = "geo-model.js";
+    document.head.append(script);
   });
   return service;
 }
+export function resetService() { service = null; }
 export async function call(mode, op = "read", params = {}) {
   const run = await ready();
   const result = JSON.parse(await run(JSON.stringify({ mode, op, ...params })));

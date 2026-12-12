@@ -14,32 +14,110 @@ globalThis.Study = (() => {
   const onDesk = () => !$('studyDesk').hidden;
   const position = () => run?.keys.indexOf(keyAt(task));
   const status = {wrong:'Ошибка',correct:'Верно',opened:'С разбором',skip:'Пропуск'};
+  const quantity=(n,one,few,many)=>n+' '+(n%100>=11&&n%100<=14?many:n%10===1?one:n%10>=2&&n%10<=4?few:many);
   const note = 'Сохраняется в этом браузере. На общий рейтинг не влияет.';
   const btn = (text,action,value='',kind='') =>
     `<button type="button" class="learn-btn ${kind}" data-learn="${action}" data-value="${escape(value)}">${text}</button>`;
   const options = (items,value)=>items.map(([k,v])=>`<option value="${escape(k)}" ${k==value?'selected':''}>${escape(v)}</option>`).join('');
   const gradeList = value=>options(Array.from({length:11},(_,i)=>[i+1,(i+1)+' класс']),value);
   const field = (title,id,items)=>`<label>${title}<select id="${id}">${items}</select></label>`;
+  let journal, conflict=false, expiryTimer;
+  function changedElsewhere(){
+    clearInterval(timer);
+    conflict=true;
+    panel('Работа изменилась в другой вкладке','<p>Чтобы сохранить ответы из другой вкладки, мы остановили запись здесь. Открой последнюю сохранённую версию.</p>'+btn('Обновить работу','refresh','','solid')+btn('На главную','home'));
+  }
   function save(){
+    if(conflict)return false;
     try {
-      localStorage.setItem(storageKey, JSON.stringify(book));
+      if(!journal.save(book,run)){changedElsewhere();return false;}
       $('studyWarning').hidden=true;
     } catch {
       $('studyWarning').textContent='Браузер не сохранил журнал занятий. Не закрывай вкладку до конца работы.';
       $('studyWarning').hidden=false;
     }
+    return true;
+  }
+  const attempts=()=>journal.runs().filter(a=>a.keys.length && a.keys.every(k=>indices.has(k)));
+  function readBook(){
+    book=journal.load();
+    if(!Number.isInteger(book.grade)||book.grade<1||book.grade>11)book.grade=4;
+    const all=attempts();
+    book.run=all.find(a=>!a.submitted)||all[0];
   }
   function profile(){
     generation++;
     run=null;
+    conflict=false;
     clearInterval(timer);
+    clearTimeout(expiryTimer);
     $('studyDialog').close();
     storageKey='olympiads:study:1:'+(activeProfileId||'guest');
-    let data;
-    try { data=JSON.parse(localStorage.getItem(storageKey)); } catch {}
-    book={grade:4,guest:{},history:{},errors:{},results:{},...data};
-    if(!Number.isInteger(book.grade)||book.grade<1||book.grade>11) book.grade=4;
-    if(book.run && !book.run.keys?.every(k=>indices.has(k))) delete book.run;
+    journal=new StudyJournal(storageKey);
+    readBook();
+  }
+  function geoProgress(){
+    const prefix=(activeProfileId?'olympiads:geo:'+activeProfileId+':':'')+'geoquest.study.';
+    const logs=[];
+    try{
+      for(const key of Object.keys(localStorage)){
+        if(!key.startsWith(prefix))continue;
+        const [mode,id]=key.slice(prefix.length).split('.');
+        if(!['quest','challenge'].includes(mode)||!id)continue;
+        const entry=JSON.parse(localStorage.getItem(key));
+        if(entry?.title && Number.isInteger(entry.position) && Number.isInteger(entry.total))
+          logs.push({...entry,url:'/#geoquest/play/'+mode+'/'+encodeURIComponent(id)});
+      }
+    }catch{}
+    const recent=logs.sort((a,b)=>b.time-a.time).find(a=>a.position<a.total);
+    return {recent,completed:logs.filter(a=>a.position>=a.total).length};
+  }
+  function guestGeoKeys(){
+    if(!activeProfileId)return [];
+    try {
+      const keys=Object.keys(localStorage);
+      const prefix='olympiads:geo:'+activeProfileId+':';
+      if(keys.some(k=>k.startsWith(prefix)))return [];
+      const guest=keys.filter(k=>/^(?:geoquest[.\-]|flutter\.geoquest\.)/.test(k));
+      return guest.some(k=>k.startsWith('geoquest.study.')||k==='geoquest.web.journal.v1')?guest:[];
+    }catch{return [];}
+  }
+  function copyGuestGeo(){
+    const keys=guestGeoKeys();
+    if(!keys.length || !confirm('Скопировать гостевой журнал Геоквеста в профиль «'+accountProfile.name+'» в этом браузере? Гостевая копия останется.'))return;
+    const added=[];
+    try{
+      for(const k of keys){
+        const target='olympiads:geo:'+activeProfileId+':'+k;
+        const value=localStorage.getItem(k);
+        if(value==null||localStorage.getItem(target)!=null)throw Error();
+        localStorage.setItem(target,value);
+        added.push(target);
+      }
+      if(onDesk())home();
+      stats();
+    }catch{
+      for(const k of added)localStorage.removeItem(k);
+      panel('Не удалось скопировать журнал','<p>Гостевые записи сохранены. Проверь доступное место в браузере.</p>');
+    }
+  }
+  function geoCard(){
+    const {recent}=geoProgress();
+    return `<section class="geo-card" aria-label="Геоквест">
+      <h2><a href="/#geoquest">Геоквест</a></h2>
+      <p>Экспедиции, интерактивный атлас и приключения с Зайкой</p>
+      <div class="study-actions"><a class="geo-start" href="/#geoquest">Открыть Геоквест →</a>
+      ${recent?`<a class="geo-continue" href="${escape(recent.url)}">Продолжить · ${escape(recent.title)} · ${recent.position+1} из ${recent.total}</a>`:''}</div>
+    </section>`;
+  }
+  function historyPanel(){
+    panel('История занятий',`<p>В этом браузере · ${escape(accountProfile?.name||'Гость')}</p>`+attempts().map(a=>{
+      const expired=!a.submitted && a.end && a.end<=Date.now();
+      const label=a.submitted?'Итоги':expired?'Посмотреть результат':'Продолжить';
+      const score=Object.values(a.results).filter(r=>r.result==='correct').length;
+      const info=a.submitted?'Верных ответов — '+score:expired?'Время вышло':'Задание '+(a.pos+1)+' из '+a.keys.length;
+      return `<div class="result-line"><div><strong>${escape(a.title)}</strong><small>${new Date(a.started||Number(a.id)).toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'})} · ${info}</small></div>${btn(label,'attempt',a.id)}</div>`;
+    }).join(''));
   }
   function panel(title,html,wide=false){
     pause();
@@ -61,6 +139,7 @@ globalThis.Study = (() => {
     document.body.classList.toggle('in-exam',!!exam());
   }
   function release(){
+    conflict=false;clearTimeout(expiryTimer);
     generation++;
     navigationRequest++;
     $('studyDialog').close();
@@ -85,8 +164,14 @@ globalThis.Study = (() => {
     }
     const dest=taskInUrl();
     if(dest>=0) return selectTask(dest,'replaceState');
-    if(location.hash==='#study' && book.run) return resume();
+    readBook();
+    if(location.hash==='#study' && book.run)return resume();
+    if(location.hash.startsWith('#study=')){
+      const selected=attempts().find(a=>String(a.id)===location.hash.slice(7));
+      if(selected)return resume(selected);
+    }
     home();
+    if(location.hash==='#profile')stats();
   }
   function toHome(){
     if(location.hash) history.pushState(null,'',location.pathname+location.search);
@@ -95,6 +180,12 @@ globalThis.Study = (() => {
   }
   function home(){
     header(true);
+    clearTimeout(expiryTimer);
+    const all=attempts();
+    const latest=all.find(a=>a.submitted);
+    const expired=book.run?.end && book.run.end<=Date.now();
+    if(book.run?.end && !expired && !book.run.submitted)
+      expiryTimer=setTimeout(()=>{if(onDesk())home();},Math.min(2147483647,book.run.end-Date.now()+50));
     const last=savedTaskIndex();
     const currentSet=last>=0?setOf(keyAt(last)):null;
     const recent=!!currentSet;
@@ -102,7 +193,7 @@ globalThis.Study = (() => {
     const due=pending().filter(k=>book.errors[k].due<=day()).length;
     const active=open||recent;
     const headline=open?book.run.title:recent?names[subjectOf(currentSet)]:'С чего начнём?';
-    const sub=open?'Задание '+(book.run.pos+1)+' из '+book.run.keys.length:
+    const sub=open&&expired?'Время вышло':open?'Задание '+(book.run.pos+1)+' из '+book.run.keys.length:
       recent?`${currentSet.year} · ${currentSet.label} · Задача ${LESSONS[last].number} из ${currentSet.indices.length}`:
       'Выбери класс и открой олимпиаду по любимому предмету.';
     const cards=Object.entries(names).map(([subject,name])=>{
@@ -115,17 +206,20 @@ globalThis.Study = (() => {
     $('studyDesk').innerHTML=`
       <section class="desk-intro"><div><div class="desk-kicker">${active?'Продолжить занятие':'Школьные олимпиады'}</div>
         <h1>${escape(headline)}</h1><p>${escape(sub)}</p>
-        <div class="study-actions">${active?btn(open?'Продолжить →':'К задаче '+LESSONS[last].number+' →',open?'resume':'go',last,'solid'):field('Мой класс','homeGrade',gradeList(book.grade))}
+        <div class="study-actions">${active?btn(open?(expired?'Посмотреть результат →':'Продолжить →'):'К задаче '+LESSONS[last].number+' →',open?'resume':'go',last,'solid'):field('Мой класс','homeGrade',gradeList(book.grade))}
         ${btn('Выбрать вариант','setup')}</div></div></section>
       <div class="desk-tools">
         ${[['topics','По темам','Тренировка на 10 минут'],['exam','Пробная олимпиада','С таймером или без'],['errors','Мои ошибки',due?'Пора повторить · '+due:'Повторение по дням'],['stats','Мой прогресс','Итоги за неделю']].map(([id,title,desc])=>`<button data-learn="${id}" type="button"><i class="tool-${id}" aria-hidden="true"></i><span><strong>${title}</strong><small>${desc}</small></span></button>`).join('')}
       </div>
       <div class="desk-row"><h2>Предметы</h2>${active?field('Мой класс','homeGrade',gradeList(book.grade)):'<a href="/archive.html">Все годы и классы →</a>'}</div>
       <div class="subjects">${cards}</div>
+      ${geoCard()}
+      <div class="study-actions">
+      ${all.length?btn('История занятий · '+all.length,'history'):''}
       ${active&&open&&recent?btn('Вернуться к варианту · '+caption(currentSet),'go',last):''}
-      ${book.run?.submitted?btn('Последний результат · '+escape(book.run.title),'last'):''}
+      ${latest?btn('Последний результат · '+escape(latest.title),'attempt',latest.id):''}
       ${book.lastRegular?btn('Итоги варианта · '+caption(editions.get(book.lastRegular)),'regular-last',book.lastRegular):''}
-      <p class="study-small">Журнал занятий и пробные работы хранятся в этом браузере. ${activeProfileId?'Обычные решения также сохраняются в аккаунте.':'Войди в аккаунт для синхронизации решений и участия в рейтинге.'}</p>
+      </div><p class="study-small">${escape(accountProfile?.name||'Гость')} · Журнал, пробные работы и Геоквест сохраняются в этом браузере. ${activeProfileId?'Обычные решения также сохраняются в аккаунте.':'Войди в аккаунт для синхронизации решений и участия в рейтинге.'}</p>
       ${!activeProfileId && (recent||book.run)?btn('Очистить гостевой журнал','clear'):''}`;
   }
   function setup(trial=false,subject='math',selected=''){
@@ -149,11 +243,17 @@ globalThis.Study = (() => {
     const audio=$('audioCheck');
     audio.textContent='';
     const set=editions.get(id);
-    target.textContent=caption(set)+' · Заданий по буклету — '+set.indices.length+'. '+(trial?
-      'Можно менять ответы и отмечать задания. Разбор откроется после сдачи. '+(subjectOf(set)==='golden-fleece'?'Можно искать сведения в источниках. ':'')+'Оставь поле пустым для работы без таймера. '+note:'');
+    const guidance=trial?
+      'Можно менять ответы и отмечать задания. Разбор откроется после сдачи. '+(subjectOf(set)==='golden-fleece'?'Можно искать сведения в источниках. ':'')+'Оставь поле пустым для работы без таймера. '+note:'';
+    target.textContent=caption(set)+' · Заданий — '+set.indices.length+'. '+guidance;
     try{
-      if(trial) {
+      if(trial||subjectOf(set)==='golden-fleece') {
         await loadEdition(id);
+        if(!target.isConnected||$('studySet').value!==id)return;
+        const total=visibleTasks(set).length;
+        if(total!==set.indices.length)target.textContent=caption(set)+' · '+quantity(total,'задание','задания','заданий')+', '+quantity(set.indices.length,'ответ','ответа','ответов')+'. Каждая пара оценивается отдельно. '+guidance;
+      }
+      if(trial){
         if(!target.isConnected||$('studySet').value!==id)return;
         const tracks=new Set(set.indices.map(i=>LESSONS[i].audio).filter(Boolean));
         for(const url of tracks){
@@ -181,13 +281,14 @@ globalThis.Study = (() => {
     if(!time.reportValidity())return;
     launch('exam',caption(set),visibleTasks(set).map(keyAt),Number(time.value));
   }
-  function themes(){
+  function themes(grade=book.grade){
     const list=topics.map((t,i)=>{
       const set=setOf(t.keys[0]);
+      if(!t.keys.every(k=>setOf(k).grades[0]<=grade&&setOf(k).grades.at(-1)>=grade))return '';
       return `<button class="study-item" data-learn="topic" data-value="${i}"><strong>${t.title}</strong>
         <span>${t.skill}</span><small>${names[subjectOf(set)]} · ${set.label} · ${t.level} · Заданий — ${t.keys.length}</small></button>`;
     });
-    panel('Тренировки по темам','<p>Выбери короткую подборку. '+note+'</p><div class="study-grid">'+list.join('')+'</div>',true);
+    panel('Тренировки по темам',field('Класс','themeGrade',gradeList(grade))+'<p>Выбери короткую подборку. '+note+'</p><div class="study-grid">'+list.join('')+'</div>',true);
   }
   function pending(){
     return Object.keys(book.errors).filter(k=>indices.has(k)&&!book.errors[k].done).sort((a,b)=>book.errors[a].due-book.errors[b].due);
@@ -211,10 +312,13 @@ globalThis.Study = (() => {
   }
   function stats(){
     const rows=new Map();
+    let opened=0,repeats=0;
     for(const [when,events] of Object.entries(book.history)){
       const ago=day()-Number(when);
       if(ago<0||ago>=14)continue;
-      for(const [key,[total,correct]] of Object.entries(events)){
+      for(const [key,[total,correct,views=0,again=0]] of Object.entries(events)){
+        if(ago<7){opened+=views;repeats+=again;}
+        if(!total)continue;
         if(!indices.has(key))continue;
         const set=setOf(key),name=subjectNames[subjectOf(set)]+' · '+set.label+(topic(key)?' · '+topic(key).title:'');
         if(!rows.has(name))rows.set(name,[0,0,0,0]);
@@ -223,10 +327,14 @@ globalThis.Study = (() => {
       }
     }
     const ratio=(a,b)=>b?a+' из '+b+' ('+Math.round(a*100/b)+'%)':'—';
-    panel('Мой прогресс',`<p>Верные ответы из всех проверок за последние 7 дней и неделю до этого. Учитываются повторы, пробные работы и открытые разборы. Данные этого браузера.</p>
+    panel('Мой прогресс',`<p>${escape(accountProfile?.name||'Гость')} · В этом браузере</p>
+      <h3>Олимпиады</h3><p>Верные ответы за последние 7 дней и предыдущую неделю. За 7 дней повторов — ${repeats}, разборов без ответа — ${opened}. Просмотры не снижают результат.</p>
       ${rows.size?Array.from(rows,([name,[a,b,c,d]])=>`<div class="study-row"><strong>${name}</strong><small>Сейчас · ${ratio(a,b)}　Раньше · ${ratio(c,d)}</small><progress max="${b||1}" value="${a}"></progress></div>`).join(''):'<p>После первой проверки здесь появится результат.</p>'}
       ${activeProfileId?'<p>Общий рейтинг · '+formatRatingPoints(getProfileRating().points)+'</p>':''}
-      ${btn('Мои ошибки','errors')}`);
+      <div class="study-actions">${btn('Мои ошибки','errors')}${attempts().length?btn('История занятий','history'):''}
+      ${activeProfileId?'':btn('Войти в аккаунт','signin')}</div>
+      <h3>Геоквест</h3><p>Завершено приключений и испытаний — ${geoProgress().completed}. Результаты не влияют на рейтинг олимпиад.</p><a href="/#geoquest/journal">Мой журнал →</a>
+      ${guestGeoKeys().length?'<p>Если раньше ты занимался без входа, можно скопировать свой гостевой журнал Геоквеста в этот профиль.</p>'+btn('Скопировать гостевой журнал','copy-geo'):''}`);
   }
   const groupKey=k=>{
     const lesson=LESSONS[indices.get(k)];
@@ -242,8 +350,8 @@ globalThis.Study = (() => {
     window.scrollTo(0,0);
   }
   async function launch(mode,title,keys,minutes=0,originals=[]){
-    if(book.run&&!book.run.submitted&&!confirm('Начать новую тренировку? Текущая незавершённая тренировка будет заменена.'))return;
-    const next={id:Date.now(),mode,title,keys,originals,answers:{},steps:{},results:{},flags:{},pos:0};
+
+    const next={id:crypto.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2),started:Date.now(),mode,title,keys,originals,answers:{},steps:{},results:{},flags:{},pos:0};
     await resume(next,minutes);
   }
   async function resume(next=book.run,minutes=0){
@@ -259,8 +367,9 @@ globalThis.Study = (() => {
     }
     if(version!==generation||!$('studyDialog').open)return;
     $('studyDialog').close();
-    if(minutes) next.end=Date.now()+minutes*60000;
+    if(minutes){next.minutes=minutes;next.end=Date.now()+minutes*60000;}
     run=book.run=next;
+    journal.snapshot=run.revision?JSON.stringify(run):null;
     run.keys=[...new Set(run.keys.map(groupKey))];
     run.pos=Math.min(run.pos,run.keys.length-1);
     workspaceTask=null;
@@ -286,21 +395,22 @@ globalThis.Study = (() => {
     if(n>=run.keys.length)return exam()?confirmSubmit():summary();
     $('studyDialog').close();
     run.pos=n;
-    save();
+    if(!save())return;
     selectTask(indices.get(run.keys[n]));
     window.scrollTo(0,0);
   }
   function saveAnswer(index){
+    if(run.submitted)return;
     if(exam()&&run.end&&Date.now()>=run.end)return submit(true);
     const k=keyAt(index);
-    if(!run.submitted) run.answers[k]=states[index].selected;
+    run.answers[k]=states[index].selected;
     run.steps[k]=states[index].step;
     save();
   }
   function record(index){
     const k=keyAt(index);
     const store=run||book;
-    if(store.results[k]||run?.submitted)return;
+    if(store.results[k]||run?.submitted||conflict)return;
     const value=states[index].selected;
     const result=gradeAnswer(LESSONS[index],value);
     store.results[k]={result,value};
@@ -308,14 +418,17 @@ globalThis.Study = (() => {
     save();
   }
   function confirmSubmit(){
+    const answers=run.keys.flatMap(parts);
+    const empty=answers.filter(k=>run.answers[k]==null).length;
     const missing=run.keys.filter(k=>parts(k).some(p=>run.answers[p]==null));
     const flags=run.keys.filter(k=>run.flags[k]).length;
-    panel('Сдать работу?',`<p>Без полного ответа · ${missing.length}. С флажком · ${flags}.</p>
+    panel('Сдать работу?',`<p>Ответов дано — ${answers.length-empty} из ${answers.length}. Осталось ответов — ${empty}. Заданий без полного ответа — ${missing.length}. С флажком — ${flags}.</p>
       <p>После сдачи откроются ответы и разборы. Изменить результат уже не получится.</p>
       <div class="study-actions">${btn('Сдать работу','submit','','solid')}${missing.length?btn('К пропуску','jump',run.keys.indexOf(missing[0])):btn('Проверить ещё раз','close')}</div>`);
   }
   function submit(expired=false){
     if(!exam())return;
+    if(conflict||journal.changed(run))return changedElsewhere();
     clearInterval(timer);
     for(const k of run.keys.flatMap(parts)){
       const index=indices.get(k);
@@ -360,7 +473,7 @@ globalThis.Study = (() => {
     const actions=[
       missed&&!run?.submitted?btn('К пропуску','inspect',missed.k,'solid'):'',
       wrong.length?btn('Повторить ошибки','mistakes',wrong.join(',')):'',
-      run&&!run.submitted?btn('Завершить','complete'):'',
+      run?.submitted?btn('Решить заново','retry-run'):run?btn('Завершить','complete'):'',
       !run&&missed?btn('Завершить вариант','finish-regular'):'',
       !run?btn('Решить заново','retry-set'):'',
       btn('На главную','home')].join('');
@@ -423,13 +536,33 @@ globalThis.Study = (() => {
     bar.innerHTML=`<span>${run?escape(run.title):'<b>'+LESSONS[task].number+' / '+set.indices.length+'</b> · '+names[subjectOf(set)]}</span>
       ${extra}${btn(exam()?'Сдать работу':'Итоги','summary','','bar-end')}`;
     $('lessonPage').classList.toggle('opening',!current().step);
+    const locked=!!run?.submitted;
+    $('numericAnswer').disabled=locked;
+    if(locked){
+      document.querySelectorAll('[data-answer],[data-match]').forEach(input=>input.disabled=true);
+      if(!current().step)$('feedback').textContent='Работа сдана. Ответы сохранены.';
+    }
+    const notice=$('answerVerdict');
+    if(current().step && notice.previousElementSibling)$('studyResponse').prepend(notice);
+    notice.hidden=!current().step||exam();
+    if(!notice.hidden){
+      const items=parts(k);
+      const marks=items.map(p=>gradeAnswer(LESSONS[indices.get(p)],states[indices.get(p)].selected));
+      const right=marks.filter(v=>v==='correct').length;
+      const viewed=marks.every(v=>v==='opened');
+      const ok=right===items.length;
+      const label=items.length>1?'Верных пар — '+right+' из '+items.length:ok?'Верно!':viewed?(locked?'Ответ пропущен':'Разбор без ответа'):'Пока неверно';
+      notice.className=ok?'success':viewed?'viewed':'incorrect';
+      notice.innerHTML='<strong>'+label+'</strong>'+(locked||ok?'':btn(viewed?'Решить самостоятельно':'Попробовать ещё','again'));
+    }
+    if(locked && !current().step)$('next').textContent='К разбору →';
     if(!current().step&&compactNavigation.matches) $('studyResponse').append($('lessonSupplement'));
     if(current().step&&$('lessonPlayer').getBoundingClientRect().top < -40 && !playing)
       $('lessonPlayer').scrollIntoView({block:'start'});
     $('afterStudy').innerHTML=btn('Сообщить об ошибке','report');
   }
   function updateCheck(){
-    if(exam()||current().step)return;
+    if(exam()||current().step||run?.submitted)return;
     $('next').textContent=current().selected===null&&!LESSONS[task].matching?'Открыть разбор':'Проверить ответ';
   }
   function report(){
@@ -444,11 +577,12 @@ globalThis.Study = (() => {
     editions=new Map(CATALOG.map(s=>[s.id,s]));
     profile();
     $('studyHome').onclick=toHome;
-    $('studyDialog').querySelector('.studyClose').onclick=()=>$('studyDialog').close();
+    $('studyDialog').querySelector('.studyClose').onclick=()=>conflict?toHome():$('studyDialog').close();
     document.addEventListener('change',e=>{
       if(e.target.id==='homeGrade'){
         book.grade=Number(e.target.value);save();home();$('homeGrade').focus({preventScroll:true});
       }
+      if(e.target.id==='themeGrade')themes(Number(e.target.value));
       if(e.target.id==='studySubject') setup(panelContext.trial,e.target.value);
       if(e.target.id==='studySet') checkSet();
     });
@@ -457,6 +591,12 @@ globalThis.Study = (() => {
       if(!button||button.disabled)return;
       const {learn,value:v}=button.dataset;
       switch(learn){
+        case 'copy-geo':copyGuestGeo();break;
+        case 'attempt':resume(attempts().find(a=>String(a.id)===v));break;
+        case 'refresh':location.reload();break;
+        case 'history':historyPanel();break;
+        case 'signin':$('studyDialog').close();$('accountOpen').click();break;
+        case 'again':launch('practice',run?.title||caption(activeSet()),[keyAt(task)]);break;
         case 'go':go(Number(v));break;
         case 'regular-last':{
           const index=editions.get(v).indices[0];
@@ -465,10 +605,11 @@ globalThis.Study = (() => {
           break;
         }
         case 'finish-regular':book.lastRegular=selectedDataset;save();toHome();break;
+        case 'retry-run':launch(run.mode,run.title,run.keys,run.minutes||0,run.originals);break;
         case 'retry-set':launch('practice',caption(activeSet()),visibleTasks(activeSet()).map(keyAt));break;
         case 'clear':
-          if(!activeProfileId && confirm('Удалить гостевые ответы, статистику и журнал ошибок в этом браузере?')){
-            try { localStorage.removeItem(storageKey);location.reload(); }
+          if(!activeProfileId && confirm('Удалить гостевые ответы, пробные работы и журнал ошибок по олимпиадам в этом браузере? Геоквест сохранится.')){
+            try { journal.clear();location.reload(); }
             catch { panel("Журнал недоступен","<p>Проверь настройки хранения данных в браузере.</p>"); }
           }
           break;
@@ -489,7 +630,7 @@ globalThis.Study = (() => {
         }
         case 'repeat-one':repeat([v]);break;
         case 'mistakes':repeat(v.split(','));break;
-        case 'stats':stats();break;
+        case 'stats':$('profileMenu').open=false;stats();break;
         case 'close':$('studyDialog').close();break;
         case 'resume':case 'last':resume();break;
         case 'jump':jump(Number(v));break;
@@ -505,9 +646,16 @@ globalThis.Study = (() => {
       }
     });
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
+    window.addEventListener('storage',event=>{
+      if(event.key!==storageKey&&!event.key?.startsWith(storageKey+':'))return;
+      if(run && !run.submitted && event.key===journal.prefix+run.id && journal.changed(run))changedElsewhere();
+      else if(onDesk() && !run){readBook();home();}
+    });
+    $('studyDialog').addEventListener('cancel',e=>{if(conflict)e.preventDefault();});
+    window.addEventListener('pageshow',e=>{if(e.persisted&&onDesk()){readBook();home();}});
     route();
   }
-  return {init,profile,home,onDesk,route,updateCheck,saveAnswer,record,decorate,exam,finishStep,
+  return {attemptId:()=>run?.id,init,profile,home,onDesk,route,updateCheck,saveAnswer,record,decorate,exam,finishStep,
     routeProfile(){if(taskInUrl()>=0)return false;route();return true;},
     activate(){header(false);},loading(){header(false);},
     submitted:()=>!!run?.submitted,move:offset=>jump(run.pos+offset),draftId:()=>run?run.id+':':'',

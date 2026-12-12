@@ -1,3 +1,4 @@
+import { geoStore as localStorage } from "./storage.js";
 import { shuffled } from "./order.js";
 import { json, call, escape as h } from "./data-service.js";
 import { tracks, trackBranches } from "./trails/tracks.js";
@@ -129,7 +130,7 @@ const questions = [
     "Справа по течению",
     "Справа, если смотреть на исток",
     "Всегда восточный",
-    "Встаньте лицом туда, куда течёт вода. Справа будет правый берег, даже если река поворачивает.",
+    "Встань лицом туда, куда течёт вода. Справа будет правый берег, даже если река поворачивает.",
   ],
   [
     "andes",
@@ -194,8 +195,8 @@ export async function globe(id) {
   const selected = all.find((c) => c.id === id);
   return `<geo-guide class="guide-grid">
  <div class="guide-world"><world-atlas ${selected ? 'country="' + selected.id + '"' : ""}></world-atlas>
- <p class="guide-note">Выберите страну на карте или в списке. <a href="editorial/globe/sources.txt" target="_blank" rel="noopener">Источники сведений</a></p></div>
- <aside><label>Страна<select data-country><option value="">Выберите страну</option>${[
+ <p class="guide-note">Выбери страну на карте или в списке. <a href="editorial/globe/sources.txt" target="_blank" rel="noopener">Источники сведений</a></p></div>
+ <aside><label>Страна<select data-country><option value="">Выбери страну</option>${[
    ...all,
  ]
    .sort((a, b) => a.name.localeCompare(b.name, "ru"))
@@ -204,7 +205,7 @@ export async function globe(id) {
        `<option value="${c.id}" ${selected === c ? "selected" : ""}>${h(c.name)}</option>`,
    )
    .join("")}</select></label>
- <div data-details aria-live="polite">${selected ? regionCard(selected, all) : `<div class="guide-intro"><img src="editorial/front-mix.webp" alt=""><h2>Куда отправимся?</h2><p>Найдите на карте любую из ${all.length} стран. Рассмотрите рельеф, узнайте, с кем она граничит, и проверьте себя.</p><button class="btn primary" data-random>Случайная страна</button></div>`}</div></aside></geo-guide>`;
+ <div data-details aria-live="polite">${selected ? regionCard(selected, all) : `<div class="guide-intro"><img src="editorial/front-mix.webp" alt=""><h2>Куда отправимся?</h2><p>Найди на карте любую из ${all.length} стран. Рассмотри рельеф, узнай, с кем она граничит, и проверь себя.</p><button class="btn primary" data-random>Случайная страна</button></div>`}</div></aside></geo-guide>`;
 }
 class GeoGuide extends HTMLElement {
   async connectedCallback() {
@@ -314,7 +315,7 @@ function atlasPage(entries, idx, personal = false) {
  <div class="route-info" aria-live="polite">${active.image ? `<img src="${h(active.image)}" alt="" loading="lazy">` : ""}<div class="kicker">${h(active.label)}</div>
  <h3>${h(active.title)}</h3><p>${h(active.desc)}</p>
  <a class="textlink" href="${h(active.url)}">${h(active.action)} →</a></div>`
-     : `<div class="route-info"><div class="kicker">Начало пути</div><h3>Первая отметка</h3><p>Откройте страну в атласе и отметьте её как изученную, чтобы увидеть здесь.</p><a class="textlink" href="#/atlas">Открыть атлас →</a></div>`
+     : `<div class="route-info"><div class="kicker">Начало пути</div><h3>Первая отметка</h3><p>Открой страну в атласе и отметь её как изученную, чтобы увидеть здесь.</p><a class="textlink" href="#/atlas">Открыть атлас →</a></div>`
  }</aside></div>`;
 }
 function browse(el, groups, personal = false) {
@@ -465,9 +466,9 @@ class JourneyMap extends HTMLElement {
  ]
    .map(([n, t]) => `<span><b>${h(n)}</b> ${t}</span>`)
    .join("")}</div>
- ${[summary, mail, atlas, places, profile].some((x) => !x) ? '<p role="status">Часть записей не удалось загрузить. Обновите страницу, чтобы повторить.</p>' : ""}
+ ${[summary, mail, atlas, places, profile].some((x) => !x) ? '<p role="status">Часть записей не удалось загрузить. Обнови страницу, чтобы повторить.</p>' : ""}
  <div class="personal-map"></div>
- <details class="passport" open><summary>Паспорт экспедиций · ${profile?.addressing === "boy" ? "Ты прошёл " : profile?.addressing === "girl" ? "Ты прошла " : ""}${finished.length} из ${vs.length}</summary><p>Откройте все главы основного маршрута или верно выполните оба задания в разделе «Проверка», чтобы получить печать.</p>
+ <details class="passport" open><summary>Паспорт экспедиций · ${profile?.addressing === "boy" ? "Ты прошёл " : profile?.addressing === "girl" ? "Ты прошла " : ""}${finished.length} из ${vs.length}</summary><p>Открой все главы основного маршрута или верно выполни оба задания в разделе «Проверка», чтобы получить печать.</p>
  <div class="stamp-list">${vs.map(stamp).join("")}</div></details>`;
       browse(
         this.querySelector(".personal-map"),

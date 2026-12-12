@@ -399,7 +399,7 @@ export async function mailAtlas(choices, selected, correct, countries) {
     taken.push([a, b, w, 26]);
     seas.push(`<text class="sea-name" x="${a}" y="${b}">${label}</text>`);
   }
-  return `<svg class="map-pick regional" role="group" aria-label="${correct ? "Результат на карте" : "Выберите страну на карте"}" viewBox="0 0 ${W} ${H}" fill-rule="evenodd">
+  return `<svg class="map-pick regional" role="group" aria-label="${correct ? "Результат на карте" : "Выбери страну на карте"}" viewBox="0 0 ${W} ${H}" fill-rule="evenodd">
     ${base}${shapes}${seas.join("")}
     <g class="direction" aria-hidden="true" transform="translate(${W - 38} 48)">
       <text y="-13">С</text><path fill="#244849" d="M0 -6L-10 27 0 20Z"/><path fill="#fffef6" d="M0 -6L10 27 0 20Z"/>

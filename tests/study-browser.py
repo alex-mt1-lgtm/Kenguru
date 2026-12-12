@@ -127,15 +127,16 @@ with sync_playwright() as playwright:
             no_overflow()
     # Public sections share one origin. The game controller must work under the deployed CSP.
     page.goto(base)
-    click('.project-tabs a:nth-child(2)')
-    expect(element('.geo-tabs [aria-current]')).to_have_text('Геоквест')
+    assert element('header').get_by_text('Геоквест').count()==0
+    click('.subjects + .geo-card .geo-start')
+    expect(element('.mast .brand')).to_have_text('Геоквест')
     assert page.url.startswith(base+'assets/geoquest/')
     assert read("""async()=>Object.keys(await (await import('./editorial/data-service.js')).call('summary')).includes('quests')""")
     for path, label in [('play/quest/baikal','Байкал'),('atlas','Книжные миры'),('journal','Мой журнал')]:
         page.goto(base+'assets/geoquest/#/'+path)
         expect(element('main')).to_contain_text(label,timeout=10000)
         no_overflow()
-    click('.geo-tabs a:first-child')
+    click('.ol-home')
     expect(element('.subject-card')).to_have_count(6)
     page.goto(base+'#geoquest/atlas')
     expect(element('main')).to_contain_text('Книжные миры')
@@ -145,8 +146,7 @@ with sync_playwright() as playwright:
     expect(element('#chip')).to_be_visible()
     page.goto(base+'archive.html#grades-3-4')
     expect(element('#grades-3-4')).to_be_visible()
-    click('.project-tabs a:nth-child(2)')
-    expect(element('.geo-tabs')).to_be_visible()
+    assert element('header').get_by_text('Геоквест').count()==0
     # Simulated signed-in reload, transient outage, and retry.
     from urllib.parse import parse_qs, urlsplit
     saved = {'current':'"2024-3-4/2"'}

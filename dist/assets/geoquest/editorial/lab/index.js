@@ -1,3 +1,4 @@
+import { geoStore as localStorage } from "../storage.js";
 import { json } from "../data-service.js";
 import { modes, countryDecks, capitalDecks, routes, riverDecks, comparisons, satelliteDecks, puzzles } from "./challenges.js";
 import {
@@ -53,7 +54,7 @@ function overview() {
     '" href="#/lab/' + mode + '"><div class="lab-card-art"><img src="editorial/' + "front-lab-" + mode + ".webp" + '" alt="" loading="lazy"></div>' +
     '<div class="lab-card-body"><h2>' + name + '</h2><p>' + description + '</p><span class="lab-card-next" aria-hidden="true">→</span></div></a>').join("");
   return '<section class="shell lab-overview"><div class="lab-overview-intro"><div class="lab-overview-copy">' +
-    '<a class="lab-back" href="#/trials">← Все испытания</a><h1>Практикум</h1><p>Ориентируйтесь по берегам и границам, следите за течением рек и разглядывайте Землю из космоса.</p>' +
+    '<a class="lab-back" href="#/trials">← Все испытания</a><h1>Практикум</h1><p>Ориентируйся по берегам и границам, следи за течением рек и разглядывай Землю из космоса.</p>' +
     (data.total ? '<span class="lab-profile-count">Решено ' + data.total + ' ' + plural(data.total) + '</span>' : "") +
     '</div><figure class="lab-hero-plate"><img src="editorial/lab/satellite/italy.webp" alt="Южная Италия и Сицилия на спутниковом снимке"><figcaption>Южная Италия · NASA MODIS / Terra</figcaption></figure></div>' +
     '<div class="lab-cards">' + cards + '</div></section>';
@@ -187,16 +188,16 @@ class GeoFieldwork extends HTMLElement {
 
   instructions() {
     const card = this.current;
-    if (this.mode === "country") return "Выберите страну на карте."
+    if (this.mode === "country") return "Выбери страну на карте."
     if (this.mode === "capital") {
       const km = this.capitalLimit;
       const span = km < 1 ? Math.round(km * 1000) + " м" : km.toLocaleString("ru") + " км";
-      return "Страна — " + card.name + ". Отметьте столицу на карте. Допустимое расстояние до цели — " + span + ".";
+      return "Страна — " + card.name + ". Отметь столицу на карте. Допустимое расстояние до цели — " + span + ".";
     }
     if (this.mode === "route" || this.mode === "river") return card.intro;
-    if (this.mode === "puzzle") return "Выберите деталь и её место на карте. Детали также можно перетаскивать.";
+    if (this.mode === "puzzle") return "Выбери деталь и её место на карте. Детали также можно перетаскивать.";
     if (this.mode === "compare") return card.question;
-    return "Рассмотрите очертания берегов, цвет воды и особенности суши. Север вверху.";
+    return "Рассмотри очертания берегов, цвет воды и особенности суши. Север вверху.";
   }
 
   get capitalLimit() {
@@ -229,7 +230,7 @@ class GeoFieldwork extends HTMLElement {
     if (this.hints > 1) return "Круг на карте показывает, в какой части карты искать страну.";
     const names = (card.neighbors || []).map((id) => this.countries[id]?.name).filter(Boolean);
     if (names.length) return (names.length === 1 ? "Единственный сосед по суше — " : "Соседи по суше — ") + names.join(", ") + ".";
-    return card.terrain || card.fact || "Ориентируйтесь по береговой линии.";
+    return card.terrain || card.fact || "Ориентируйся по береговой линии.";
   }
 
   hint() {
@@ -237,15 +238,15 @@ class GeoFieldwork extends HTMLElement {
     const card = this.current;
     if (this.mode === "country") return this.countryHint();
     if (this.mode === "capital") return this.hints > 1 ?
-      "Приблизьте карту и проверьте область, отмеченную кружком." :
-      (card.terrain || "Посмотрите, где находятся берега и границы страны.");
+      "Приблизь карту и проверь область, отмеченную кружком." :
+      (card.terrain || "Посмотри, где находятся берега и границы страны.");
     if (this.mode === "route" || this.mode === "river") {
       const target = card.stops[Math.min(this.step, card.stops.length - 1)];
       return "Следующая точка — " + target[0] + ". " + target[3];
     }
     if (this.mode === "puzzle") return this.selectedPiece < 0 ?
-      "Посмотрите, совпадает ли берег детали с внешней линией материка." :
-      "Для выбранной детали ищите место " + this.pointTag(this.selectedPiece, this.targetOrder) + ".";
+      "Посмотри, совпадает ли берег детали с внешней линией материка." :
+      "Для выбранной детали ищи место " + this.pointTag(this.selectedPiece, this.targetOrder) + ".";
     return card.hint;
   }
 
@@ -266,14 +267,14 @@ class GeoFieldwork extends HTMLElement {
 
   answerCountry(id) {
     if (!id) {
-      this.incorrect("Точка в воде или за пределами суши. Попробуйте нажать внутри контура.");
+      this.incorrect("Точка в воде или за пределами суши. Попробуй нажать внутри контура.");
     } else if (id === this.current.id) {
       this.finish("Верно, это " + this.current.name + ". " + (this.current.fact || this.current.terrain || ""));
     } else {
       const candidate = this.countries[id];
       this.badCountry = id;
-      this.incorrect(candidate ? "Отмечена другая страна — " + candidate.name + ". Сверьте её положение с соседями." :
-        "Отмечена другая территория. Сверьте берег и границы страны.");
+      this.incorrect(candidate ? "Отмечена другая страна — " + candidate.name + ". Сверь её положение с соседями." :
+        "Отмечена другая территория. Сверь берег и границы страны.");
     }
   }
 
@@ -290,7 +291,7 @@ class GeoFieldwork extends HTMLElement {
       const bearing = Math.abs(dlat) * 1.3 > Math.abs(dlon)
         ? dlat > 0 ? "севернее" : "южнее"
         : dlon > 0 ? "восточнее" : "западнее";
-      this.incorrect("До столицы " + gap + ". Город находится " + bearing + " вашей метки.");
+      this.incorrect("До столицы " + gap + ". Город находится " + bearing + " твоей метки.");
     }
   }
 
@@ -301,7 +302,7 @@ class GeoFieldwork extends HTMLElement {
       this.errorChoice = index;
       const extra = index >= card.stops.length;
       this.incorrect(extra ? (this.mode === "river" ? "Эта точка на другом водном пути." : "Эта точка лежит в стороне от заданного маршрута.") :
-        "Эта точка идёт позже. Найдите следующую остановку по ходу движения.");
+        "Эта точка идёт позже. Найди следующую остановку по ходу движения.");
       return;
     }
     this.errorChoice = -1;
@@ -313,10 +314,10 @@ class GeoFieldwork extends HTMLElement {
 
   placePiece(index) {
     if (this.selectedPiece < 0) {
-      this.incorrect("Сначала выберите деталь под картой.");
+      this.incorrect("Сначала выбери деталь под картой.");
     } else if (index !== this.selectedPiece) {
       this.errorChoice = index;
-      this.incorrect("Деталь здесь не совпадает с контуром. Сверьте изгибы берегов и соседние участки.");
+      this.incorrect("Деталь здесь не совпадает с контуром. Сверь изгибы берегов и соседние участки.");
     } else if (!this.placed.includes(index)) {
       const name = this.zones[index].label;
       this.placed.push(index);
@@ -333,8 +334,8 @@ class GeoFieldwork extends HTMLElement {
     const good = this.mode === "compare" ? index === card.answer : index === 0;
     this.entry = index;
     if (good) this.finish(card.result);
-    else this.incorrect(this.mode === "compare" ? "У этой отметки совпадает не всё. Сверьте её положение на обеих картах." :
-      "Сравните очертания на снимке с местом, которое вы выбрали. Подсказка поможет найти ориентир.");
+    else this.incorrect(this.mode === "compare" ? "У этой отметки совпадает не всё. Сверь её положение на обеих картах." :
+      "Сравни очертания на снимке с выбранным местом. Подсказка поможет найти ориентир.");
   }
 
   pointTag(i, order = this.order) {
@@ -646,7 +647,7 @@ class GeoFieldwork extends HTMLElement {
 
   feedback() {
     const tag = this.done ? this.revealed ? "Решение" : "Задание решено" :
-      this.status === "incorrect" ? "Попробуйте ещё раз" : "";
+      this.status === "incorrect" ? "Попробуй ещё раз" : "";
     const notice = this.message ? '<div class="lab-feedback lab-feedback-' + this.status + '">' +
       (tag ? '<strong>' + tag + '</strong>' : '') + '<span>' + h(this.message) + '</span></div>' : "";
     const tips = !this.done && this.hints ? '<p class="lab-tip"><strong>Подсказка</strong> ' + h(this.hint()) + '</p>' : "";
@@ -675,7 +676,7 @@ class GeoFieldwork extends HTMLElement {
         next + '<a class="lab-secondary" href="#/lab">Выбрать занятие</a></div></div>');
     } else {
       const keyHelp = this.zoomable ? "На карте можно пользоваться стрелками и клавишей Enter. Shift уменьшает шаг указателя." :
-        "Выберите отметку на карте или кнопку под ней.";
+        "Выбери отметку на карте или кнопку под ней.";
       const kicker = this.bank.length > 1 ? '<span>Задание ' + (this.round + 1) + ' из ' + this.bank.length + '</span>' : "";
       this.innerHTML = this.framePage(header + '<div class="lab-round"><div class="lab-round-head"><div class="lab-round-meta">' +
         kicker + '<span>' + this.progressLine() + '</span></div><h2 class="lab-round-title" tabindex="-1">' + h(this.roundTitle) + '</h2>' +

@@ -1,0 +1,23 @@
+.geo-brand,.geo-user {display:grid;gap:5px}
+.geo-brand .brand {font-size:27px;letter-spacing:-1px}
+.geo-brand .brand img {display:none}
+.ol-home,#geo-account {display:flex;align-items:center;gap:6px;font:600 14px Arial;color:#38655b}
+.geo-user {justify-items:end;min-width:0}
+#geo-account {display:block;max-width:145px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ol-home:hover,#geo-account:hover {text-decoration:underline}
+#copy-geo {color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1020px) and (min-width:851px) {
+  .mast {gap:8px}
+  .mast nav {gap:10px}
+  .mast nav a {font-size:14px}
+}
+@media(max-width:850px) {
+  .mast {height:74px}
+  .geo-user .journal {grid-row:auto;grid-column:auto}
+  #geo-account {max-width:105px}
+}
+@media(max-width:400px) {
+  .mast {gap:6px}
+  .geo-brand .brand {font-size:23px}
+  .geo-user .journal [data-icon] {display:none}
+}

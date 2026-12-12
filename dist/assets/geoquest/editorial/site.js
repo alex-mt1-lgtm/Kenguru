@@ -1,3 +1,4 @@
+import { geoStore as localStorage } from "./storage.js";
 import { shuffled, attemptSeed } from "./order.js";
 import { folio } from "./folios/index.js?book=28";
 import { globe, day, daily, storyCover, highlights, recent, logChapter, logPractice } from "./fieldguide.js";
@@ -98,7 +99,7 @@ const slides = [
     label: "Полярная экспедиция",
     period: "1893–1896",
     title: "Дрейф во льдах<br>Арктики",
-    copy: "Пройдите маршрут Фритьофа Нансена на «Фраме» и узнайте, как полярники исследовали океан среди дрейфующих льдов.",
+    copy: "Пройди маршрут Фритьофа Нансена на «Фраме» и узнай, как полярники исследовали океан среди дрейфующих льдов.",
     img: "editorial/hero.webp",
   },
   {
@@ -114,7 +115,7 @@ const slides = [
     label: "Морская экспедиция",
     period: "1768–1771",
     title: "Под парусами<br>«Индевора»",
-    copy: "Отправьтесь с Джеймсом Куком через Тихий океан к берегам Новой Зеландии и Австралии.",
+    copy: "Отправься с Джеймсом Куком через Тихий океан к берегам Новой Зеландии и Австралии.",
     img: art("cook"),
   },
 ];
@@ -300,7 +301,7 @@ async function atlas(mode = "globe", id) {
     '<div class="shell atlas-page">' +
     heading(
       "Атлас",
-      isBook ? "Рассмотрите города и земли из любимых книг." : "Откройте карту, чтобы приблизить детали и рассмотреть подписи.",
+      isBook ? "Рассмотри города и земли из любимых книг." : "Открой карту, чтобы приблизить детали и рассмотреть подписи.",
     ) +
     atlasNav(mode) +
     types +
@@ -332,12 +333,12 @@ async function trials() {
     '<div class="shell trials-page">' +
     heading(
       "Испытания",
-      "Проверьте знания в викторине или найдите знакомые места на карте.",
+      "Проверь знания в викторине или найди знакомые места на карте.",
     ) +
     '<div class="tilegrid trial-modes">' +
     portal("#/lab", "pin", "Практикум", "Семь видов заданий · три уровня сложности") +
-    portal("#/play/mix", "compass", "Микс", "Ответьте на вопросы из разных тем") +
-    portal("#/play/tests", "map", "Найди на карте", "Отметьте на карте материки и океаны") +
+    portal("#/play/mix", "compass", "Микс", "Ответь на вопросы из разных тем") +
+    portal("#/play/tests", "map", "Найди на карте", "Отметь на карте материки и океаны") +
     '</div><section class="section trial-topics"><div class="sectionhead"><h2>Викторины по темам</h2></div><p class="subcopy">В каждой викторине десять вопросов с подсказками и разборами.</p><div class="grid3 stackgrid">' +
     packs.map((pack, i) => card(
       hash("play", "challenge", pack.id),
@@ -355,7 +356,7 @@ async function quests() {
     '<div class="shell quest-page">' +
     heading(
       "Приключения с Зайкой",
-      "Выберите, куда отправиться с Зайкой. Ищите улики на картах, сравнивайте наблюдения и разгадывайте загадки.",
+      "Выбери, куда отправиться с Зайкой. Ищи улики на картах, сравнивай наблюдения и разгадывай загадки.",
     ) +
     '<div class="grid3 stackgrid adventure-shelf">' +
     stories.map(questCard).join("") +
@@ -410,7 +411,7 @@ function voyagePractice(v) {
       (a, i) => `<section class="quizbox" data-task="${i}">
         <h3>${esc(a.prompt)}</h3>
         ${a.kind === "tapOrder"
-          ? '<p class="mini">Нажимайте на события в нужном порядке.</p>'
+          ? '<p class="mini">Нажимай на события в нужном порядке.</p>'
           : ""}
         ${shuffled(a.items, attemptSeed("voyage", v.id) + a.id)
           .map((item) => `<button class="answer" type="button" data-option="${esc(item.id)}">${esc(item.label)}</button>`)
@@ -442,7 +443,7 @@ async function reader(id, part, mode) {
   const saved = (savedLog.saved || []).includes(id);
   const group = current.kind === "main" ? mainCards : extraCards;
   const pos = group.indexOf(current);
-  const title = practice ? "Проверьте себя" : current.title;
+  const title = practice ? "Проверь себя" : current.title;
   const url = (chapter, target = view) => voyageUrl(id, chapter.id, target);
   const isFinal = group === mainCards && pos === group.length - 1;
   const steps = `
@@ -533,12 +534,12 @@ async function journal() {
     "",
     saved.length
       ? '<div class="grid3">' + saved.map(vcard).join("") + "</div>"
-      : '<p class="empty">Сохраняйте экспедиции кнопкой «В мой журнал». <a href="#/expeditions">Выбрать экспедицию</a></p>',
+      : '<p class="empty">Сохраняй экспедиции кнопкой «В мой журнал». <a href="#/expeditions">Выбрать экспедицию</a></p>',
   );
   return (
     '<div class="shell">' +
     '<div class="journal-welcome">'+heading("Мой журнал","Здесь хранятся маршруты и находки с этого устройства.")+'<img src="editorial/front-lab-journal.webp" alt=""></div>'  +
-    '<journey-map personal><p class="loading">Собираем ваши открытия…</p></journey-map>' + continueStudy() + inner +
+    '<journey-map personal><p class="loading">Собираем твои открытия…</p></journey-map>' + continueStudy() + inner +
     section(
       "Игровой дневник",
       "",
@@ -617,6 +618,17 @@ async function render(scroll = true) {
   activity = null;
   zoom = 1;
   activeNav(p);
+  if (p[0] === "play") {
+    root.innerHTML = '<div role="status" class="shell desk-loader"><span>Открываем задание…</span><progress></progress></div>';
+    if (p[1] === "quest") {
+      const label = root.querySelector(".desk-loader span");
+      json("editorial/quest-assets/catalog.json").then(({stories}) => {
+        const story = stories.find(item => item.id === p[2]);
+        if (story && label.isConnected) label.textContent = "Открываем «" + story.displayTitle + "»…";
+      }).catch(() => {});
+    }
+    if (scroll) window.scrollTo(0,0);
+  }
   try {
     const page = await (p[0] === "expeditions"
       ? expeditions()
@@ -692,7 +704,7 @@ async function render(scroll = true) {
   } catch {
     if (token === seq)
       root.innerHTML =
-        '<div class="shell loading"><h1>Не удалось открыть раздел</h1><p>Проверьте соединение и попробуйте ещё раз.</p><button class="btn" data-retry>Повторить</button></div>';
+        '<div class="shell loading"><h1>Не удалось открыть раздел</h1><p>Проверь соединение и попробуй ещё раз.</p><button class="btn" data-retry>Повторить</button></div>';
   }
 }
 root.addEventListener("click", async (e) => {
@@ -745,7 +757,7 @@ root.addEventListener("click", async (e) => {
         plate.remove();
         const note = document.createElement("span");
         note.setAttribute("role", "alert");
-        note.textContent = "Книжная карта не загрузилась. Попробуйте ещё раз.";
+        note.textContent = "Книжная карта не загрузилась. Попробуй ещё раз.";
         viewer.querySelector(".folio-bar").append(note);
       };
     }

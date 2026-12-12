@@ -54,7 +54,7 @@ class WorldAtlas extends HTMLElement {
       if (this.pendingLocate) this.locate(this.pendingLocate);
       this.queue();
     }).catch(() => {
-      this.dataStatus.textContent = 'Географические слои не загрузились. Обновите страницу, чтобы повторить попытку.';
+      this.dataStatus.textContent = 'Географические слои не загрузились. Обнови страницу, чтобы повторить попытку.';
     });
     countryData ||= fetchData('countries.json').then(countries => new Map(countries.map(c => [c.id, c]))).catch(error => {
       countryData = undefined;
@@ -119,7 +119,7 @@ class WorldAtlas extends HTMLElement {
       <details class="wa-sources">
         <summary>Данные и управление</summary>
         <div class="wa-source-body">
-          <p>Потяните карту для перемещения. Нажмите на страну, чтобы открыть её карточку. Когда карта в фокусе, используйте стрелки, <kbd>+</kbd>, <kbd>−</kbd>, <kbd>Home</kbd> и <kbd>Enter</kbd>. На сенсорном экране сведите или разведите два пальца.</p>
+          <p>Потяни карту для перемещения. Нажми на страну, чтобы открыть её карточку. Когда карта в фокусе, используй стрелки, <kbd>+</kbd>, <kbd>−</kbd>, <kbd>Home</kbd> и <kbd>Enter</kbd>. На сенсорном экране сведи или разведи два пальца.</p>
           <p>Равнопромежуточная цилиндрическая проекция. Линейный масштаб рассчитан вдоль параллели в центре карты. Цвета физической карты передают природный облик и тени рельефа.</p>
           <p>Рельеф, границы, гидрография, вершины и крупные города — <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a>. Карта показывает картографическое представление Natural Earth. Пунктир отмечает спорные границы.</p>
           <p>Климатические группы за 1991–2020 годы — <a href="https://doi.org/10.1038/s41597-023-02549-6" target="_blank" rel="noopener">Beck et al. (2023)</a>, классификация Кёппена–Гейгера. Пунктирные параллели отмечают экватор, тропики и полярные круги.</p>
@@ -371,7 +371,7 @@ class WorldAtlas extends HTMLElement {
   pick(x, y) {
     const { id, text } = this.featureAt(x, y);
     if (!id) {
-      this.announcement.textContent = text || 'В этой точке нет страны. Переместите карту и попробуйте снова.';
+      this.announcement.textContent = text || 'В этой точке нет страны. Перемести карту и попробуй снова.';
       return;
     }
     if (this.countryInfo.size && !this.countryInfo.has(id)) {

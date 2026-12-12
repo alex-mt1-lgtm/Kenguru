@@ -16,6 +16,7 @@ globalThis.StudyCore = (() => {
     ['Архитектура','Сравниваем постройки и их детали','Вызов',[24,25,26,27].map(n=>'2025-golden-fleece-3-4/'+n)],
     ['Материки и океаны','Ориентируемся по берегам материков','Старт',['2020-chip-3-4/2','2019-chip-3-4/2','2017-chip-3-4/2','2018-chip-3-4/2']],
   ].map(([title,skill,level,keys])=>({title,skill,level,keys}));
+  topics.push(...(globalThis.StudyTopics||[]));
   const topic = key => topics.find(t=>t.keys.includes(key));
   function choose(catalog, subject, grade) {
     const distance = entry => Math.max(entry.grades[0]-grade,grade-entry.grades.at(-1),0);
@@ -33,6 +34,14 @@ globalThis.StudyCore = (() => {
     const prior = book.errors[key];
     const row = book.history[today] ??= {};
     const counts = row[key] ??= [0,0];
+    if(result==='opened'){
+      counts[2]=(counts[2]||0)+1;
+      return;
+    }
+    if(repeat && prior){
+      counts[2]??=0;
+      counts[3]=(counts[3]||0)+1;
+    }
     counts[0]++;
     if(result==='correct') counts[1]++;
     if(result!=='correct') {
