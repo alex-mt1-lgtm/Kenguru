@@ -31,19 +31,25 @@ globalThis.StudyJournal = class {
   mergeEntries(latest,before,data){
     // Apply just this tab's changed entries. In particular never replace another
     // lesson's progress or the entire day when recording a single answer.
+    // A deferred write can meet a first answer committed by another tab
+    // while storage was full. Keep its result, error state and counters together.
+    const duplicates=new Set(Object.keys(data.results||{}).filter(k=>
+      !before.results?.[k] && latest.results?.[k]));
     for(const name of ['guest','results','errors','history']){
       const dest=latest[name]??={};
       for(const [k,v] of Object.entries(data[name]||{})){
+        if(duplicates.has(k))continue;
         const old=before[name]?.[k];
         if(JSON.stringify(old)===JSON.stringify(v))continue;
-        if(name!=='history'||!dest[k])dest[k]=v;
+        if(name!=='history')dest[k]=v;
         else for(const [q,counts] of Object.entries(v)){
-          if(JSON.stringify(old?.[q])===JSON.stringify(counts))continue;
+          if(duplicates.has(q)||JSON.stringify(old?.[q])===JSON.stringify(counts))continue;
+          dest[k]??={};
           const now=dest[k][q]||[];
           dest[k][q]=counts.map((n,i)=>(now[i]||0)+n-(old?.[q]?.[i]||0));
         }
       }
-      for(const k of Object.keys(before[name]||{}))if(!(k in (data[name]||{})))delete dest[k];
+      for(const k of Object.keys(before[name]||{}))if(!duplicates.has(k)&&!(k in (data[name]||{})))delete dest[k];
     }
     if(data.lastRegular!==before.lastRegular)latest.lastRegular=data.lastRegular;
   }

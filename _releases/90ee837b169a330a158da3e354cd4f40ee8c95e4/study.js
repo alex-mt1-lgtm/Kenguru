@@ -413,15 +413,27 @@ globalThis.Study = (() => {
     run.steps[k]=states[index].step;
     save();
   }
+  function firstStep(advance){
+    // Another tab can have submitted the same regular lesson since we opened
+    // it. Read and commit all its parts under one per-profile lock.
+    const token=generation, request=navigationRequest, index=task;
+    const apply=()=>{
+      if(token!==generation || request!==navigationRequest || index!==task ||
+         current().step!==0 || run || conflict || globalThis.KenguruAccount?.locked)return;
+      book=journal.load();
+      advance();
+    };
+    return navigator.locks ? navigator.locks.request(storageKey,apply) : apply();
+  }
   function record(index){
     const k=keyAt(index);
     const store=run||book;
-    if(store.results[k]||run?.submitted||conflict)return;
+    if(store.results[k]||run?.submitted||conflict)return false;
     const value=states[index].selected;
     const result=gradeAnswer(LESSONS[index],value);
     store.results[k]={result,value};
     StudyCore.record(book,k,result,value,!!run?.originals.includes(k));
-    save();
+    return save();
   }
   function confirmSubmit(){
     const answers=run.keys.flatMap(parts);
@@ -558,8 +570,10 @@ globalThis.Study = (() => {
       const viewed=marks.every(v=>v==='opened');
       const ok=right===items.length;
       const label=items.length>1?'Верных пар — '+right+' из '+items.length:ok?'Верно!':viewed?(locked?'Ответ пропущен':'Разбор без ответа'):'Пока неверно';
+      const different=!run && items.some(p=>book.results[p] && book.results[p].value!==states[indices.get(p)].selected);
       notice.className=ok?'success':viewed?'viewed':'incorrect';
-      notice.innerHTML='<strong>'+label+'</strong>'+(locked||ok?'':btn(viewed?'Решить самостоятельно':'Попробовать ещё','again'));
+      notice.innerHTML='<strong>'+label+'</strong>'+
+        (different?'<span>В журнале сохранён первый ответ.</span>':'')+(locked||ok?'':btn(viewed?'Решить самостоятельно':'Попробовать ещё','again'));
     }
     if(locked && !current().step)$('next').textContent='К разбору →';
     if(!current().step&&compactNavigation.matches) $('studyResponse').append($('lessonSupplement'));
@@ -689,7 +703,7 @@ globalThis.Study = (() => {
     window.addEventListener('pageshow',e=>{if(e.persisted&&!globalThis.KenguruAccount?.locked&&onDesk()){readBook();home();}});
     if(!switchingProfile)route();
   }
-  return {attemptId:()=>run?.id,init,profile,home,onDesk,route,updateCheck,saveAnswer,record,decorate,exam,finishStep,
+  return {attemptId:()=>run?.id,init,profile,home,onDesk,route,updateCheck,saveAnswer,firstStep,record,decorate,exam,finishStep,
     routeProfile(){if(taskInUrl()>=0)return false;route();return true;},
     activate(){header(false);},loading(){header(false);},
     submitted:()=>!!run?.submitted,move:offset=>jump(run.pos+offset),draftId:()=>run?run.id+':':'',
