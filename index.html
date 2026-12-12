@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><base href="/_releases/ea4a93bf5cebeb1c4857ffff1d24eab598391d8c/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Школьные олимпиады по предметам. Выбирай конкурс, класс и год, решай задачи и проверяй ответы."><title>Olympiads.pro</title><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg"><script src="account.js?v=profile-layout"></script><script src="edition-loader.js" defer></script><link rel="stylesheet" href="style.css?v=compact-figure-viewer"><link rel="stylesheet" href="account.css?v=profile-layout"><link rel="stylesheet" href="leaderboard.css?v=profile-layout"><link rel="stylesheet" href="study.css"></head><body>
+<!doctype html><html lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><base href="/_releases/10e45398d1b7217c1b6e1fa2f14731cc846ab278/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Школьные олимпиады по предметам. Выбирай конкурс, класс и год, решай задачи и проверяй ответы."><title>Olympiads.pro</title><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg"><script src="account.js?v=profile-layout"></script><script src="edition-loader.js" defer></script><link rel="stylesheet" href="style.css?v=compact-figure-viewer"><link rel="stylesheet" href="account.css?v=profile-layout"><link rel="stylesheet" href="leaderboard.css?v=profile-layout"><link rel="stylesheet" href="study.css"></head><body>
 <div class="page-art" aria-hidden="true"><span></span></div>
 <header class="lesson-header"><a class="site-brand" href="/" aria-label="olympiads.pro — на главную"><span class="site-brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>olympiads.pro</a>
 <div class="header-menus"><button id="studyHome" type="button">Главная</button><a class="homeArchive" href="/archive.html" hidden>Архив</a>
@@ -44,7 +44,9 @@
 </header>
 <main id="studyDesk" hidden></main>
 <dialog id="studyDialog" aria-labelledby="panelTitle"><button class="studyClose" aria-label="Закрыть" type="button">×</button><div id="studyPanel"></div></dialog>
-<p id="studyWarning" role="status" hidden></p>
+<p id="studyWarning" role="status" hidden>Последние изменения пока только в этой вкладке. Не закрывай и не обновляй её.
+  <button id="retryStudySave" type="button" class="learn-btn">Повторить сохранение</button>
+</p>
 <main id="lessonPage" class="lesson-page lesson-initializing"><p id="lessonLoadStatus" role="status">Загружаем задачу…</p><noscript><p>Для интерактивного урока нужен JavaScript. <a href="/archive.html">Открыть архив</a>.</p></noscript>
 <div id="studyBar" hidden></div><div class="task-navigation">
   <button id="previousTaskShortcut" class="task-shortcut" type="button" aria-label="Предыдущая задача" aria-disabled="true">←</button>
@@ -64,7 +66,9 @@
   <p id="sectionInstruction" hidden></p>
   <p id="question"></p>
   <details id="readingPassage" class="reading-passage" hidden open><summary>Текст для чтения</summary><div id="readingText"></div></details>
-  <div id="listeningBlock" hidden><label for="listeningAudio">Аудирование</label><audio id="listeningAudio" controls preload="none" aria-label="Запись к заданию"></audio></div>
+  <div id="listeningBlock" hidden><label for="listeningAudio">Аудирование</label><audio id="listeningAudio" controls preload="none" aria-label="Запись к заданию"></audio>
+    <div id="audioFailure" role="status" hidden>Не удалось загрузить запись. <button type="button" id="retryListening" class="learn-btn">Повторить загрузку</button></div>
+  </div>
   <p id="questionNote" class="question-note" hidden></p>
   <img id="conditionImage" class="condition-image" loading="lazy" alt="" hidden>
   <div id="conditionPictures" role="region" aria-label="Рисунки условия" tabindex="0" hidden></div>

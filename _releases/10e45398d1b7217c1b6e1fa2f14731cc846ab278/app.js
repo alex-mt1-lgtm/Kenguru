@@ -675,6 +675,19 @@ function renderPicker() {
 function playLabel(){$('play').textContent=playing?'Ⅱ Пауза':task===6&&current().step===7?'▶ Убрать кубик':'▶ Смотреть';$('play').setAttribute('aria-label',playing?'Приостановить анимацию и показ':task===6&&current().step===7?'Убрать верхний кубик и проверить вариант Д':'Включить анимацию и автоматический показ');$('play').setAttribute('aria-pressed',String(playing));$('stage').classList.toggle('is-playing',playing);renderWorkspace()}
 let alternativeTask=null;
 function renderAlternative(){const section=$('alternative'),method=LESSONS[task].alternative,visible=!!method&&current().step===lastStep();section.hidden=!visible;if(!visible||alternativeTask!==task)section.open=false;alternativeTask=task;if(!visible)return;$('alternativeTitle').textContent=method.title;$('alternativeText').textContent=method.text;$('alternativeConclusion').textContent=method.conclusion;$('alternativeTable').innerHTML='<thead><tr>'+method.headings.map(heading=>`<th scope="col">${heading}</th>`).join('')+'</tr></thead><tbody>'+method.rows.map(([count,cells])=>`<tr><th scope="row">${count}</th><td>${cells}</td></tr>`).join('')+'</tbody>'}
+const listening = $('listeningAudio');
+listening.addEventListener('error', () => {
+  if (listening.error && listening.hasAttribute('src')) $('audioFailure').hidden = false;
+});
+listening.addEventListener('canplay', () => { $('audioFailure').hidden = true; });
+$('retryListening').addEventListener('click', () => {
+  $('audioFailure').hidden = true;
+  listening.focus();
+  listening.load();
+  listening.play().catch(() => {
+    if (listening.error) $('audioFailure').hidden = false;
+  });
+});
 let shownConditionTask = -1;
 function renderCondition(lesson, step) {
   const details = $('taskCondition');
@@ -688,6 +701,7 @@ function renderCondition(lesson, step) {
     passage.open = true;
     if (audio.getAttribute?.('src') !== (lesson.audio ?? null)) {
       audio.pause?.();
+      $('audioFailure').hidden = true;
       if (lesson.audio) audio.src = lesson.audio;
       else audio.removeAttribute?.('src');
       audio.load?.();
@@ -900,7 +914,9 @@ function activateTask(n, historyMethod, savePosition) {
   datasetLast[selectedDataset] = n;
   lastSubjectTask.set(subjectOf(activeSet()), n);
   study?.activate();
-  const hash = study?.isolated() ? '#study=' + study.attemptId() : taskHash(n);
+  // Preserve a legacy deep link while continuing its original attempt.
+  const legacy = globalThis.location?.hash === '#study' && typeof study?.attemptId() === 'number';
+  const hash = study?.isolated() ? (legacy ? '#study' : '#study=' + study.attemptId()) : taskHash(n);
   if (globalThis.location && location.hash !== hash) {
     const path = location.pathname ? location.pathname + location.search : '';
     globalThis.history?.[historyMethod](null, '', path + hash);

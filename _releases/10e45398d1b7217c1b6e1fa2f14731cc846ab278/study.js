@@ -22,6 +22,10 @@ globalThis.Study = (() => {
   const gradeList = value=>options(Array.from({length:11},(_,i)=>[i+1,(i+1)+' класс']),value);
   const field = (title,id,items)=>`<label>${title}<select id="${id}">${items}</select></label>`;
   let journal, conflict=false, expiryTimer;
+  const journals=new Map();
+  function storageStatus(){
+    $('studyWarning').hidden=!journal.pending.size;
+  }
   function changedElsewhere(){
     clearInterval(timer);
     conflict=true;
@@ -31,9 +35,8 @@ globalThis.Study = (() => {
     if(conflict)return false;
     try {
       if(!journal.save(book,run)){changedElsewhere();return false;}
-      $('studyWarning').hidden=true;
+      storageStatus();
     } catch {
-      $('studyWarning').textContent='Браузер не сохранил журнал занятий. Не закрывай вкладку до конца работы.';
       $('studyWarning').hidden=false;
     }
     return true;
@@ -44,6 +47,8 @@ globalThis.Study = (() => {
     if(!Number.isInteger(book.grade)||book.grade<1||book.grade>11)book.grade=4;
     const all=attempts();
     book.run=all.find(a=>!a.submitted)||all[0];
+    journal.ensureLegacyCopy(book.run);
+    storageStatus();
   }
   function profile(){
     generation++;
@@ -53,7 +58,8 @@ globalThis.Study = (() => {
     clearTimeout(expiryTimer);
     $('studyDialog').close();
     storageKey='olympiads:study:1:'+(activeProfileId||'guest');
-    journal=new StudyJournal(storageKey);
+    if(!journals.has(storageKey))journals.set(storageKey,new StudyJournal(storageKey));
+    journal=journals.get(storageKey);
     readBook();
   }
   function geoProgress(){
@@ -577,6 +583,20 @@ globalThis.Study = (() => {
     editions=new Map(CATALOG.map(s=>[s.id,s]));
     profile();
     $('studyHome').onclick=toHome;
+    $('retryStudySave').onclick=()=>save();
+    window.addEventListener('beforeunload',event=>{
+      for(const store of journals.values()){
+        if(store.pending.size)store.flush();
+        if(store.pending.size){
+          event.preventDefault();
+          event.returnValue=true;
+          return;
+        }
+      }
+    });
+    window.addEventListener('focus',()=>{
+      if(journal.pending.size && !conflict)save();
+    });
     $('studyDialog').querySelector('.studyClose').onclick=()=>conflict?toHome():$('studyDialog').close();
     document.addEventListener('change',e=>{
       if(e.target.id==='homeGrade'){
@@ -596,7 +616,11 @@ globalThis.Study = (() => {
         case 'refresh':location.reload();break;
         case 'history':historyPanel();break;
         case 'signin':$('studyDialog').close();$('accountOpen').click();break;
-        case 'again':launch('practice',run?.title||caption(activeSet()),[keyAt(task)]);break;
+        case 'again': {
+          const key=groupKey(keyAt(task));
+          launch('practice',LESSONS[task].title,[key],0,parts(key));
+          break;
+        }
         case 'go':go(Number(v));break;
         case 'regular-last':{
           const index=editions.get(v).indices[0];

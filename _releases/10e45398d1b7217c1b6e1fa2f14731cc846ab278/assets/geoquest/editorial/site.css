@@ -1339,3 +1339,16 @@ details.sources {
 .book-plate.show-original:not(:fullscreen,.expanded) .mapscroll {
   height: min(78vh, calc(100cqi / var(--ratio)));
 }
+
+#session-notice {
+  width: min(30rem, 92vw);
+  padding: 1.5rem;
+  border: 1px solid #b9ccc0;
+  border-radius: 12px;
+  background: #faf9f4;
+  color: #173538;
+}
+#session-notice h2 { margin: 0; font-size: 1.55rem }
+#session-notice button { margin-top: .5rem }
+#session-notice::backdrop { background: #ecf1eb }
+#session-notice [hidden] { display: none }

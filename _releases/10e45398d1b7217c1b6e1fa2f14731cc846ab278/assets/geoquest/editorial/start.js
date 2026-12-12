@@ -9,8 +9,8 @@ share.onclick = async () => {
     setTimeout(() => share.textContent = "Скопировать ссылку", 2200);
   } catch { prompt("Постоянная ссылка", url); }
 };
-await identify();
-import("./site.js").catch(() => {
+const identified = await identify();
+if (identified) import("./site.js").catch(() => {
   const root = document.getElementById("content");
   root.innerHTML = '<div class="shell loading">Не удалось открыть Геоквест. <button type="button" class="btn">Повторить</button></div>';
   root.querySelector("button").onclick = () => location.reload();
