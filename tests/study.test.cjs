@@ -213,3 +213,29 @@ test('quota retry preserves another lesson, grade and daily totals without a fal
   assert.deepEqual(structuredClone(other.runs()[0]),run);
   assert.deepEqual(JSON.parse(store.student).run,run);
 });
+
+test('the first regular result wins across tabs, including a delayed quota retry',()=>{
+  for(const delayed of [false,true])for(const correct of [false,true]){
+    const {open,quota}=journalFixture();
+    const a=open(),b=open(),one=a.load(),two=b.load();
+    const answer=(book,ok,day)=>{
+      const result=ok?'correct':'wrong',value=ok?4:0;
+      book.results.x={result,value};
+      core.record(book,'x',result,value,false,day);
+    };
+    answer(two,!correct,4);
+    if(delayed){
+      quota(true);
+      b.save(two);
+      quota(false);
+    }
+    answer(one,correct,3);
+    a.save(one);
+    assert.ok(b.save(two));
+    assert.equal(b.pending.size,0);
+    const saved=open().load();
+    assert.equal(saved.results.x.value,correct?4:0);
+    assert.equal(!!saved.errors.x,!correct);
+    assert.deepEqual(structuredClone(saved.history),{3:{x:[1,Number(correct)]}});
+  }
+});

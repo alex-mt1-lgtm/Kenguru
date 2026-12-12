@@ -834,6 +834,11 @@ function sceneDuration(t,s){if(s===0)return 1500;if(t>=8)return s===lastStep(t)?
 function pause(){playing=false;if(clock!==null)cancelAnimationFrame(clock);clock=null;lastTimestamp=null;playLabel()}
 function resetPosition(st){st.frame=0;st.elapsed=0}
 function showLessonStep(step) {
+  if (study && !study.isolated() && step > 0 && current().step === 0)
+    return study.firstStep(() => applyLessonStep(step));
+  applyLessonStep(step);
+}
+function applyLessonStep(step) {
   if (study?.exam()) return;
   const parts = matchingParts();
   if (!study?.submitted() && step > 0 && current().step === 0 && parts.some(i => states[i].selected === null)) {
@@ -843,8 +848,8 @@ function showLessonStep(step) {
   }
   const awards = [];
   for (const index of parts.length ? parts : [task]) {
-    if (step > 0 && states[index].step === 0) study?.record(index);
-    const points = study?.isolated() ? 0 : recordRatedTransition(step, index);
+    const duplicate = step > 0 && states[index].step === 0 && study?.record(index) === false;
+    const points = duplicate || study?.isolated() ? 0 : recordRatedTransition(step, index);
     if (points) awards.push({key: 'rating:' + lessonKey(LESSONS[index]), points});
     if (index === task) continue;
     states[index].step = step;
@@ -1455,6 +1460,7 @@ document.addEventListener('click', e => {
 });
 
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('profileGate')?.open) e.preventDefault();
   if (document.querySelector?.('dialog[open]')) return;
   if (e.key === 'Escape') {
     const menu = lessonMenus.find(item => item.open);
@@ -1521,5 +1527,18 @@ if (study) {
   };
   if (/^#geoquest(?:\/|$)/.test(location.hash)) study.route();
   else if (globalThis.KenguruAccount?.ready) globalThis.KenguruAccount.ready.then(openStudy);
-  else openStudy();
+  else {
+    // The account module itself may have failed to load. Do not touch the
+    // shared guest journal until the pupil explicitly chooses it.
+    const gate = $('profileGate');
+    gate.oncancel = event => event.preventDefault();
+    $('gateRetry').onclick = () => location.reload();
+    $('gateGuest').onclick = () => {
+      gate.close();
+      $('accountOpen').textContent = 'Повторить вход';
+      $('accountOpen').onclick = () => location.reload();
+      openStudy();
+    };
+    gate.showModal();
+  }
 } else selectTask(linkedTask === -1 ? Math.max(savedTaskIndex(), 0) : linkedTask, 'replaceState');

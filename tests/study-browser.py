@@ -34,7 +34,7 @@ with sync_playwright() as playwright:
     goto('2024-3-4/1')
     click('[data-answer="0"]')
     click('#next')
-    assert read('current().step') == 1
+    page.wait_for_function('() => current().step === 1')
     click('#studyHome')
     page.reload()
     action('go')

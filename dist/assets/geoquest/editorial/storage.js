@@ -71,9 +71,40 @@ async function session() {
 export async function identify() {
   const dialog = document.getElementById("session-notice");
   const label = document.getElementById("geo-account");
+  // Start watching before fetching. A delayed response belongs to the
+  // old tab even when the new profile was announced only by broadcast.
+  const marker = () => {
+    try { return localStorage.getItem(sessionKey); } catch { return undefined; }
+  };
+  const announced = new Set();
+  let channel;
+  const onChange = value => {
+    if (identity == null) announced.add(value);
+    else if (value !== identity) stop();
+  };
+  const onStorage = e => {
+    if (e.key === sessionKey) onChange(e.newValue);
+    else if (e.key === null) {
+      if (identity == null) announced.add(null);
+      else verify();
+    }
+  };
+  let checking = false;
+  window.addEventListener("storage", onStorage);
+  try {
+    channel = new BroadcastChannel(sessionKey);
+    channel.onmessage = e => onChange(e.data);
+  } catch { /* Storage events still work without BroadcastChannel. */ }
+  const before = marker();
   let user;
   try {
     user = await session();
+    const next = String(user?.id ?? "guest");
+    const current = marker();
+    if ((current !== before && current !== next) || [...announced].some(id => id !== next)) {
+      stop();
+      return false;
+    }
   } catch {
     const guest = await new Promise(resolve => notice(
       "Не удалось проверить профиль",
@@ -81,6 +112,8 @@ export async function identify() {
       () => resolve(false), () => resolve(true),
     ));
     if (!guest) return location.reload();
+    window.removeEventListener("storage", onStorage);
+    channel?.close();
     // A deliberate guest session must not log out other tabs.
     dialog.close();
     label.textContent = "Гость";
@@ -91,7 +124,6 @@ export async function identify() {
   label.textContent = user?.username ?? "Гость";
   try { localStorage.setItem(sessionKey, identity); } catch { /* See focus check below. */ }
 
-  let checking = false;
   async function verify() {
     if (checking || stopped || document.hidden) return;
     checking = true;
@@ -114,14 +146,6 @@ export async function identify() {
     } finally {
       checking = false;
     }
-  }
-  window.addEventListener("storage", e => {
-    if (e.key === sessionKey && e.newValue !== identity) stop();
-    else if (e.key === null) verify();
-  });
-  if (typeof BroadcastChannel === "function") {
-    const channel = new BroadcastChannel(sessionKey);
-    channel.onmessage = e => { if (e.data !== identity) stop(); };
   }
   window.addEventListener("focus", verify);
   window.addEventListener("pageshow", e => { if (e.persisted) verify(); });

@@ -269,6 +269,121 @@ def separate_edits(browser):
     ctx.close()
 
 
+def delayed_geo(browser):
+    fixture = {'user': A}
+    ctx = context(browser, fixture)
+    p, q = ctx.new_page(), ctx.new_page()
+    p.goto(QUEST)
+    p.click('[data-act=begin]')
+    p.wait_for_selector('.option')
+    key = 'olympiads:geo:account:22:geoquest.study.quest.baikal'
+    saved = p.evaluate('k=>localStorage[k]', key)
+    held = []
+    p.route('**/api/auth.php?action=session', lambda r: held.append(r))
+    with p.expect_request('**/api/auth.php?action=session'):
+        p.reload(wait_until='commit')
+    expect(p.locator('#content')).to_be_attached()
+    fixture['user'] = B
+    q.goto(BASE)
+    expect(q.locator('#profileToggle')).to_contain_text(B['username'])
+    assert held
+    held[0].fulfill(json={'user': A, 'csrf': 'stale'})
+    expect(p.locator('#session-notice')).to_contain_text('Профиль изменился')
+    expect(p.locator('geo-session')).to_have_count(0)
+    assert p.evaluate('k=>localStorage[k]', key) == saved
+    assert q.evaluate("localStorage['olympiads:session']") == str(B['id'])
+    expect(q.locator('#profileGate')).not_to_be_visible()
+    p.unroute('**/api/auth.php?action=session')
+    p.click('#session-retry')
+    expect(p.locator('#geo-account')).to_have_text(B['username'])
+    expect(p.locator('[data-act=begin]')).to_be_visible()
+    ctx.close()
+
+
+def missing_account(browser):
+    ctx = context(browser, {'user': A})
+    p = ctx.new_page()
+    p.goto(BASE)
+    trial(p)
+    p.click('[data-answer="4"]')
+    action(p, 'flag')
+    p.route('**/account.js*', lambda r: r.abort())
+    p.reload()
+    p.keyboard.press('Escape')
+    expect(p.locator('#profileGate')).to_be_visible()
+    expect(p.locator('[data-answer]')).to_have_count(0)
+    assert not p.evaluate("Object.keys(localStorage).some(k=>k.startsWith('olympiads:study:1:guest'))")
+    p.unroute('**/account.js*')
+    p.click('#gateRetry')
+    expect(p.locator('#studyBar')).to_contain_text('Отмечено')
+    expect(p.locator('[data-answer="4"]')).to_have_attribute('aria-pressed', 'true')
+    q = ctx.new_page()
+    q.route('**/account.js*', lambda r: r.abort())
+    q.goto(p.url)
+    q.click('#gateGuest')
+    expect(q.locator('.subjects')).to_be_visible()
+    assert q.evaluate("localStorage['olympiads:session']") == str(A['id'])
+    expect(q.locator('[data-learn=resume]')).to_have_count(0)
+    expect(p.locator('#profileGate')).not_to_be_visible()
+    ctx.close()
+
+
+def duplicate_lesson(browser):
+    for user in (None, A):
+        for first, second in [(0, 4), (4, 0), (4, 4)]:
+            ctx = context(browser, {'user': user, 'progress_down': True})
+            p, q = ctx.new_page(), ctx.new_page()
+            key = '2024-3-4/1'
+            for page in (p, q):
+                page.goto(BASE + '#zadacha=' + key)
+                page.wait_for_selector('[data-answer="4"]')
+            for page, value in [(p, first), (q, second)]:
+                page.click(f'[data-answer="{value}"]')
+                page.click('#next')
+                expect(page.locator('#answerVerdict')).to_be_visible()
+            if first != second:
+                expect(q.locator('#answerVerdict')).to_contain_text('сохранён первый ответ')
+            profile = 'account:22' if user else 'guest'
+            book = q.evaluate("id=>JSON.parse(localStorage['olympiads:study:1:'+id])", profile)
+            assert book['results'][key]['value'] == first
+            assert [v[key] for v in book['history'].values()] == [[1, int(first == 4)]]
+            assert (key in book['errors']) == (first == 0)
+            ctx.close()
+
+
+def parallel_quests(browser):
+    ctx = context(browser, {})
+    p, q = ctx.new_page(), ctx.new_page()
+    for page, story in [(p, 'baikal'), (q, 'karelia')]:
+        page.goto(QUEST.replace('baikal', story))
+        page.click('[data-act=begin]')
+        page.wait_for_selector('.option')
+    for page in (p, q):
+        page.bring_to_front()
+        answer = page.locator('geo-session').evaluate('s=>s.q.correct')
+        page.locator(f'.option:has(input[value="{answer}"])').click()
+        page.click('[data-act=check]')
+        expect(page.locator('.feedback')).to_contain_text('Верно!')
+        page.click('[data-act=next]')
+        expect(page.locator('.runmeter')).to_contain_text('2 из')
+    for page in (p, q):
+        page.reload()
+        expect(page.locator('.runmeter')).to_contain_text('2 из')
+    # Two open drafts of the same river chain must still conflict.
+    q.goto(QUEST)
+    p.locator('[data-act=flow]').first.wait_for()
+    q.locator('[data-act=flow]').first.wait_for()
+    p.locator('[data-act=flow]').first.click()
+    p.wait_for_function("()=>document.querySelector('geo-session').s.draft?.length===1")
+    q.locator('[data-act=flow]').last.click()
+    expect(q.locator('[data-act=reload]')).to_be_in_viewport()
+    expect(q.locator('.session-error')).to_contain_text('изменилось')
+    q.click('[data-act=reload]')
+    q.wait_for_function("()=>document.querySelector('geo-session')?.s?.draft?.length===1")
+    assert p.locator('geo-session').evaluate('s=>s.s.draft') == q.locator('geo-session').evaluate('s=>s.s.draft')
+    ctx.close()
+
+
 def geo_journal(browser):
     ctx = context(browser, {})
     p, q = ctx.new_page(), ctx.new_page()
@@ -314,7 +429,7 @@ def geo_journal(browser):
 
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=shutil.which('chromium'))
-    for case in (main_profiles, delayed_session, separate_edits, geo_journal, profiles, failure, rating, lesson):
+    for case in (delayed_geo, missing_account, duplicate_lesson, parallel_quests, main_profiles, delayed_session, separate_edits, geo_journal, profiles, failure, rating, lesson):
         case(browser)
         print(case.__name__, 'OK', flush=True)
     for user in (None, A):

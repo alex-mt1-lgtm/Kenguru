@@ -252,6 +252,7 @@ def workspace(page):
     page.locator("#undoDrawing").click()
     expect(page.locator("#drawingMarks polyline")).to_have_count(0)
     page.locator("#next").click()
+    expect(page.locator("#openSceneZoom")).to_be_visible()
     open_viewer(page, page.locator("#openSceneZoom"))
     close_viewer(page, page.locator("#openSceneZoom"))
 
@@ -312,7 +313,7 @@ def matching(page):
         };
     }""")
     page.locator("#next").click()
-    assert page.evaluate("current().step") == 1
+    page.wait_for_function("() => current().step === 1")
     assert page.evaluate("ratingAttempt.length") == len(answers)
     assert page.evaluate("ratingAttempt.reduce((total, row) => total + row.points, 0)") == page.evaluate(
         "matchingParts().reduce((total, i) => total + LESSONS[i].points, 0)"

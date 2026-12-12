@@ -371,8 +371,21 @@ export class GeoSession extends HTMLElement {
         this.enable();
       }
     };
-    if (this.studyKey) await runStudyAction(this.studyKey, perform);
+    // Quest checkpoints share one document even though reviews are per story.
+    // Hold the same lock through the read, checkpoint save and review update.
+    if (this.mode === "quest") await runStudyAction("geoquest.quests.v1", perform);
+    else if (this.studyKey) await runStudyAction(this.studyKey, perform);
     else await perform();
+  }
+  async updateQuest(op, params) {
+    // Re-read the whole document, but only a change to this story invalidates
+    // the open screen. This also protects a partially assembled flow chain.
+    const latest = await call("quest", "read", { id: this.id });
+    if (latest.step !== this.s.step || latest.completed !== this.s.completed ||
+        JSON.stringify(latest.draft) !== JSON.stringify(this.s.draft)) {
+      throw Error("Это приключение изменилось в другой вкладке. Обнови задание, чтобы продолжить.");
+    }
+    return call("quest", op, { id: this.id, ...params });
   }
   async perform(op, b) {
     if (this.mode === "challenge") {
@@ -415,18 +428,16 @@ export class GeoSession extends HTMLElement {
       } else if (op === "again") {
         this.local = {};
         if (q.flowChain)
-          this.s = await call("quest", "flow", { id: this.id, value: [] });
+          this.s = await this.updateQuest("flow", { value: [] });
       } else if (op === "flow" || op === "clearflow") {
-        this.s = await call("quest", "flow", {
-          id: this.id,
+        this.s = await this.updateQuest("flow", {
           value:
             op === "clearflow"
               ? []
               : [...(this.s.draft || []), b.dataset.value],
         });
       } else if (["next", "begin", "restart"].includes(op)) {
-        this.s = await call("quest", "move", {
-          id: this.id,
+        this.s = await this.updateQuest("move", {
           from: this.s.step,
           to: op === "restart" ? 0 : this.s.step + 1,
         });
@@ -456,13 +467,16 @@ export class GeoSession extends HTMLElement {
   }
   showError(err) {
     const node = this.querySelector(".session-error");
-    if (node)
+    if (node) {
+      this.querySelector(".answer-actions")?.after(node);
       node.innerHTML =
         '<p class="notice" role="alert">' +
         h(err.message) +
         "</p>" +
         button("reload", "Обновить");
-    else this.fail(err);
+      node.querySelector("button").focus({ preventScroll: true });
+      node.scrollIntoView({block:"nearest",behavior:"instant"});
+    } else this.fail(err);
   }
 }
 customElements.define("geo-session", GeoSession);
