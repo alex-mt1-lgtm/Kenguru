@@ -3,6 +3,7 @@ import { flagDescription } from "./flag-description.js";
 import { shuffled, attemptSeed } from "./order.js";
 import { isMapQuestion, useLayout, terrainAction, terrainTask } from "./terrain/index.js";
 import { storyCover } from "./fieldguide.js";
+import { questNote } from "./quest-notes.js";
 import { questMaterial } from "./quest-material.js";
 import { bindStudy, currentStudy, retryStudy, recordStudy, review, restoreCheck } from "./study-log.js";
 import { resetService, call, json, escape as h, resource } from "./data-service.js";
@@ -148,8 +149,7 @@ export class GeoSession extends HTMLElement {
     const choices = q.flowChain
       ? this.flow(q)
       : choiceList(items, chosen, this.answered, this.answered && !correct, reveal && this.answered ? q.answerId : null);
-    const context = this.mode === "quest" && q.reference
-      ? '<p class="question-context">' + h(q.reference) + '</p>' : "";
+    const context = this.mode === "quest" ? questNote(this.id, q) : "";
     const message = correct || reveal ? q.explanation : hint || "Попробуй ещё раз.";
     const action = this.answered
       ? correct || reveal
@@ -157,7 +157,7 @@ export class GeoSession extends HTMLElement {
         : button("again", "Попробовать ещё раз", true)
       : button("check", "Проверить ответ", true);
     if (isMapQuestion(q)) return terrainTask(this,q,items,chosen,correct,action,hint);
-    return `<div class="workbench"><div class="material-side">${materials || '<div class="evidence-panel"><h3>Наблюдение</h3><p class="evidence">' + h(q.teaser || q.reference || "Прочитай условие и сравни варианты ответа.") + "</p></div>"}</div><section class="task-side" aria-label="Задание"><h2>${h(q.prompt)}</h2>${context}${choices}${this.answered ? feedback(correct, message) : ""}<div class="answer-actions">${action}${hint && !this.answered ? `<button type="button" class="hint-toggle" data-act="hint" aria-expanded="${!!this.local.hint}">${icon("light")}${this.local.hint ? "Скрыть подсказку" : "Подсказка"}</button>` : ""}</div>${this.local.hint && !this.answered ? notice([hint, q.textEmphasis].filter(Boolean).join(" ")) : ""}</section></div>`;
+    return `<div class="workbench"><div class="material-side">${materials || '<div class="evidence-panel"><h3>Наблюдение</h3><p class="evidence">' + h(q.teaser || q.reference || "Прочитай условие и сравни варианты ответа.") + "</p></div>"}</div><section class="task-side" aria-label="Задание">${context}<h2>${h(q.prompt)}</h2>${choices}${this.answered ? feedback(correct, message) : ""}<div class="answer-actions">${action}${hint && !this.answered ? `<button type="button" class="hint-toggle" data-act="hint" aria-expanded="${!!this.local.hint}">${icon("light")}${this.local.hint ? "Скрыть подсказку" : "Подсказка"}</button>` : ""}</div>${this.local.hint && !this.answered ? notice([hint, q.textEmphasis].filter(Boolean).join(" ")) : ""}</section></div>`;
   }
   flow(q) {
     const a = this.s.draft || [];
@@ -177,7 +177,7 @@ export class GeoSession extends HTMLElement {
       ) +
       "</p>" +
       (!this.answered && a.length
-        ? button("clearflow", "Очистить порядок")
+        ? button("undoflow", "Убрать последнюю") + button("clearflow", "Очистить порядок")
         : "")
     );
   }
@@ -197,16 +197,22 @@ export class GeoSession extends HTMLElement {
     if (this.mode === "challenge") {
       const { s, pack } = this;
       if (s.index >= s.order.length) {
+        const questions = s.order.map(id => this.bank.questions.find(q => q.id === id));
+        const entries = questions.map((q, i) => {
+          const answer = q.options.find(option => option.id === q.answerId);
+          const map = q.material && this.maps.get(q.material.mapId);
+          return `<details name="trial-recap"><summary><span>${i+1}</span>${h(q.prompt)}</summary>
+            <div><strong>${h(answer?.text)}</strong><p>${h(q.explanation)}</p>
+            ${map ? link("#/atlas/world/" + map.id, "Открыть карту") : ""}</div></details>`;
+        });
         html = this.layout(
           pack.title,
-          '<div class="desk-panel"><h2>Испытание пройдено</h2><p>Все ' +
-            pack.questionIds.length +
-            ' заданий завершены.</p>' +
-            review(this, s.order.map(id => this.bank.questions.find(q => q.id === id))) +
-            '<div class="desk-bar">' +
-            button("restart", "Пройти снова", true) +
-            link("#/trials", "Выбрать тему") +
-            "</div></div>",
+          `<div class="trial-complete"><section class="desk-panel"><h2>Испытание пройдено</h2>
+            <p>Все ${questions.length} заданий завершены.</p>
+            ${review(this, questions)}
+            <div class="desk-bar"><a class="btn primary" href="#/trials">Выбрать тему</a>${button("restart", "Пройти снова")}</div>
+          </section>
+          <section class="trial-recap"><h2>Вопросы и объяснения</h2>${entries.join("")}</section></div>`,
         );
       } else {
         const q = this.bank.questions.find((x) => x.id === s.order[s.index]);
@@ -429,11 +435,12 @@ export class GeoSession extends HTMLElement {
         this.local = {};
         if (q.flowChain)
           this.s = await this.updateQuest("flow", { value: [] });
-      } else if (op === "flow" || op === "clearflow") {
+      } else if (op === "flow" || op === "clearflow" || op === "undoflow") {
         this.s = await this.updateQuest("flow", {
           value:
             op === "clearflow"
               ? []
+              : op === "undoflow" ? this.s.draft.slice(0, -1)
               : [...(this.s.draft || []), b.dataset.value],
         });
       } else if (["next", "begin", "restart"].includes(op)) {

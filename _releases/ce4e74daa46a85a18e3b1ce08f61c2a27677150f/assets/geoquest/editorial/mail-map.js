@@ -240,7 +240,7 @@ function crosses([x, y, u, v], [a, b, c, d]) {
 }
 
 let cached;
-export async function mailAtlas(choices, selected, correct, countries) {
+export async function mailAtlas(choices, selected, correct, countries, letters = "АБВГДЕ") {
   const compact = matchMedia("(max-width: 760px)").matches;
   const W = compact ? 510 : 900,
     H = compact ? 412 : 550;
@@ -266,7 +266,7 @@ export async function mailAtlas(choices, selected, correct, countries) {
   const shapes = options
     .map(
       ({ id, d }, i) =>
-        `<path class="country ${selected === id ? "picked" : ""}" d="${d}" tabindex="0" role="button" aria-label="Страна № ${i + 1}${correct ? ` — ${h(countries.get(id).nameRu)}` : ""}" data-act="country" data-value="${h(id)}"/>`,
+        `<path class="country ${selected === id ? "picked" : ""}" d="${d}" tabindex="0" role="button" aria-label="Страна ${letters[i]}${correct ? ` — ${h(countries.get(id).nameRu)}` : ""}" data-act="country" data-value="${h(id)}"/>`,
     )
     .join("");
   // Prefer open water for callouts. Never let a label hide another answer.
@@ -282,10 +282,10 @@ export async function mailAtlas(choices, selected, correct, countries) {
       const answered = !!correct;
       const name = answered
         ? countries.get(id).nameRu
-        : String(i + 1);
-      const size = answered ? (compact ? 18 : 17) : 19;
+        : letters[i];
+      const size = answered ? (compact ? 21 : 18) : compact ? 27 : 24;
       ctx.font = "bold " + size + "px Arial";
-      const height = compact ? 40 : 34;
+      const height = answered ? (compact ? 44 : 36) : (compact ? 66 : 54);
       const width = answered
         ? Math.min(W * 0.62, Math.ceil(ctx.measureText(name).width) + 28)
         : height;
@@ -319,7 +319,6 @@ export async function mailAtlas(choices, selected, correct, countries) {
               continue;
             // Keep both ends of existing callouts visible when adding longer names.
             const cuts =
-              answered &&
               (taken.some((box) => cutsLabel([x, y, u, v], box)) ||
                 leaders.some(
                   (line) =>
@@ -347,11 +346,11 @@ export async function mailAtlas(choices, selected, correct, countries) {
             }
           }
         }
-        if (answered && best >= W) blocked = i;
+        if (best >= W) blocked = i;
       }
       taken.push([a, b, width, height]);
       const inside = a === x && b === y;
-      if (answered && !inside) leaders.push([x, y, a, b]);
+      if (!inside) leaders.push([x, y, a, b]);
       const state = answered
         ? correct === id
           ? "right"
@@ -362,7 +361,7 @@ export async function mailAtlas(choices, selected, correct, countries) {
           ? "chosen"
           : "";
       tags[i] =
-        `<g class="choice-tag ${state}" aria-hidden="true" ${answered || inside ? "" : `data-act="country" data-value="${h(id)}"`}>
+        `<g class="choice-tag ${state}" aria-hidden="true" ${answered ? "" : `data-act="country" data-value="${h(id)}"`}>
       ${a === x && b === y ? "" : `<path d="M${x} ${y}L${a} ${b}"/><circle cx="${x}" cy="${y}" r="3.5"/>`}
       <rect x="${a - width / 2}" y="${b - height / 2}" width="${width}" height="${height}" rx="${answered ? 6 : height / 2}"/>
       <text x="${a}" y="${b}" style="font-size:${size}px" ${answered && ctx.measureText(name).width > width - 20 ? `textLength="${width - 20}" lengthAdjust="spacingAndGlyphs"` : ""}>${h(name)}</text>

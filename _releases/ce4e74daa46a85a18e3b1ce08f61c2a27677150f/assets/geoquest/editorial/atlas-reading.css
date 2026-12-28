@@ -1,0 +1,81 @@
+.folio-library { margin: 30px 0 64px }
+.folio-library h2 { margin: 0 0 20px; font-size: clamp(29px, 2.45vw, 40px) }
+.folio-stories, .folio-trio { display: grid; gap: clamp(22px, 2.6vw, 44px) }
+.folio-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 48px }
+.folio-trio { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.folio-entry { display: block; min-width: 0; text-align: left }
+.folio-entry img {
+  display:block; width:100%; aspect-ratio: 2.3; object-fit: cover; object-position: center;
+  border-radius: 4px; outline: 1px solid #1c3e331f; outline-offset: -1px;
+}
+.folio-trio img { aspect-ratio: 1.65 }
+.folio-entry div { position:relative; padding: 14px 36px 0 0 }
+.folio-entry div::after { content: "→"; position:absolute; right: 3px; top: 13px; font-size: 24px; color: var(--green) }
+.folio-entry small { color: var(--green); font-size: 14px; font-weight: 600 }
+.folio-entry h3 { margin: 3px 0; font-size: clamp(24px, 2.1vw, 34px); line-height: 1.15 }
+.folio-entry span { color: var(--muted); line-height: 1.4 }
+.folio-entry:is(:hover, :focus-visible) h3 { color: var(--green); text-decoration: underline; text-underline-offset: 4px }
+.folio-entry:is(:hover, :focus-visible) img { outline: 2px solid var(--green) }
+.folio-title { flex: 1 1 270px }
+.folio-title .folio-picker h1 { font-size: clamp(23px, 1.98vw, 30px) }
+folio-finder { display: flex; align-self: end; max-width: 100% }
+folio-finder select { font: 500 15px Roboto, sans-serif; color: var(--sea); border: 1px solid var(--line); background: #fffef9; border-radius: 6px; height:40px; padding:0 10px; max-width:100%; cursor:pointer }
+.show-original folio-finder { visibility:hidden }
+.book-plate .maptools { gap: 6px; flex-wrap: wrap }
+.book-plate .maptools [data-original], .book-plate .maptools [data-names] { padding-inline: 8px }
+@container (max-width: 950px) {
+  .folio-title { flex-basis:100% }
+  .folio-bar { gap: 8px }
+}
+@container (max-width: 710px) {
+  folio-finder { flex: 1 1 100% }
+  folio-finder select { width:100% }
+  .book-plate .maptools { width:100%; justify-content:space-between }
+}
+@container (max-width: 455px) {
+  .book-plate .maptools:has([data-original]) { display:grid; grid-template-columns: 1fr auto }
+  .book-plate [data-zoom=full] { justify-self: end }
+  .folio-scale { justify-content:space-between }
+}
+@media (max-width:740px) {
+  .folio-stories, .folio-trio { grid-template-columns: 1fr; gap: 26px }
+  .folio-entry img { aspect-ratio:1.75 }
+  .folio-entry div { padding-top:10px }
+}
+
+geo-session[mode="quest"] .quest-note {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:0 0 16px;
+  margin:0 0 18px;
+  border-bottom:1px solid var(--line);
+}
+.quest-note strong { display:block; font-size:14px; color:var(--green); margin-bottom:2px }
+.quest-note p { color: #294640; font-size: clamp(16px,1.14vw,19px); line-height:1.45; margin:0; text-wrap:pretty }
+.quest-note img {
+  flex:none;
+  width:clamp(54px, 5vw, 78px);
+  aspect-ratio:1;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:50% 12%;
+  mix-blend-mode:multiply;
+}
+geo-session[mode="quest"] .task-side h2 { margin-top:0 }
+geo-session[mode="quest"] [data-act="undoflow"] { margin: 0 8px 8px 0 }
+@media (max-width: 700px) {
+  geo-session[mode="quest"] .quest-note { gap:10px; align-items:start; padding-bottom:12px; margin-bottom:14px }
+  .quest-note img { width:46px }
+}
+
+.atlas-page:has(.folio-library) .heading { padding-block: 24px 14px }
+@media (max-width: 650px) {
+  .atlas-page .atlas-tabs { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; margin-bottom:14px }
+  .atlas-page .atlas-tabs a { display:flex; align-items:center; justify-content:center; text-align:center; text-wrap:balance; line-height:1.26; padding: 6px 4px }
+  .atlas-page:has(.atlas-tabs) .heading { padding-block: 12px 8px }
+  .folio-library { margin-top: 16px }
+}
+@container (min-width: 720px) and (max-width: 950px) {
+  .book-plate:not(:has([data-original])) .folio-title { flex-basis: 210px }
+}

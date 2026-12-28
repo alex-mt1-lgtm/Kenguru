@@ -214,3 +214,28 @@ export function mapMaterial(voyage, chapter) {
     locator: chapterLocator(voyage, chapter, area?.key || anchor?.id, geometry),
   };
 }
+
+// Poster coordinates use the same 600 × 400 reference as chapterFrame.
+export function plateViews(voyage, active) {
+  const sheet = voyage.map.image;
+  const views = [["Место главы",active]];
+  function add(title,frame) {
+    views.push([title,{map:{...sheet,id:voyage.id,title,frame,inset:!!frame}}]);
+  }
+  add("Лист целиком",null);
+  if (voyage.id === "norge") {
+    add("Перегон",[26,194,163,246]);
+    add("Через полюс",[228,53,572,254]);
+    add("Теллер",[231,110,365,177]);
+    add("Чертёж дирижабля",[28,54,180,146]);
+  } else {
+    if (mapPanels[voyage.id]) add("Основная карта",mapPanels[voyage.id]);
+    const seen = new Set();
+    for (const [id,frame] of Object.entries(details[voyage.id] || {})) {
+      const anchor = voyage.anchors.find(item => item.id === id);
+      if (anchor && !seen.has(frame.join())) add(anchor.label,frame);
+      seen.add(frame.join());
+    }
+  }
+  return views;
+}

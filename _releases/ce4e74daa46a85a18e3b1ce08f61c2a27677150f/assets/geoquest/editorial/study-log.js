@@ -163,3 +163,16 @@ export function restoreCheck(session) {
     Object.assign(session.local, {pick, answer, correct});
   }
 }
+
+export function studyStatus(mode,id,total) {
+  try {
+    const item = read(key(mode,id));
+    if (item && item.total === total) {
+      const done = item.position >= total;
+      const count = Object.values(item.attempts || {}).filter(Boolean).length;
+      return done ? "С первой попытки — " + count + " из " + total
+        : "Продолжить · " + (item.position + 1) + " из " + total;
+    }
+  } catch { /* show the catalog without progress if the profile is unavailable */ }
+  return "";
+}

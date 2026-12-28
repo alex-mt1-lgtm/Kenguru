@@ -1,9 +1,11 @@
 import { geoStore as localStorage } from "./storage.js";
-import { shuffled, attemptSeed } from "./order.js";
+import { expeditionTrails } from "./trails/tracks.js";
+import { mountCheck, openReader } from "./voyage-check.js";
+import { bookShelf, echoPlate, placePicker } from "./folios/library.js";
 import { folio } from "./folios/index.js?book=28";
-import { globe, day, daily, storyCover, highlights, recent, logChapter, logPractice } from "./fieldguide.js";
+import { globe, day, daily, storyCover, highlights, recent, logChapter, routeProgress } from "./fieldguide.js";
 import { characters } from "./quest-art.js";
-import { continueStudy } from "./study-log.js";
+import { continueStudy, studyStatus } from "./study-log.js";
 import { json } from "./data-service.js";
 
 const root = document.querySelector("main");
@@ -121,7 +123,8 @@ const slides = [
 ];
 let slide = day % slides.length,
   seq = 0,
-  activity = null,
+  readingSize = false,
+  textOnly = false,
   filter = "Все",
   zoom = 1;
 function getLog() {
@@ -170,7 +173,8 @@ function hero() {
 }
 function questCard(story) {
   const [place,title] = story.displayTitle.split(" · ");
-  return card(hash("play","quest",story.id),storyCover(story.id),place,title);
+  const status = studyStatus("quest", story.id, story.questions.length);
+  return card(hash("play","quest",story.id),storyCover(story.id),place,title,status);
 }
 async function home() {
   const [vs,{stories}] = await Promise.all([voyages(),json("editorial/quest-assets/catalog.json")]);
@@ -191,16 +195,26 @@ async function home() {
     highlights()+"</div>";
 }
 async function expeditions() {
-  return (
-    '<div class="shell">' +
-    heading(
-      "Экспедиции",
-      "Одиннадцать маршрутов по морям и континентам. В каждой экспедиции есть карта, главы о путешествии и задания.",
-    ) +
-    '<div class="grid3 stackgrid">' +
-    (await voyages()).map(vcard).join("") +
-    "</div></div>"
-  );
+  const list = await voyages();
+  const last = getLog().lastChapter;
+  const voyage = list.find(v => v.id === last?.id);
+  const chapter = voyage?.cards.find(c => c.id === last.part);
+  const coordinates = v => ["norge","nansen","amundsen_scott"].includes(v.id) ? "Полярные"
+    : ["marco_polo","humboldt_bonpland"].includes(v.id) ? "По суше и рекам" : "Морские";
+  const filters = ["Все","Морские","Полярные","По суше и рекам"];
+  const resume = chapter ? `<a class="reading-marker" href="${voyageUrl(voyage.id,chapter.id,last.view)}">
+    <img src="${art(voyage.id)}" alt="">
+    <span><small>${esc(meta[voyage.id][1])} · ${chapter.kind === 'main' ? 'Глава '+(voyage.mainCardIds.indexOf(chapter.id)+1) : 'История'}</small>
+    <strong>${esc(chapter.title)}</strong></span><b>Продолжить ${ico("arrow")}</b></a>` : "";
+  return `<div class="shell catalog-page">${heading("Экспедиции")}${resume}
+    <div class="filters" role="group" aria-label="Маршруты">${filters.map((f,i) =>
+      `<button class="filter" data-route-filter="${i}" aria-pressed="${!i}">${f} · ${i ? list.filter(v => coordinates(v)===f).length : list.length}</button>`).join("")}</div>
+    <div class="grid3 stackgrid">${list.map(v => {
+      const n = routeProgress(v);
+      return `<div data-route-kind="${filters.indexOf(coordinates(v))}">${vcard(v)}
+        <div class="chapter-count">${n ? 'Открыто глав — '+n+' из '+v.mainCardIds.length : v.mainCardIds.length+' глав'} · ${v.cards.length-v.mainCardIds.length} ${v.cards.length-v.mainCardIds.length<5?"истории":"историй"}
+        ${n ? `<progress value="${n}" max="${v.mainCardIds.length}" aria-label="Открытые главы"></progress>` : ''}</div></div>`;
+    }).join("")}</div></div>`;
 }
 const mapRegion = (map) =>
   ({
@@ -238,6 +252,7 @@ function illustratedPage(map, illustration, options) {
             <select aria-label="Выбрать карту книжного мира" data-atlas-map>${options}</select>
           </div>
         </div>
+        ${placePicker(map)}
         <div class="maptools">
           ${illustration.printedLabels ? "" : `<button type="button" data-original="${original}" data-ratio="${map.width / map.height}" aria-pressed="false">Книжная карта</button>`}
           ${illustration.printedLabels ? "" : `<button type="button" data-names aria-pressed="true">${ico("mark")}Подписи</button>`}
@@ -253,8 +268,8 @@ function illustratedPage(map, illustration, options) {
         <div class="mapcanvas">${artwork}</div>
       </div>
     </div>
-    <p class="mapcaption"><span>Карта Геоквеста по мотивам оригинала · ${esc(illustration.origin)}</span>
-    <a href="${original}" target="_blank" rel="noopener">Исходная карта ↗</a></p>
+    <p class="mapcaption"><span>${illustration.personal ? "Карта Геоквеста · " : "Карта Геоквеста по мотивам оригинала · "}${esc(illustration.origin)}</span>
+    <a href="${original}" target="_blank" rel="noopener">Исходная карта →</a></p>
   </div>`;
 }
 async function atlas(mode = "globe", id) {
@@ -264,7 +279,7 @@ async function atlas(mode = "globe", id) {
   if (id) {
     const map = all.find((entry) => entry.id === id);
     if (!map) return missing();
-    const illustration = isBook && folio(map);
+    const illustration = isBook && (folio(map) || echoPlate(map));
     const mapTitle = isBook ? map.title : mapRegion(map);
     const allMaps = all.map((entry) => {
       const selected = entry.id === id;
@@ -287,30 +302,29 @@ async function atlas(mode = "globe", id) {
       "</p></div></div></div>"
     );
   }
-  const types = isBook
-    ? ""
-    : '<div class="filters" role="group" aria-label="Тип карты">' +
+  if (isBook) return '<div class="shell atlas-page">'+heading('Атлас')+atlasNav(mode)+bookShelf(all)+'</div>';
+  const types = '<div class="filters" role="group" aria-label="Тип карты">' +
       ["Все", "Физические", "Политические"]
         .map((type) => `<button class="filter" type="button" data-filter="${type}" aria-pressed="${filter === type}">${type}</button>`)
         .join("") +
       "</div>";
-  const visibleMaps = isBook || filter === "Все"
+  const visibleMaps = filter === "Все"
     ? all
     : all.filter((map) => (map.kind === "political") === (filter === "Политические"));
   return (
     '<div class="shell atlas-page">' +
     heading(
       "Атлас",
-      isBook ? "Рассмотри города и земли из любимых книг." : "Открой карту, чтобы приблизить детали и рассмотреть подписи.",
+      "Открой карту, чтобы приблизить детали и рассмотреть подписи.",
     ) +
     atlasNav(mode) +
     types +
     '<div class="grid4 mapgrid stackgrid">' +
     visibleMaps.map((map) => card(
       hash("atlas", mode, map.id),
-      `editorial/${isBook ? "book" : "map"}-${map.id}.webp${isBook && map.id === "ankh_morpork" ? "?book=28" : ""}`,
-      isBook ? "" : mapType(map),
-      isBook ? map.title : mapRegion(map),
+      `editorial/map-${map.id}.webp`,
+      mapType(map),
+      mapRegion(map),
     )).join("") +
     "</div></div>"
   );
@@ -329,26 +343,24 @@ const testPics = [
 ];
 async function trials() {
   const { packs } = await bank();
-  return (
-    '<div class="shell trials-page">' +
-    heading(
-      "Испытания",
-      "Проверь знания в викторине или найди знакомые места на карте.",
-    ) +
-    '<div class="tilegrid trial-modes">' +
-    portal("#/lab", "pin", "Практикум", "Семь видов заданий · три уровня сложности") +
-    portal("#/play/mix", "compass", "Микс", "Ответь на вопросы из разных тем") +
-    portal("#/play/tests", "map", "Найди на карте", "Отметь на карте материки и океаны") +
-    '</div><section class="section trial-topics"><div class="sectionhead"><h2>Викторины по темам</h2></div><p class="subcopy">В каждой викторине десять вопросов с подсказками и разборами.</p><div class="grid3 stackgrid">' +
-    packs.map((pack, i) => card(
-      hash("play", "challenge", pack.id),
-      `editorial/map-${testPics[i]}.webp`,
-      "",
-      pack.id === "continents_oceans" ? "Викторина по материкам и океанам" : pack.title,
-      pack.id === "russia_overview" ? "Рельеф, реки и моря России." : pack.description,
-    )).join("") +
-    "</div></section></div>"
-  );
+  const modes = [
+    ["#/lab","front-lab-compare","Практикум","Семь видов заданий с выбором сложности"],
+    ["#/play/mix","front-mix","Микс","Сколько правильных ответов подряд ты дашь?"],
+    ["#/play/tests","front-tests","Найди на карте","Покажи материки и океаны на карте мира"],
+  ];
+  return `<div class="shell trials-page">
+    ${heading("Испытания")}
+    <nav class="play-choices" aria-label="Режимы испытаний">${modes.map(([url,img,t,desc]) =>
+      `<a href="${url}"><img src="editorial/${img}.webp" alt=""><div><h2>${t} ${ico("arrow")}</h2><p>${desc}</p></div></a>`).join("")}</nav>
+    <section class="section trial-topics"><div class="sectionhead"><h2>Викторины по темам</h2></div>
+    <div class="topic-index">${packs.map((pack,i) => {
+      const n = pack.questionIds.length;
+      const status = studyStatus("challenge",pack.id,n);
+      return `<a href="${hash("play","challenge",pack.id)}">
+        <img src="editorial/map-${testPics[i]}.webp" alt="" loading="lazy">
+        <div><small class="${status ? "in-progress" : ""}">${esc(status) || n+" вопросов"}</small>
+        <h3>${esc(pack.title)}</h3><p>${esc(pack.id === "russia_overview" ? "Рельеф, реки и моря России." : pack.description)}</p></div>${ico("arrow")}</a>`;
+    }).join("")}</div></section></div>`;
 }
 async function quests() {
   const { stories } = await json("editorial/quest-assets/catalog.json");
@@ -393,7 +405,7 @@ function voyageContents(v, mainCards, extraCards, current, view, dateLabel) {
       .map((chapter, i) => {
         const active = chapter === current && view !== "practice";
         const label = `<span class="voyage-toc-index">${i + 1}</span>
-          <span>${active ? "Текущая глава" : esc(chapter.title)}
+          <span>${esc(chapter.title)}
           <small>${esc(dateLabel(chapter, v.periodLabel))}</small></span>`;
         return `<li>${active
           ? `<span class="voyage-toc-current" aria-current="page">${label}</span>`
@@ -405,23 +417,21 @@ function voyageContents(v, mainCards, extraCards, current, view, dateLabel) {
     <h2>Ещё об экспедиции</h2><ol>${items(extraCards)}</ol>
   </nav>`;
 }
-function voyagePractice(v) {
-  return v.activities
-    .map(
-      (a, i) => `<section class="quizbox" data-task="${i}">
-        <h3>${esc(a.prompt)}</h3>
-        ${a.kind === "tapOrder"
-          ? '<p class="mini">Нажимай на события в нужном порядке.</p>'
-          : ""}
-        ${shuffled(a.items, attemptSeed("voyage", v.id) + a.id)
-          .map((item) => `<button class="answer" type="button" data-option="${esc(item.id)}">${esc(item.label)}</button>`)
-          .join("")}
-        <div class="bar"><button class="btn" type="button" data-reset>Сначала</button></div>
-        <output aria-live="polite"></output>
-      </section>`,
-    )
-    .join("");
+function routeIndex(v, main, extras, current, view, date) {
+  const stops = expeditionTrails[v.id].routes.flatMap(([,points]) => points).filter(p => p.chapters);
+  const caption = c => {
+    const stop = stops.find(p => p.chapters.includes(c.id));
+    if (!stop) return date(c,v.periodLabel);
+    return stop.name + " · " + (c.kind === "main" ? stop.date : date(c,v.periodLabel));
+  };
+  const list = (items, title) => `<button class="filter" data-route-tab="${items[0].kind}" aria-pressed="${items.includes(current)}">${title} · ${items.length}</button>`;
+  const panel = items => `<ol data-route-panel="${items[0].kind}" ${items.includes(current) ? "" : "hidden"}>${items.map((c,i) =>
+    `<li><a href="${voyageUrl(v.id,c.id,view)}"${c===current?' aria-current="page"':''}><span>${i+1}</span><div>${esc(c.title)}
+      <small>${esc(caption(c))}</small></div></a></li>`).join("")}</ol>`;
+  return `<nav class="route-index" aria-label="Остановки маршрута"><div class="filters">${list(main,"Главы")}${extras.length ? list(extras,"Истории") : ""}</div>
+    ${panel(main)}${extras.length ? panel(extras) : ""}</nav>`;
 }
+
 async function reader(id, part, mode) {
   const v = (await voyages()).find((item) => item.id === id);
   if (!v) return missing();
@@ -458,15 +468,16 @@ async function reader(id, part, mode) {
   const navigation = onMap && !finish ? "" :
     `<div class="voyage-pager">${onMap ? "" : steps}${finish}</div>`;
   const contents = voyageContents(v, mainCards, extraCards, current, view, chapterDate);
-  const number = `<div class="voyage-chapter-number">${group === mainCards ? "Глава" : "Дополнительная история"} ${pos + 1}</div>`;
+  const number = `<div class="voyage-chapter-number">${group === mainCards ? "Глава" : "Дополнительная история"} ${pos + 1} из ${group.length}</div>`;
   const chapterHead = `${onMap ? `<div class="voyage-step-row">${number}<div class="voyage-pager">${steps}</div></div>` : ""}
     <div class="voyage-chapter-head">
     ${onMap || practice ? "" : number}
     <h2 id="chapter-title">${esc(title)}</h2>
     ${practice ? "" : `<p class="voyage-dateline">${esc((current.locationTimeLabel || v.periodLabel).replace(/\*\*/g, ""))}</p>`}
   </div>`;
-  const story = `<div class="prose">${current.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</div>${sourceRefs(v, current)}${historyGallery(v,current)}`;
-  const html = `<div class="shell voyage-reader voyage-reader--${onMap?"map":view}" data-voyage="${esc(id)}" data-reader-mode="${view}">
+  const side = onMap ? routeIndex(v,mainCards,extraCards,current,view,chapterDate) : "";
+  const story = `<div class="prose">${current.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</div>${sourceRefs(v, current)}`;
+  const html = `<div class="shell voyage-reader voyage-reader--${onMap?"map":view}" data-voyage="${esc(id)}" data-reader-mode="${view}" data-large="${readingSize}" data-text-only="${textOnly}">
     <div class="voyage-topline">
       ${back("#/expeditions", "Экспедиции")}
       <button class="btn" type="button" data-bookmark="${id}" aria-pressed="${saved}">${ico("save")}${saved ? "В журнале" : "В мой журнал"}</button>
@@ -482,6 +493,8 @@ async function reader(id, part, mode) {
         <a href="${url(current, "map")}" ${view==="map" ? 'aria-current="page"' : ""}>${ico("map")}Маршрут</a>
         <a href="${url(current,"sheet")}" ${view==="sheet"?'aria-current="page"':""}>Карта из атласа</a>
       </nav>
+      ${view==="read" ? `<button class="read-option" data-reading-size aria-pressed="${readingSize}" aria-label="Крупный шрифт">Аа +</button>
+        <button class="read-option" data-reading-only aria-pressed="${textOnly}">Только текст</button>` : ""}
       <details class="voyage-contents">
         <summary>Оглавление</summary>
         <div class="voyage-toc-popover">${contents}</div>
@@ -492,11 +505,12 @@ async function reader(id, part, mode) {
     </div>
     <div class="voyage-workspace" tabindex="-1" aria-labelledby="chapter-title">
       ${onMap
-        ? `${chapterHead}<div class="voyage-map">${view==="map"?trail(v,current):"<geo-sheet></geo-sheet>"}</div>
-          <article class="voyage-story">${navigation}${story}</article>`
-        : `<article class="voyage-story">${chapterHead}${practice
-          ? voyagePractice(v) + '<div class="voyage-pager">' + btn(url(current, "read"), "Вернуться к чтению") + "</div>"
-          : story + navigation}</article><aside class="voyage-sidebar">${contents}</aside>`}
+        ? `${chapterHead}<div class="voyage-map">${view==="map" ? trail(v,current) : '<geo-sheet></geo-sheet><div class="plate-tabs filters"></div>'}</div>
+          <article class="voyage-story"><div class="route-excerpt"><p>${esc(current.paragraphs[0].split(/(?<=[.!?])\s+(?=[А-ЯЁ«])/u).slice(0,2).join(" "))}</p>
+          ${btn(url(current,"read"), current.kind==="main"?"Читать главу":"Читать историю",true)}${navigation}</div>${side}</article>`
+        : practice ? `<article class="voyage-story">${chapterHead}<div class="voyage-check"></div></article>
+          <aside class="check-art"><img src="${art(v.id)}" alt="">${btn(url(current,"read"),"Вернуться к чтению")}</aside>`
+        : `<article class="voyage-story">${chapterHead}${story}${navigation}</article>${historyGallery(v,current)}`}
     </div>
   </div>`;
   return {
@@ -519,7 +533,7 @@ async function journal() {
   const chapterNumber = chapter && (chapter.kind === "main"
     ? last.mainCardIds.indexOf(chapter.id)
     : last.cards.filter((item) => item.kind === "extra").indexOf(chapter)) + 1;
-  let inner = chapter
+  const bookmark = chapter
     ? section(
         "Продолжить чтение",
         "",
@@ -529,43 +543,23 @@ async function journal() {
         </a>`,
       )
     : "";
-  inner += section(
+  const shelved = section(
     "Сохранённые экспедиции",
     "",
     saved.length
       ? '<div class="grid3">' + saved.map(vcard).join("") + "</div>"
       : '<p class="empty">Сохраняй экспедиции кнопкой «В мой журнал». <a href="#/expeditions">Выбрать экспедицию</a></p>',
   );
-  return (
-    '<div class="shell">' +
-    '<div class="journal-welcome">'+heading("Мой журнал","Здесь хранятся маршруты и находки с этого устройства.")+'<img src="editorial/front-lab-journal.webp" alt=""></div>'  +
-    '<journey-map personal><p class="loading">Собираем твои открытия…</p></journey-map>' + continueStudy() + inner +
-    section(
-      "Игровой дневник",
-      "",
-      '<div class="tilegrid">' +
-        portal(
-          "#/play/discoveries",
-          "flag",
-          "Мои открытия",
-          "Результаты игр и дневник приключений",
-        ) +
-        portal(
-          "#/play/album",
-          "mail",
-          "Альбом открыток",
-          "Коллекция Почты путешественника",
-        ) +
-        portal(
-          "#/play/profile",
-          "compass",
-          "Профиль",
-          "Имя и настройки игрока",
-        ) +
-        "</div>",
-    ) +
-    "</div>"
-  );
+  return `<div class="shell journal-page">
+    <div class="journal-welcome">${heading("Мой журнал","Достижения и занятия на этом устройстве")}<img src="editorial/front-lab-journal.webp" alt=""></div>
+    <div class="journal-resume">${continueStudy()}${bookmark}</div>
+    <journey-map personal><p class="loading">Собираем твои открытия…</p></journey-map>
+    ${shelved}
+    ${section("Игровой дневник","",'<div class="tilegrid">'+
+      portal("#/play/discoveries","flag","Мои открытия","Результаты игр и дневник приключений")+
+      portal("#/play/album","mail","Альбом открыток","Коллекция Почты путешественника")+
+      portal("#/play/profile","compass","Профиль","Имя и настройки игрока")+'</div>')}
+    </div>`;
 }
 const playModes = new Set(["quest", "challenge", "mix", "mail", "album", "profile", "discoveries", "tests", "atlas"]);
 async function game(kind, id = "") {
@@ -615,7 +609,7 @@ function activeNav(p) {
 async function render(scroll = true) {
   let token = ++seq,
     p = path();
-  activity = null;
+
   zoom = 1;
   activeNav(p);
   if (p[0] === "play") {
@@ -678,7 +672,7 @@ async function render(scroll = true) {
       } else root.innerHTML = page.html;
       if (location.hash !== page.href) history.replaceState(history.state, "", page.href);
       if (page.view === "practice") {
-        activity = { v: page.v, answers: new Map() };
+        mountCheck(root.querySelector(".voyage-check"), page.v);
       } else {
         log((d) => {
           d.lastChapter = { id: page.id, part: page.current.id, view: page.view };
@@ -686,7 +680,21 @@ async function render(scroll = true) {
         });
       }
       if(page.view!=="practice")logChapter(page.v,page.current);
-      if (page.map) root.querySelector("geo-sheet").material = page.map;
+      if (page.map) {
+        const { plateViews } = await import("./reader.js");
+        if (token !== seq) return;
+        const sheet = root.querySelector("geo-sheet");
+        const tabs = root.querySelector(".plate-tabs");
+        const views = plateViews(page.v,page.map);
+        tabs.innerHTML = views.map(([title],i) => `<button class="filter" data-plate="${i}" aria-pressed="${!i}">${esc(title)}</button>`).join("");
+        tabs.onclick = e => {
+          const btn = e.target.closest("[data-plate]");
+          if (!btn) return;
+          sheet.material = views[Number(btn.dataset.plate)][1];
+          for (const b of tabs.children) b.setAttribute("aria-pressed",b===btn);
+        };
+        sheet.material = page.map;
+      }
     }
     document.title = p.length
       ? (root.querySelector("h1")?.textContent || "Геоквест") + " · Геоквест"
@@ -708,6 +716,13 @@ async function render(scroll = true) {
   }
 }
 root.addEventListener("click", async (e) => {
+  const photo = e.target.closest(".history-image");
+  if (photo && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+    e.preventDefault();
+    const title = esc(photo.querySelector("img").alt);
+    openReader(title, `<img src="${esc(photo.href)}" alt="${title}">`,true);
+    return;
+  }
   const b = e.target.closest("button");
   if (!b) return;
   if (b.hasAttribute("data-slide")) {
@@ -808,51 +823,24 @@ root.addEventListener("click", async (e) => {
     }
   }
   if (b.hasAttribute("data-retry")) render();
-  const box = b.closest("[data-task]");
-  if (!box || !activity) return;
-  const idx = Number(box.dataset.task),
-    a = activity.v.activities[idx],
-    out = box.querySelector("output");
-  if (b.hasAttribute("data-reset")) {
-    activity.answers.delete(idx);
-    out.textContent = "";
-    delete out.dataset.result;
-    for (const choice of box.querySelectorAll(".answer")) {
-      choice.disabled = false;
-      delete choice.dataset.result;
-      choice.classList.remove("chosen");
-      choice.textContent = a.items.find(
-        (x) => x.id === choice.dataset.option,
-      ).label;
-    }
-    return;
+  if (b.hasAttribute("data-route-filter")) {
+    const kind = b.dataset.routeFilter;
+    for (const item of root.querySelectorAll("[data-route-kind]")) item.hidden = kind !== "0" && item.dataset.routeKind !== kind;
+    for (const item of root.querySelectorAll("[data-route-filter]")) item.setAttribute("aria-pressed", item===b);
   }
-  if (!b.hasAttribute("data-option")) return;
-  let picks = activity.answers.get(idx) || [];
-  picks.push(b.dataset.option);
-  activity.answers.set(idx, picks);
-  b.classList.add("chosen");
-  b.disabled = true;
-  if (a.kind === "tapOrder")
-    b.textContent = picks.length + ". " + b.textContent;
-  if (a.kind === "tapOrder" && picks.length < a.correctAnswerIds.length) {
-    out.textContent =
-      "Выбрано " + picks.length + " из " + a.correctAnswerIds.length;
-    return;
+  if (b.hasAttribute("data-route-tab")) {
+    for (const list of root.querySelectorAll("[data-route-panel]")) list.hidden = list.dataset.routePanel !== b.dataset.routeTab;
+    for (const tab of root.querySelectorAll("[data-route-tab]")) tab.setAttribute("aria-pressed",tab===b);
   }
-  const right = JSON.stringify(picks) === JSON.stringify(a.correctAnswerIds);
-  logPractice(activity.v,idx,right);
-  out.dataset.result = right ? "correct" : "wrong";
-  const answers = a.correctAnswerIds.map((id) => a.items.find((item) => item.id === id).label);
-  const correction = a.kind === "tapOrder"
-    ? "Верный порядок — " + answers.join(" → ") + ". "
-    : "Верный ответ — " + answers[0] + ". ";
-  out.textContent = (right ? "Верно. " : correction) + a.explanation;
-  for (const choice of box.querySelectorAll(".answer")) {
-    choice.disabled = true;
-    if (a.kind !== "tapOrder" && a.correctAnswerIds.includes(choice.dataset.option)) {
-      choice.dataset.result = "correct";
-    }
+  if (b.hasAttribute("data-reading-size")) {
+    readingSize = !readingSize;
+    b.closest(".voyage-reader").dataset.large = readingSize;
+    b.setAttribute("aria-pressed", readingSize);
+  }
+  if (b.hasAttribute("data-reading-only")) {
+    textOnly = !textOnly;
+    b.closest(".voyage-reader").dataset.textOnly = textOnly;
+    b.setAttribute("aria-pressed", textOnly);
   }
 });
 const menuToggle = document.querySelector(".menu-toggle");
