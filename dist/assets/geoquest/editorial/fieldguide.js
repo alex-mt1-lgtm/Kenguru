@@ -456,20 +456,45 @@ class JourneyMap extends HTMLElement {
         action: "Показать в атласе",
         url: "#/atlas/globe/" + c.id,
       });
-      this.innerHTML = `<div class="passport-head"><h2>Карта открытий</h2><a href="#/play/profile">${h(profile?.name || "Профиль путешественника")} ↗</a></div>
- <div class="seal-stats">${[
-   [regions.length, "Изучено стран"],
-   [finished.length, "Пройдено экспедиций"],
-   [trips.length, "Приключений с Зайкой"],
-   [mail?.earned.length || 0, "Открыток"],
-   [labs.total || 0, "Практических заданий"],
- ]
-   .map(([n, t]) => `<span><b>${h(n)}</b> ${t}</span>`)
-   .join("")}</div>
- ${[summary, mail, atlas, places, profile].some((x) => !x) ? '<p role="status">Часть записей не удалось загрузить. Обнови страницу, чтобы повторить.</p>' : ""}
- <div class="personal-map"></div>
- <details class="passport" open><summary>Паспорт экспедиций · ${profile?.addressing === "boy" ? "Ты прошёл " : profile?.addressing === "girl" ? "Ты прошла " : ""}${finished.length} из ${vs.length}</summary><p>Открой все главы основного маршрута или верно выполни оба задания в разделе «Проверка», чтобы получить печать.</p>
- <div class="stamp-list">${vs.map(stamp).join("")}</div></details>`;
+      const badges = [
+        ["Страны",regions.length,all.length,"#/atlas","Изучено"],
+        ["Экспедиции",finished.length,vs.length,"#/expeditions","Получено печатей"],
+        ["Приключения",trips.length,stories.length,"#/quests","Завершено"],
+        ["Почта",mail?.earned.length,all.length,"#/play/album","Собрано открыток"],
+        ["Практикум",labs.total || 0,null,"#/lab","Выполнено заданий"],
+      ];
+      const inProgress = vs.filter(v => !completed(v) && routeProgress(v)>0);
+      const goals = [
+        [inProgress[0] ? "#/voyage/"+inProgress[0].id+"/map" : "#/expeditions",
+          finished.length ? "Паспорт экспедиций" : "Первая печать",
+          inProgress.length ? voyageName(inProgress[0])+" · открыто глав "+routeProgress(inProgress[0])+" из "+inProgress[0].mainCardIds.length : "Открой все главы маршрута или верно выполни оба задания."],
+        ["#/play/mail",cards.length ? "Пополнить альбом" : "Первая открытка",
+          "Узнай страну по флагу и столице, затем подбери к ней флаг и столицу."],
+        ["#/atlas",regions.length ? "Новая отметка" : "Первая страна","Выбери страну в атласе и отметь её как изученную."],
+      ];
+      const noMarks = ![...regions,...trips,...finished,...cards,...practised,...learnedPlaces].length;
+      this.innerHTML = `<div class="passport-head"><h2>Мои достижения</h2><a href="#/play/profile">${h(profile?.name || "Профиль путешественника")} →</a></div>
+        <div class="badge-row">${badges.map(([title,n,max,url,text]) => `<a href="${url}"><strong>${title}</strong>
+          <div><b>${n ?? '—'}</b>${max ? " из "+max : ""}</div><small>${text}</small>
+          ${max ? `<progress value="${n || 0}" max="${max}" aria-label="${text}"></progress>` : ""}</a>`).join("")}</div>
+        ${[summary, mail, atlas, places, profile].some(x => !x) ? '<p role="status">Часть записей не удалось загрузить. Обнови страницу, чтобы повторить.</p>' : ""}
+        <nav class="journal-tabs filters" aria-label="Разделы журнала">
+          ${[noMarks ? "С чего начать" : "Карта открытий","Паспорт экспедиций","Почтовый альбом"].map((t,i) => `<button class="filter" data-page="${i}" aria-pressed="${!i}">${t}</button>`).join("")}
+        </nav>
+        <section data-leaf="0">${noMarks ? `<div class="first-steps">${goals.map(([url,t,desc],i)=>`<a href="${url}"><img src="editorial/${["cover-norge","front-mail","front-lab-country"][i]}.webp" alt=""><h3>${h(t)} →</h3><p>${h(desc)}</p></a>`).join("")}</div>` : '<div class="personal-map"></div>'}</section>
+        <section data-leaf="1" hidden><p>Чтобы получить печать, открой все главы основного маршрута или верно выполни оба задания в разделе «Проверка».</p>
+        <div class="stamp-list">${[...finished,...inProgress,...vs.filter(v=>!completed(v) && !routeProgress(v))].map(stamp).join("")}</div></section>
+        <section data-leaf="2" hidden><h3>Открытки и геоштемпели</h3>
+        ${mail ? `<p>Открыток — ${mail.earned.length} · Геоштемпелей — ${mail.stamps.length}</p>` : ""}
+        <div class="album-preview">${cards.slice(0,8).map(c=>`<a href="#/play/album/${h(c.id)}"><img src="${h(c.flag.slice(1))}" alt="">${h(c.name)}</a>`).join("")}</div>
+        <a class="btn primary" href="#/play/${cards.length?"album":"mail"}">${cards.length?"Открыть альбом":"За первой открыткой"} →</a></section>`;
+      this.querySelector(".journal-tabs").onclick = e => {
+        const tab = e.target.closest("[data-page]");
+        if (!tab) return;
+        this.querySelectorAll("[data-leaf]").forEach(el => el.hidden = tab.dataset.page !== el.dataset.leaf);
+        this.querySelectorAll("[data-page]").forEach(el => el.setAttribute("aria-pressed",el === tab));
+      };
+      if (noMarks) return;
       browse(
         this.querySelector(".personal-map"),
         {
@@ -488,7 +513,7 @@ class JourneyMap extends HTMLElement {
           Почта: cards.map((c) => ({
             ...marker(c),
             label: mail.earned.includes(c.id) ? "Открытка" : "Геоштемпель",
-            url: "#/play/album",
+            url: "#/play/album/" + encodeURIComponent(c.id),
             action: "К альбому",
           })),
         },
@@ -529,3 +554,4 @@ export async function recent(el) {
       el.innerHTML = `<a href="#/voyage/${voyage.id}/map">${h(voyageName(voyage))}</a>`;
   }
 }
+export const routeProgress = v => read().chapters?.[v.id]?.length || 0;

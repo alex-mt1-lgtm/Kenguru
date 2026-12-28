@@ -86,11 +86,20 @@ class WorldAtlas extends HTMLElement {
     const heading = 'Интерактивная карта мира';
     this.innerHTML = `
       <div class="wa-toolbar" aria-label="Слои карты">
-        <div class="wa-bases" role="group" aria-label="Основа карты">
+        <div class="wa-bases" role="group" aria-label="Вид карты">
           ${Object.entries(basemaps).map(([id, label]) => `<button type="button" data-base="${id}" aria-pressed="false">${label}</button>`).join('')}
+          ${['climate','biomes'].map(id => `<button type="button" data-layer="${id}" aria-pressed="false">${overlays[id][1]}</button>`).join('')}
         </div>
-        <div class="wa-layers" role="group" aria-label="Тематические слои">
-          ${Object.entries(overlays).map(([id, [icon, label]]) => `<button type="button" data-layer="${id}" aria-pressed="false"><span aria-hidden="true">${icon}</span>${label}</button>`).join('')}
+        <div class="wa-layers" role="group" aria-label="Дополнительные слои">
+          ${['water','peaks','cities','voyages'].map(id => `<button type="button" data-layer="${id}" aria-pressed="false"><i aria-hidden="true"></i>${overlays[id][1]}</button>`).join('')}
+          <button type="button" data-action="clear">Скрыть слои</button>
+        </div>
+        <div class="wa-itinerary" hidden>
+          <select aria-label="Маршрут экспедиции">
+            <option value="">Все маршруты</option>
+            ${Object.keys(this.tracks).filter(id => voyageInfo[id]).map(id => `<option value="${id}">${voyageInfo[id][1]}</option>`).join('')}
+          </select>
+          <a class="textlink" href="#/expeditions">К экспедициям →</a>
         </div>
       </div>
       <div class="wa-frame">
@@ -140,6 +149,12 @@ class WorldAtlas extends HTMLElement {
     this.announcement = this.querySelector('.wa-announcement');
     this.zoomIn = this.querySelector('[data-action="in"]');
     this.zoomOut = this.querySelector('[data-action="out"]');
+    this.itinerary = this.querySelector('.wa-itinerary');
+    this.itinerary.querySelector('select').onchange = event => {
+      this.activeRoute = event.target.value;
+      this.updateToolbar();
+      this.queue();
+    };
     this.updateToolbar();
     this.addEventListener('click', event => this.handleControl(event));
     this.canvas.addEventListener('pointerdown', event => this.pointerDown(event));
@@ -160,17 +175,20 @@ class WorldAtlas extends HTMLElement {
   handleControl(event) {
     const button = event.target.closest('button');
     if (!button || !this.contains(button)) return;
-    const { base, layer, action, route } = button.dataset;
+    const { base, layer, action } = button.dataset;
     if (base) {
       this.mode = base;
       this.theme = '';
     } else if (layer === 'climate' || layer === 'biomes') {
-      this.theme = this.theme === layer ? '' : layer;
+      this.theme = layer;
     } else if (layer) {
       if (this.enabled.has(layer)) this.enabled.delete(layer);
       else this.enabled.add(layer);
-    } else if (route) {
-      this.activeRoute = this.activeRoute === route ? '' : route;
+    } else if (action === 'clear') {
+      this.enabled.clear();
+      this.activeRoute = '';
+      this.itinerary.querySelector('select').value = '';
+      this.querySelector('[data-layer="water"]').focus({ preventScroll: true });
     } else if (action === 'in') {
       this.setZoom(this.state.zoom * zoomStep);
     } else if (action === 'out') {
@@ -178,20 +196,24 @@ class WorldAtlas extends HTMLElement {
     } else if (action === 'home') {
       this.resetView();
     }
-    if (base || layer || route) {
+    if (base || layer || action === 'clear') {
       this.clearHover();
       this.updateToolbar();
-      if (route) this.querySelector(`[data-route="${route}"]`)?.focus({ preventScroll: true });
       this.queue();
     }
   }
 
   updateToolbar() {
-    for (const button of this.querySelectorAll('.wa-toolbar button')) {
+    for (const button of this.querySelectorAll('.wa-toolbar [aria-pressed]')) {
       const { base, layer } = button.dataset;
       const active = base ? this.mode === base && !this.theme : this.theme === layer || this.enabled.has(layer);
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     }
+    this.querySelector('[data-action="clear"]').disabled = !this.enabled.size;
+    this.itinerary.hidden = !this.enabled.has('voyages');
+    const link = this.itinerary.querySelector('a');
+    link.href = this.activeRoute ? `#/voyage/${this.activeRoute}/map` : '#/expeditions';
+    link.textContent = this.activeRoute ? 'К экспедиции →' : 'К экспедициям →';
     const items = this.theme ? [] : [...legend[this.mode]];
     for (const layer of ['water', 'peaks', 'cities']) if (this.enabled.has(layer)) items.push(...legend[layer]);
     this.legend.innerHTML = swatches(items);
@@ -199,12 +221,8 @@ class WorldAtlas extends HTMLElement {
     if (this.theme === 'climate') notes.push(`<span class="wa-legend-title">Кёппен–Гейгер · 1991–2020</span>${swatches(legend.climate)}`);
     if (this.theme === 'biomes') notes.push(`<span class="wa-legend-title">Наземные биомы</span>${swatches(legend.biomes)}`);
     if (this.enabled.has('voyages')) {
-      const choices = Object.keys(this.tracks).filter(id => voyageInfo[id]).map(id => {
-        const [color, label] = voyageInfo[id];
-        return `<button type="button" data-route="${id}" aria-pressed="${this.activeRoute === id}" style="--wa-swatch:${color}">${label}</button>`;
-      }).join('');
-      notes.push(`<div class="wa-track-list" aria-label="Схематические маршруты">${choices}</div>`);
-      if (this.activeRoute) notes.push(`<a class="textlink" href="#/voyage/${this.activeRoute}/map">К экспедиции · ${voyageInfo[this.activeRoute][1]} →</a>`);
+      const shown = Object.keys(this.tracks).filter(id => voyageInfo[id] && (!this.activeRoute || id === this.activeRoute));
+      notes.push(swatches(shown.map(id => voyageInfo[id])));
     }
     this.extra.hidden = !notes.length;
     this.extra.innerHTML = notes.join('');
