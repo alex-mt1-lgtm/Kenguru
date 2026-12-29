@@ -1,6 +1,6 @@
 import { escape as h } from '../data-service.js';
 import { folio } from './index.js?book=28';
-import { bridgeDiagram, bridges, engraving } from './ankh-diagram.js';
+import { bridgeDiagram, bridges, engraving, overview as ankhOverview } from './ankh-diagram.js';
 import { echoCrop, echoImage, echoLabels, echoOriginal, echoPlaces } from './echo-labels.js';
 import { narniaCompareMap, narniaPlaces } from './narnia-compare.js';
 
@@ -16,7 +16,13 @@ const paths = {
 const icon = name => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
 const normalize = value => value.toLocaleLowerCase('ru').trim().replaceAll('ё','е');
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-const img = (url, width, height) => `<image href="${h(url)}" width="${width}" height="${height}"/>`;
+const overviews = new Map([[engraving, ankhOverview], [echoImage, 'editorial/folios/echo-overview.webp']]);
+function img(url, width, height) {
+  // Paint a small copy beneath the original while the detailed sheet is in transit.
+  const layer = src => `<image href="${h(src)}" width="${width}" height="${height}"/>`;
+  const preview = overviews.get(url);
+  return (preview ? layer(preview) : '') + layer(url);
+}
 const ring = (x, y, rx, ry, angle = 0) => `<g transform="translate(${x} ${y})rotate(${angle})" fill="none"><ellipse rx="${rx}" ry="${ry}" stroke="#fff9df" stroke-width="5" vector-effect="non-scaling-stroke"/><ellipse rx="${rx}" ry="${ry}" stroke="#15554b" stroke-width="2" vector-effect="non-scaling-stroke"/></g>`;
 
 const narniaGroups = [
