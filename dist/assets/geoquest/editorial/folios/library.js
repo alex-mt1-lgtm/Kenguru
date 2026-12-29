@@ -10,24 +10,20 @@ const books = {
   echo_kingdom: ["Макс Фрай", "Отыщи столицу королевства"],
 };
 
-const crops = {
-  narnia: ["editorial/folios/narnia.webp", 1536, 1024, "441 310 542 314"],
-  chasodei: ["editorial/folios/chasodei.webp", 1536, 1024, "118 142 1248 742"],
-  ankh_morpork: ["editorial/folios/ankh-city.jpg", 1212, 808, "472 155 218 130"],
-  echo_city: ["assets/assets/book_worlds/echo_city_deep_4k_redraw_v1_web.webp", 3840, 2991, "1400 1261 631 256"],
-  echo_world: ["assets/assets/book_worlds/echo_world_4k_redraw_v1_web.webp", 3840, 2977, "1970 2000 1850 752"],
-  echo_kingdom: ["assets/assets/book_worlds/echo_kingdom_4k_redraw_v1_web.webp", 3840, 2975, "1504 1841 1012 410"],
-};
 function entry(map, showAuthor) {
   const [author, description] = books[map.id] ?? ["", map.description];
-  const crop = crops[map.id];
+  const src = `editorial/book-${h(map.id)}.webp`;
   const bridge = map.id === 'ankh_morpork'
     ? `<g fill="#29271c" stroke="#f7eacf" stroke-width="2.5" paint-order="stroke" font-family="Spectral, Georgia, serif" font-size="11.8" font-weight="600"><path d="M590 224L616 200H642" stroke="#233b31" stroke-width="1.1" fill="none"/><circle cx="590" cy="224" r="3" fill="#143e37" stroke-width="1"/><text x="607" y="196">Водный мост</text></g>` : '';
   const chasodei = map.id === 'chasodei'
     ? `<g fill="#263b33" stroke="#f3e8bd" stroke-width="3" paint-order="stroke" font-family="Spectral, Georgia, serif" font-size="43" font-weight="600" text-anchor="middle"><text x="499" y="391">Эфлара</text><text x="1232" y="299">Остала</text></g>` : '';
-  const cover = crop
-    ? `<svg viewBox="${crop[3]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${crop[0]}" width="${crop[1]}" height="${crop[2]}"/>${bridge}${chasodei}</svg>`
-    : `<img alt="" src="editorial/book-${h(map.id)}.webp">`;
+  // Only the two live labels need their original coordinate system.
+  const box = bridge ? "472 155 218 130" : "118 142 1248 742";
+  const [x, y, w, height] = box.split(" ");
+  const cover = bridge || chasodei
+    ? `<svg viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <image href="${src}" x="${x}" y="${y}" width="${w}" height="${height}" preserveAspectRatio="none"/>${bridge}${chasodei}</svg>`
+    : `<img alt="" src="${src}">`;
   return `<a class="folio-library-card" href="#/atlas/books/${encodeURIComponent(map.id)}">
     <div class="folio-library-cover">${cover}</div>
     ${showAuthor ? '<small>' + h(author) + '</small>' : ''}

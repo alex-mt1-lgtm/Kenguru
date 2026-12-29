@@ -76,6 +76,16 @@ def verify_navigation(page):
 
     load(page, 33)
     expect(page.locator(".folio-library-card")).to_have_count(7)
+    previews = page.locator(".folio-library-cover :is(img, image)")
+    expect(previews).to_have_count(7)
+    for preview in previews.all():
+        src = preview.get_attribute("href") or preview.get_attribute("src")
+        assert src.startswith("editorial/book-") and src.endswith(".webp"), src
+    page.evaluate("""async () => Promise.all([...document.querySelectorAll('.folio-library-cover :is(img, image)')].map(el => {
+        const img = new Image();
+        img.src = el.getAttribute('href') || el.getAttribute('src');
+        return img.decode();
+    }))""")
     expect(page.locator(".folio-library-card").nth(2).locator("svg")).to_contain_text("Эфлара")
     page.get_by_role("link", name="Нарния и соседние страны", exact=False).first.click()
     view = page.locator("folio-reader")

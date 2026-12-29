@@ -13,7 +13,8 @@ export const bridges = [
  ['Анкский мост',588,569,-15,704,566]
 ]
 export const engraving = 'editorial/folios/ankh-city.jpg'
-const image=`<image width="1212" height="808" href="${engraving}"/>`
+export const overview = 'editorial/folios/ankh-overview.webp'
+const image=`<image width="1212" height="808" href="${overview}"/>`
 const primary='M605 70 C570 115 598 128 621 139 C650 155 644 179 618 181 L605 183 Q592 187 592 201 L590 225 Q588 251 603 267 C624 292 604 298 587 299 Q562 301 552 333 Q543 350 574 357 Q610 352 635 339 Q666 326 680 334 Q696 349 693 390 C693 424 656 437 615 435 L586 436 Q563 447 581 469 Q590 486 572 504 Q552 539 587 567 Q603 616 582 684'
 const branch='M570 355 L573 401 576 446'
 function river(course,width){
