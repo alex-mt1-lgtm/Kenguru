@@ -1,11 +1,11 @@
-import { albumView, bindAlbum, reward, recentCards } from "./mail-collection.js";
+import { albumView, bindAlbum, envelope, featured, postalPicture, postalSeal, reward, successes } from "./mail-collection.js";
+import { bindV12Review, contextMap, continueRow, countryQuestion, pageV12, unit, verdict, v12Flag } from "./mix-mail-v12.js";
 import { clearStudyDrafts } from "./study-log.js";
 import { geoStore as localStorage } from "./storage.js";
-import { flagDescription } from "./flag-description.js";
 import { worldAsset, worldWidth, worldHeight, worldGrid, project } from "./world-geometry.js";
 import { useLayout } from "./terrain/index.js";
 import { storyCover } from "./fieldguide.js";
-import { call, json, escape as h, resource } from "./data-service.js";
+import { call, json, escape as h } from "./data-service.js";
 import { button, link, feedback, flag, labels } from "./sessions.js";
 import { icon } from "./sheet.js";
 import { countryGeometry } from "./study-material.js";
@@ -51,8 +51,33 @@ async function places(s) {
   s.places ??= await call("places");
   return s.places;
 }
-function worldMap(s, { active, revealed } = {}) {
+function atlanticRidge() {
+  const axis = [
+    [-18, 65], [-22, 64], [-26, 60], [-33, 55], [-29, 52], [-28, 49], [-31, 45], [-28, 40],
+    [-34, 36], [-41, 30], [-44, 25], [-47, 19], [-45, 16], [-45, 11], [-40, 8], [-38, 6],
+    [-32, 4], [-30, 1], [-23, 0], [-22, -4], [-14, -7], [-14, -12], [-13, -15], [-11, -19],
+    [-14, -23], [-14, -27], [-15, -32], [-17, -36], [-14, -40], [-15, -44], [-12, -48],
+    [-3, -52], [-1, -54],
+  ];
+  const points = axis.map(([lon, lat]) => project(lon, lat).map(n => Math.round(n)).join(",")).join(" ");
+  const [x, y] = project(-18, 65);
+  return `<g class="v12-ridge" pointer-events="none">
+    <polyline class="v12-ridge-under" points="${points}"/><polyline points="${points}"/>
+    <circle cx="${x}" cy="${y}" r="7"/><text x="${x + 16}" y="${y + 2}">Исландия</text>
+  </g>`;
+}
+function worldMap(s, { active, revealed, mixed = false } = {}) {
   const picked = s.local.xy;
+  const ridge = mixed && revealed?.id === "atlantic";
+  const shortNames = { pacific: "Тихий", indian: "Индийский", arctic: "Северный Ледовитый", southern: "Южный" };
+  const context = ridge ? s.places.filter(p => p.id in shortNames).map(p =>
+    `<span class="v12-ocean-label" data-x="${p.px}" data-y="${p.py}">${shortNames[p.id]}</span>`).join("") : "";
+  const tools = `<span class="world-tools" role="group" aria-label="Масштаб карты">
+      <button type="button" data-world-tool="minus" aria-label="Уменьшить карту" title="Уменьшить">${icon("minus")}</button>
+      <output aria-label="Масштаб">100%</output>
+      <button type="button" data-world-tool="plus" aria-label="Увеличить карту" title="Увеличить">${icon("plus")}</button>
+      <button type="button" data-world-tool="fit" aria-label="Показать карту целиком" title="Показать карту целиком">${icon("fit")}</button>
+    </span>`;
   const atPick = revealed && picked && picked.id === revealed.id;
   const markers = active ? s.places : revealed
     ? [atPick ? {...revealed, px: picked.x, py: picked.y} : revealed] : [];
@@ -64,24 +89,19 @@ function worldMap(s, { active, revealed } = {}) {
         : `<span class="place-point revealed" ${position(p)} aria-hidden="true"><span class="place-dot"></span><span class="place-label">${h(p.title)}</span></span>`,
     )
     .join("");
-  return `<figure class="sheet extras-world">
-    <figcaption>${icon("map")} <span>Физическая карта мира</span>
-    <span class="world-tools" role="group" aria-label="Масштаб карты">
-      <button type="button" data-world-tool="minus" aria-label="Уменьшить карту" title="Уменьшить">${icon("minus")}</button>
-      <output aria-label="Масштаб">100%</output>
-      <button type="button" data-world-tool="plus" aria-label="Увеличить карту" title="Увеличить">${icon("plus")}</button>
-      <button type="button" data-world-tool="fit" aria-label="Показать карту целиком" title="Показать карту целиком">${icon("fit")}</button>
-    </span>
-    </figcaption>
+  return `<figure class="sheet extras-world ${mixed ? "v12-world" : ""}">
+    ${mixed ? "" : `<figcaption>${icon("map")} <span>Физическая карта мира</span>${tools}</figcaption>`}
     <div class="world-stage" role="region" tabindex="0" aria-label="Карта. Клавиши плюс и минус меняют масштаб, ноль показывает её целиком. ${active || s.answered ? "Стрелки перемещают увеличенную карту." : "Стрелки двигают прицел, Shift уменьшает шаг. Enter выбирает точку."}"><div class="world-surface">
       <svg data-world="${active ? "places" : h(s.local.target.kind)}" class="world-click" viewBox="0 0 ${worldWidth} ${worldHeight}" aria-hidden="true">
         <image width="${worldWidth}" height="${worldHeight}" href="${worldAsset}"/>
-        ${worldGrid}
+        ${mixed ? "" : worldGrid}${ridge ? atlanticRidge() : ""}
       </svg>
       <span class="world-north" aria-hidden="true">С<svg viewBox="0 0 24 32"><path d="M12 1L22 29L12 23L2 29Z" fill="#255353"/><path d="M12 7V21L19 26Z" fill="#fffdf3"/></svg></span>
-      <div class="world-points">${points}${picked && !atPick ? `<span class="world-selection" ${position({ px: picked.x, py: picked.y })} aria-hidden="true"></span>` : ""}</div>
+      <div class="world-points">${points}${context}${picked && !atPick ? `<span class="world-selection" ${position({ px: picked.x, py: picked.y })} aria-hidden="true"></span>` : ""}</div>
     </div></div>
-  </figure><p class="sheet-credit">Рельеф и водоёмы — Natural Earth · Проекция Equal Earth</p>`;
+    ${mixed ? `<figcaption><span>${ridge ? "<i class='v12-dash'></i> Срединно-Атлантический хребет · Схема" :
+      "Физическая карта мира · Проекция Equal Earth"}</span>${tools}</figcaption>` : ""}
+  </figure>${mixed ? "" : '<p class="sheet-credit">Рельеф и водоёмы — Natural Earth · Проекция Equal Earth</p>'}`;
 }
 
 function finalQuestion(
@@ -169,6 +189,18 @@ function legacyQuestion(s, p, mode, options, answer, mix = false) {
     correct || mix
       ? `${!correct && chosen ? "Твой выбор — " + chosen.title + ". " : ""}${worldFacts[p.id] || location}`
       : `Ориентир — ${p.location[0].toLocaleLowerCase("ru") + p.location.slice(1)}. Найди это место на карте и укажи точку внутри.`;
+  if (mix) {
+    const ridge = s.answered && p.id === "atlantic";
+    return `<section class="v12-split v12-split-ocean ${s.answered ? "v12-ocean-answered" : ""}">
+      <div>${worldMap(s, { revealed: s.answered ? p : null, mixed: true })}</div>
+      <div class="v12-task"><h2>Покажи на карте</h2><p class="v12-map-target">${h(p.title)}</p>
+        ${s.answered ? verdict(correct, `Правильный ответ — ${p.title}.`) :
+          '<p class="v12-map-instruction">Нажми на карту, чтобы поставить точку. До проверки её можно перенести другим щелчком.</p>'}
+        ${s.answered ? `<p>${h(ridge ? "К западу от Атлантики — Северная и Южная Америка, к востоку — Европа и Африка." : message)}</p>` : `<p role="status" class="map-selection">${s.local.pick ? "Точка выбрана" : ""}</p>`}
+        ${ridge ? '<div class="v12-ridge-note"><h3><i class="v12-dash"></i> Горы под водой</h3><p>Пунктир показывает Срединно-Атлантический хребет. В Исландии он поднимается над водой.</p></div>' : ""}
+        ${continueRow(s.answered, "Дальше")}
+      </div></section>`;
+  }
   return `<div class="workbench world-task"><div class="material-side">${worldMap(s, { revealed: s.answered && (correct || mix) ? p : null })}</div>
     <section class="task-side"><h2>Укажи на карте</h2><p class="extras-map-target">${h(p.title)}</p>
     ${!s.answered ? '<p class="world-help">Выбери точку мышью или перемести прицел стрелками и нажми Enter.</p>' : ""}
@@ -256,20 +288,6 @@ function capitalFact(country) {
   );
   return relationship.join(" ");
 }
-function mailPrompt(country, mode) {
-  const role = country.capitals[0]?.roleRu;
-  const ordinary = role === "столица";
-  return {
-    countryToCapital: ordinary
-      ? "Выбери столицу"
-      : `Укажи ${role?.includes("район") ? "район" : "город"}, о котором говорится на карточке`,
-    capitalToCountry: ordinary
-      ? "Назови страну по её столице"
-      : "С какой страной связано это место?",
-    countryToFlag: "Выбери флаг этой страны",
-    flagToCountry: "Какой стране принадлежит этот флаг?",
-  }[mode];
-}
 function mailExplanation(c, wrong, mode) {
   if (mode === "countryToCapital" || mode === "capitalToCountry")
     return [capitalFact(c), wrong ? capitalFact(wrong) : ""]
@@ -284,123 +302,6 @@ function mailExplanation(c, wrong, mode) {
 const flagPeriod = (c) =>
   c.flagScopeRu ? `<small class="flag-period">${h(c.flagScopeRu)}</small>` : "";
 
-async function capitalStories() {
-  const [cards, facts, geo] = await Promise.all([
-    json("editorial/globe/countries.json"),
-    json("editorial/capital-stories.json"),
-    json("editorial/globe/geographic.json").catch(() => null),
-  ]);
-  const borders = new Map();
-  // Several Natural Earth features can belong to one country.
-  for (const [id, , , , , parts] of geo?.countries ?? []) {
-    if (!borders.has(id)) borders.set(id, []);
-    borders.get(id).push(...parts);
-  }
-  return Object.fromEntries(cards.map(c => [c.id, { ...c, story: facts[c.id], parts: borders.get(c.id) }]));
-}
-
-// Centre the regional map on the city. Continue across ±180° instead of
-// putting Pacific islands at the edge of a Greenwich-centred map.
-function cityRegion({lon, lat, parts = []}) {
-  const aspect = Math.cos(lat * Math.PI / 180);
-  let halfWidth = 40;
-  // Keep the city central and give the surrounding mainland some room.
-  for (const [[w,s,e,n]] of parts) {
-    if (w > lon + 1 || e < lon - 1 || s > lat + 1 || n < lat - 1) continue;
-    const reach = Math.max(lon - w, e - lon, Math.max(lat - s, n - lat) * 180 / (88 * aspect));
-    halfWidth = Math.max(halfWidth, Math.min(72, reach * 1.12));
-  }
-  const sx = 180 / halfWidth, sy = sx / aspect;
-  const copies = [0];
-  if (lon + halfWidth > 180) copies.push(360);
-  if (lon - halfWidth < -180) copies.push(-360);
-  return copies.map(shift => {
-    const left = lon - shift - halfWidth;
-    const outline = parts.filter(([[w,s,e,n]]) =>
-      e >= left && w <= left + 2 * halfWidth && n >= lat - 88 / sy && s <= lat + 88 / sy
-    ).map(([,d]) => d).join("");
-    return `<g transform="scale(${sx} ${sy}) translate(${shift-lon} ${lat})">
-      <image href="editorial/globe/terrain.webp" x="-180" y="-90" width="360" height="180" preserveAspectRatio="none"/>
-      <path d="${h(outline)}" fill="#14745942" fill-rule="evenodd" stroke="#175747" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-    </g>`;
-  }).join("");
-}
-
-function cityPanel(c) {
-  const [x, y] = project(c.lon, c.lat);
-  return `<h2>${h(c.capital)}</h2><p class="city-country">${h(c.name)}</p>
-    <button type="button" class="city-locator" aria-label="Показать весь мир">
-      <svg class="city-region" viewBox="-180 -88 360 176" aria-hidden="true">
-        ${cityRegion(c)}
-        <circle cx="0" cy="0" r="7" fill="#fffdf6" stroke="#183e40" stroke-width="1"/>
-        <circle cx="0" cy="0" r="4.5" fill="#a32f25"/>
-      </svg>
-      <svg class="city-overview" viewBox="-40 -20 2140 1048" aria-hidden="true">
-        <image width="${worldWidth}" height="${worldHeight}" href="${worldAsset}"/>
-        <circle cx="${x}" cy="${y}" r="37" fill="#fffdf6" stroke="#183e40" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <circle cx="${x}" cy="${y}" r="24" fill="#a32f25"/>
-      </svg>
-      <span>Весь мир</span>
-    </button>
-    ${c.capitalNote ? `<p class="city-note">${h(c.capitalNote)}</p>` : ""}
-    <p>${h(c.story)}</p>`;
-}
-
-function postcardReview(t, all, stories, answer, correct, next, cities, award) {
-  const name = (id) => h(all.get(id).nameRu);
-  const label = (id) => `${labels[t.options.indexOf(id)]} · ${t.mode === "countryToCapital" ? h(capital(all.get(id))) : name(id)}`;
-  const panels = t.options.map((id) => {
-    const country = all.get(id);
-    const { text, question, detail } = stories[id];
-    const body = cities ? cityPanel(stories[id]) : `<h2>${name(id)}</h2>
-      <img class="story-flag" src="${h(resource(country.flag.asset))}" alt="Флаг — ${name(id)}">
-      ${flagPeriod(country)}
-      <p>${h(text)}</p>
-      <details><summary>${h(question)}</summary><p>${h(detail)}</p></details>`;
-    return `<article data-review-panel="${h(id)}" ${id === t.target ? "" : "hidden"}>${body}</article>`;
-  }).join("");
-  const rows = t.options.map((id, i) => {
-    const c = all.get(id);
-    const right = id === t.target, wrong = !right && id === answer;
-    return `<button type="button" class="option ${right ? "solution" : wrong ? "rejected" : ""}"
-      data-review-id="${h(id)}" aria-pressed="${right}">
-      <span class="letter">${labels[i]}</span>
-      <img class="flag-choice" src="${h(resource(c.flag.asset))}" alt="">
-      <span>${cities && t.mode === "countryToCapital"
-        ? `${h(capital(c))}<small>${name(id)}</small>`
-        : `${name(id)}${cities ? `<small>${h(capital(c))}</small>` : flagPeriod(c)}`}</span>
-      ${right || wrong ? `<b aria-hidden="true">${right ? "✓" : "×"}</b><span class="sr">${right ? "Правильный ответ" : "Твой ответ"}</span>` : ""}
-    </button>`;
-  }).join("");
-  return `<div class="workbench postcard-review">
-    <section class="material-side extras-postcard" aria-label="${cities ? "О городе" : "История флага"}" aria-live="polite" aria-atomic="true">
-      ${panels}<span class="extras-postmark" aria-hidden="true">${icon("pin")}</span>
-    </section>
-    <section class="task-side">
-      <h2>${cities ? "Страны и столицы" : "Флаги из задания"}</h2>
-      <p class="story-hint">${cities ? "Выбери город, чтобы узнать о нём больше." : "Нажми на любой флаг, чтобы узнать его историю."}</p>
-      <div class="options" role="group" aria-label="${cities ? "Города" : "Флаги"}">${rows}</div>
-      <div role="status" class="feedback ${correct ? "" : "bad"}">
-        ${correct ? `<strong>Верно!</strong> ${label(t.target)}` : `<strong>Правильный ответ — ${label(t.target)}.</strong> Твой вариант — ${label(answer)}.`}
-      </div>
-      ${award}<div class="answer-actions">${button("next", next, true)}</div>
-    </section>
-  </div>`;
-}
-
-function mailCard(country, mode) {
-  const title = mode === "capitalToCountry" ? capital(country) : country.nameRu;
-  const role = country.capitals[0]?.roleRu;
-  const roleText =
-    mode === "countryToCapital" && role !== "столица"
-      ? `<p>${h(role)}</p>`
-      : "";
-  return `<div class="extras-postcard postal-front"><div class="extras-post-face"><span class="post-proof">${mode === "flagToCountry" ? "Флаг" : mode === "capitalToCountry" ? (role === "столица" ? "Столица" : "Город") : "Страна"}</span>${
-    mode === "flagToCountry"
-      ? `<img class="flag-show" src="${h(resource(country.flag.asset))}" alt="${h(flagDescription(country.id))}">${flagPeriod(country)}`
-      : `<span class="extras-post-title">${h(title)}</span>${roleText}`
-  }</div><span class="extras-postmark" aria-hidden="true">${icon("pin")}</span></div>`;
-}
 function mailMatching(s, t, all, result, mixed) {
   const matched = s.s.matched || s.local.matched || [];
   const opts = t.options;
@@ -472,74 +373,85 @@ async function mailMap(task, selected, correct, countriesById) {
   const { mailAtlas } = await import("./mail-map.js");
   return mailAtlas(choices, selected, correct, countriesById, labels);
 }
-async function mailQuestion(
-  s,
-  t,
-  result,
-  correct,
-  mixed = false,
-  next = "Дальше",
-) {
+
+async function mailQuestion(s, task, result, correct, mixed = false, next = "Дальше") {
   const all = await countries(s);
-  const c = all.get(t.target);
-  if (t.mode === "match" || t.mode === "triplet")
-    return mailMatching(s, t, all, result, mixed);
+  const c = all.get(task.target);
+  if (task.mode === "match" || task.mode === "triplet") return mailMatching(s, task, all, result, mixed);
   const answer = mixed ? result?.choice : result;
-  const q = {
-    prompt: mailPrompt(c, t.mode),
-    explanation: mailExplanation(
-      c,
-      answer && answer !== c.id ? all.get(answer) : null,
-      t.mode,
-    ),
-    answerId: c.id,
-  };
-  const cities = t.mode === "countryToCapital" || t.mode === "capitalToCountry";
-  if (answer && (cities || t.mode === "flagToCountry" || t.mode === "countryToFlag")) {
-    // A failed story download must never block progress after a saved answer.
-    const stories = await (cities ? capitalStories() : json("editorial/flag-stories.json")).catch(() => null);
-    if (t.options.every((id) => cities ? stories?.[id]?.story : stories?.[id])) {
-      s.q = q;
-      s.answered = true;
-      return postcardReview(t, all, stories, answer, correct, next, cities, mixed ? "" : reward(s.s,c,t.mode));
-    }
-  }
-  if (t.mode === "findCountry") {
-    s.q = { ...q, prompt: c.nameRu };
-    s.answered = answer != null;
-    const contents = await mailMap(t, s.local.pick || answer, answer ? c.id : null, all);
-    const index = t.options.indexOf(s.local.pick);
-    const picks = t.options.map((id,i) => `<button type="button" class="country-key" data-act="country" data-value="${h(id)}"
-       aria-label="Страна ${labels[i]}" aria-pressed="${index === i}">${labels[i]}</button>`).join("");
-    const verdict = `<div class="country-verdict"><span>${flag(c)}${flagPeriod(c)}</span>${feedback(correct, q.explanation)}</div>`;
-    return `<div class="workbench find-country"><div class="material-side"><figure class="sheet"><figcaption>${icon("map")} Контуры стран</figcaption>${contents}</figure></div>
-      <section class="task-side"><h2>Найди страну на карте</h2><p class="extras-map-target">${h(c.nameRu)}</p>
-      ${answer ? verdict + (mixed ? "" : reward(s.s,c,t.mode)) : `<p role="status" class="map-selection">${index >= 0 ? `Твой выбор — ${labels[index]}.` : "Нажми на страну или выбери её букву."}</p>
-      <div class="country-keys" role="group" aria-label="Обозначения на карте">${picks}</div>`}
-      ${actions(answer ? button("next", next, true) : button("check", "Проверить ответ", true))}</section></div>`;
-  }
-  const items = t.options.map((id) => {
-    const country = all.get(id);
-    return t.mode === "countryToFlag"
-      ? { id, html: flag(country) + flagPeriod(country) }
-      : {
-          id,
-          text:
-            t.mode === "countryToCapital" ? capital(country) : country.nameRu,
-        };
-  });
-  return finalQuestion(s, q, items, answer, correct, mailCard(c, t.mode), next);
+  const award = !mixed && answer ? reward(s.s, c, task.mode) : "";
+  if (task.mode !== "findCountry") return countryQuestion(s, task, all, answer, correct, next, award);
+
+  s.q = { prompt: c.nameRu, answerId: task.target };
+  s.answered = answer != null;
+  const scene = await mailMap(task, s.local.pick || answer, answer ? c.id : null, all);
+  const index = task.options.indexOf(s.local.pick);
+  const stamped = !mixed && s.s.stamps.includes(c.id);
+  const stampTask = !mixed && s.s.route?.kind === "stamp";
+  const nearby = c.id === "lca" || c.id === "irl";
+  const showInset = nearby && (answer || c.id === "lca");
+  const inset = showInset ? await contextMap(c.id) : "";
+  const clue = {
+    lca: "Сент-Люсия лежит между Мартиникой на севере и Сент-Винсентом на юге. Барбадос лежит к юго-востоку от неё.",
+    irl: "Ирландское море разделяет два острова — Ирландию и Великобританию. Северная Ирландия входит в Соединённое Королевство.",
+  }[c.id] || featured[c.id]?.locate || c.hintRu;
+  const keys = !stampTask && !scene.islets && !answer ? `<div class="v12-country-keys" role="group" aria-label="Контуры вариантов">${task.options.map((id, i) =>
+    `<button type="button" class="country-key" data-act="country" data-value="${h(id)}" aria-label="Страна ${labels[i]}" aria-pressed="${index === i}">
+       ${scene.thumbnails[i]}<span>${labels[i]}</span></button>`).join("")}</div>
+       <p class="v12-small-note">Контуры показаны в разном масштабе.</p>` : "";
+  const stamp = stampTask ? `<div class="v12-stamp-reward">${postalSeal(c, stamped)}<div><h3>${h(stamped ? "Штемпель получен" : featured[c.id]?.stamp || "Геоштемпель")}</h3>
+      <p>${stamped ? "Теперь он на твоей открытке." : "За верный ответ на открытке появится этот штемпель."}</p></div></div>` : award;
+  const questionTitle = c.id === "lca" && answer ? "Малые Антильские острова" : "Найди страну на карте";
+  const wrong = answer ? `Верный ответ — ${labels[task.options.indexOf(c.id)]}. Твой вариант — ${labels[task.options.indexOf(answer)]}.` : "";
+  const good = stampTask ? "Верный ответ" : c.id === "lca" ? `Верно! Вариант ${labels[task.options.indexOf(c.id)]}.` : "Верно!";
+  return `<section class="v12-split v12-split-map find-country">
+    <figure class="v12-regional-figure">${scene.svg}<figcaption>Карта · Natural Earth</figcaption></figure>
+    <div class="v12-task">
+      ${stampTask && answer ? verdict(correct, wrong, good) : `<h2>${questionTitle}</h2>`}
+      <p class="v12-map-target">${h(c.nameRu)}</p>
+      ${answer ? `${stampTask ? "" : verdict(correct, wrong, good)}<p class="v12-map-explanation">${h(clue)}</p>` : `
+        <p class="v12-map-instruction">${scene.islets ? "Нажми на зелёный остров или на кнопку с его контуром." :
+          stampTask ? "Нажми на страну или на её букву." : "Нажми на страну, букву на карте или один из контуров под вопросом."}</p>
+        ${scene.islets ? '<p class="v12-small-note">Контуры на кнопках увеличены по-разному.</p>' : ""}
+        ${keys}<p class="map-selection" role="status">${index >= 0 ? `Твой выбор — ${labels[index]}.` : ""}</p>`}
+      ${inset ? `<div class="v12-inset">${!answer ? "<h3>Малые Антильские острова</h3>" : ""}${inset}</div>` : ""}
+      ${stamp}${continueRow(answer, next)}
+    </div>
+  </section>`;
 }
 
 function mailCollection(z) {
   return `<dl class="extras-stats">${stat(z.earned.length, "Открыток")}${stat(z.stamps.length, "Геоштемпелей")}</dl>`;
 }
 async function album(s, z, all) {
-  const body = await albumView(z, all, s.id) || `
-    <section class="extras-feature"><div class="extras-lead"><h2>Альбом пока пуст</h2>
-    <p>Узнай страну по флагу и столице, а затем подбери к ней флаг и столицу. За все четыре задания ты получишь открытку. Найди страну на карте, чтобы поставить геоштемпель.</p>
-    ${actions(primaryLink("#/play/mail", "Перейти в Почту"))}</div>${art("front-mail.webp", "book")}</section>`;
-  return entry(s, body, "Альбом открыток", "mail");
+  const c = s.id && z.earned.includes(s.id) ? all.get(s.id) : null;
+  const earned = Object.keys(featured).filter(id => z.earned.includes(id)).length;
+  return pageV12(c ? c.nameRu : "Альбом открыток", await albumView(z, all, s.id), {
+    back: c ? ["#/play/album", "Альбом"] : ["#/play/mail/overview", "Почта"],
+    right: c ? unit("#/play/mail/overview", "Все направления") : `${earned} из 4 открыток
+      <span class="v12-album-meter" aria-hidden="true">${Object.keys(featured).map(id => `<i class="${z.earned.includes(id) ? "filled" : ""}"></i>`).join("")}</span>`,
+    modifier: "v12-mail-page",
+  });
+}
+
+function reviewSettings(s, z, choices, all, round, missed) {
+  const repeatOptions = z.route || z.errors || Object.values(z.marks).some(n => n > 0);
+  return `<section class="mail-tools v12-mail-tools" aria-label="Повторение и настройки">
+    <details ${s.local.mailDetails === "repeat" ? "open" : ""}><summary>Повторить</summary>
+      ${round ? "<p>Заверши текущую доставку, чтобы начать повторение.</p>" : repeatOptions ?
+        actions(z.errors ? button("practice-errors", "Повторить задания с ошибками") : "",
+          button("mail-review", "Маршрут повторения"), button("practice-repeat", "Закрепить пройденное")) :
+        "<p>Возможность повторить задания появится после первой доставки.</p>"}
+      ${missed.length ? `<details class="mail-review"><summary>Разобрать ошибки <span>(${missed.length})</span></summary><ul>${missed.join("")}</ul></details>` : ""}
+      ${s.local.mailError ? `<p class="hint-content" role="status">${h(s.local.mailError)}</p>` : ""}
+    </details>
+    <details ${s.local.mailDetails === "settings" ? "open" : ""}><summary>Настроить случайный маршрут</summary>
+      <label class="extras-field">Страна для следующего маршрута<select data-wish><option value="">Любая страна</option>${choices.map(id =>
+        `<option value="${h(id)}" ${z.wish === id ? "selected" : ""}>${h(all.get(id).nameRu)}</option>`).join("")}</select></label>
+      ${actions(button("wish", "Сохранить выбор"), !round ? button("mail-start", "Начать случайный маршрут") : "")}
+      ${s.local.wishSaved ? `<p role="status">${z.wish ? `Следующий маршрут включает задания о стране «${h(all.get(z.wish).nameRu)}».` : "Следующий маршрут — с любой страной."}</p>` : ""}
+    </details>
+  </section>`;
 }
 
 async function mail(s) {
@@ -548,146 +460,98 @@ async function mail(s) {
   const route = z.route;
   const round = route?.rounds[route.position];
   if (s.mode === "album") return album(s, z, all);
-  if (round && s.id !== "overview") {
-    const next =
-      route.position + 1 === route.rounds.length
-        ? "Завершить маршрут"
-        : "Следующее задание";
-    const body = await mailQuestion(
-      s,
-      round,
-      route.answer,
-      route.correct,
-      false,
-      next,
-    );
-    return entry(
-      s,
-      body,
-      mailTitle,
-      "mail",
-      route.position,
-      route.rounds.length,
-    );
+  if (round && !s.id) {
+    const stampTask = route.kind === "stamp";
+    const last = route.position + 1 === route.rounds.length;
+    const anchor = route.anchor;
+    const readyForStamp = route.kind === "postcard" && z.earned.includes(anchor) && !z.stamps.includes(anchor);
+    const next = stampTask ? route.correct ? "К открытке" : "Завершить задание" :
+      last ? readyForStamp ? "Поставить штемпель" : "Завершить маршрут" : "Следующее задание";
+    const body = await mailQuestion(s, round, route.answer, route.correct, false, next);
+    return pageV12(stampTask ? "Геоштемпель" : mailTitle, body, {
+      back: ["#/play/mail/overview", "Почта"],
+      right: stampTask ? (route.correct ? "Доставка завершена" : "Открытка получена") :
+        `Задание ${route.position + 1} из ${route.rounds.length}`,
+      modifier: "v12-mail-page",
+    });
   }
-  const choices = z.introduced
-    .filter((id) => all.has(id))
-    .sort((a, b) => all.get(a).nameRu.localeCompare(all.get(b).nameRu, "ru"));
+  const selected = all.get(s.local.mailDestination || (s.id && s.id !== "overview" ? s.id : route?.anchor) || "jpn") || all.get("jpn");
+  const post = featured[selected.id];
+  const earned = z.earned.includes(selected.id);
+  const stamped = z.stamps.includes(selected.id);
+  const choices = z.introduced.filter(id => all.has(id))
+    .sort((a,b) => all.get(a).nameRu.localeCompare(all.get(b).nameRu,"ru"));
   const history = route?.answerHistory;
-  const correct = history?.filter(
-    (answer, i) =>
-      answer.choice === route.rounds[i]?.target && !answer.revealed,
-  ).length;
-  const missed = round
-    ? []
-    : (history || []).flatMap((answer, i) => {
-        const task = route.rounds[i];
-        if (answer.choice === task.target || !all.has(task.target)) return [];
-        const country = all.get(task.target);
-        const chosen = all.get(answer.choice);
-        const note =
-          task.mode === "findCountry"
-            ? country.hintRu
-            : mailExplanation(country, chosen, task.mode);
-        const flagImage = task.mode === "countryToFlag" ? flag(country) : "";
-        return `<li><strong>${h(country.nameRu)}</strong><p>${h(note)}</p>${flagImage}</li>`;
-      });
-  const repeatOptions =
-    route || z.errors || Object.values(z.marks).some((n) => n > 0);
-  return entry(
-    s,
-    `<section class="extras-feature extras-feature--mail"><div class="extras-lead">
-    <h2>${route && !round ? "Маршрут завершён" : "Почтовый маршрут"}</h2>
-    <p>${round ? `Текущее задание — ${route.position + 1} из ${route.rounds.length}.` : history?.length ? `Верных ответов с первой попытки — ${correct} из ${history.length}.` : "Доставляй письма, узнавая страны по столицам, флагам и контурам."}</p>
-    ${actions(round ? primaryLink("#/play/mail", "Продолжить доставку") : button("mail-start", route ? "Начать новый маршрут" : "Начать доставку", true))}</div>
-    ${art("front-mail.webp", "pin")}</section>
-    <div class="mail-overview"><section class="extras-panel"><h2>Коллекция</h2>${mailCollection(z)}
-    ${recentCards(z, all)}<p>Выполни четыре разных задания о флаге и столице одной страны, чтобы получить открытку. Найди страну на карте и получи геоштемпель.</p>${actions(link("#/play/album", "Открыть альбом"))}</section>
-    <section class="extras-panel mail-tools" aria-label="Повторение и настройки">
-      <details ${s.local.mailDetails === "repeat" ? "open" : ""}><summary>Повторить</summary>
-        ${
-          round
-            ? "<p>Заверши текущую доставку, чтобы начать повторение.</p>"
-            : repeatOptions
-              ? actions(
-                  z.errors
-                    ? button("practice-errors", "Повторить задания с ошибками")
-                    : "",
-                  button("mail-review", "Маршрут повторения"),
-                  button("practice-repeat", "Закрепить пройденное"),
-                )
-              : "<p>Возможность повторить задания появится после первой доставки.</p>"
-        }
-        ${missed.length ? `<details class="mail-review"><summary>Разобрать ошибки <span>(${missed.length})</span></summary><ul>${missed.join("")}</ul></details>` : ""}
-        ${s.local.mailError ? `<p class="hint-content" role="status">${h(s.local.mailError)}</p>` : ""}
-      </details>
-      <details ${s.local.mailDetails === "settings" ? "open" : ""}><summary>Настроить</summary>
-        <label class="extras-field">Страна для следующего маршрута<select data-wish><option value="">Любая страна</option>${choices
-          .map(
-            (id) =>
-              `<option value="${h(id)}" ${z.wish === id ? "selected" : ""}>${h(all.get(id).nameRu)}</option>`,
-          )
-          .join("")}</select></label>
-        ${actions(button("wish", "Выбрать страну для следующего маршрута"))}
-        ${s.local.wishSaved ? `<p role="status">${z.wish ? `Следующий маршрут — с заданиями о стране ${h(all.get(z.wish).nameRu)}.` : "Следующий маршрут — с любой страной."}</p>` : ""}
-      </details>
-    </section></div>`,
-    mailTitle,
-    "journal",
-  );
+  const good = history?.filter((answer, i) => answer.choice === route.rounds[i]?.target && !answer.revealed).length;
+  const missed = round ? [] : (history || []).flatMap((answer, i) => {
+    const task = route.rounds[i];
+    if (answer.choice === task.target || !all.has(task.target)) return [];
+    const country = all.get(task.target);
+    return `<li><strong>${h(country.nameRu)}</strong><p>${h(mailExplanation(country, all.get(answer.choice), task.mode))}</p>
+      ${task.mode === "countryToFlag" ? v12Flag(country) : ""}</li>`;
+  });
+  const directions = featured[selected.id] ? Object.keys(featured) : [...Object.keys(featured), selected.id];
+  const opened = Object.keys(featured).filter(id => z.earned.includes(id)).length;
+  const link = round ? unit("#/play/mail", "Продолжить доставку") :
+    earned && stamped ? unit("#/play/album/" + selected.id, "Открыть открытку") :
+    `<button type="button" class="btn primary" data-act="${earned ? "mail-stamp" : "mail-deliver"}" data-value="${h(selected.id)}">
+      ${earned ? "Поставить штемпель" : "Начать доставку"} <span aria-hidden="true">→</span></button>`;
+  const steps = ["Назови столицу", "Выбери флаг", "Сопоставь флаг и страну", "Найди пару «город — страна»"];
+  const wins = successes(z, selected.id);
+  const copy = earned ? "Открытка уже в альбоме." :
+    post ? `Ответь на четыре вопроса и получи открытку «${post.title}».` : "Ответь на четыре вопроса и получи открытку.";
+  const body = `<div class="mail-split">
+    <div class="postal-table postal-cover">${envelope(selected)}</div>
+    <div class="postal-copy">
+      <p class="postal-eyebrow">${earned ? "Открытка получена" : wins ? `Собрано ${wins} из 4` : opened ? "Открытка" : "Первая открытка"}</p>
+      <h2>${h(selected.nameRu)}</h2>
+      <p>${h(copy)}</p>
+      ${earned ? "" : `<ol class="v12-post-steps">${steps.map((label, i) => `<li><b>${i + 1}</b><span>${h(label)}</span></li>`).join("")}</ol>`}
+      ${route && !round && history?.length ? `<p class="v12-route-summary" role="status">Маршрут завершён. Верных ответов — ${good} из ${history.length}.</p>` : ""}
+      <p class="v12-post-extra">${stamped ? "Геоштемпель уже на открытке." : earned ? "Найди страну на карте, чтобы поставить штемпель." : "Хочешь ещё и штемпель? После доставки найди страну на карте."}</p>
+      ${s.local.stampError ? `<p class="v12-route-summary" role="status">${h(s.local.stampError)}</p>` : ""}${link}
+    </div>
+  </div>
+  <section class="v12-destinations"><h3>Выбери направление</h3><div class="v12-destination-grid">
+    ${directions.map(id => {
+      const country = all.get(id);
+      return `<button type="button" data-act="mail-destination" data-value="${h(id)}" aria-pressed="${id === selected.id}">
+        ${postalPicture(country)}<span><b>${h(country.nameRu)}</b>${featured[id] ? `<small>${h(featured[id].title)}</small>` : ""}</span>
+      </button>`;
+    }).join("")}</div></section>
+  ${reviewSettings(s, z, choices, all, round, missed)}`;
+  return pageV12(mailTitle, body, {
+    right: unit("#/play/album", `Мой альбом · ${opened} из 4`), modifier: "v12-mail-page",
+  });
 }
 
 async function mix(s) {
   const z = (s.s ??= await call("mix"));
-  const score = `<dl class="extras-stats mix-stats">${stat(z.streak ?? 0, "Ответов подряд")}${stat(z.best, "Личный рекорд")}</dl>`;
-  if (!z.task)
-    return entry(
-      s,
-      `<section class="extras-feature extras-feature--mix"><div class="extras-lead">
-    <h2>${z.reason ? "Серия завершена" : "Серия без ошибок"}</h2>
-    ${z.reason ? "" : "<p>В одной серии чередуются вопросы атласа, задания Почты и работа с картой. Первая ошибка завершает серию.</p>"}
-    ${score}${actions(button("mix-start", z.reason ? "Начать новую серию" : "Начать серию", true))}</div>
-    ${art("front-mix.webp", "map")}</section>`,
-      mixTitle,
-      "trials",
-    );
-  const t = z.task;
-  const correct = z.answer != null && z.reason !== "wrong";
+  const score = `<div class="v12-mix-score"><span>Верных подряд <b>${z.streak ?? 0}</b></span><span>Рекорд <b>${z.best}</b></span></div>`;
   let body;
-  if (t.source === "trial") {
-    const bank = await json(BASE + "challenges/catalog.json");
-    const q = useLayout(bank.questions.find((question) => question.id === t.sourceId));
-    body = finalQuestion(
-      s,
-      q,
-      t.options.map((id) => q.options.find((option) => option.id === id)),
-      z.answer?.choice,
-      correct,
-      s.materials(q),
-    );
-  } else if (t.source === "legacy") {
-    await places(s);
-    body = legacyQuestion(
-      s,
-      s.places.find((p) => p.id === t.target),
-      t.mode,
-      t.options,
-      z.answer?.choice,
-      true,
-    );
+  if (!z.task) {
+    body = `<section class="v12-split"><img class="v12-mix-cover" src="editorial/front-mix.webp" alt="">
+      <div class="v12-task"><h2>${z.reason ? "Серия завершена" : "Серия без ошибок"}</h2>
+      <p>${z.reason ? `Верных ответов — ${z.streak ?? 0}.` : "Флаги, столицы и карты. Каждый верный ответ даёт один балл. Первая ошибка завершает серию."}</p>
+      ${actions(button("mix-start", z.reason ? "Начать новую серию" : "Начать серию", true))}</div></section>`;
   } else {
-    body = await mailQuestion(s, t, z.answer, correct, true);
+    const t = z.task;
+    const correct = z.answer != null && z.reason !== "wrong";
+    if (t.source === "trial") {
+      const bank = await json(BASE + "challenges/catalog.json");
+      const q = useLayout(bank.questions.find((question) => question.id === t.sourceId));
+      body = finalQuestion(s, q, t.options.map(id => q.options.find(option => option.id === id)),
+        z.answer?.choice, correct, s.materials(q));
+    } else if (t.source === "legacy") {
+      await places(s);
+      body = legacyQuestion(s, s.places.find(p => p.id === t.target), t.mode, t.options, z.answer?.choice, true);
+    } else {
+      body = await mailQuestion(s, t, z.answer, correct, true);
+    }
   }
-  const kind = t.source === "trial" ? "География" : t.source === "legacy" ? "Материки и океаны" : ({
-    countryToFlag: "Флаги", flagToCountry: "Флаги", countryToCapital: "Столицы",
-    capitalToCountry: "Столицы", findCountry: "Контуры стран", match: "Пары", triplet: "Тройки",
-  })[t.mode] || "Почта";
-  return entry(
-    s,
-    `<div class="mix-banner">${z.reason === "wrong" ? "<h2>Серия завершена</h2>" : `<span class="mix-kind">${kind}</span>`}${score}</div>${body}`,
-    mixTitle,
-    "trials",
-  );
+  return pageV12(mixTitle, body, {
+    note: z.reason === "wrong" ? "Серия завершена" : "До первой ошибки", right: score, modifier: "v12-mix-page",
+  });
 }
 async function voyage(s) {
   const v = (await json(BASE + "voyages/catalog.json")).voyages.find(
@@ -846,7 +710,19 @@ function selectPlace(s, id) {
     view.y = p.py;
   }
 }
-async function actMail(s, op) {
+async function actMail(s, op, target) {
+  if (op === "mail-destination") {
+    s.local.mailDestination = target.dataset.value;
+    s.extraFocus = `[data-act=mail-destination][data-value="${CSS.escape(target.dataset.value)}"]`;
+    return;
+  }
+  if (op === "mail-deliver" || op === "mail-stamp") {
+    s.s = await call("mail", op === "mail-stamp" ? "stamp" : "destination", { id: target.dataset.value });
+    if (s.id) location.hash = "#/play/mail";
+    else s.local = {};
+    return;
+  }
+  const previous = s.s.route;
   const practice = {
     "practice-errors": "errors",
     "practice-repeat": "reinforcement",
@@ -906,10 +782,20 @@ async function actMail(s, op) {
     s.extraFocus = ".mail-tools details:first-child summary";
     return;
   }
-  if (op === "wish") {
+  if (op === "next" && previous?.kind === "stamp" && previous.correct) {
+    location.hash = `#/play/album/${previous.anchor}`;
+  } else if (op === "next" && previous?.kind === "postcard" &&
+      previous.position + 1 === previous.rounds.length && s.s.earned.includes(previous.anchor) && !s.s.stamps.includes(previous.anchor)) {
+    s.local = {};
+    try {
+      s.s = await call("mail", "stamp", { id: previous.anchor });
+    } catch (error) {
+      s.local.stampError = error.message;
+    }
+  } else if (op === "wish") {
     s.local = { mailDetails: "settings", wishSaved: true };
     s.extraFocus = "[data-act=wish]";
-  } else if (s.id === "overview") {
+  } else if (s.id) {
     location.hash = "#/play/mail";
   } else {
     s.local = {};
@@ -926,10 +812,18 @@ function matchPicks(s) {
 }
 
 export async function actExtra(s, op, b) {
+  if (op === "mail-option") {
+    if (!s.answered) {
+      s.local.pick = b.dataset.value;
+      s.extraFocus = `[data-act=mail-option][data-value="${CSS.escape(b.dataset.value)}"]`;
+    }
+    return;
+  }
   if (op === "country") {
     if (!s.answered) {
       s.local.pick = b.dataset.value;
-      s.extraFocus = `.${b.matches(".country-key") ? "country-key" : "country"}[data-value="${CSS.escape(b.dataset.value)}"]`;
+      const element = b.matches(".country-key") ? "country-key" : b.matches(".choice-tag") ? "choice-tag" : "country";
+      s.extraFocus = `.${element}[data-value="${CSS.escape(b.dataset.value)}"]`;
     }
     return;
   }
@@ -998,7 +892,7 @@ export async function actExtra(s, op, b) {
     }
     return;
   }
-  if (s.mode === "mail") return actMail(s, op);
+  if (s.mode === "mail") return actMail(s, op, b);
   if (s.mode === "mix") {
     const cmd = {
       "mix-start": "start",
@@ -1243,23 +1137,20 @@ export function afterExtra(s) {
     };
     update();
   }
-  // Browsing is local to the review. Do not send another choice to the controller.
-  for (const locator of s.querySelectorAll(".city-locator"))
-    locator.onclick = () => {
-      const full = locator.classList.toggle("whole");
-      locator.setAttribute("aria-label", full ? "Приблизить город" : "Показать весь мир");
-      locator.querySelector("span").textContent = full ? "Ближе" : "Весь мир";
-    };
+  bindV12Review(s);
+  // Browse the same options after an answer without sending another choice.
   const rows = s.querySelectorAll("[data-review-id]");
-  for (const option of rows)
+  for (const option of rows) {
     option.onclick = () => {
-      for (const row of rows)
-        row.setAttribute("aria-pressed", String(row === option));
-      for (const panel of s.querySelectorAll("[data-review-panel]"))
+      for (const row of rows) row.setAttribute("aria-pressed", String(row === option));
+      for (const panel of s.querySelectorAll("[data-review-panel]")) {
         panel.hidden = panel.dataset.reviewPanel !== option.dataset.reviewId;
-      if (matchMedia("(max-width: 680px)").matches)
-        s.querySelector(".postcard-review").scrollIntoView({block: "start", behavior: "instant"});
+      }
+      if (matchMedia("(max-width: 680px)").matches) {
+        s.querySelector(".v12-review-content").scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
     };
+  }
   const select = s.querySelector("[data-place]");
   if (select)
     select.onchange = async () => {
@@ -1293,7 +1184,7 @@ export function afterExtra(s) {
           "country-wrong",
           !correct && country.classList.contains("picked"),
         );
-        if (correct)
+        if (correct && country.hasAttribute("aria-label"))
           country.setAttribute(
             "aria-label",
             country.getAttribute("aria-label") + " · верный ответ",
@@ -1311,17 +1202,13 @@ export function afterExtra(s) {
       }
     }
   }
-  if (s.mode === "mix") {
-    const banner = s.querySelector(".mix-banner");
-    if (banner) s.querySelector(".runbar").append(banner);
-  }
   const result = s.mode === "mix" && s.s?.reason === "wrong";
   if (result) {
     const next = s.querySelector("[data-act=next], [data-act=again]");
     if (next) {
       next.dataset.act = "mix-start";
       next.textContent = "Начать новую серию";
-    } else
+    } else if (!s.querySelector('[data-act=mix-start]'))
       s.querySelector(".extras-content").insertAdjacentHTML(
         "beforeend",
         actions(button("mix-start", "Начать новую серию", true)),

@@ -93,7 +93,11 @@ export function recordStudy(session, firstTry, restart = false) {
     throw new Error(changed);
   const total = quest ? story.questions.length : s.order.length;
   const attempts = restart ? {} : {...previous?.attempts};
-  if (firstTry !== undefined && session.q) attempts[session.q.id] ??= firstTry;
+  const picks = restart ? {} : {...previous?.picks};
+  if (firstTry !== undefined && session.q && !(session.q.id in attempts)) {
+    attempts[session.q.id] = firstTry;
+    if (!quest && s.answer != null) picks[session.q.id] = s.answer;
+  }
   const checked = quest && !restart && session.local?.answer != null ?
     {id: story.questions[position]?.id, answer: session.local.answer,
       correct: session.local.correct, pick: session.local.pick} : null;
@@ -105,7 +109,7 @@ export function recordStudy(session, firstTry, restart = false) {
   }
   const log = {
     title: quest ? story.displayTitle : pack.title,
-    position, total, attempts, time: Date.now(), checked,
+    position, total, attempts, picks, time: Date.now(), checked,
     revision: crypto.randomUUID?.() ?? Date.now() + "-" + Math.random().toString(36).slice(2),
   };
   const base = pending.has(name) ? pending.get(name).base : session.studyVersion;
@@ -175,4 +179,10 @@ export function studyStatus(mode,id,total) {
     }
   } catch { /* show the catalog without progress if the profile is unavailable */ }
   return "";
+}
+
+
+export function studyAttempt(mode, id) {
+  try { return read(key(mode, id)); }
+  catch { return null; }
 }

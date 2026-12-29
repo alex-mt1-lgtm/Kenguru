@@ -1,29 +1,47 @@
 import { escape as h } from "../data-service.js";
 
 const books = {
-  lotr: ["Дж. Р. Р. Толкин", "От Шира до Мордора через Мглистые горы"],
-  narnia: ["Клайв Стейплз Льюис", "От Фонарной пустоши до замка Кэр-Паравел"],
-  chasodei: ["Наталья Щерба", "Эфлара, Остала и Расколотый Замок"],
-  ankh_morpork: ["Терри Пратчетт", "Мосты через Анк и переулки по обе стороны реки"],
-  echo_city: ["Макс Фрай", "Районы и улицы столицы"],
-  echo_world: ["Макс Фрай", "Моря, острова и дальние земли"],
-  echo_kingdom: ["Макс Фрай", "От столицы до границ королевства"],
+  lotr: ["Дж. Р. Р. Толкин", "Проследи путь от Шира до Мордора"],
+  narnia: ["Клайв С. Льюис", "Найди замок у Великой реки"],
+  chasodei: ["Наталья Щерба", "Рассмотри Эфлару и Осталу"],
+  ankh_morpork: ["Терри Пратчетт", "Отыщи мосты через Анк"],
+  echo_city: ["Макс Фрай", "Найди Гребень Ехо над Хуроном"],
+  echo_world: ["Макс Фрай", "Сравни материки и моря"],
+  echo_kingdom: ["Макс Фрай", "Отыщи столицу королевства"],
 };
 
-function entry(map) {
+const crops = {
+  narnia: ["editorial/folios/narnia.webp", 1536, 1024, "441 310 542 314"],
+  chasodei: ["editorial/folios/chasodei.webp", 1536, 1024, "118 142 1248 742"],
+  ankh_morpork: ["editorial/folios/ankh-city.jpg", 1212, 808, "472 155 218 130"],
+  echo_city: ["assets/assets/book_worlds/echo_city_deep_4k_redraw_v1_web.webp", 3840, 2991, "1400 1261 631 256"],
+  echo_world: ["assets/assets/book_worlds/echo_world_4k_redraw_v1_web.webp", 3840, 2977, "1970 2000 1850 752"],
+  echo_kingdom: ["assets/assets/book_worlds/echo_kingdom_4k_redraw_v1_web.webp", 3840, 2975, "1504 1841 1012 410"],
+};
+function entry(map, showAuthor) {
   const [author, description] = books[map.id] ?? ["", map.description];
-  return `<a class="folio-entry" href="#/atlas/books/${encodeURIComponent(map.id)}">
-    <img alt="" src="editorial/book-${h(map.id)}.webp" loading="lazy">
-    <div><small>${h(author)}</small><h3>${h(map.title)}</h3><span>${h(description)}</span></div>
+  const crop = crops[map.id];
+  const bridge = map.id === 'ankh_morpork'
+    ? `<g fill="#29271c" stroke="#f7eacf" stroke-width="2.5" paint-order="stroke" font-family="Spectral, Georgia, serif" font-size="11.8" font-weight="600"><path d="M590 224L616 200H642" stroke="#233b31" stroke-width="1.1" fill="none"/><circle cx="590" cy="224" r="3" fill="#143e37" stroke-width="1"/><text x="607" y="196">Водный мост</text></g>` : '';
+  const chasodei = map.id === 'chasodei'
+    ? `<g fill="#263b33" stroke="#f3e8bd" stroke-width="3" paint-order="stroke" font-family="Spectral, Georgia, serif" font-size="43" font-weight="600" text-anchor="middle"><text x="499" y="391">Эфлара</text><text x="1232" y="299">Остала</text></g>` : '';
+  const cover = crop
+    ? `<svg viewBox="${crop[3]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${crop[0]}" width="${crop[1]}" height="${crop[2]}"/>${bridge}${chasodei}</svg>`
+    : `<img alt="" src="editorial/book-${h(map.id)}.webp">`;
+  return `<a class="folio-library-card" href="#/atlas/books/${encodeURIComponent(map.id)}">
+    <div class="folio-library-cover">${cover}</div>
+    ${showAuthor ? '<small>' + h(author) + '</small>' : ''}
+    <h3>${h(map.title)} <span aria-hidden="true">→</span></h3><p>${h(description)}</p>
   </a>`;
 }
 
 export function bookShelf(all) {
   const main = all.filter(map => !map.id.startsWith("echo_"));
-  const echo = ["echo_city", "echo_kingdom", "echo_world"].map(id => all.find(map => map.id === id)).filter(Boolean);
-  return `<section class="folio-library">
-    <h2>Книжные миры</h2><div class="folio-stories">${main.map(entry).join("")}</div>
-    <h2>Ехо в трёх масштабах</h2><div class="folio-trio">${echo.map(entry).join("")}</div>
+  const echo = ["echo_city", "echo_world", "echo_kingdom"].map(id => all.find(map => map.id === id)).filter(Boolean);
+  return `<section class="folio-library-v12">
+    <div class="folio-library-stories">${main.map(map => entry(map, true)).join("")}</div>
+    <div class="folio-library-group"><h2>Мир Ехо</h2><small>Макс Фрай · ${echo.length} карты</small></div>
+    <div class="folio-library-trio">${echo.map(map => entry(map, false)).join("")}</div>
   </section>`;
 }
 

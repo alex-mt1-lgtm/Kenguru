@@ -377,6 +377,11 @@ const voyageName = (v) =>
     cook: "Джеймс Кук",
     erik_vinland: "Путь к Винланду",
   })[v.id] || v.title;
+export function logCountry(id) {
+  if (!/^[a-z]{3}$/.test(id)) return;
+  const previous=read().mixCountries||{};
+  if (!previous[id]) note("mixCountries",{...previous,[id]:Date.now()});
+}
 export function logChapter(v, chapter) {
   if (chapter.kind !== "main") return;
   const chapters = read().chapters || {};

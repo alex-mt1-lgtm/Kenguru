@@ -3,6 +3,7 @@ import { expeditionTrails } from "./trails/tracks.js";
 import { mountCheck, openReader } from "./voyage-check.js";
 import { bookShelf, echoPlate, placePicker } from "./folios/library.js";
 import { folio } from "./folios/index.js?book=28";
+import { liveFolio } from "./folios/live-reader.js";
 import { globe, day, daily, storyCover, highlights, recent, logChapter, routeProgress } from "./fieldguide.js";
 import { characters } from "./quest-art.js";
 import { continueStudy, studyStatus } from "./study-log.js";
@@ -171,10 +172,19 @@ function hero() {
   const s = slides[slide];
   return `<section class="hero" aria-label="Экспедиция в фокусе"><img class="hero-bg" fetchpriority="high" src="${s.img}" alt=""><div class="shell"><div class="tagline kicker">${slide===day%slides.length?"Экспедиция дня":s.label} · ${s.period}</div><h1>${s.title}</h1><p>${s.copy}</p><a class="btn primary" href="${hash("voyage", s.id, "map")}">Открыть экспедицию ${ico("arrow")}</a></div><div class="shell hero-controls" style="padding-block:0"><div class="slideline">${slides.map((x, i) => `<button class="dash" data-slide="${i}" aria-label="${esc(meta[x.id][1])}" aria-pressed="${i === slide}"></button>`).join("")}</div><div class="tools"><button class="round" data-slide="${(slide + 2) % 3}" aria-label="Предыдущая экспедиция">${ico("left")}</button><button class="round" data-slide="${(slide + 1) % 3}" aria-label="Следующая экспедиция">${ico("right")}</button></div></div></section>`;
 }
-function questCard(story) {
-  const [place,title] = story.displayTitle.split(" · ");
-  const status = studyStatus("quest", story.id, story.questions.length);
-  return card(hash("play","quest",story.id),storyCover(story.id),place,title,status);
+function questCard(story, topics = "", checkpoint) {
+  const [place, title] = story.displayTitle.split(" · ");
+  const total = story.questions.length;
+  const status = studyStatus("quest", story.id, total);
+  const next = status.match(/^Продолжить · (\d+) из \d+$/)?.[1] ??
+    (checkpoint?.step >= 0 && checkpoint.step < total ? checkpoint.step + 1 : null);
+  const caption = next ? `Пройдено ${Number(next) - 1} из ${total}`
+    : status || (checkpoint?.completed ? "Пройдено" : `${total} ${total === 4 ? "задания" : "заданий"}`);
+  return `<a class="card adventure-card" data-topics="${esc(typeof topics === "string" ? topics : "")}" href="${hash("play", "quest", story.id)}">
+    <div class="pic"><img loading="lazy" src="${esc(storyCover(story.id))}" width="762" height="508" alt=""></div>
+    <p class="adventure-meta"><span>${esc(place)}</span><span>${esc(caption)}</span></p>
+    <h3>${esc(title)} ${ico("arrow")}</h3>
+  </a>`;
 }
 async function home() {
   const [vs,{stories}] = await Promise.all([voyages(),json("editorial/quest-assets/catalog.json")]);
@@ -229,7 +239,7 @@ function atlasNav(mode) {
     ["globe",hash("atlas"),"Интерактивная карта"],
     ["world", hash("atlas", "world"), "Карты Земли"],
     ["books", hash("atlas", "books"), "Книжные миры"],
-    ["guide", hash("play", "atlas"), "Справочник материков и океанов"],
+    ["guide", hash("play", "atlas"), "Справочник"],
   ];
   return `<nav class="subnav atlas-tabs" aria-label="Разделы атласа">${destinations
     .map(([key, url, title]) => `<a href="${url}"${key === mode ? ' aria-current="page"' : ""}>${esc(title)}</a>`)
@@ -273,7 +283,13 @@ function illustratedPage(map, illustration, options) {
   </div>`;
 }
 async function atlas(mode = "globe", id) {
-  if(mode==="globe")return '<div class="shell atlas-page living-atlas">'+heading("Атлас")+atlasNav(mode)+await globe(id)+'</div>';
+  if (mode === "globe") {
+    const pane = await globe(id);
+    const view = id || "nile";
+    return `<div class="shell atlas-page living-atlas atlas-v12"><div class="atlas-v12-head">${heading("Атлас")}${atlasNav(mode)}</div>
+      ${pane.replace("<world-atlas ", `<world-atlas data-guide-view="${esc(view)}" `)}
+    </div>`;
+  }
   const isBook = mode === "books";
   const all = isBook ? await books() : await maps();
   if (id) {
@@ -291,6 +307,10 @@ async function atlas(mode = "globe", id) {
       const title = isBook ? entry.title : `${mapRegion(entry)} · ${mapType(entry).toLowerCase()}`;
       return `<option value="${hash("atlas", mode, entry.id)}"${entry.id === id ? " selected" : ""}>${esc(title)}</option>`;
     }).join("");
+    if (isBook) {
+      const reader = liveFolio(map, options, path()[3] || "");
+      if (reader) return reader;
+    }
     if (illustration) return illustratedPage(map, illustration, options);
     return (
       '<div class="shell atlas-page">' +
@@ -302,7 +322,8 @@ async function atlas(mode = "globe", id) {
       "</p></div></div></div>"
     );
   }
-  if (isBook) return '<div class="shell atlas-page">'+heading('Атлас')+atlasNav(mode)+bookShelf(all)+'</div>';
+  if (isBook) return `<div class="shell atlas-page atlas-v12">
+    <div class="atlas-v12-head">${heading("Книжные миры")}${atlasNav(mode)}</div>${bookShelf(all)}</div>`;
   const types = '<div class="filters" role="group" aria-label="Тип карты">' +
       ["Все", "Физические", "Политические"]
         .map((type) => `<button class="filter" type="button" data-filter="${type}" aria-pressed="${filter === type}">${type}</button>`)
@@ -329,51 +350,52 @@ async function atlas(mode = "globe", id) {
     "</div></div>"
   );
 }
-const testPics = [
-  "world_political",
-  "eurasia_physical",
-  "africa_physical",
-  "north_america_physical",
-  "south_america_physical",
-  "australia_physical",
-  "russia_physical",
-  "urals_physical",
-  "western_siberia_physical",
-  "far_east_physical",
-];
-async function trials() {
-  const { packs } = await bank();
-  const modes = [
-    ["#/lab","front-lab-compare","Практикум","Семь видов заданий с выбором сложности"],
-    ["#/play/mix","front-mix","Микс","Сколько правильных ответов подряд ты дашь?"],
-    ["#/play/tests","front-tests","Найди на карте","Покажи материки и океаны на карте мира"],
-  ];
-  return `<div class="shell trials-page">
-    ${heading("Испытания")}
-    <nav class="play-choices" aria-label="Режимы испытаний">${modes.map(([url,img,t,desc]) =>
-      `<a href="${url}"><img src="editorial/${img}.webp" alt=""><div><h2>${t} ${ico("arrow")}</h2><p>${desc}</p></div></a>`).join("")}</nav>
-    <section class="section trial-topics"><div class="sectionhead"><h2>Викторины по темам</h2></div>
-    <div class="topic-index">${packs.map((pack,i) => {
-      const n = pack.questionIds.length;
-      const status = studyStatus("challenge",pack.id,n);
-      return `<a href="${hash("play","challenge",pack.id)}">
-        <img src="editorial/map-${testPics[i]}.webp" alt="" loading="lazy">
-        <div><small class="${status ? "in-progress" : ""}">${esc(status) || n+" вопросов"}</small>
-        <h3>${esc(pack.title)}</h3><p>${esc(pack.id === "russia_overview" ? "Рельеф, реки и моря России." : pack.description)}</p></div>${ico("arrow")}</a>`;
-    }).join("")}</div></section></div>`;
+async function trials(view, topic) {
+  const [{ trialCatalog }, data] = await Promise.all([import("./trial-catalog.js"), bank()]);
+  return trialCatalog(data, view, topic);
 }
 async function quests() {
   const { stories } = await json("editorial/quest-assets/catalog.json");
-  return (
-    '<div class="shell quest-page">' +
-    heading(
-      "Приключения с Зайкой",
-      "Выбери, куда отправиться с Зайкой. Ищи улики на картах, сравнивай наблюдения и разгадывай загадки.",
-    ) +
-    '<div class="grid3 stackgrid adventure-shelf">' +
-    stories.map(questCard).join("") +
-    "</div></div>"
-  );
+  const topics = {
+    baikal: "water", karelia: "water mountain", kamchatka: "mountain",
+    iceland: "mountain climate", ural: "mountain", volga_delta: "water",
+    altai: "water mountain", namib: "climate sea", andes: "mountain climate",
+    amazonia: "water climate", panama: "water sea", signal_ocean: "sea",
+  };
+  const filters = [
+    ["all", `Все ${stories.length}`], ["water", "Реки и озёра"], ["mountain", "Горы и вулканы"],
+    ["climate", "Климат"], ["sea", "Моря и океаны"],
+  ];
+  let progress;
+  try {
+    progress = JSON.parse(JSON.parse(localStorage.getItem("flutter.geoquest.quests.v1")))?.quests;
+  } catch {
+    // The catalog remains available if this browser prohibits storage.
+  }
+  const resume = stories.map(story => {
+    const status = studyStatus("quest", story.id, story.questions.length);
+    const checkpoint = progress?.[story.id];
+    const next = status.match(/^Продолжить · (\d+) из \d+$/)?.[1] ??
+      (checkpoint?.step >= 0 && checkpoint.step < story.questions.length ? checkpoint.step + 1 : null);
+    return next ? { story, next } : null;
+  }).find(Boolean);
+  const places = stories.map(story =>
+    `<a href="${hash("play", "quest", story.id)}">${esc(story.displayTitle.split(" · ")[0])}</a>`).join("");
+  return `<div class="shell quest-page adventure-page">
+    <div class="adventure-heading"><h1>Приключения с Зайкой</h1>
+      ${resume ? `<a class="textlink" href="${hash("play", "quest", resume.story.id)}">${esc(resume.story.displayTitle.split(" · ")[0])} · К заданию ${resume.next} ${ico("arrow")}</a>` : ""}
+    </div>
+    <div class="adventure-toolbar">
+      <fieldset class="adventure-filters"><legend class="sr">По теме</legend><span aria-hidden="true">По теме</span>
+        ${filters.map(([key, label]) =>
+          `<label><input type="radio" name="adventure-topic" value="${key}" ${key === "all" ? "checked" : ""}><span>${label}</span></label>`).join("")}
+      </fieldset>
+      <details class="adventure-places"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6"/></svg>Найти место</summary>
+        <div>${places}</div>
+      </details>
+    </div>
+    <div class="grid3 stackgrid adventure-shelf">${stories.map(story => questCard(story, topics[story.id], progress?.[story.id])).join("")}</div>
+  </div>`;
 }
 function sourceRefs(v, c) {
   const refs = (c.sourceRefs || []).map((r) =>
@@ -523,7 +545,11 @@ async function reader(id, part, mode) {
     map: view==="sheet" ? mapMaterial(v, current) : null,
   };
 }
-async function journal() {
+async function journal(view) {
+  if (view[0]!=="diary") {
+    const {travelJournal}=await import("./travel-journal.js");
+    return travelJournal(view,await voyages(),meta,getLog());
+  }
   const l = getLog(),
     vs = await voyages();
   const ids = new Set(l.saved || []),
@@ -551,7 +577,7 @@ async function journal() {
       : '<p class="empty">Сохраняй экспедиции кнопкой «В мой журнал». <a href="#/expeditions">Выбрать экспедицию</a></p>',
   );
   return `<div class="shell journal-page">
-    <div class="journal-welcome">${heading("Мой журнал","Достижения и занятия на этом устройстве")}<img src="editorial/front-lab-journal.webp" alt=""></div>
+    <div class="journal-welcome"><div><a class="textlink" href="#/journal">‹　Мой журнал</a>${heading("Все записи и результаты","Достижения и занятия на этом устройстве")}</div><img src="editorial/front-lab-journal.webp" alt=""></div>
     <div class="journal-resume">${continueStudy()}${bookmark}</div>
     <journey-map personal><p class="loading">Собираем твои открытия…</p></journey-map>
     ${shelved}
@@ -587,7 +613,7 @@ function activeNav(p) {
       lab: "trials",
       play: {
         challenge: "trials",
-        mix: "trials",
+        mix: "play/mix",
         tests: "trials",
         atlas: "atlas",
         voyage: "expeditions",
@@ -612,6 +638,9 @@ async function render(scroll = true) {
 
   zoom = 1;
   activeNav(p);
+  if (p[0] === "journal" && !root.querySelector(".logbook")) {
+    root.innerHTML='<div role="status" class="shell desk-loader"><span>Открываем журнал…</span><progress></progress></div>';
+  }
   if (p[0] === "play") {
     root.innerHTML = '<div role="status" class="shell desk-loader"><span>Открываем задание…</span><progress></progress></div>';
     if (p[1] === "quest") {
@@ -633,11 +662,11 @@ async function render(scroll = true) {
           : p[0] === "lab"
             ? import("./lab/index.js").then(({lab})=>lab(p[1]||"",p[2]))
           : p[0] === "trials"
-            ? trials()
+            ? trials(p[1], p[2])
             : p[0] === "quests"
               ? quests()
               : p[0] === "journal"
-                ? journal()
+                ? journal(p.slice(1))
                 : p[0] === "play"
                   ? p[1] === "voyage"
                     ? reader(p[2], "map", p[3])
@@ -657,7 +686,10 @@ async function render(scroll = true) {
       : null;
     const trail = sameReader && page.view === "map" && previous.querySelector("geo-expedition-trail");
     const editingTrail = trail && trail.contains(document.activeElement);
-    if (typeof page === "string") {
+    if (page?.bind && p[0]==="journal") {
+      root.innerHTML=page.html;
+      page.bind(root);
+    } else if (typeof page === "string") {
       root.innerHTML = page;
       const latest=root.querySelector('[data-recent]');if(latest)recent(latest).catch(()=>{});
     } else {
@@ -716,6 +748,20 @@ async function render(scroll = true) {
   }
 }
 root.addEventListener("click", async (e) => {
+  const restart = e.target.closest("[data-restart-topic]");
+  if (restart) {
+    if (!confirm("Начать викторину заново? Текущие ответы по этой теме будут заменены.")) return;
+    restart.disabled=true;
+    try {
+      const {restartTopic}=await import("./trial-catalog.js");
+      await restartTopic((await bank()).packs.find(p=>p.id===restart.dataset.restartTopic));
+      if (restart.isConnected) location.hash="#/play/challenge/"+restart.dataset.restartTopic;
+    } catch (err) {
+      restart.disabled=false;
+      alert(err.message);
+    }
+    return;
+  }
   const photo = e.target.closest(".history-image");
   if (photo && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
     e.preventDefault();
@@ -733,7 +779,7 @@ root.addEventListener("click", async (e) => {
       .querySelector(".dash[aria-pressed=true]")
       .focus({ preventScroll: true });
   }
-  if (b.hasAttribute("data-filter")) {
+  if (b.matches(".filter[data-filter]")) {
     filter = b.dataset.filter;
     await render(false);
     root

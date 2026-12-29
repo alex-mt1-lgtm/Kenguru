@@ -1,3 +1,4 @@
+import { drawClimate, drawInvestigation, drawRegionalTerrain, investigations, regionalPath } from './atlas-regions.js';
 import { continents, oceans, ranges, seas, voyageInfo } from './atlas-labels.js';
 
 const politicalColors = [
@@ -30,9 +31,9 @@ export function prepareGeography(data) {
   };
 }
 
-export function projection({ width, height, zoom, lon, lat }) {
+export function projection({ width, height, zoom, lon, lat, regionalAspect }) {
   const sx = width / 360 * zoom;
-  const sy = height / 180 * zoom;
+  const sy = regionalAspect ? sx / regionalAspect : height / 180 * zoom;
   return {
     width, height, sx, sy, lat, lon, zoom,
     x: value => width / 2 + (value - lon) * sx,
@@ -93,6 +94,7 @@ function drawTerrain(ctx, atlas, view, shift) {
       }
     }
   }
+  if (!atlas.theme && atlas.mode === 'physical') drawRegionalTerrain(ctx,atlas,view,shift);
 }
 
 function drawGrid(ctx, view, theme) {
@@ -135,7 +137,12 @@ function drawLand(ctx, atlas, view, shift, strokeWidth) {
   ctx.lineWidth = strokeWidth;
   ctx.strokeStyle = political ? '#29494180' : '#41545864';
   for (const country of geo.countries) {
-    const parts = country.parts.filter(({ box }) => visible(box, view.bounds, shift));
+    let parts = country.parts;
+    if (atlas.region === 'tokyo' && country.id === 'jpn') {
+      const path=regionalPath('honshu',atlas.queue);
+      if (path) parts=[{...parts[0],path},...parts.slice(1)];
+    }
+    parts = parts.filter(({ box }) => visible(box, view.bounds, shift));
     if (!parts.length) continue;
     visibleCountries.push([country, parts]);
     ctx.fillStyle = country.id === 'ata' ? '#eff0eb' : country.color;
@@ -158,6 +165,7 @@ function drawLand(ctx, atlas, view, shift, strokeWidth) {
     }
     ctx.fillStyle = '#a0bfd0';
     for (const lake of geo.lakes) {
+      if (atlas.region==='danube' && lake.name==='Балатон') continue;
       if (!details && lake.rank > 4) continue;
       for (const part of lake.parts) if (visible(part.box, view.bounds, shift)) ctx.fill(part.path, 'evenodd');
     }
@@ -290,6 +298,26 @@ function drawNames(ctx, atlas, view) {
   const { geo, mode, theme, selected, enabled, countryInfo } = atlas;
   const { zoom, sx } = view;
   const { add, point, hits } = makeLabels(ctx, view);
+  const regional = atlas.guide && investigations[atlas.region];
+  if (regional && view.zoom > 1.01 && Math.abs(view.lon-regional.camera[0]) < 100 &&
+    Math.abs(view.lat-regional.camera[1]) < 90/view.zoom + 12) {
+    if (enabled.has('peaks')) {
+      for (const [name,lon,lat,height,rank] of geo?.peaks ?? []) {
+        if (rank > (view.zoom >= 6 ? 9 : 5)) continue;
+        point(lon,lat,'peak',`${name} · ${fmt.format(height)} м`);
+        if (view.zoom > 4) add(lon,lat,name,{color:'#684935',dy:-10});
+      }
+    }
+    if (enabled.has('cities')) {
+      const named = atlas.region === 'danube' ? ['aut','svk','hun'] : atlas.region === 'tokyo' ? ['jpn'] : [];
+      for (const c of countryInfo.values()) {
+        if (!Number.isFinite(c.lon) || !Number.isFinite(c.lat) || !c.capital) continue;
+        point(c.lon,c.lat,'capital',`${c.capital} · ${c.name}`,c.id);
+        if (!named.includes(c.id)) add(c.lon,c.lat,c.capital,{color:'#813c23',dy:-10});
+      }
+    }
+    return hits;
+  }
   const compact = view.width < 560;
   const oceanFont = `italic 600 ${compact ? 10 : 14}px Spectral, Georgia, serif`;
   if (zoom < 3.1) {
@@ -363,14 +391,15 @@ export function renderScene(atlas) {
   const view = projection(state);
   const { width, height, x, y, sx, sy, bounds } = view;
   ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-  ctx.fillStyle = ocean;
+  ctx.fillStyle = atlas.guide && theme === 'climate' ? '#b9dce5' : ocean;
   ctx.fillRect(0, 0, width, height);
   const shifts = [-360, 0, 360].filter(shift => visible([-180, -90, 180, 90], bounds, shift));
   for (const shift of shifts) {
-    drawTerrain(ctx, atlas, view, shift);
+    if (!atlas.guide || theme !== 'climate') drawTerrain(ctx, atlas, view, shift);
     if (theme) {
       const image = requestImage(images, `${theme}.webp`, atlas.queue);
-      if (image) {
+      if (image && atlas.guide && theme === 'climate') drawClimate(ctx,image,view,shift);
+      else if (image) {
         ctx.globalAlpha = .91;
         ctx.drawImage(image, x(shift - 180), y(90), sx * 360, sy * 180);
         ctx.globalAlpha = 1;
@@ -382,8 +411,10 @@ export function renderScene(atlas) {
     drawLand(ctx, atlas, view, shift, (mode === 'political' ? .75 : .62) / sx);
     ctx.restore();
   }
-  drawGrid(ctx, view, theme);
+  if (!(atlas.guide && atlas.region)) drawGrid(ctx, view, theme);
   drawTracks(ctx, atlas, view);
-  atlas.hits = drawNames(ctx, atlas, view);
+  atlas.hits = atlas.customLabels ? [] : drawNames(ctx, atlas, view);
+  if (atlas.guide) drawInvestigation(ctx,atlas,view);
+  if (atlas.customLabels) atlas.customLabels(ctx,view);
   return view;
 }

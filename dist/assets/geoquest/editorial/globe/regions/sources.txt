@@ -1,0 +1,27 @@
+Геоквест. Региональные карты атласа
+
+Рельеф построен по числовым высотам Mapzen Terrain Tiles, AWS Open Data.
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+Срезы высот для атласа пересчитаны в равнопромежуточную цилиндрическую проекцию.
+Шкала высот и отмывка регионального рельефа определены в atlas-regions.js.
+
+Mapzen
+Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich
+Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers
+Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration
+Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey
+
+Береговые линии, границы, реки и озёра — Natural Earth, общественное достояние.
+Данные из каталога Геоквест дополнены детальным руслом Дуная и уточнёнными
+контурами озера Балатон и острова Хонсю, Natural Earth 1:10m.
+https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_lakes.geojson
+https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_coastline.geojson
+https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/
+https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_rivers_lake_centerlines.geojson
+
+Группы климата за 1991–2020 годы — Beck et al. (2023), классификация Кёппена — Гейгера.
+https://doi.org/10.1038/s41597-023-02549-6
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Использованы обобщённые данные проекта Геоквест. На региональных картах изменены масштаб,
+цвета и текстуры, добавлена штриховка для различения климатических групп.

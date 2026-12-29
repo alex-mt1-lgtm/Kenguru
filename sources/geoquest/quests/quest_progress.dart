@@ -359,7 +359,29 @@ class QuestProgress extends ChangeNotifier {
 
   // Transactional: UI and completion change only after a confirmed write.
   // While a write is pending, further transitions are rejected (not queued).
-  Future<bool> move(QuestStory story, int from, int to) async {
+  Future<bool> move(
+    QuestStory story,
+    int from,
+    int to, {
+    int? webRoute,
+    Object? selectedRivers,
+  }) async {
+    // The web map already supplies the lake. Check only the two rivers
+    // the pupil chose, at the step where that edition asks the question.
+    if (story.id == 'baikal') {
+      if (webRoute != null && webRoute != 11 && webRoute != 12) return false;
+      final riverStep = webRoute == 12 ? 4 : 1;
+      if (from == riverStep && to == from + 1) {
+        if (webRoute == null) {
+          if (!_isCorrectFlow(state(story).flowDraft?.order)) return false;
+        } else if (selectedRivers is! List ||
+            selectedRivers.length != 2 ||
+            selectedRivers[0] != 'angara' ||
+            selectedRivers[1] != 'yenisei') {
+          return false;
+        }
+      }
+    }
     if (loading ||
         _reading != null ||
         readOnly ||
@@ -367,10 +389,6 @@ class QuestProgress extends ChangeNotifier {
         _pending != null ||
         _disposed ||
         state(story).step != from ||
-        (story.id == 'baikal' &&
-            from == 1 &&
-            to == 2 &&
-            !_isCorrectFlow(state(story).flowDraft?.order)) ||
         to < 0 ||
         to > story.questions.length ||
         !(from == -1 && to == 0 ||

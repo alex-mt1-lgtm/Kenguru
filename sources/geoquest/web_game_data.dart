@@ -170,7 +170,16 @@ class WebGameData {
       if (quests.readOnly)
         throw StateError(quests.error ?? 'Сохранение недоступно.');
       if (op == 'move')
-        check(await quests.move(story, a['from'], a['to']), quests.error);
+        check(
+          await quests.move(
+            story,
+            a['from'],
+            a['to'],
+            webRoute: a['webRoute'],
+            selectedRivers: a['selectedRivers'],
+          ),
+          quests.error,
+        );
       if (op == 'flow')
         check(
           await quests.saveFlowDraft(story, [
@@ -234,6 +243,9 @@ class WebGameData {
           );
         check(await mail.startPreparedPractice(p), mail.actionError);
       }
+      if (op == 'destination' || op == 'stamp') {
+        check(await mail.startDestination(id, stamp: op == 'stamp'), mail.actionError);
+      }
       if (op == 'answer') check(await mail.submit(value), mail.actionError);
       if (op == 'next') check(await mail.advance(), mail.actionError);
       if (op == 'wish')
@@ -269,7 +281,10 @@ class WebGameData {
       if (op == 'read' || owner.loading) await owner.load();
       if (owner.readOnly) throw StateError(owner.warning ?? 'Микс недоступен.');
       if (op == 'start')
-        check(await owner.start(Random().nextInt(0x7fffffff)), owner.warning);
+        check(
+          await owner.start(Random().nextInt(0x7fffffff), intro: owner.run == null),
+          owner.warning,
+        );
       if (op == 'answer')
         check(
           await owner.answer(MixAttempt.parse(value), expected: owner.run!),

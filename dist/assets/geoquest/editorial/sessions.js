@@ -1,10 +1,13 @@
+import {renderTrial, bindTrial, updatePick, practiceAction} from "./trial-play.js";
 import { runStudyAction } from "./storage.js";
 import { flagDescription } from "./flag-description.js";
 import { shuffled, attemptSeed } from "./order.js";
 import { isMapQuestion, useLayout, terrainAction, terrainTask } from "./terrain/index.js";
-import { storyCover } from "./fieldguide.js";
+import { storyCover, logCountry } from "./fieldguide.js";
 import { questNote } from "./quest-notes.js";
 import { questMaterial } from "./quest-material.js";
+import { baikalStory, renderBaikal, mountBaikalArt, setBaikalMarkers } from "./quest-baikal.js";
+import { baikalState, updateBaikal } from "./quest-baikal-state.js";
 import { bindStudy, currentStudy, retryStudy, recordStudy, review, restoreCheck } from "./study-log.js";
 import { resetService, call, json, escape as h, resource } from "./data-service.js";
 import { icon } from "./sheet.js";
@@ -71,14 +74,21 @@ export class GeoSession extends HTMLElement {
       this.s = await call("challenge", "read", { id: this.id });
     }
     if (this.mode === "quest") {
-      const [catalog, photos, state] = await Promise.all([
+      const [catalog, photos, state, baikalArt] = await Promise.all([
         json("editorial/quest-assets/catalog.json"),
         json("editorial/story-photos/index.json").catch(()=>[]),
         call("quest", "read", {id:this.id}),
+        this.id === "baikal" ? json("editorial/baikal/v12-plates.json") : null,
       ]);
       this.photo = photos.find(item => item.id === this.id);
       this.story = catalog.stories.find(story => story.id === this.id);
       this.s = state;
+      if (this.id === "baikal") {
+        this.baikalArt = baikalArt;
+        this.baikalBaseStory = this.story;
+        this.s = baikalState(state);
+        this.story = baikalStory(this.baikalBaseStory, this.s.version);
+      }
       restoreCheck(this);
     }
   }
@@ -195,44 +205,9 @@ export class GeoSession extends HTMLElement {
     this.q = null;
     let html;
     if (this.mode === "challenge") {
-      const { s, pack } = this;
-      if (s.index >= s.order.length) {
-        const questions = s.order.map(id => this.bank.questions.find(q => q.id === id));
-        const entries = questions.map((q, i) => {
-          const answer = q.options.find(option => option.id === q.answerId);
-          const map = q.material && this.maps.get(q.material.mapId);
-          return `<details name="trial-recap"><summary><span>${i+1}</span>${h(q.prompt)}</summary>
-            <div><strong>${h(answer?.text)}</strong><p>${h(q.explanation)}</p>
-            ${map ? link("#/atlas/world/" + map.id, "Открыть карту") : ""}</div></details>`;
-        });
-        html = this.layout(
-          pack.title,
-          `<div class="trial-complete"><section class="desk-panel"><h2>Испытание пройдено</h2>
-            <p>Все ${questions.length} заданий завершены.</p>
-            ${review(this, questions)}
-            <div class="desk-bar"><a class="btn primary" href="#/trials">Выбрать тему</a>${button("restart", "Пройти снова")}</div>
-          </section>
-          <section class="trial-recap"><h2>Вопросы и объяснения</h2>${entries.join("")}</section></div>`,
-        );
-      } else {
-        const q = this.bank.questions.find((x) => x.id === s.order[s.index]);
-        let m = this.materials(q);
-        if (!isMapQuestion(q) && this.id === "south_america" && q.material && q.id !== "south_america_08") {
-          const { studyMaterial } = await import("./study-material.js");
-          m = await studyMaterial(q, m, this.local);
-        }
-        html = this.layout(
-          pack.title,
-          this.question(q, shuffled(q.options, attemptSeed(this.mode, this.id) + q.id), s.answer, s.answer === q.answerId, m, {
-            next:
-              s.index === s.order.length - 1
-                ? "Завершить испытание"
-                : "Следующее задание",
-          }),
-          s.index,
-          s.order.length,
-        );
-      }
+      html = renderTrial(this);
+    } else if (this.mode === "quest" && this.id === "baikal") {
+      html = renderBaikal(this);
     } else if (this.mode === "quest") {
       const s = this.story,
         step = this.s.step;
@@ -292,6 +267,7 @@ export class GeoSession extends HTMLElement {
       const d = this.sheetData[Number(sheet.dataset.sheet)];
       if (d) {
         sheet.material = d;
+        if (d.map.overlay && this.mode === "quest" && this.id === "baikal") mountBaikalArt(this, sheet, d);
         const view = before === this.viewKey && views.get(d.map.id);
         if (view) {
           sheet.scale = view.scale;
@@ -302,6 +278,7 @@ export class GeoSession extends HTMLElement {
       }
     }
     this.enable();
+    if (this.mode === "challenge") bindTrial(this);
     afterExtra(this);
   }
   storyPage(story, finished) {
@@ -327,6 +304,7 @@ export class GeoSession extends HTMLElement {
   changed(e) {
     if (e.target.name === "geo-answer") {
       this.local.pick = e.target.value;
+      if (this.mode === "quest" && this.id === "baikal") setBaikalMarkers(this);
       this.enable();
     }
   }
@@ -343,14 +321,17 @@ export class GeoSession extends HTMLElement {
         this.local.pick !== 0 &&
         !(
           this.q?.flowChain &&
-          this.s?.draft?.length === this.q.flowChain.cards.length
+          this.s?.draft?.length === this.q.flowChain.correct.length
         ));
   }
   async interact(e) {
     const b = e.target.closest("[data-act]");
     if (!b || this.busy || b.disabled) return;
     const op = b.dataset.act;
-    if (terrainAction(this,op,b)) return;
+    if (terrainAction(this,op,b)) {
+      if (this.mode === "challenge" && !this.answered && op === "pin") updatePick(this);
+      return;
+    }
     if (op === "map-mode") { await this.paint(); return; }
     if (op === "reload") {
       resetService();
@@ -384,6 +365,7 @@ export class GeoSession extends HTMLElement {
     else await perform();
   }
   async updateQuest(op, params) {
+    if (this.id === "baikal") return updateBaikal(this.s, op, params);
     // Re-read the whole document, but only a change to this story invalidates
     // the open screen. This also protects a partially assembled flow chain.
     const latest = await call("quest", "read", { id: this.id });
@@ -395,6 +377,7 @@ export class GeoSession extends HTMLElement {
   }
   async perform(op, b) {
     if (this.mode === "challenge") {
+      if (await practiceAction(this,op)) return;
       const at = this.s.order[this.s.index];
       if (op === "study") {
         this.local.study = !this.local.study;
@@ -412,7 +395,7 @@ export class GeoSession extends HTMLElement {
         if (!cmd) return;
         this.s = await call(this.mode, cmd, {
           id: this.id,
-          at,
+          at: op === "restart" ? null : at,
           value: this.local.pick,
         });
         if (op === "check") recordStudy(this, this.s.answer === this.q.answerId);
@@ -421,7 +404,11 @@ export class GeoSession extends HTMLElement {
       }
     } else if (this.mode === "quest") {
       const q = this.q;
-      if (op === "hint") {
+      if (op === "baikal-diary" || op === "baikal-close-diary") {
+        this.baikalDiary = op === "baikal-diary";
+      } else if (op === "baikal-cover" || op === "baikal-continue") {
+        this.baikalCover = op === "baikal-cover";
+      } else if (op === "hint") {
         this.local.hint = !this.local.hint;
       } else if (op === "check") {
         const good = q.flowChain
@@ -448,19 +435,44 @@ export class GeoSession extends HTMLElement {
           from: this.s.step,
           to: op === "restart" ? 0 : this.s.step + 1,
         });
-        if (op === "restart" || op === "begin") { attemptSeed(this.mode, this.id, true); recordStudy(this, undefined, true); }
+        if (op === "restart" || op === "begin") {
+          if (this.id === "baikal") this.story = baikalStory(this.baikalBaseStory, this.s.version);
+          attemptSeed(this.mode, this.id, true);
+          recordStudy(this, undefined, true);
+        }
         this.local = {};
       }
     } else {
+      const question = this.mode === "mix" ? this.s?.task : null;
       await actExtra(this, op, b);
+      if (question?.source === "mail" && this.s.reason !== "wrong") {
+        if (op === "check" && this.s.answer && this.s.answer.choice === question.target) logCountry(question.target);
+        if (op === "match") for (const id of this.s.matched || []) logCountry(id);
+      }
     }
     if (this.studyKey && (op === "next" || op === "again")) recordStudy(this);
     if (this.isConnected) {
-      if (isMapQuestion(this.q) && op === "check") this.extraFocus=".feedback";
+      if (this.mode === "challenge") {
+        this.extraFocus = op === "check" ? ".trial-feedback" : op === "hint" ? "[data-act=hint]" : ".gq-heading h1";
+      } else if (isMapQuestion(this.q) && op === "check") this.extraFocus=".feedback";
       await this.paint();
+      if (this.mode === "quest" && this.id === "baikal") {
+        if (["next", "begin", "restart", "baikal-diary", "baikal-close-diary", "baikal-cover", "baikal-continue"].includes(op)) {
+          const heading = this.querySelector("h1");
+          heading?.setAttribute("tabindex", "-1");
+          heading?.focus({preventScroll: true});
+          window.scrollTo({top: 0, behavior: "instant"});
+        } else if (op === "check") {
+          this.querySelector(".baikal-feedback")?.focus();
+          return;
+        } else if (op === "hint" || op === "again" || ["flow", "undoflow", "clearflow"].includes(op)) {
+          const selector = op === "hint" ? '[data-act="hint"]' : op === "again" ? '.baikal-choice input, [data-act="flow"]' : '[data-act="flow"]:enabled, [data-act="check"]';
+          this.querySelector(selector)?.focus({preventScroll: true});
+        }
+      }
       if (["next", "begin", "restart"].includes(op))
         {
-          const bar=this.querySelector(".runbar, .quest-intro");
+          const bar=this.querySelector(".runbar, .quest-intro, .trial-page .gq-heading");
           if(bar && bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:"start",behavior:"instant"});
         }
       if (["hint","check","again"].includes(op)) {

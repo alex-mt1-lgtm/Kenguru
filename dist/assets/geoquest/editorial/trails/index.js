@@ -56,11 +56,11 @@ const right = icon('<path d="m10 6 6 6-6 6"/>');
 const play = icon('<path d="m8 5 11 7-11 7z"/>');
 const pause = icon('<path d="M9 6v12m6-12v12"/>');
 
-export function trail(voyage, current) {
+export function trail(voyage, current, preview = false) {
   const design = expeditionTrails[voyage.id];
   if (!design) return "";
   voyageCatalog.set(voyage.id, voyage);
-  return `<geo-expedition-trail data-voyage="${esc(voyage.id)}" data-current="${esc(current.id)}">
+  return `<geo-expedition-trail ${preview ? "preview" : ""} data-voyage="${esc(voyage.id)}" data-current="${esc(current.id)}">
     <div class="trail-header">
       <span>${esc(design.region)}</span>
       <div class="trail-views" aria-label="Масштаб маршрута">
@@ -213,7 +213,7 @@ if (typeof customElements !== "undefined" && !customElements.get("geo-expedition
 
     selectChapter(id) {
       if (this.playing) return this.show(id);
-      if (id === this.dataset.current) return this.syncChapter(id);
+      if (this.hasAttribute("preview") || id === this.dataset.current) return this.syncChapter(id);
       location.hash = chapterUrl(this.voyage.id, id, "map");
     }
 

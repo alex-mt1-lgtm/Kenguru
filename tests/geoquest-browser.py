@@ -85,12 +85,13 @@ with sync_playwright() as pw:
         for voyage in voyages:
             if width > 400 or voyage['id']=='norge':
                 check_answers(voyage)
-        route('journal','.journal-tabs')
+        route('journal/diary','.journal-tabs')
         page.locator('[data-page="1"]').click()
         expect(page.locator('.route-stamp.earned')).to_have_count(len(voyages) if width>400 else 1)
-        route('trials','.topic-index')
-        expect(page.locator('.play-choices a')).to_have_count(3)
-        expect(page.locator('.topic-index a')).to_have_count(10)
+        route('trials','.trial-doors')
+        expect(page.locator('.trial-doors a')).to_have_count(4)
+        page.locator('.trial-doors a').first.click()
+        expect(page.locator('.trial-index a')).to_have_count(10)
         page.close()
         print('Passed at',width, flush=True)
     browser.close()

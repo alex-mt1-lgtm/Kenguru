@@ -1,0 +1,177 @@
+"""Check the live Mix and post delivery against the real game controller."""
+import shutil
+import sys
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+
+base = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:4412").rstrip("/")
+site = base + "/assets/geoquest/#/"
+screens = Path(sys.argv[2]) if len(sys.argv) > 2 else None
+expect.set_options(timeout=25000)
+if screens:
+    screens.mkdir(parents=True, exist_ok=True)
+
+
+def shot(page, name, width):
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
+    if screens and width == 1366:
+        page.mouse.move(0, 0)
+        page.evaluate("scrollTo(0,0)")
+        page.screenshot(path=str(screens / f"{name}.jpg"), type="jpeg", quality=91)
+
+
+def route(page, name, selector):
+    page.goto(site + name)
+    expect(page.locator(selector).first).to_be_visible()
+
+
+def action(page, operation):
+    return page.locator(f'geo-session [data-act="{operation}"]')
+
+
+def answer(page, selector):
+    expect(action(page, "check")).to_be_disabled()
+    page.locator(selector).click()
+    expect(action(page, "check")).to_be_enabled()
+    action(page, "check").click()
+    expect(page.locator(".v12-verdict:not(.bad)")).to_be_attached()
+
+
+def map_answer(page, choice):
+    expect(action(page, "check")).to_be_disabled()
+    target = page.locator(f'.choice-tag[data-value="{choice}"]')
+    target.focus()
+    page.keyboard.press("Enter")
+    expect(action(page, "check")).to_be_enabled()
+    action(page, "check").click()
+    expect(page.locator(".v12-verdict:not(.bad)")).to_be_visible()
+
+
+def mix(page, width):
+    route(page, "play/mix", '[data-act="mix-start"]')
+    action(page, "mix-start").click()
+    expect(page.locator(".v12-main-flag")).to_be_visible()
+    shot(page, "08", width)
+    action(page, "mail-option").filter(has_text="Уругвай").click()
+    expect(action(page, "check")).to_be_enabled()
+    shot(page, "09", width)
+    action(page, "check").click()
+    expect(page.locator(".v12-suns")).to_be_visible()
+    shot(page, "10", width)
+    page.locator('[data-review-id="vct"]').click()
+    expect(page.locator('[data-review-panel="vct"]')).to_be_visible()
+    page.reload()
+    expect(page.locator('[data-review-panel="ury"]')).to_be_visible()
+    action(page, "next").click()
+    expect(page.locator(".v12-flag-grid")).to_be_visible()
+    shot(page, "11", width)
+    answer(page, '.v12-flag-choice[data-value="alb"]')
+    expect(page.locator('[data-review-panel="alb"]')).to_be_visible()
+    shot(page, "12a", width)
+    page.locator('[data-review-id="blz"]').click()
+    expect(page.locator('[data-review-panel="blz"] .v12-coat')).to_be_visible()
+    expect(page.locator('[data-review-id="alb"]')).to_have_class(
+        "v12-choice v12-flag-choice solution"
+    )
+    shot(page, "12b", width)
+    action(page, "next").click()
+    expect(page.locator(".v12-podgorica")).to_be_visible()
+    shot(page, "13", width)
+    answer(page, '[data-act="mail-option"][data-value="mne"]')
+    expect(page.locator(".v12-city-caption").filter(has_text="Подгорица")).to_be_visible()
+    shot(page, "14", width)
+    page.locator('[data-city-world]:visible').click()
+    expect(page.locator(".city-overview:visible")).to_have_count(1)
+    page.locator('[data-city-world]:visible').click()
+    page.locator('[data-city-zoom="in"]:visible').click()
+    page.locator('[data-review-id="gha"]').click()
+    expect(page.locator(".v12-city-caption:visible")).to_contain_text("Аккра")
+    action(page, "next").click()
+    expect(page.locator(".v12-map-target")).to_have_text("Ирландия")
+    shot(page, "15", width)
+    map_answer(page, "irl")
+    expect(page.locator(".choice-tag").locator("image")).to_have_count(4)
+    shot(page, "16", width)
+    action(page, "next").click()
+    expect(page.locator(".v12-map-target")).to_have_text("Сент-Люсия")
+    expect(page.locator(".choice-tag .v12-map-mini")).to_have_count(4)
+    assert all(
+        tag["height"] >= 44 and tag["width"] >= 44
+        for tag in page.locator(".choice-tag > rect").evaluate_all(
+            "marks => marks.map(mark => mark.getBoundingClientRect().toJSON())"
+        )
+    )
+    shot(page, "17", width)
+    map_answer(page, "lca")
+    expect(page.locator(".v12-context-map")).to_be_visible()
+    shot(page, "18", width)
+    action(page, "next").click()
+    expect(page.locator(".v12-world")).to_be_visible()
+    shot(page, "19a", width)
+    page.locator(".world-click").evaluate("""el => {
+        const p = new DOMPoint(787, 481).matrixTransform(el.getScreenCTM());
+        el.dispatchEvent(new MouseEvent('click', {clientX:p.x, clientY:p.y, bubbles:true}));
+    }""")
+    expect(action(page, "check")).to_be_enabled()
+    action(page, "check").click()
+    expect(page.locator(".v12-ridge")).to_be_visible()
+    expect(page.locator(".v12-verdict:not(.bad)")).to_be_visible()
+    shot(page, "19b", width)
+
+
+def mail(page, width):
+    route(page, "play/mail", ".v12-destination-grid")
+    expect(page.locator(".postal-copy h2")).to_have_text("Япония")
+    shot(page, "20", width)
+    action(page, "mail-destination").filter(has_text="Исландия").click()
+    expect(page.locator(".postal-copy h2")).to_have_text("Исландия")
+    route(page, "play/album", ".postal-album-grid")
+    expect(page.locator(".postal-album-card")).to_have_count(4)
+    shot(page, "21", width)
+    page.locator('.postal-album-card[data-card="jpn"] a').click()
+    action(page, "mail-deliver").click()
+    for i in range(4):
+        answer(page, '[data-act="mail-option"][data-value="jpn"]')
+        action(page, "next").click()
+    expect(page.locator(".v12-runbar h1")).to_have_text("Геоштемпель")
+    expect(page.locator(".v12-map-target")).to_have_text("Япония")
+    expect(page.locator(".choice-tag[data-value]")).to_have_count(4)
+    assert set(page.locator(".choice-tag[data-value]").evaluate_all(
+        "options => options.map(option => option.dataset.value)"
+    )) == {"chn", "mng", "kor", "jpn"}
+    page.reload()
+    expect(page.locator(".v12-stamp-reward")).to_be_visible()
+    shot(page, "22a", width)
+    map_answer(page, "jpn")
+    expect(page.locator(".v12-stamp-reward")).to_contain_text("Штемпель получен")
+    shot(page, "22b", width)
+    action(page, "next").click()
+    expect(page.locator(".postal-card-front")).to_be_visible()
+    expect(page.locator(".postal-card-front .mail-v12-seal.earned")).to_be_visible()
+    shot(page, "23a", width)
+    page.locator("[data-post-flip]").click()
+    expect(page.locator(".postal-card-back")).to_be_visible()
+    shot(page, "23b", width)
+    page.locator("[data-post-flip]").click()
+    expect(page.locator(".postal-card-front")).to_be_visible()
+    page.reload()
+    expect(page.locator(".postal-card-front .mail-v12-seal.earned")).to_be_visible()
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
+    for width in [1366, 390, 320]:
+        errors = []
+        page = browser.new_page(viewport={"width": width, "height": 768})
+        page.set_default_timeout(12000)
+        page.route("**/api/auth.php*", lambda r: r.fulfill(json={"user": None}))
+        page.on("pageerror", lambda err: errors.append(err.message))
+        page.on("response", lambda resp: errors.append(resp.url) if resp.status >= 400 else None)
+        mix(page, width)
+        mail(page, width)
+        assert not errors, errors
+        page.close()
+        print("Passed at", width, flush=True)
+    browser.close()

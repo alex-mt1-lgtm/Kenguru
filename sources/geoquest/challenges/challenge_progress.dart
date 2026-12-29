@@ -516,11 +516,13 @@ class ChallengeProgress extends ChangeNotifier {
     );
   }
 
+  // Review records the first choice. A checked answer unlocks the next
+  // question even on a mistake, which can be practised after the pack.
   Future<bool> nextPack(String id) async {
     final state = _packs[id];
     if (state == null ||
         state.currentId == null ||
-        state.answer != bank.questions[state.currentId]!.answerId) {
+        state.answer == null) {
       return false;
     }
     final next = state.index + 1;

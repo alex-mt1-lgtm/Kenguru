@@ -2,6 +2,9 @@ import {geoStore} from "./storage.js";
 
 // Only interactive tasks load the standalone Dart controller.
 let service;
+// Controller instances are rebuilt when revisiting a page. The release's
+// immutable JSON assets are shared, but no player data enters this cache.
+const controllerAssets = new Map();
 function ready() {
   if (service) return service;
   globalThis.geoRead = key => geoStore.getItem(key);
@@ -10,10 +13,18 @@ function ready() {
   globalThis.geoShortName = name => typeof Intl.Segmenter === "function" ?
     [...new Intl.Segmenter("ru").segment(name)].slice(0,30).map(x=>x.segment).join("") :
     Array.from(name).slice(0,30).join("");
-  globalThis.geoAsset = async path => {
-    const response = await fetch(resource(path), {signal: AbortSignal.timeout(35000)});
-    if (!response.ok) throw Error("Не удалось загрузить материал.");
-    return response.text();
+  globalThis.geoAsset = path => {
+    if (!controllerAssets.has(path)) {
+      controllerAssets.set(path, fetch(resource(path), {signal: AbortSignal.timeout(35000)})
+        .then(response => {
+          if (!response.ok) throw Error("Не удалось загрузить материал.");
+          return response.text();
+        }).catch(error => {
+          controllerAssets.delete(path);
+          throw error;
+        }));
+    }
+    return controllerAssets.get(path);
   };
   service = new Promise((resolve, reject) => {
     const script = document.createElement("script");

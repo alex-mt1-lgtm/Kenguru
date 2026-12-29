@@ -35,7 +35,7 @@ def profiles(browser):
     p = ctx.new_page()
     p.goto(QUEST)
     p.click('[data-act=begin]')
-    p.get_by_text('Восточнее', exact=True).first.click()
+    p.get_by_text('Восточная часть будет больше', exact=True).click()
     key = 'olympiads:geo:account:22:geoquest.study.quest.baikal'
     before = p.evaluate('k=>localStorage.getItem(k)', key)
     fixture['user'] = B
@@ -73,7 +73,7 @@ def failure(browser):
     fixture['offline'] = False
     p.click('#session-retry')
     expect(p.locator('#session-notice')).not_to_be_visible()
-    p.get_by_text('Восточнее', exact=True).first.click()
+    p.get_by_text('Восточная часть будет больше', exact=True).click()
     p.click('[data-act=check]')
     expect(p.locator('.feedback')).to_contain_text('Верно!')
     assert not p.evaluate("localStorage.getItem('geoquest.study.quest.baikal')")
@@ -275,7 +275,7 @@ def delayed_geo(browser):
     p, q = ctx.new_page(), ctx.new_page()
     p.goto(QUEST)
     p.click('[data-act=begin]')
-    p.wait_for_selector('.option')
+    p.wait_for_selector('.baikal-choice')
     key = 'olympiads:geo:account:22:geoquest.study.quest.baikal'
     saved = p.evaluate('k=>localStorage[k]', key)
     held = []
@@ -354,22 +354,38 @@ def duplicate_lesson(browser):
 def parallel_quests(browser):
     ctx = context(browser, {})
     p, q = ctx.new_page(), ctx.new_page()
-    for page, story in [(p, 'baikal'), (q, 'karelia')]:
-        page.goto(QUEST.replace('baikal', story))
-        page.click('[data-act=begin]')
-        page.wait_for_selector('.option')
-    for page in (p, q):
-        page.bring_to_front()
-        answer = page.locator('geo-session').evaluate('s=>s.q.correct')
-        page.locator(f'.option:has(input[value="{answer}"])').click()
+    choices = {p: '.baikal-choice', q: '.option'}
+
+    def solve(page):
+        answer = page.locator('geo-session').evaluate('session => session.q.correct')
+        page.locator(f'{choices[page]}:has(input[value="{answer}"])').click()
         page.click('[data-act=check]')
         expect(page.locator('.feedback')).to_contain_text('Верно!')
         page.click('[data-act=next]')
-        expect(page.locator('.runmeter')).to_contain_text('2 из')
+
+    def at_second(page):
+        if page is p:
+            expect(page.locator('.baikal-steps')).to_have_attribute('aria-label', 'Задание 2 из 6')
+        else:
+            expect(page.locator('.runmeter')).to_contain_text('2 из')
+
+    for page, story in [(p, 'baikal'), (q, 'karelia')]:
+        page.goto(QUEST.replace('baikal', story))
+        page.click('[data-act=begin]')
+        page.wait_for_selector(choices[page])
+    for page in (p, q):
+        page.bring_to_front()
+        solve(page)
+        at_second(page)
     for page in (p, q):
         page.reload()
-        expect(page.locator('.runmeter')).to_contain_text('2 из')
+        at_second(page)
+
     # Two open drafts of the same river chain must still conflict.
+    p.bring_to_front()
+    for step in range(2, 5):
+        expect(p.locator('.baikal-steps')).to_have_attribute('aria-label', f'Задание {step} из 6')
+        solve(p)
     q.goto(QUEST)
     p.locator('[data-act=flow]').first.wait_for()
     q.locator('[data-act=flow]').first.wait_for()
@@ -389,9 +405,9 @@ def geo_journal(browser):
     p, q = ctx.new_page(), ctx.new_page()
     p.goto(QUEST)
     p.click('[data-act=begin]')
-    p.wait_for_selector('.option')
+    p.wait_for_selector('.baikal-choice')
     q.goto(QUEST)
-    q.wait_for_selector('.option')
+    q.wait_for_selector('.baikal-choice')
     p.bring_to_front()
     cur = p.locator('geo-session')
     for i in range(6):
@@ -401,7 +417,7 @@ def geo_journal(browser):
             for v in item['flowChain']['correct']:
                 cur.locator(f'[data-act=flow][data-value="{v}"]').click()
         else:
-            cur.locator(f'.option:has(input[value="{item["correct"]}"])').click()
+            cur.locator(f'.baikal-choice:has(input[value="{item["correct"]}"])').click()
         if i == 0:
             block_writes(p)
         cur.locator('[data-act=check]').click()
@@ -411,17 +427,17 @@ def geo_journal(browser):
             p.evaluate('restoreWrites()')
         cur.locator('[data-act=next]').click()
         expect(p.locator('#geo-save-warning')).not_to_be_visible()
-    expect(cur.locator('.first-score')).to_contain_text('6 из 6')
+    expect(cur.locator('.baikal-score')).to_contain_text('6 из 6')
     q.bring_to_front()
-    q.get_by_text('Западнее', exact=True).first.click()
+    q.get_by_text('Западная часть будет больше', exact=True).click()
     q.click('[data-act=check]')
     expect(q.locator('geo-session')).to_contain_text('изменилось в другой вкладке')
     log = "JSON.parse(localStorage['geoquest.study.quest.baikal'])"
     assert q.evaluate(log + '.position') == 6
     q.click('[data-act=reload]')
-    expect(q.locator('.first-score')).to_contain_text('6 из 6')
+    expect(q.locator('.baikal-score')).to_contain_text('6 из 6')
     q.click('[data-act=restart]')
-    q.wait_for_selector('.option')
+    q.wait_for_selector('.baikal-choice')
     assert q.evaluate(log + '.position') == 0
     assert q.evaluate(log + '.attempts') == {}
     ctx.close()

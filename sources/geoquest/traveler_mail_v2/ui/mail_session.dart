@@ -473,6 +473,10 @@ class MailUiSession extends ChangeNotifier {
             task['target'] is String) {
           final profile = task['regionProfile'];
           if (profile == null || profile == southAsiaMailProfile) continue;
+          if (profile == japanStampProfile) {
+            await _loadForIntroduced(japanStampChoices.toSet());
+            continue;
+          }
           final target = task['target'] as String;
           final packet = profile == southAmerica01MailProfile
               ? 'south_america_01'
@@ -498,11 +502,14 @@ class MailUiSession extends ChangeNotifier {
       for (final id in regionalCandidateIds)
         if (geo?.findCountry(id) == true) id,
     };
+    final japan = japanStampChoices.every((id) => countryOutline(id) != null);
     final profiles = <String, Set<String>>{
       if (asia.isNotEmpty) southAsiaMailProfile: asia,
+      if (japan) japanStampProfile: {'jpn'},
     };
     final options = <String, Set<String>>{
       if (asia.isNotEmpty) southAsiaMailProfile: asia,
+      if (japan) japanStampProfile: japanStampChoices.toSet(),
     };
     final packetProfiles = <String, (CountryPack, PackMapProfile)>{};
     for (final pack in _packs.values) {
@@ -534,6 +541,9 @@ class MailUiSession extends ChangeNotifier {
       candidateProvider: (name, introduced) {
         if (name == southAsiaMailProfile) {
           return asia.where(introduced.contains).toList();
+        }
+        if (name == japanStampProfile && japan) {
+          return japanStampChoices.where(introduced.contains).toList();
         }
         final entry = packetProfiles[name];
         return entry == null
@@ -775,6 +785,33 @@ class MailUiSession extends ChangeNotifier {
       }
     }
     return prefix;
+  }
+
+  Future<bool> startDestination(String id, {required bool stamp}) async {
+    final owner = controller;
+    final snapshot = owner?.visible;
+    actionError = null;
+    if (owner == null || snapshot == null || !owner.canPrepareSeries) {
+      actionError = 'Сначала заверши текущую доставку.';
+      return false;
+    }
+    try {
+      if (stamp && id == 'jpn') {
+        await _loadForIntroduced(japanStampChoices.toSet());
+      } else if (stamp) {
+        await ensureCountryMaterial(id);
+      }
+      if (_disposed || !identical(controller, owner) || !identical(owner.visible, snapshot)) {
+        return false;
+      }
+      final seed = DateTime.now().microsecondsSinceEpoch & 0x7fffffff;
+      final ok = await owner.startDestination(seed, id, stamp: stamp);
+      if (!ok) actionError = owner.notice ?? 'Не удалось начать доставку.';
+      return ok;
+    } on InsufficientMailBank catch (e) {
+      actionError = e.reason;
+      return false;
+    }
   }
 
   Future<bool> start({bool review = false}) async {

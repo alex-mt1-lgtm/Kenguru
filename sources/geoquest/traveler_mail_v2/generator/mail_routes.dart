@@ -13,10 +13,13 @@ const basicDirections = <String>[
 const findCountryMode = 'findCountry';
 const southAsiaMailProfile = 'southAsia';
 const southAmerica01MailProfile = 'southAmerica01';
+const japanStampProfile = 'stamp/japan';
+const japanStampChoices = ['chn', 'mng', 'kor', 'jpn'];
 // Persisted profile IDs are exact, reviewed material, not caller-supplied
 // camera names. Existing two profile IDs retain their original bytes.
 const reviewedMailPackProfiles = <String>{
   southAmerica01MailProfile,
+  japanStampProfile,
   'queue_02/worldTop20',
   'queue_02/southAsia',
   'queue_03/worldTop20',
@@ -490,15 +493,24 @@ class MailRoute {
     Set<String> earned = const {},
   }) {
     final shortPractice = {'errorsReview', 'reinforcement'}.contains(kind);
+    final destination = kind == 'postcard' || kind == 'stamp';
+    final length = switch (kind) {
+      'delivery' => 10,
+      'postcard' => 4,
+      'stamp' => 1,
+      _ => 6,
+    };
     if (!{
           'delivery',
           'review',
           'errorsReview',
           'reinforcement',
+          'postcard',
+          'stamp',
         }.contains(kind) ||
         (shortPractice
             ? tasks.isEmpty || tasks.length > mailPracticeLimit
-            : tasks.length != (kind == 'delivery' ? 10 : 6)) ||
+            : tasks.length != length) ||
         (shortPractice &&
             (tasks.map((t) => t.key).toSet().length != tasks.length ||
                 wish != null ||
@@ -524,7 +536,17 @@ class MailRoute {
                 !admitted.contains(anchor) ||
                 known.contains(anchor) ||
                 starting && earned.contains(anchor))) ||
-        (kind != 'delivery' && (anchor != null || rewardEligible))) {
+        (destination &&
+            (anchor == null ||
+                wish != null ||
+                known.isNotEmpty ||
+                rewardEligible != (kind == 'postcard') ||
+                tasks.any((t) => t.target != anchor || t.contextual || t.fromError) ||
+                (kind == 'postcard'
+                    ? tasks.map((t) => t.mode).toSet().length != 4 ||
+                        tasks.any((t) => !basicDirections.contains(t.mode))
+                    : !tasks.single.isGeo))) ||
+        (!destination && kind != 'delivery' && (anchor != null || rewardEligible))) {
       throw const FormatException('Неверный маршрут');
     }
     final allowed = {...admitted, ...known};
@@ -547,7 +569,7 @@ class MailRoute {
         throw const FormatException('Неверный выбор или контекст');
       }
       final history = [...previous, ...tasks.take(i).map((t) => t.target)];
-      if (history.reversed.take(2).contains(task.target)) {
+      if (!destination && history.reversed.take(2).contains(task.target)) {
         throw const FormatException('Нарушен интервал связей');
       }
       if (catalogue != null) {
@@ -702,6 +724,51 @@ class MailRouteFactory {
       );
     }
     return null;
+  }
+
+  /// Explicit destination selection uses the full reviewed bank. The
+  /// country is already named before the player starts its four clues.
+  MailRoute destination(int seed, int serial, String id, {required bool stamp, required List<String> previous}) {
+    final admitted = catalogue.stages.expand((stage) => stage.countryIds).toSet();
+    if (!_eligible(admitted).any((country) => country.id == id)) {
+      throw const InsufficientMailBank('Для выбранной страны пока нет открытки');
+    }
+    final random = Random(seed);
+    final tasks = <MailTask>[];
+    if (stamp) {
+      final japan = id == 'jpn' && geo.admitsTask(
+        japanStampProfile, id, japanStampChoices, introduced: admitted,
+      );
+      final task = japan
+          ? MailTask(findCountryMode, id, japanStampChoices, geoProfile: japanStampProfile)
+          : _geoTask(id, admitted, random);
+      if (task == null) {
+        throw const InsufficientMailBank('Для выбранной страны пока нет карты');
+      }
+      tasks.add(task);
+    } else {
+      for (final mode in [
+        'countryToCapital', 'countryToFlag', 'flagToCountry', 'capitalToCountry',
+      ]) {
+        final task = _basic(id, mode, admitted, random);
+        if (task == null) {
+          throw const InsufficientMailBank('Для выбранной страны пока нет задания');
+        }
+        tasks.add(task);
+      }
+    }
+    return MailRoute(
+      kind: stamp ? 'stamp' : 'postcard',
+      seed: seed,
+      serial: serial,
+      contentVersion: catalogue.contentVersion,
+      anchor: id,
+      tasks: tasks,
+      admitted: admitted,
+      known: const {},
+      previous: previous,
+      rewardEligible: !stamp,
+    );
   }
 
   MailRoute delivery(

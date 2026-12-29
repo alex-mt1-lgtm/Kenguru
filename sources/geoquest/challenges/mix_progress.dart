@@ -348,9 +348,9 @@ class UnifiedMixProgress extends ChangeNotifier {
     }
   }
 
-  Future<bool> start(int seed) async {
+  Future<bool> start(int seed, {bool intro = false}) async {
     if (pending || readOnly) return false;
-    final tasks = bank.create(seed);
+    final tasks = bank.create(seed, intro: intro);
     final nonce = Random.secure();
     final id = base64Url
         .encode(List.generate(16, (_) => nonce.nextInt(256)))

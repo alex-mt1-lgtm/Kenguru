@@ -170,7 +170,7 @@ export function terrainTask(session, q, items, chosen, correct, action, hint) {
 }
 export function terrainAction(session, op, b) {
   if (op !== "map-mode" && op !== "pin") return false;
-  if (session.answered || !isMapQuestion(session.q)) return true;
+  if (session.answered || !session.q || (session.mode !== "challenge" && !isMapQuestion(session.q))) return true;
   const value = b.dataset.value;
   if (op === "pin") {
     if (!session.q.options.some((o) => o.id === value)) return true;

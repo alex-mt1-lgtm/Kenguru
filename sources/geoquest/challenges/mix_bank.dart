@@ -120,7 +120,63 @@ class MixBank {
     return (pack, p);
   }
 
-  List<MaterializedMixTask> create(int seed) {
+  /// The first visit introduces each type of question through the reviewed
+  /// editorial examples. Every example reserves its real fact in the bank.
+  List<MaterializedMixTask> _introduction(Random random) {
+    MaterializedMixTask choice(String mode, String target, List<String> options) =>
+        MaterializedMixTask(
+          source: MixSource.mail,
+          sourceId: 'mail:$mode:${options.join('_')}:$target',
+          mode: mode,
+          target: target,
+          options: options,
+          facts: mailTaskFacts(mode, target, options),
+          seed: random.nextInt(0x7fffffff),
+        );
+    MaterializedMixTask? map(String target, List<String> desired) {
+      final profiles = profilesFor(target);
+      if (profiles.isEmpty) return null;
+      final preferred = profiles.where((p) {
+        final (packet, layout) = material(p);
+        return packet.geo.candidates(admitted, profile: layout).toSet().containsAll(desired);
+      }).firstOrNull;
+      final profile = preferred ?? profiles.first;
+      final (packet, layout) = material(profile);
+      final options = preferred != null ? desired : [
+        target,
+        ...packet.geo.candidates(admitted, profile: layout)
+            .where((id) => id != target).take(3),
+      ];
+      return MaterializedMixTask(
+        source: MixSource.mail,
+        sourceId: 'mail:position:$target',
+        mode: findCountryMode,
+        target: target,
+        options: options,
+        facts: {countryFact(target, 'position')},
+        seed: random.nextInt(0x7fffffff),
+        profile: profile,
+      );
+    }
+    return [
+      choice('flagToCountry', 'ury', ['ury', 'vct', 'cri', 'zmb']),
+      choice('countryToFlag', 'alb', ['cod', 'vct', 'blz', 'alb']),
+      choice('capitalToCountry', 'mne', ['gha', 'arm', 'smr', 'mne']),
+      ?map('irl', ['fin', 'irl', 'svn', 'mda']),
+      ?map('lca', ['dma', 'lca', 'grd', 'brb']),
+      MaterializedMixTask(
+        source: MixSource.legacy,
+        sourceId: 'legacy:atlantic:map',
+        mode: 'map',
+        target: 'atlantic',
+        options: ofKind(place('atlantic').kind).map((p) => p.id).toList(),
+        facts: {legacyFact('atlantic')},
+        seed: random.nextInt(0x7fffffff),
+      ),
+    ];
+  }
+
+  List<MaterializedMixTask> create(int seed, {bool intro = false}) {
     final random = Random(seed), result = <MaterializedMixTask>[];
     MaterializedMixTask mailTask(MailRound r) => MaterializedMixTask(
       source: MixSource.mail,
@@ -135,7 +191,8 @@ class MixBank {
           : const [],
       capitalOrder: r.isGroup ? ([...r.options]..shuffle(random)) : const [],
     );
-    final reserved = <String>{};
+    final opening = intro ? _introduction(random) : <MaterializedMixTask>[];
+    final reserved = opening.expand((task) => task.facts).toSet();
     final ids = trials.packs.expand((p) => p.questionIds).toSet().toList()
       ..shuffle(random);
     for (final id in ids) {
@@ -223,6 +280,8 @@ class MixBank {
         result.add(mailTask(round));
         reserved.add(fact);
       }
+      final position = countryFact(c.id, 'position');
+      if (reserved.contains(position)) continue;
       final profiles = profilesFor(c.id)..shuffle(random);
       final profile = profiles.first, geo = material(profiles.first);
       final peers =
@@ -243,11 +302,12 @@ class MixBank {
           profile: profile,
         ),
       );
-      reserved.add(countryFact(c.id, 'position'));
+      reserved.add(position);
     }
     result.shuffle(random);
-    validateSeries(result);
-    return List.unmodifiable(result);
+    final series = [...opening, ...result];
+    validateSeries(series);
+    return List.unmodifiable(series);
   }
 
   void validateSeries(List<MaterializedMixTask> tasks) {

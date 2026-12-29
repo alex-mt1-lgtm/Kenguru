@@ -1473,6 +1473,27 @@ class MailV2Controller extends ChangeNotifier {
         return next;
       });
 
+  Future<bool> startDestination(int seed, String id, {required bool stamp}) {
+    final prior = visible;
+    if (!canPrepareSeries || prior == null ||
+        stamp && (!prior.earned.contains(id) || prior.stamps.contains(id))) {
+      return Future.value(false);
+    }
+    final serial = (prior.json['serial'] as int) + 1;
+    final route = MailRouteFactory(catalogue, geo: geo)
+        .destination(seed, serial, id, stamp: stamp, previous: (prior.json['recentRelations'] as List).cast<String>())
+        .withAwardBaseline(prior.earned, prior.stamps);
+    route.validate(catalogue: catalogue, geo: geo, starting: true);
+    return _submit('route:$serial', (next, events, revealed) {
+      if (!identical(visible, prior)) throw StateError('Доставка изменилась');
+      next['route'] = route.toJson();
+      next['serial'] = serial;
+      next['operations'] = <String, String>{};
+      next['introductionPending'] = false;
+      return next;
+    });
+  }
+
   Future<bool> startDelivery(
     int seed,
     Set<String> introduced, {

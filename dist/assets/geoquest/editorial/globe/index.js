@@ -1,3 +1,5 @@
+import { guideControl, refreshGuideData, setupGuide, updateGuideToolbar, updateSecondary } from './atlas-guide.js';
+import { hasRegionalRelief } from './atlas-regions.js';
 import { tracks, trackBranches } from '../trails/tracks.js';
 import { basemaps, legend, overlays, voyageInfo } from './atlas-labels.js';
 import { asset, clamp, pickCountry, prepareGeography, projection, renderScene, wrapLongitude } from './atlas-scene.js';
@@ -26,6 +28,7 @@ class WorldAtlas extends HTMLElement {
   constructor() {
     super();
     this.mode = 'physical';
+    this.maxZoom = maxZoom;
     this.theme = '';
     this.enabled = new Set(['water', 'peaks']);
     this.images = new Map();
@@ -52,6 +55,7 @@ class WorldAtlas extends HTMLElement {
       this.geo = geo;
       this.dataStatus.hidden = true;
       if (this.pendingLocate) this.locate(this.pendingLocate);
+      refreshGuideData(this);
       this.queue();
     }).catch(() => {
       this.dataStatus.textContent = 'Географические слои не загрузились. Обнови страницу, чтобы повторить попытку.';
@@ -63,6 +67,7 @@ class WorldAtlas extends HTMLElement {
     countryData.then(countries => {
       this.countryInfo = countries;
       if (this.pendingLocate) this.locate(this.pendingLocate);
+      refreshGuideData(this);
       this.queue();
     }).catch(() => {
       this.querySelector('[data-layer="cities"]').title = 'Крупные города доступны. Сведения о столицах не загрузились.';
@@ -155,26 +160,30 @@ class WorldAtlas extends HTMLElement {
       this.updateToolbar();
       this.queue();
     };
+    if (this.hasAttribute('data-guide-view')) setupGuide(this);
     this.updateToolbar();
     this.addEventListener('click', event => this.handleControl(event));
-    this.canvas.addEventListener('pointerdown', event => this.pointerDown(event));
-    this.canvas.addEventListener('pointermove', event => this.pointerMove(event));
-    this.canvas.addEventListener('pointerup', event => this.pointerEnd(event, true));
-    this.canvas.addEventListener('pointercancel', event => this.pointerEnd(event, false));
-    this.canvas.addEventListener('lostpointercapture', event => this.pointerEnd(event, false));
-    this.canvas.addEventListener('pointerleave', () => this.clearHover());
-    this.canvas.addEventListener('wheel', event => {
-      if (!this.canvas.matches(':focus') && !event.ctrlKey) return;
-      event.preventDefault();
-      const [x, y] = this.local(event);
-      this.setZoom(this.state.zoom * Math.exp(clamp(-event.deltaY, -150, 150) * .0035), x, y);
-    }, { passive: false });
-    this.canvas.addEventListener('keydown', event => this.key(event));
+    for (const canvas of [this.canvas, this.other?.canvas].filter(Boolean)) {
+      canvas.addEventListener('pointerdown', event => this.pointerDown(event));
+      canvas.addEventListener('pointermove', event => this.pointerMove(event));
+      canvas.addEventListener('pointerup', event => this.pointerEnd(event, true));
+      canvas.addEventListener('pointercancel', event => this.pointerEnd(event, false));
+      canvas.addEventListener('lostpointercapture', event => this.pointerEnd(event, false));
+      canvas.addEventListener('pointerleave', () => this.clearHover());
+      canvas.addEventListener('wheel', event => {
+        if (!canvas.matches(':focus') && !event.ctrlKey) return;
+        event.preventDefault();
+        const [x, y] = this.local(event);
+        this.setZoom(this.state.zoom * Math.exp(clamp(-event.deltaY, -150, 150) * .0035), x, y);
+      }, { passive: false });
+      canvas.addEventListener('keydown', event => this.key(event));
+    }
   }
 
   handleControl(event) {
     const button = event.target.closest('button');
     if (!button || !this.contains(button)) return;
+    if (this.guide && guideControl(this, button)) return;
     const { base, layer, action } = button.dataset;
     if (base) {
       this.mode = base;
@@ -185,7 +194,8 @@ class WorldAtlas extends HTMLElement {
       if (this.enabled.has(layer)) this.enabled.delete(layer);
       else this.enabled.add(layer);
     } else if (action === 'clear') {
-      this.enabled.clear();
+      if (this.guide) this.enabled = new Set(this.scene?.layers ?? ['water','peaks']);
+      else this.enabled.clear();
       this.activeRoute = '';
       this.itinerary.querySelector('select').value = '';
       this.querySelector('[data-layer="water"]').focus({ preventScroll: true });
@@ -204,28 +214,31 @@ class WorldAtlas extends HTMLElement {
   }
 
   updateToolbar() {
-    for (const button of this.querySelectorAll('.wa-toolbar [aria-pressed]')) {
+    for (const button of this.querySelectorAll('[data-base], [data-layer]')) {
       const { base, layer } = button.dataset;
       const active = base ? this.mode === base && !this.theme : this.theme === layer || this.enabled.has(layer);
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     }
-    this.querySelector('[data-action="clear"]').disabled = !this.enabled.size;
+    this.querySelector('[data-action="clear"]').disabled = !this.guide && !this.enabled.size;
     this.itinerary.hidden = !this.enabled.has('voyages');
     const link = this.itinerary.querySelector('a');
     link.href = this.activeRoute ? `#/voyage/${this.activeRoute}/map` : '#/expeditions';
     link.textContent = this.activeRoute ? 'К экспедиции →' : 'К экспедициям →';
-    const items = this.theme ? [] : [...legend[this.mode]];
-    for (const layer of ['water', 'peaks', 'cities']) if (this.enabled.has(layer)) items.push(...legend[layer]);
+    const items = this.theme || this.detailRelief && this.mode === 'physical' ? [] : [...legend[this.mode]];
+    for (const layer of ['water', 'peaks', 'cities']) {
+      if (this.enabled.has(layer)) items.push(...(this.guide && this.region && layer === 'cities' ? legend[layer].slice(0,1) : legend[layer]));
+    }
     this.legend.innerHTML = swatches(items);
     const notes = [];
-    if (this.theme === 'climate') notes.push(`<span class="wa-legend-title">Кёппен–Гейгер · 1991–2020</span>${swatches(legend.climate)}`);
-    if (this.theme === 'biomes') notes.push(`<span class="wa-legend-title">Наземные биомы</span>${swatches(legend.biomes)}`);
+    if (this.theme === 'climate' && !this.guide) notes.push(`<span class="wa-legend-title">Кёппен–Гейгер · 1991–2020</span>${swatches(legend.climate)}`);
+    if (this.theme === 'biomes' && !this.guide) notes.push(`<span class="wa-legend-title">Наземные биомы</span>${swatches(legend.biomes)}`);
     if (this.enabled.has('voyages')) {
       const shown = Object.keys(this.tracks).filter(id => voyageInfo[id] && (!this.activeRoute || id === this.activeRoute));
       notes.push(swatches(shown.map(id => voyageInfo[id])));
     }
     this.extra.hidden = !notes.length;
     this.extra.innerHTML = notes.join('');
+    updateGuideToolbar(this);
   }
 
   measure() {
@@ -233,8 +246,10 @@ class WorldAtlas extends HTMLElement {
     const height = this.canvas.clientHeight;
     if (!width || !height) return;
     this.pixelRatio = Math.min(2, window.devicePixelRatio || 1);
-    this.canvas.width = Math.round(width * this.pixelRatio);
-    this.canvas.height = Math.round(height * this.pixelRatio);
+    for (const canvas of [this.canvas,this.other?.canvas].filter(Boolean)) {
+      canvas.width = Math.round(width * this.pixelRatio);
+      canvas.height = Math.round(height * this.pixelRatio);
+    }
     Object.assign(this.state, { width, height });
     this.queue();
   }
@@ -243,40 +258,58 @@ class WorldAtlas extends HTMLElement {
     if (this.frame || !this.isConnected || !this.state.width || !this.ctx) return;
     this.frame = requestAnimationFrame(() => {
       this.frame = 0;
-      this.view = renderScene(this);
+      if (this.compare) {
+        const primary = { ...this, mode:'physical', theme:'' };
+        const secondary = { ...this, ctx:this.other.ctx, theme:this.theme || (this.mode === 'physical' ? 'climate' : '') };
+        this.view = renderScene(primary);
+        renderScene(secondary);
+        this.hits = primary.hits;
+      } else this.view = renderScene(this);
       this.updateCameraReadout();
     });
   }
 
   updateCameraReadout() {
     const { lon, lat, zoom } = this.state;
+    if (this.guide) {
+      const detailRelief = hasRegionalRelief(this.region,this.view);
+      if (this.detailRelief !== detailRelief) {
+        this.detailRelief=detailRelief;
+        this.updateToolbar();
+      }
+    }
     const geoLabel = (value, pos, neg) => `${number.format(Math.abs(value))}°${Math.abs(value) >= .05 ? ` ${value > 0 ? pos : neg}` : ''}`;
-    this.coords.value = `${geoLabel(lat, 'с. ш.', 'ю. ш.')} · ${geoLabel(lon, 'в. д.', 'з. д.')}  /  ×${number.format(zoom)}`;
+    const position = `${geoLabel(lat, 'с. ш.', 'ю. ш.')} · ${geoLabel(lon, 'в. д.', 'з. д.')}`;
+    this.coords.value = this.guide ? `Центр карты  ${position}` : `${position}  /  ×${number.format(zoom)}`;
     const kmPerPx = 111.195 * Math.cos(lat * Math.PI / 180) / this.view.sx;
-    const km = [50, 100, 200, 500, 1000, 2000, 5000, 10000].filter(distance => distance < kmPerPx * 105).at(-1);
+    const intervals = this.guide ? [2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000] : [50, 100, 200, 500, 1000, 2000, 5000, 10000];
+    const km = intervals.filter(distance => distance <= kmPerPx * (this.guide ? 109 : 105)).at(-1);
     this.scale.hidden = !km;
     if (km) {
       this.scale.firstElementChild.textContent = `${number.format(km)} км`;
-      this.scale.lastElementChild.style.width = `${km / kmPerPx}px`;
+      this.scale.children[1].style.width = `${km / kmPerPx}px`;
     }
-    this.zoomIn.disabled = zoom >= maxZoom;
+    this.zoomIn.disabled = zoom >= this.maxZoom;
     this.zoomOut.disabled = zoom <= 1;
+    updateSecondary(this);
   }
 
   setCamera(lon, lat, zoom = this.state.zoom) {
-    const limit = 90 * (1 - 1 / zoom);
+    const { sy, height } = projection({ ...this.state, zoom });
+    const limit = sy ? Math.max(0, 90 - height / (2*sy)) : 90 * (1 - 1 / zoom);
     Object.assign(this.state, { lon: wrapLongitude(lon), lat: clamp(lat, -limit, limit), zoom });
     this.clearHover();
     this.queue();
   }
 
   resetView() {
+    this.state.regionalAspect = undefined;
     this.setCamera(0, 0, 1);
     this.announcement.textContent = 'Общий вид карты';
   }
 
   setZoom(next, x = this.state.width / 2, y = this.state.height / 2, anchor) {
-    const zoom = clamp(next, 1, maxZoom);
+    const zoom = clamp(next, 1, this.maxZoom);
     const [lon, lat] = anchor || projection(this.state).geo(x, y);
     const { width, height, sx, sy } = projection({ ...this.state, zoom });
     this.setCamera(lon - (x - width / 2) / sx, lat + (y - height / 2) / sy, zoom);
@@ -302,7 +335,7 @@ class WorldAtlas extends HTMLElement {
   }
 
   local(event) {
-    const rect = this.canvas.getBoundingClientRect();
+    const rect = event.currentTarget.getBoundingClientRect();
     return [event.clientX - rect.left, event.clientY - rect.top];
   }
 
@@ -327,7 +360,7 @@ class WorldAtlas extends HTMLElement {
 
   pointerDown(event) {
     if (event.button !== 0 || this.pointers.size >= 2) return;
-    this.canvas.setPointerCapture(event.pointerId);
+    event.currentTarget.setPointerCapture(event.pointerId);
     this.pointers.set(event.pointerId, this.local(event));
     this.clearHover();
     if (this.pointers.size === 1) {
@@ -337,7 +370,7 @@ class WorldAtlas extends HTMLElement {
       this.gesture = { ...this.pinchMetrics(), zoom: this.state.zoom, moved: true };
       this.gesture.anchor = projection(this.state).geo(this.gesture.x, this.gesture.y);
     }
-    this.canvas.classList.add('wa-dragging');
+    event.currentTarget.classList.add('wa-dragging');
   }
 
   pinchMetrics() {
@@ -371,6 +404,7 @@ class WorldAtlas extends HTMLElement {
     this.pointers.delete(event.pointerId);
     if (!this.pointers.size) {
       this.canvas.classList.remove('wa-dragging');
+      this.other?.canvas.classList.remove('wa-dragging');
       if (pick && !this.gesture.moved) this.pick(...this.local(event));
     } else {
       const [[x, y]] = this.pointers.values();
