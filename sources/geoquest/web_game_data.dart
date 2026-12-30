@@ -298,7 +298,11 @@ class WebGameData {
       if (op == 'next')
         check(await owner.next(expected: owner.run!), owner.warning);
       final r = owner.run;
-      if (r == null || r.reason != null) owner.prepare(intro: r == null);
+      // Do not compete with the verdict and its map on a failed attempt.
+      // A replay can be warmed on intent, or started directly via start().
+      if (r == null || (op == 'prepare' && r.reason != null)) {
+        owner.prepare(intro: r == null);
+      }
       final next = r != null && r.reason == null && r.answer != null &&
           r.index + 1 < r.tasks.length ? r.tasks[r.index + 1] : null;
       return {

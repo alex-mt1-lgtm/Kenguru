@@ -241,6 +241,43 @@ def delivery_retry(browser):
     print("Delivery retry OK", flush=True)
 
 
+def mix_replay(browser):
+    page = browser.new_page(viewport={"width": 1366, "height": 840})
+    page.route("**/api/auth.php*", lambda r: r.fulfill(json={"user": None}))
+    errors = []
+    page.on("pageerror", lambda err: errors.append(err.message))
+    route(page, "play/mix", '[data-act="mix-start"]')
+    action(page, "mix-start").click()
+    page.locator('[data-act="mail-option"][data-value="vct"]').first.click()
+    action(page, "check").click()
+    expect(page.locator(".v12-verdict.bad")).to_be_visible()
+    replay = action(page, "mix-start").first
+    expect(replay).to_have_text("Начать новую серию")
+    def checkpoint():
+        return page.evaluate("""() => {
+          const key = Object.keys(localStorage).find(k => localStorage[k].includes('unifiedMix'));
+          let state = JSON.parse(localStorage[key]);
+          if (typeof state === 'string') state = JSON.parse(state);
+          const run = state.unifiedMix.run;
+          return [run.id, run.reason, run.index, run.streak];
+        }""")
+    previous = checkpoint()
+    assert previous[1:] == ["wrong", 0, 0]
+    replay.focus()
+    replay.hover()
+    assert checkpoint() == previous
+    replay.press("Enter")
+    expect(replay).to_have_count(0)
+    current = checkpoint()
+    assert current[0] != previous[0] and current[1:] == [None, 0, 0]
+    page.reload()
+    expect(page.locator("geo-session h2").first).to_be_visible()
+    assert checkpoint() == current
+    assert not errors, errors
+    page.close()
+    print("Mix replay OK", flush=True)
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
     for width in [1366, 390, 320]:
@@ -258,5 +295,6 @@ with sync_playwright() as pw:
         assert not errors, errors
         page.close()
         print("Passed at", width, flush=True)
+    mix_replay(browser)
     delivery_retry(browser)
     browser.close()

@@ -13448,36 +13448,38 @@ return A.d(a4.cS(l,k),$async$J)
 case 130:p.W(b9,a4.cx)
 case 129:s=m.C(b5,"next")?131:132
 break
-case 131:m=a4.as
-m.toString
+case 131:l=a4.as
+l.toString
 s=133
-return A.d(a4.dc(m),$async$J)
+return A.d(a4.dc(l),$async$J)
 case 133:p.W(b9,a4.cx)
 case 132:b2=a4.as
-m=b2==null
-l=!m
-if(!l||b2.w!=null)a4.en(m)
-if(l&&b2.w==null&&b2.r!=null&&b2.c+1<b2.e.length){l=b2.e
+l=b2==null
+k=!l
+if(k)m=m.C(b5,"prepare")&&b2.w!=null
+else m=!0
+if(m)a4.en(l)
+if(k&&b2.w==null&&b2.r!=null&&b2.c+1<b2.e.length){m=b2.e
 k=b2.c+1
-if(!(k>=0&&k<l.length)){q=A.c(l,k)
+if(!(k>=0&&k<m.length)){q=A.c(m,k)
 s=1
-break}b3=l[k]}else b3=null
-l=A.F(t.N,t.X)
-if(b3!=null&&b3.c==="findCountry")l.j(0,"nextMap",b3.f)
-l.j(0,"best",a4.at)
-l.j(0,"index",m?null:b2.c)
-if(m)k=null
+break}b3=m[k]}else b3=null
+m=A.F(t.N,t.X)
+if(b3!=null&&b3.c==="findCountry")m.j(0,"nextMap",b3.f)
+m.j(0,"best",a4.at)
+m.j(0,"index",l?null:b2.c)
+if(l)k=null
 else{k=b2.gm()
-k=k==null?null:k.M()}l.j(0,"task",k)
-l.j(0,"streak",m?null:b2.d)
-if(m)k=null
+k=k==null?null:k.M()}m.j(0,"task",k)
+m.j(0,"streak",l?null:b2.d)
+if(l)k=null
 else{k=b2.f
-k=A.u(k,k.$ti.c)}l.j(0,"matched",k)
-l.j(0,"reason",m?null:b2.w)
-if(m)m=null
-else{m=b2.r
-m=m==null?null:m.M()}l.j(0,"answer",m)
-q=l
+k=A.u(k,k.$ti.c)}m.j(0,"matched",k)
+m.j(0,"reason",l?null:b2.w)
+if(l)l=null
+else{l=b2.r
+l=l==null?null:l.M()}m.j(0,"answer",l)
+q=m
 s=1
 break
 case 118:throw A.a(A.B("\u041d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u044b\u0439 \u0438\u0433\u0440\u043e\u0432\u043e\u0439 \u0440\u0435\u0436\u0438\u043c."))
