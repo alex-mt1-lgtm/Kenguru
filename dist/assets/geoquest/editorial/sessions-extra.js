@@ -2,7 +2,7 @@ import { albumView, bindAlbum, envelope, featured, postalPicture, postalSeal, re
 import { bindV12Review, contextMap, continueRow, countryQuestion, pageV12, unit, verdict, v12Flag } from "./mix-mail-v12.js";
 import { clearStudyDrafts } from "./study-log.js";
 import { geoStore as localStorage } from "./storage.js";
-import { worldAsset, worldWidth, worldHeight, worldGrid, project } from "./world-geometry.js";
+import { worldAsset, worldPreview, worldWidth, worldHeight, worldGrid, project } from "./world-geometry.js";
 import { useLayout } from "./terrain/index.js";
 import { storyCover } from "./fieldguide.js";
 import { call, json, escape as h } from "./data-service.js";
@@ -93,7 +93,7 @@ function worldMap(s, { active, revealed, mixed = false } = {}) {
     ${mixed ? "" : `<figcaption>${icon("map")} <span>Физическая карта мира</span>${tools}</figcaption>`}
     <div class="world-stage" role="region" tabindex="0" aria-label="Карта. Клавиши плюс и минус меняют масштаб, ноль показывает её целиком. ${active || s.answered ? "Стрелки перемещают увеличенную карту." : "Стрелки двигают прицел, Shift уменьшает шаг. Enter выбирает точку."}"><div class="world-surface">
       <svg data-world="${active ? "places" : h(s.local.target.kind)}" class="world-click" viewBox="0 0 ${worldWidth} ${worldHeight}" aria-hidden="true">
-        <image width="${worldWidth}" height="${worldHeight}" href="${worldAsset}"/>
+        <image width="${worldWidth}" height="${worldHeight}" href="${worldPreview}"/>
         ${mixed ? "" : worldGrid}${ridge ? atlanticRidge() : ""}
       </svg>
       <span class="world-north" aria-hidden="true">С<svg viewBox="0 0 24 32"><path d="M12 1L22 29L12 23L2 29Z" fill="#255353"/><path d="M12 7V21L19 26Z" fill="#fffdf3"/></svg></span>
@@ -947,7 +947,19 @@ function initWorld(s, world) {
     ]),
   );
   const out = figure.querySelector("output");
+  const physical = world.querySelector("image");
+  // Keep the light overview until manual zoom needs the full source.
+  // Decode first so a slow connection cannot blank the playing surface.
+  let loading = false;
   const update = () => {
+    if (view.scale > 1 && !loading) {
+      loading = true;
+      const detail = new Image();
+      detail.src = worldAsset;
+      detail.decode().then(() => {
+        if (physical.isConnected) physical.setAttribute("href", worldAsset);
+      }).catch(() => { loading = false; });
+    }
     const w = worldWidth / view.scale;
     const height = worldHeight / view.scale;
     view.x = Math.max(w / 2, Math.min(worldWidth - w / 2, view.x));
@@ -1139,17 +1151,40 @@ export function afterExtra(s) {
   }
   bindV12Review(s);
   // Browse the same options after an answer without sending another choice.
+  const renderCity = s.renderCity;
+  delete s.renderCity;
   const rows = s.querySelectorAll("[data-review-id]");
+  const host = s.querySelector(".v12-review-content");
+  const loading = host?.querySelector(".v12-city-loading");
+  let request = 0;
+  async function showReview(option, initial = false) {
+    const current = ++request;
+    const id = option.dataset.reviewId;
+    for (const row of rows) row.setAttribute("aria-pressed", String(row === option));
+    for (const panel of host.querySelectorAll("[data-review-panel]")) {
+      panel.hidden = panel.dataset.reviewPanel !== id;
+    }
+    const pending = renderCity && !host.querySelector(`[data-review-panel="${CSS.escape(id)}"]`);
+    if (loading) loading.hidden = !pending;
+    if (pending) {
+      host.setAttribute("aria-busy", "true");
+      // Let the browser paint the answer or tab change before building the SVG.
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (current !== request || !host.isConnected) return;
+      const article = await renderCity(id);
+      if (current !== request || !host.isConnected) return;
+      host.insertAdjacentHTML("beforeend", article);
+      loading.hidden = true;
+      bindV12Review(s);
+    }
+    host.removeAttribute("aria-busy");
+    if (!initial && matchMedia("(max-width: 680px)").matches) {
+      host.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+  }
   for (const option of rows) {
-    option.onclick = () => {
-      for (const row of rows) row.setAttribute("aria-pressed", String(row === option));
-      for (const panel of s.querySelectorAll("[data-review-panel]")) {
-        panel.hidden = panel.dataset.reviewPanel !== option.dataset.reviewId;
-      }
-      if (matchMedia("(max-width: 680px)").matches) {
-        s.querySelector(".v12-review-content").scrollIntoView({ block: "nearest", behavior: "instant" });
-      }
-    };
+    option.onclick = () => showReview(option);
+    if (loading && option.getAttribute("aria-pressed") === "true") showReview(option, true);
   }
   const select = s.querySelector("[data-place]");
   if (select)
@@ -1229,4 +1264,34 @@ export function afterExtra(s) {
     node?.focus({ preventScroll: true });
     delete s.extraFocus;
   }
+}
+
+// A pending choice only changes highlighting, never the question or map geometry.
+export function updatePendingChoice(s, op) {
+  if (s.answered || !s.local.pick || !["mix", "mail"].includes(s.mode)) return false;
+  const id = s.local.pick;
+  if (op === "mail-option" && s.querySelector(".v12-choice[data-act=mail-option]")) {
+    for (const row of s.querySelectorAll(".v12-choice[data-act=mail-option]")) {
+      const selected = row.dataset.value === id;
+      row.classList.toggle("picked", selected);
+      row.setAttribute("aria-pressed", String(selected));
+      row.querySelector(".v12-choice-state").textContent = selected ? "Твой выбор" : "";
+    }
+  } else if (op === "country" && s.querySelector(".find-country .map-selection")) {
+    const tags = [...s.querySelectorAll(".choice-tag[data-act=country]")];
+    const index = tags.findIndex(node => node.dataset.value === id);
+    if (index < 0) return false;
+    for (const node of s.querySelectorAll(".find-country [data-act=country]")) {
+      const selected = node.dataset.value === id;
+      if (node.matches(".country")) node.classList.toggle("picked", selected);
+      else {
+        node.setAttribute("aria-pressed", String(selected));
+        if (node.matches(".choice-tag")) node.classList.toggle("chosen", selected);
+      }
+    }
+    s.querySelector(".map-selection").textContent = `Твой выбор — ${labels[index]}.`;
+  } else return false;
+  if (s.extraFocus) s.querySelector(s.extraFocus)?.focus({ preventScroll: true });
+  delete s.extraFocus;
+  return true;
 }

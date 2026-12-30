@@ -1,6 +1,8 @@
 // Pixel coordinates are shared by the physical map, capital cards and
 // lib/equal_earth.dart. Keep the six-pixel geographic inset at any resolution.
 export const worldAsset = "editorial/globe/equal-earth.webp";
+// No manual zoom in this overview. Reserve the 3x original for physical map exercises.
+export const worldPreview = "editorial/globe/equal-earth-overview.webp";
 export const worldWidth = 2060,
   worldHeight = 1008;
 export const northing = (t) =>

@@ -11,7 +11,7 @@ import { baikalState, updateBaikal } from "./quest-baikal-state.js";
 import { bindStudy, currentStudy, retryStudy, recordStudy, review, restoreCheck } from "./study-log.js";
 import { resetService, call, json, escape as h, resource } from "./data-service.js";
 import { icon } from "./sheet.js";
-import { renderExtra, actExtra, afterExtra } from "./sessions-extra.js";
+import { renderExtra, actExtra, afterExtra, updatePendingChoice } from "./sessions-extra.js";
 const BASE = "assets/assets/";
 export const button = (act, txt, primary = false) =>
   `<button type="button" class="btn ${primary ? "primary" : ""}" data-act="${act}">${h(txt)}</button>`;
@@ -445,6 +445,7 @@ export class GeoSession extends HTMLElement {
     } else {
       const question = this.mode === "mix" ? this.s?.task : null;
       await actExtra(this, op, b);
+      if (updatePendingChoice(this, op)) return;
       if (question?.source === "mail" && this.s.reason !== "wrong") {
         if (op === "check" && this.s.answer && this.s.answer.choice === question.target) logCountry(question.target);
         if (op === "match") for (const id of this.s.matched || []) logCountry(id);

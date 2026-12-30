@@ -274,52 +274,42 @@
       "На рисунке В видны красно-чёрные геометрические узоры, повязки на голове и тканые украшения. Они напоминают праздничные наряды маори Новой Зеландии.",
       "Новая Зеландия находится в Океании. Другие рисунки отсылают к традициям других регионов."
     ],
-    "adaptation": "Рисунки условные, поэтому по ним сравниваются характерные элементы одежды.",
+    "adaptation": "Пары нарисованы заново по буклету. Сравни узоры, головные уборы и детали одежды.",
     "optionFigures": [
       {
-        "src": "assets/chip/2019/2-08-1.webp",
+        "src": "assets/chip/2019/2-08-1.svg",
         "alt": "Дети в длинных светлых нарядах и круглых головных уборах.",
-        "width": 106,
-        "height": 96,
-        "detailSrc": "assets/chip/2019/detail/2-08-1.webp",
-        "pixelWidth": 132,
-        "pixelHeight": 120
+        "width": 354,
+        "height": 336,
+        "detailSrc": "assets/chip/2019/2-08-1.svg"
       },
       {
-        "src": "assets/chip/2019/2-08-2.webp",
+        "src": "assets/chip/2019/2-08-2.svg",
         "alt": "Яркая многослойная одежда и широкая шляпа.",
-        "width": 106,
-        "height": 96,
-        "detailSrc": "assets/chip/2019/detail/2-08-2.webp",
-        "pixelWidth": 132,
-        "pixelHeight": 120
+        "width": 354,
+        "height": 336,
+        "detailSrc": "assets/chip/2019/2-08-2.svg"
       },
       {
-        "src": "assets/chip/2019/2-08-3.webp",
+        "src": "assets/chip/2019/2-08-3.svg",
         "alt": "Красно-чёрные налобные повязки и одежда с геометрическим узором.",
-        "width": 106,
-        "height": 96,
-        "detailSrc": "assets/chip/2019/detail/2-08-3.webp",
-        "pixelWidth": 132,
-        "pixelHeight": 120
+        "width": 354,
+        "height": 336,
+        "detailSrc": "assets/chip/2019/2-08-3.svg"
       },
       {
-        "src": "assets/chip/2019/2-08-4.webp",
+        "src": "assets/chip/2019/2-08-4.svg",
         "alt": "Светлая одежда с красной вышивкой и венок.",
-        "width": 106,
-        "height": 96,
-        "detailSrc": "assets/chip/2019/detail/2-08-4.webp",
-        "pixelWidth": 132,
-        "pixelHeight": 120
+        "width": 354,
+        "height": 336,
+        "detailSrc": "assets/chip/2019/2-08-4.svg"
       },
       {
-        "src": "assets/chip/2019/2-08-5.webp",
+        "src": "assets/chip/2019/2-08-5.svg",
         "alt": "Тёплая одежда с меховой опушкой вокруг головы.",
-        "width": 106,
-        "height": 96,
-        "detailSrc": "assets/chip/2019/detail/2-08-5.webp",
-        "pixelWidth": 132,
-        "pixelHeight": 120
+        "width": 354,
+        "height": 336,
+        "detailSrc": "assets/chip/2019/2-08-5.svg"
       }
     ]
   },

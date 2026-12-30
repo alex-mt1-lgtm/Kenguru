@@ -106,7 +106,7 @@ def build_credits(manifests):
     parts = ['''<!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Источники иллюстраций «Золотого руна» · Olympiads.pro</title>
-<style>body{font:1rem/1.6 system-ui,sans-serif;max-width:56rem;margin:auto;padding:1.2rem;color:#172e34;background:#fffefa}h1,h2{line-height:1.2}li{margin-block:.65rem}a{color:#165c56}ul{padding-inline-start:1.5rem}</style>
+<style>body{overflow-wrap:anywhere;font:1rem/1.6 system-ui,sans-serif;max-width:56rem;margin:auto;padding:1.2rem;color:#172e34;background:#fffefa}h1,h2{line-height:1.2}li{margin-block:.65rem}a{color:#165c56}ul{padding-inline-start:1.5rem}</style>
 <main><h1>Источники иллюстраций «Золотого руна»</h1>
 <p>Буклеты организатора доступны в архиве. Здесь указаны источники иллюстраций для интерактивных заданий и буклетов для чтения.</p>''']
     for path in manifests:

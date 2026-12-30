@@ -184,7 +184,13 @@ globalThis.Study = (() => {
     route();
     window.scrollTo(0,0);
   }
+  function taskPosition(set,index){
+    const visible=visibleTasks(set);
+    const first=LESSONS[index].matching?.start ?? LESSONS[index].number;
+    return [visible.findIndex(i=>LESSONS[i].number===first)+1,visible.length];
+  }
   function home(){
+    document.title='Olympiads.pro';
     header(true);
     clearTimeout(expiryTimer);
     const all=attempts();
@@ -200,14 +206,14 @@ globalThis.Study = (() => {
     const active=open||recent;
     const headline=open?book.run.title:recent?names[subjectOf(currentSet)]:'С чего начнём?';
     const sub=open&&expired?'Время вышло':open?'Задание '+(book.run.pos+1)+' из '+book.run.keys.length:
-      recent?`${currentSet.year} · ${currentSet.label} · Задача ${LESSONS[last].number} из ${currentSet.indices.length}`:
+      recent?`${currentSet.year} · ${currentSet.label} · Задача ${taskPosition(currentSet,last).join(" из ")}`:
       'Выбери класс и открой олимпиаду по любимому предмету.';
     const cards=Object.entries(names).map(([subject,name])=>{
       const set=choose(CATALOG,subject,book.grade);
       const fallback=book.grade<set.grades[0]||book.grade>set.grades.at(-1);
       return `<button class="subject-card" type="button" data-learn="subject" data-value="${set.id}">
         <img alt="" src="assets/study/${subject}.svg"><span><strong>${subjectNames[subject]}</strong>
-        <span>${name}</span><small>${fallback?'Ближайший вариант · ':''}${set.year} · ${set.label}</small></span><b aria-hidden="true">→</b></button>`;
+        <span>${name}</span><small>${fallback?'Ближайший вариант · ':['chip','kit'].includes(subject)?'Последний доступный · ':''}${set.year} · ${set.label}</small></span><b aria-hidden="true">→</b></button>`;
     }).join('');
     $('studyDesk').innerHTML=`
       <section class="desk-intro"><div><div class="desk-kicker">${active?'Продолжить занятие':'Школьные олимпиады'}</div>
@@ -294,7 +300,8 @@ globalThis.Study = (() => {
       return `<button class="study-item" data-learn="topic" data-value="${i}"><strong>${t.title}</strong>
         <span>${t.skill}</span><small>${names[subjectOf(set)]} · ${set.label} · ${t.level} · Заданий — ${t.keys.length}</small></button>`;
     });
-    panel('Тренировки по темам',field('Класс','themeGrade',gradeList(grade))+'<p>Выбери короткую подборку. '+note+'</p><div class="study-grid">'+list.join('')+'</div>',true);
+    const count=quantity(list.filter(Boolean).length,'тренировка','тренировки','тренировок');
+    panel('Тренировки по темам',field('Класс','themeGrade',gradeList(grade))+'<p>Для '+grade+' класса — '+count+'. '+note+'</p><div class="study-grid">'+list.join('')+'</div>',true);
   }
   function pending(){
     return Object.keys(book.errors).filter(k=>indices.has(k)&&!book.errors[k].done).sort((a,b)=>book.errors[a].due-book.errors[b].due);
@@ -488,7 +495,9 @@ globalThis.Study = (() => {
     if(!run&&!missed){book.lastRegular=selectedDataset;save();}
     const info=run?.expired?'Время вышло. Работа сдана. ':'';
     const title=run?.title??caption(activeSet());
+    const more=run?.mode==='topic' && !missed && StudyCore.followUp(run.keys);
     const actions=[
+      more?btn('Сложнее · '+escape(more.title),'topic',topics.indexOf(more),'solid'):'',
       missed&&!run?.submitted?btn('К пропуску','inspect',missed.k,'solid'):'',
       wrong.length?btn('Повторить ошибки','mistakes',wrong.join(',')):'',
       run?.submitted?btn('Решить заново','retry-run'):run?btn('Завершить','complete'):'',
@@ -551,7 +560,7 @@ globalThis.Study = (() => {
       ${run.pos?btn('← Назад','prev'):''}
       ${exam()?btn(run.flags[k]?'Отмечено':'Отметить','flag',k,run.flags[k]?'marked':''):''}
       <strong id="timeLeft" role="timer"></strong>`:btn('Пробная олимпиада','this-exam');
-    bar.innerHTML=`<span>${run?escape(run.title):'<b>'+LESSONS[task].number+' / '+set.indices.length+'</b> · '+names[subjectOf(set)]}</span>
+    bar.innerHTML=`<span>${run?escape(run.title):'<b>'+taskPosition(set,task).join(' / ')+'</b> · '+names[subjectOf(set)]}</span>
       ${extra}${btn(exam()?'Сдать работу':'Итоги','summary','','bar-end')}`;
     $('lessonPage').classList.toggle('opening',!current().step);
     const locked=!!run?.submitted;

@@ -2921,12 +2921,17 @@
       "page": 1,
       "xref": 13,
       "detail": {
-        "author": "Alison JC Brown",
-        "source": "https://www.inaturalist.org/observations/174253556",
-        "license": "CC0 1.0",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "processing": "Крупная фотография вида Rattus norvegicus, соответствующего варианту буклета.",
-        "file": "detail/7-8-21-5.webp"
+        "author": "Charles J. Sharp, Sharp Photography",
+        "source": "https://commons.wikimedia.org/wiki/File:Brown_rat_%28Rattus_norvegicus%29_Drenthe_2.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "file": "detail/7-8-21-5.webp",
+        "nativePixels": [
+          5412,
+          3608
+        ],
+        "previewMax": 480,
+        "processing": "Фотография с Викисклада. Из полного кадра подготовлены две версии WebP для задания и увеличения."
       },
       "imageBox": [
         0,

@@ -33,8 +33,10 @@ def action(page, operation):
 
 def answer(page, selector):
     expect(action(page, "check")).to_be_disabled()
-    page.locator(selector).click()
+    button = page.locator(selector).element_handle()
+    button.click()
     expect(action(page, "check")).to_be_enabled()
+    assert button.evaluate("el => el.isConnected && el.getAttribute('aria-pressed') === 'true'")
     action(page, "check").click()
     expect(page.locator(".v12-verdict:not(.bad)")).to_be_attached()
 
@@ -42,17 +44,25 @@ def answer(page, selector):
 def map_answer(page, choice):
     expect(action(page, "check")).to_be_disabled()
     target = page.locator(f'.choice-tag[data-value="{choice}"]')
+    marker = target.element_handle()
     target.focus()
     page.keyboard.press("Enter")
     expect(action(page, "check")).to_be_enabled()
+    assert marker.evaluate("el => el.isConnected && el.getAttribute('aria-pressed') === 'true'")
     action(page, "check").click()
     expect(page.locator(".v12-verdict:not(.bad)")).to_be_visible()
 
 
 def mix(page, width):
     route(page, "play/mix", '[data-act="mix-start"]')
+    def resources():
+        return page.evaluate("performance.getEntriesByType('resource').map(r => new URL(r.name).pathname)")
+
+    assert not any(path.endswith(("_countries.json", "/geographic.json", "/equal-earth.webp"))
+                   for path in resources())
     action(page, "mix-start").click()
     expect(page.locator(".v12-main-flag")).to_be_visible()
+    assert not any(path.endswith("_countries.json") for path in resources())
     shot(page, "08", width)
     action(page, "mail-option").filter(has_text="Уругвай").click()
     expect(action(page, "check")).to_be_enabled()
@@ -78,9 +88,24 @@ def mix(page, width):
     shot(page, "12b", width)
     action(page, "next").click()
     expect(page.locator(".v12-podgorica")).to_be_visible()
+    assert not any("/capital-regions/" in path or path.endswith("/equal-earth.webp") for path in resources())
     shot(page, "13", width)
+    pending = []
+    page.route("**/capital-regions/mne.json", lambda route: pending.append(route), times=1)
     answer(page, '[data-act="mail-option"][data-value="mne"]')
+    # The verdict and next button must be usable even while the map is loading.
+    expect(page.locator(".v12-city-loading")).to_be_visible()
+    expect(action(page, "next")).to_be_enabled()
+    for _ in range(100):
+        if pending:
+            break
+        page.wait_for_timeout(20)
+    assert pending
+    pending[0].continue_()
     expect(page.locator(".v12-city-caption").filter(has_text="Подгорица")).to_be_visible()
+    assert [path.split("/")[-1] for path in resources() if "/capital-regions/" in path] == ["mne.json"]
+    assert not any(path.endswith(("/geographic.json", "/equal-earth.webp", "/equal-earth-overview.webp"))
+                   for path in resources())
     shot(page, "14", width)
     page.locator('[data-city-world]:visible').click()
     expect(page.locator(".city-overview:visible")).to_have_count(1)
@@ -88,6 +113,9 @@ def mix(page, width):
     page.locator('[data-city-zoom="in"]:visible').click()
     page.locator('[data-review-id="gha"]').click()
     expect(page.locator(".v12-city-caption:visible")).to_contain_text("Аккра")
+    page.locator('[data-review-id="mne"]').click()
+    expect(page.locator(".v12-city-caption:visible")).to_contain_text("Подгорица")
+    assert page.locator(".v12-city-loading").is_hidden()
     action(page, "next").click()
     expect(page.locator(".v12-map-target")).to_have_text("Ирландия")
     shot(page, "15", width)

@@ -96,7 +96,7 @@ class WorldAtlas extends HTMLElement {
           ${['climate','biomes'].map(id => `<button type="button" data-layer="${id}" aria-pressed="false">${overlays[id][1]}</button>`).join('')}
         </div>
         <div class="wa-layers" role="group" aria-label="Дополнительные слои">
-          ${['water','peaks','cities','voyages'].map(id => `<button type="button" data-layer="${id}" aria-pressed="false"><i aria-hidden="true"></i>${overlays[id][1]}</button>`).join('')}
+          ${['water','peaks','cities','voyages'].map(id => `<button type="button" data-layer="${id}" role="switch" aria-checked="false"><i aria-hidden="true"></i>${overlays[id][1]}</button>`).join('')}
           <button type="button" data-action="clear">Скрыть слои</button>
         </div>
         <div class="wa-itinerary" hidden>
@@ -114,7 +114,7 @@ class WorldAtlas extends HTMLElement {
         <p class="wa-data-status" role="status">Загружаем географические слои…</p>
         <span class="wa-reticle" aria-hidden="true"></span>
         <div class="wa-navigation" role="group" aria-label="Управление картой">
-          <span class="wa-north" aria-label="Север"><b aria-hidden="true">С</b><i aria-hidden="true"></i></span>
+          <span class="wa-north" role="img" aria-label="Север"><b aria-hidden="true">С</b><i aria-hidden="true"></i></span>
           <div class="wa-zoom">
             <button type="button" data-action="in" title="Приблизить (+)" aria-label="Приблизить">+</button>
             <button type="button" data-action="out" title="Отдалить (−)" aria-label="Отдалить">−</button>
@@ -217,7 +217,7 @@ class WorldAtlas extends HTMLElement {
     for (const button of this.querySelectorAll('[data-base], [data-layer]')) {
       const { base, layer } = button.dataset;
       const active = base ? this.mode === base && !this.theme : this.theme === layer || this.enabled.has(layer);
-      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      button.setAttribute(button.getAttribute('role') === 'switch' ? 'aria-checked' : 'aria-pressed', String(active));
     }
     this.querySelector('[data-action="clear"]').disabled = !this.guide && !this.enabled.size;
     this.itinerary.hidden = !this.enabled.has('voyages');

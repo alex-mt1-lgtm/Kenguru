@@ -75,7 +75,7 @@ world-atlas [hidden] { display: none !important; }
   font: 700 17px/.9 Georgia, serif;
 }
 
-.wa-layers button[aria-pressed='true'] {
+.wa-layers button[aria-checked='true'] {
   color: #173f3a;
   background: #e6efe5;
   border-color: #b5cbbb;
@@ -342,9 +342,9 @@ world-atlas { border-radius: 7px; box-shadow: none; container-type: inline-size 
 .wa-layers { padding: 5px 10px; gap: 2px; justify-content: flex-start }
 .wa-layers button { gap:8px; min-height: 38px; font-size:14px; font-weight:500; border-radius:4px }
 .wa-layers button i { width:17px; height:17px; border:1px solid #879d96; border-radius:4px; display:inline-grid; place-content:center }
-.wa-layers button[aria-pressed=true] { background:transparent }
-.wa-layers button[aria-pressed=true] i { border-color:var(--wa-accent); background:var(--wa-accent); color:white }
-.wa-layers button[aria-pressed=true] i::before { content:''; width:8px; height:4px; border:solid currentColor; border-width:0 0 2px 2px; transform:translateY(-1px) rotate(-45deg) }
+.wa-layers button[aria-checked=true] { background:transparent }
+.wa-layers button[aria-checked=true] i { border-color:var(--wa-accent); background:var(--wa-accent); color:white }
+.wa-layers button[aria-checked=true] i::before { content:''; width:8px; height:4px; border:solid currentColor; border-width:0 0 2px 2px; transform:translateY(-1px) rotate(-45deg) }
 .wa-layers [data-action="clear"] { margin-left:auto; color:var(--wa-accent); text-decoration:underline; text-underline-offset:3px }
 .wa-layers [data-action="clear"]:disabled { text-decoration:none; opacity:.5; cursor:default }
 .wa-itinerary { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; padding:0 16px 10px }

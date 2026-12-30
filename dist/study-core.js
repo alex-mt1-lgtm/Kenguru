@@ -17,6 +17,12 @@ globalThis.StudyCore = (() => {
     ['Материки и океаны','Ориентируемся по берегам материков','Старт',['2020-chip-3-4/2','2019-chip-3-4/2','2017-chip-3-4/2','2018-chip-3-4/2']],
   ].map(([title,skill,level,keys])=>({title,skill,level,keys}));
   topics.push(...(globalThis.StudyTopics||[]));
+  const followUp = keys => {
+    const first = topics.find(t=>t.keys.length===keys.length&&t.keys.every((k,i)=>k===keys[i]));
+    if (!first || first.level==='Вызов') return;
+    const edition = first.keys[0].split('/')[0];
+    return topics.find(t=>t.level==='Вызов' && t.keys.every(k=>k.startsWith(edition+'/') && !keys.includes(k)));
+  };
   const topic = key => topics.find(t=>t.keys.includes(key));
   function choose(catalog, subject, grade) {
     const distance = entry => Math.max(entry.grades[0]-grade,grade-entry.grades.at(-1),0);
@@ -62,5 +68,5 @@ globalThis.StudyCore = (() => {
     }
     return list;
   }
-  return {topics,topic,choose,gradeAnswer,day,record,sequence};
+  return {topics,topic,followUp,choose,gradeAnswer,day,record,sequence};
 })();

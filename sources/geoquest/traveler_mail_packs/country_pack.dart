@@ -1294,17 +1294,71 @@ bool _sameIds(List<String> actual, List<String> expected) =>
 
 enum _Position { outside, interior, boundary }
 
-class PackGeo {
+/// The rules for selecting a country depend on the reviewed catalogue,
+/// not on polygon vertices. The browser can build a whole series from these
+/// rules and fetch the real outlines only for the map currently on screen.
+class PackSelection {
+  PackSelection(this.packId, this._prefixes);
+  final List<Set<String>> _prefixes;
+  final String packId;
+  PackMapProfile get defaultProfile => _reviewedPacks[packId]!.profile;
+  bool supports(PackMapProfile profile) =>
+      profile == defaultProfile ||
+      (packId == 'queue_02' && profile == PackMapProfile.southAsia) ||
+      (packId == 'queue_09' && profile == PackMapProfile.queue09Caribbean) ||
+      (packId == 'queue_11' && profile == PackMapProfile.queue11East) ||
+      (packId == 'queue_12' && profile == PackMapProfile.queue12East) ||
+      (packId == 'queue_14' && profile == PackMapProfile.africaWide) ||
+      (packId == 'queue_19' && profile == PackMapProfile.pacificWide);
+  List<String> get packCountryIds => _reviewedPacks[packId]!.ids;
+
+  /// Only full reviewed packet outlines in the caller's *actual* catalogue
+  /// stage prefix. Packet 01's BRA show/VEN context are not quiz rights; 04's
+  /// independently validated VEN reference is a separate candidate.
+  List<String> candidates(Set<String> admitted, {PackMapProfile? profile}) {
+    final selectedProfile = profile ?? defaultProfile;
+    if (!supports(selectedProfile)) return const [];
+    if (!_prefixes.any(
+      (prefix) =>
+          prefix.length == admitted.length && prefix.containsAll(admitted),
+    )) {
+      return const [];
+    }
+    final pool = packId == 'queue_14'
+        ? selectedProfile == PackMapProfile.africaWide
+              ? _queue14AfricaIds
+              : _queue14AsiaIds
+        : packId == 'queue_19'
+        ? selectedProfile == PackMapProfile.pacificWide
+              ? _queue19PacificIds
+              : _queue19AfricaIds
+        : packId == 'queue_09'
+        ? selectedProfile == PackMapProfile.queue09Europe
+              ? ['smr', 'vat', ...queue09EuropePeers]
+              : queue09PackIds.skip(2).toList()
+        : _newProfilePools.containsKey(selectedProfile)
+        ? _newProfilePools[selectedProfile]!
+        : selectedProfile == PackMapProfile.southAsia
+        ? _southAsiaIds
+        : packCountryIds;
+    final ids = pool.where(admitted.contains).toList();
+    return ids.length >= 4 ? List.unmodifiable(ids) : const [];
+  }
+
+  bool canFindFor(String id, Set<String> admitted, {PackMapProfile? profile}) =>
+      packCountryIds.contains(id) &&
+      candidates(admitted, profile: profile).contains(id);
+}
+
+class PackGeo extends PackSelection {
   PackGeo._(
     this.countries,
     this.peerCountries,
     this.contextCountries,
     this.land,
-    this._prefixes,
-    this.packId,
-  );
-  final String packId;
-  PackMapProfile get defaultProfile => _reviewedPacks[packId]!.profile;
+    List<Set<String>> prefixes,
+    String packId,
+  ) : super(packId, prefixes);
   PackBounds bounds(PackMapProfile profile) => switch (profile) {
     PackMapProfile.southAmerica => southAmericaQuestionBounds,
     PackMapProfile.southAsia => southAsiaQuestionBounds,
@@ -1360,16 +1414,6 @@ class PackGeo {
                 ].contains(packId))
       ? 2048
       : 16;
-  bool supports(PackMapProfile profile) =>
-      profile == defaultProfile ||
-      (packId == 'queue_02' && profile == PackMapProfile.southAsia) ||
-      (packId == 'queue_09' && profile == PackMapProfile.queue09Caribbean) ||
-      (packId == 'queue_11' && profile == PackMapProfile.queue11East) ||
-      (packId == 'queue_12' && profile == PackMapProfile.queue12East) ||
-      (packId == 'queue_14' && profile == PackMapProfile.africaWide) ||
-      (packId == 'queue_19' && profile == PackMapProfile.pacificWide);
-  List<String> get packCountryIds => _reviewedPacks[packId]!.ids;
-
   /// Full reviewed packet outlines; quiz rights still require a stage prefix.
   final Map<String, ProbeCountry> countries;
 
@@ -1383,7 +1427,6 @@ class PackGeo {
 
   /// Neutral physical coastline only; never yields a country hit.
   final List<GeoPolygon> land;
-  final List<Set<String>> _prefixes;
   bool showCountry(String id) => countries.containsKey(id);
   ProbeCountry? outline(String id) => countries[id];
   static PackGeo parse(
@@ -1933,43 +1976,6 @@ class PackGeo {
       packId,
     );
   }
-
-  /// Only full reviewed packet outlines in the caller's *actual* catalogue
-  /// stage prefix. Packet 01's BRA show/VEN context are not quiz rights; 04's
-  /// independently validated VEN reference is a separate candidate.
-  List<String> candidates(Set<String> admitted, {PackMapProfile? profile}) {
-    final selectedProfile = profile ?? defaultProfile;
-    if (!supports(selectedProfile)) return const [];
-    if (!_prefixes.any(
-      (prefix) =>
-          prefix.length == admitted.length && prefix.containsAll(admitted),
-    )) {
-      return const [];
-    }
-    final pool = packId == 'queue_14'
-        ? selectedProfile == PackMapProfile.africaWide
-              ? _queue14AfricaIds
-              : _queue14AsiaIds
-        : packId == 'queue_19'
-        ? selectedProfile == PackMapProfile.pacificWide
-              ? _queue19PacificIds
-              : _queue19AfricaIds
-        : packId == 'queue_09'
-        ? selectedProfile == PackMapProfile.queue09Europe
-              ? ['smr', 'vat', ...queue09EuropePeers]
-              : queue09PackIds.skip(2).toList()
-        : _newProfilePools.containsKey(selectedProfile)
-        ? _newProfilePools[selectedProfile]!
-        : selectedProfile == PackMapProfile.southAsia
-        ? _southAsiaIds
-        : packCountryIds;
-    final ids = pool.where(admitted.contains).toList();
-    return ids.length >= 4 ? List.unmodifiable(ids) : const [];
-  }
-
-  bool canFindFor(String id, Set<String> admitted, {PackMapProfile? profile}) =>
-      packCountryIds.contains(id) &&
-      candidates(admitted, profile: profile).contains(id);
 
   /// A verified peer can be selected as a wrong answer, but can NEVER become
   /// an 09 target or earn an 09 postcard merely by appearing in this pool.

@@ -105,14 +105,17 @@ function createBundle(entry, model) {
 
 function build(check) {
   const model = loadLessonCatalog();
-  const index = model.catalog.map(entry => [entry.id, entry.year, entry.grades, entry.label,
-    entry.indices.map(index => model.lessons[index].number),
-    entry.indices.map(index => {
-      const {textAnswer, numericAnswer, answer, points} = model.lessons[index];
-      return textAnswer !== undefined || Number.isInteger(numericAnswer ?? answer) ? points : '.';
-    }).join(''),
-    ...(entry.subject ? [entry.subject] : []),
-  ]);
+  const index = model.catalog.map(entry => {
+    const lessons = entry.indices.map(i => model.lessons[i]);
+    // Count exercises on the home page without loading the lesson text.
+    const groups = lessons.filter(l => l.matching?.start === l.number).map(l => [l.number, l.matching.count]);
+    return [entry.id, entry.year, entry.grades, entry.label, lessons.map(l => l.number),
+      lessons.map(({textAnswer, numericAnswer, answer, points}) =>
+        textAnswer !== undefined || Number.isInteger(numericAnswer ?? answer) ? points : '.').join(''),
+      ...(entry.subject || groups.length ? [entry.subject ?? 'math'] : []),
+      ...(groups.length ? [groups] : []),
+    ];
+  });
   function write(file, contents) {
     const target = path.join(output, file);
     if (check) {

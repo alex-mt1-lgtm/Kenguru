@@ -1,7 +1,7 @@
 import { escape as h, json, resource } from "./data-service.js";
 import { flagDescription } from "./flag-description.js";
 import { button, labels } from "./sessions.js";
-import { project, worldAsset, worldHeight, worldWidth } from "./world-geometry.js";
+import { project, worldPreview as worldAsset, worldHeight, worldWidth } from "./world-geometry.js";
 
 const art = "editorial/mix-mail-art/";
 export const capName = c => c.capitals.map(city => city.nameRu).join(" / ");
@@ -90,8 +90,11 @@ function flagHistory(c, details, target, card) {
     </div></div>${comparison}</article>`;
 }
 
-async function geographic() {
-  return json("editorial/globe/geographic.json");
+// The inset needs just the visible polygons. Fall back to the source map if
+// an individual region isn't available (e.g. an interrupted deployment).
+async function region(id) {
+  return json(`editorial/globe/capital-regions/${id}.json`)
+    .catch(() => json("editorial/globe/geographic.json")).catch(() => null);
 }
 
 const cityColors = ["#d0b28e", "#b4c6a4", "#d5c28e", "#acbfa6", "#deb699"];
@@ -149,7 +152,7 @@ function cityPanel(c, geo, active) {
   const regional = geo ? flatMap(geo, view, "city-region", `${name} и окрестности`,
     (id, i) => id === c.id ? "#d5a07c" : cityColors[i % cityColors.length], overlays) : "";
   const overview = `<svg class="city-overview" viewBox="0 0 ${worldWidth} ${worldHeight}" role="img" aria-label="Положение города на карте мира">
-    <image width="${worldWidth}" height="${worldHeight}" href="${worldAsset}"/><circle cx="${x}" cy="${y}" r="20" class="v12-world-city-dot"/></svg>`;
+    <image width="${worldWidth}" height="${worldHeight}" ${regional ? "" : `href="${worldAsset}"`}/><circle cx="${x}" cy="${y}" r="20" class="v12-world-city-dot"/></svg>`;
   return `<article data-review-panel="${h(c.id)}" ${active ? "" : "hidden"}>
     <div class="v12-city-map">
       <div class="v12-city-viewport ${regional ? "" : "whole"}">${regional}${overview}</div>
@@ -164,7 +167,7 @@ function cityPanel(c, geo, active) {
 function cityFront(c) {
   const podgorica = c.id === "mne";
   return `<div class="v12-capital-front ${podgorica ? "v12-podgorica" : ""}">
-    ${podgorica ? `<img src="${art}podgorica.webp" alt="">` : `<img src="${worldAsset}" alt="">`}
+    ${podgorica ? `<img src="${art}podgorica.webp" alt="">` : ""}
     <p>${h(capName(c))}</p>
   </div>`;
 }
@@ -196,17 +199,19 @@ export async function countryQuestion(s, task, all, answer, correct, next, award
   let panels = "";
   if (answer) {
     if (cities) {
-      const [geo, capitals, places] = await Promise.all([
-        geographic().catch(() => null), json("editorial/capital-stories.json").catch(() => ({})),
-        json("editorial/globe/countries.json").catch(() => []),
-      ]);
-      const lookup = new Map(places.map(place => [place.id, place]));
-      panels = task.options.map(id => {
+      // Show the verdict and let the player continue even on a slow map request.
+      panels = '<div class="v12-city-viewport v12-city-loading" hidden>Загружаем карту…</div>';
+      s.renderCity = async id => {
+        if (!task.options.includes(id)) return "";
+        const [geo, capitals, places] = await Promise.all([
+          region(id), json("editorial/capital-stories.json").catch(() => ({})),
+          json("editorial/globe/countries.json").catch(() => []),
+        ]);
         const country = all.get(id);
-        const city = lookup.get(id);
-        return city ? cityPanel({ ...city, story: capitals[id] }, geo, id === c.id) :
-          `<article data-review-panel="${h(id)}" ${id === c.id ? "" : "hidden"}><h3>${h(capName(country))} · ${h(country.nameRu)}</h3><p>${h(capitals[id] || country.hintRu)}</p></article>`;
-      }).join("");
+        const city = places.find(place => place.id === id);
+        return city ? cityPanel({ ...city, story: capitals[id] }, geo, true) :
+          `<article data-review-panel="${h(id)}"><h3>${h(capName(country))} · ${h(country.nameRu)}</h3><p>${h(capitals[id] || country.hintRu)}</p></article>`;
+      };
     } else {
       const f = await json("editorial/flag-stories.json").catch(() => ({}));
       panels = task.options.map(id => flagHistory(all.get(id), f[id], c.id, flagCards)).join("");
@@ -242,7 +247,7 @@ function countryCase(c) {
 
 export async function contextMap(id) {
   if (id !== "irl" && id !== "lca") return "";
-  const geo = await geographic().catch(() => null);
+  const geo = await region("inset-" + id);
   if (!geo) return "";
   const ireland = id === "irl";
   const w = 354, height = 160;
@@ -259,7 +264,8 @@ export async function contextMap(id) {
 }
 
 export function bindV12Review(s) {
-  for (const area of s.querySelectorAll(".v12-city-map")) {
+  for (const area of s.querySelectorAll(".v12-city-map:not([data-city-bound])")) {
+    area.dataset.cityBound = "";
     const viewport = area.querySelector(".v12-city-viewport");
     const regional = viewport.querySelector(".city-region");
     if (!regional) continue;
@@ -276,6 +282,8 @@ export function bindV12Review(s) {
     const world = area.parentElement.querySelector("[data-city-world]");
     world.onclick = () => {
       const all = viewport.classList.toggle("whole");
+      const image = viewport.querySelector(".city-overview image");
+      if (all && image && !image.hasAttribute("href")) image.setAttribute("href", worldAsset);
       world.setAttribute("aria-pressed", String(all));
       world.textContent = all ? "Ближе" : "Весь мир";
       area.querySelector(".v12-city-tools").hidden = all;

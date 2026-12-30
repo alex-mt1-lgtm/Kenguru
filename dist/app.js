@@ -13,8 +13,12 @@ function applyChoiceLayout(lesson, layout) {
 }
 
 if (streamedEditions) {
-  for (const [id, year, grades, label, numbers, ratingPoints, subject = 'math'] of globalThis.KENGURU_EDITION_INDEX) {
+  for (const [id, year, grades, label, numbers, ratingPoints, subject = 'math', groups = []] of globalThis.KENGURU_EDITION_INDEX) {
+    const parts = new Map();
+    for (const [start, count] of groups)
+      for (let n = start; n < start + count; n++) parts.set(n, {start, count});
     const indices = numbers.map((number, offset) => LESSONS.push({
+      ...(parts.has(number) ? {matching: parts.get(number)} : {}),
       number, datasetId: id, year, ratingPoints: Number(ratingPoints[offset]) || 0,
     }) - 1);
     CATALOG.push({id, year, grades, label, indices, subject});
@@ -573,8 +577,15 @@ function taskGroups(set) {
   return groups.concat(splitTaskGroup('Числовой ответ', numbers));
 }
 
+function printedNumber(lesson) {
+  return lesson.matching ? `${lesson.matching.start}–${lesson.matching.start + lesson.matching.count - 1}` : String(lesson.number);
+}
+
 function taskNumberRange(indices) {
-  const numbers = indices.map(i => LESSONS[i].number);
+  const numbers = indices.flatMap(i => {
+    const lesson = LESSONS[i];
+    return Array.from({length: lesson.matching?.count ?? 1}, (_, n) => lesson.number + n);
+  });
   if (numbers.length > 1 && numbers.every((number, index) => number === numbers[0] + index)) {
     return numbers[0] + '–' + numbers.at(-1);
   }
@@ -597,7 +608,7 @@ function renderTaskPicker(set) {
   const titleLang = set.titleLanguage ? ` lang="${escapeAnswerText(set.titleLanguage)}"` : '';
   renderButtons('taskPicker', 'data-task', groups[sectionIndex].indices.map(i => {
     const lesson = LESSONS[i];
-    const {number, title} = lesson;
+    const number = printedNumber(lesson), title = lesson.title;
     const name = escapeAnswerText(title);
     const active = i === task;
     const seen = states[i].seen;
@@ -747,7 +758,10 @@ function render() {
   const final = st.step === lastStep();
   const focused = document.activeElement;
   if (final) st.seen = true;
-  $('taskNumber').textContent = String(lesson.number).padStart(2, '0');
+  const printed = printedNumber(lesson);
+  $('taskNumber').textContent = printed.padStart(2, '0');
+  const set = activeSet();
+  document.title = `${set.sources.contest ?? 'Кенгуру'} · ${set.year} · ${set.label} · № ${printed} · Olympiads.pro`;
   $('taskPoints').textContent = lesson.matching ? 'По ' + formatRatingPoints(lesson.points) + ' за пару' : pointsLabel(lesson.points, Number.isInteger(lesson.numericAnswer));
   const titleLanguage = activeSet().titleLanguage ?? 'ru';
   for (const id of ['taskTitle', 'taskSummaryTitle']) {

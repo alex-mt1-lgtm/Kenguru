@@ -7,6 +7,20 @@ const test = require('node:test');
 const {buildSubjectArchive} = require('../scripts/subject-archive.cjs');
 const root = path.join(__dirname, '..');
 
+test('short lesson titles do not introduce the correct answer before the question', () => {
+  const {loadLessonCatalog} = require('../scripts/lesson-catalog.cjs');
+  const words = value => String(value ?? '').replace(/<[^>]*>/g, ' ').toLowerCase()
+    .replaceAll('ё', 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  for (const lesson of loadLessonCatalog().lessons) {
+    const id = lesson.datasetId + '/' + lesson.number;
+    assert.ok(lesson.title.trim() && lesson.title.length <= 30, id);
+    const option = words(lesson.choices[lesson.answer]);
+    // A name already present in the prompt may legitimately identify its subject.
+    if (option.length < 5 || words(lesson.question).includes(option)) continue;
+    assert.ok(!(' ' + words(lesson.title) + ' ').includes(' ' + option + ' '), id + ' ' + lesson.title);
+  }
+});
+
 test('the four subject archives include every local booklet, its matching key and available recordings', () => {
   const html = fs.readFileSync(path.join(root, 'dist/archive.html'), 'utf8');
   assert.equal(buildSubjectArchive(html), html);

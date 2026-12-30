@@ -5,6 +5,43 @@ let service;
 // Controller instances are rebuilt when revisiting a page. The release's
 // immutable JSON assets are shared, but no player data enters this cache.
 const controllerAssets = new Map();
+const packed = new Set([
+  "assets/assets/traveler_mail/catalogue.json",
+  "assets/assets/challenges/catalog.json",
+  "editorial/mail-atlas/layers.json",
+]);
+
+// The hosting front end does not always compress JSON. Keep the uncompressed
+// source usable in old browsers and if a cache serves a damaged gzip.
+async function getAsset(path) {
+  const read = async name => {
+    const response = await fetch(name, {signal: AbortSignal.timeout(35000)});
+    if (!response.ok) throw Error("Не удалось загрузить материал.");
+    return response;
+  };
+  if (packed.has(path) && typeof DecompressionStream !== "undefined") {
+    try {
+      const response = await read(path + ".gz");
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      // Some servers already set Content-Encoding on files ending in .gz.
+      const data = new Response(bytes);
+      const text = await (bytes[0] === 31 && bytes[1] === 139
+        ? new Response(data.body.pipeThrough(new DecompressionStream("gzip")))
+        : data).text();
+      return {text, parsed: JSON.parse(text)};
+    } catch { /* Retry the ordinary JSON URL. */ }
+  }
+  return {text: await (await read(path)).text()};
+}
+function sharedAsset(path) {
+  if (!controllerAssets.has(path)) {
+    controllerAssets.set(path, getAsset(path).catch(error => {
+      controllerAssets.delete(path);
+      throw error;
+    }));
+  }
+  return controllerAssets.get(path);
+}
 function ready() {
   if (service) return service;
   globalThis.geoRead = key => geoStore.getItem(key);
@@ -13,19 +50,7 @@ function ready() {
   globalThis.geoShortName = name => typeof Intl.Segmenter === "function" ?
     [...new Intl.Segmenter("ru").segment(name)].slice(0,30).map(x=>x.segment).join("") :
     Array.from(name).slice(0,30).join("");
-  globalThis.geoAsset = path => {
-    if (!controllerAssets.has(path)) {
-      controllerAssets.set(path, fetch(resource(path), {signal: AbortSignal.timeout(35000)})
-        .then(response => {
-          if (!response.ok) throw Error("Не удалось загрузить материал.");
-          return response.text();
-        }).catch(error => {
-          controllerAssets.delete(path);
-          throw error;
-        }));
-    }
-    return controllerAssets.get(path);
-  };
+  globalThis.geoAsset = async path => (await sharedAsset(resource(path))).text;
   service = new Promise((resolve, reject) => {
     const script = document.createElement("script");
     const timeout = setTimeout(fail, 35000);
@@ -57,11 +82,8 @@ export function json(path) {
   if (!cache.has(path))
     cache.set(
       path,
-      fetch(path)
-        .then((r) => {
-          if (!r.ok) throw Error("Не удалось загрузить материал.");
-          return r.json();
-        })
+      (packed.has(path) && path.startsWith("assets/") ? sharedAsset(path) : getAsset(path))
+        .then(({text, parsed}) => parsed ?? JSON.parse(text))
         .catch((e) => {
           cache.delete(path);
           throw e;

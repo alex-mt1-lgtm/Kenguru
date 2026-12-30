@@ -957,13 +957,17 @@
         199
       ],
       "detail": {
-        "source": "https://commons.wikimedia.org/wiki/File:Lambis_lambis_01.JPG",
-        "author": "H. Zell",
-        "license": "CC BY-SA 3.0",
-        "processing": "Использована крупная репродукция либо фотография того же объекта. Подготовлены отдельные версии для карточки и увеличения.",
-        "previewMax": 370,
+        "author": "Dezidor",
+        "source": "https://commons.wikimedia.org/wiki/File:Lambis_lambis.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
         "file": "detail/3-4-22-1.webp",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        "nativePixels": [
+          2585,
+          1595
+        ],
+        "previewMax": 480,
+        "processing": "Фотография с Викисклада. Из полного кадра подготовлены две версии WebP для задания и увеличения."
       }
     },
     "3-4-22-2": {

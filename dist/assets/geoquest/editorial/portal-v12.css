@@ -19,7 +19,7 @@ body>main {min-height:calc(100svh - 68px)}
 }
 .mast .journal[aria-current=page] {color:var(--green)}
 .mast .geo-user {gap:0}
-.mast #geo-account {font-size:12px}
+.mast #geo-account {min-width:32px;line-height:28px;font-size:12px;text-align:right}
 .mast .journal .ico {width:23px;height:23px}
 .gq-screen {font:400 17px/1.48 Roboto,Arial,sans-serif;padding-bottom:36px}
 .gq-screen :is(h1,h2,h3,p,figure){margin:0}

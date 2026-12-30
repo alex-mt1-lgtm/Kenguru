@@ -25,7 +25,7 @@ const mixFactAliases = <String, String>{
 };
 
 class MixBank {
-  MixBank(this.trials, this.mail, Map<String, CountryPack> materials)
+  MixBank(this.trials, this.mail, Map<String, PackSelection> materials)
     : materials = Map.unmodifiable(materials),
       _selection = _MixCatalogueView(mail) {
     if (mail.contentVersion != 'complete-v2' ||
@@ -36,8 +36,7 @@ class MixBank {
       throw const FormatException('Полный банк Микса недоступен');
     }
     for (final entry in this.materials.entries) {
-      if (entry.value.packId != entry.key ||
-          entry.value.catalogue.contentVersion != mail.contentVersion) {
+      if (entry.value.packId != entry.key) {
         throw const FormatException('Материалы не соответствуют каталогу');
       }
     }
@@ -57,7 +56,7 @@ class MixBank {
   final ChallengeBank trials;
   final MailCatalogue mail;
   final MailCatalogue _selection;
-  final Map<String, CountryPack> materials;
+  final Map<String, PackSelection> materials;
   final Set<String> inventory = {};
   late final Set<String> admitted = Set.unmodifiable(
     mail.stages.expand((s) => s.countryIds).toSet(),
@@ -82,12 +81,16 @@ class MixBank {
       await bundle.loadString('assets/traveler_mail/catalogue.json'),
     );
     stage('catalogue:validated');
-    final materials = <String, CountryPack>{};
-    for (final id in reviewedCountryPackIds) {
-      stage('packet:$id:read');
-      materials[id] = await CountryPack.load(packId: id, bundle: bundle);
-      stage('packet:$id:validated');
+    final admitted = mail.stages.expand((stage) => stage.countryIds).toSet();
+    if (admitted.length != reviewedCountryPackForId.length ||
+        !admitted.containsAll(reviewedCountryPackForId.keys)) {
+      throw const FormatException('Неполный каталог Микса');
     }
+    // Only the complete catalogue is eligible in Mix. Mail still validates
+    // each player's actual stage prefix separately.
+    final materials = {
+      for (final id in reviewedCountryPackIds) id: PackSelection(id, [admitted]),
+    };
     stage('bank:validate');
     final bank = MixBank(trials, mail, materials);
     stage('bank:validated');
@@ -100,21 +103,21 @@ class MixBank {
     if (pack == null) return const [];
     final profiles = [
       for (final p in PackMapProfile.values)
-        if (pack.geo.supports(p) &&
-            pack.geo.canFindFor(id, admitted, profile: p))
+        if (pack.supports(p) &&
+            pack.canFindFor(id, admitted, profile: p))
           '${pack.packId}/${p.name}',
     ];
     _profiles[id] = profiles;
     return [...profiles];
   }
 
-  (CountryPack, PackMapProfile) material(String profile) {
+  (PackSelection, PackMapProfile) material(String profile) {
     final pieces = profile.split('/');
     final pack = pieces.length == 2 ? materials[pieces[0]] : null;
     final p = PackMapProfile.values
         .where((p) => p.name == pieces.last)
         .firstOrNull;
-    if (pack == null || p == null || !pack.geo.supports(p)) {
+    if (pack == null || p == null || !pack.supports(p)) {
       throw const FormatException('Недопустимый профиль Микса');
     }
     return (pack, p);
@@ -138,13 +141,13 @@ class MixBank {
       if (profiles.isEmpty) return null;
       final preferred = profiles.where((p) {
         final (packet, layout) = material(p);
-        return packet.geo.candidates(admitted, profile: layout).toSet().containsAll(desired);
+        return packet.candidates(admitted, profile: layout).toSet().containsAll(desired);
       }).firstOrNull;
       final profile = preferred ?? profiles.first;
       final (packet, layout) = material(profile);
       final options = preferred != null ? desired : [
         target,
-        ...packet.geo.candidates(admitted, profile: layout)
+        ...packet.candidates(admitted, profile: layout)
             .where((id) => id != target).take(3),
       ];
       return MaterializedMixTask(
@@ -285,7 +288,7 @@ class MixBank {
       final profiles = profilesFor(c.id)..shuffle(random);
       final profile = profiles.first, geo = material(profiles.first);
       final peers =
-          geo.$1.geo
+          geo.$1
               .candidates(admitted, profile: geo.$2)
               .where((id) => id != c.id)
               .toList()
@@ -377,7 +380,7 @@ class MixBank {
           final geo = material(task.profile!);
           if (task.options.length != 4 ||
               !task.options.contains(task.target) ||
-              !geo.$1.geo
+              !geo.$1
                   .candidates(admitted, profile: geo.$2)
                   .toSet()
                   .containsAll(task.options)) {

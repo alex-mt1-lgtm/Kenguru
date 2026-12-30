@@ -99,7 +99,17 @@ geo-session:is([mode=mix],[mode=mail]) .mix-mail-page:has(.workbench) .v12-runba
   border: 1px solid #b5c8b8;
   background: radial-gradient(ellipse, #edf3e8, #d9e9e1);
 }
-.v12-capital-front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: .16; z-index: -1; }
+.v12-capital-front:not(.v12-podgorica) {
+  align-items: center;
+  padding-block: 24px;
+  background:
+    radial-gradient(ellipse closest-side, #edf3e8 35%, transparent),
+    repeating-linear-gradient(90deg, #165a4810 0 1px, transparent 1px 12.5%),
+    repeating-linear-gradient(#165a4810 0 1px, transparent 1px 16.67%),
+    linear-gradient(150deg, #eaf2e6, #d9e9e1);
+}
+.v12-capital-front p { margin: 0; }
+.v12-podgorica img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .v12-capital-front p { font: 600 clamp(39px, 5.8vw, 78px)/1.08 var(--serif); text-align: center; overflow-wrap: anywhere; color: #173f3a; }
 .v12-podgorica img { object-fit: cover; opacity: 1; }
 .v12-country-front { align-items: center; }
@@ -234,6 +244,7 @@ geo-session:is([mode=mix],[mode=mail]) .mix-mail-page:has(.workbench) .v12-runba
 .v12-suns b { display: block; color: var(--route-green); }
 .v12-city-map { position: relative; margin: 0; border-radius: 8px; overflow: hidden; border: 1px solid #bbcbbf; }
 .v12-city-viewport { height: auto; aspect-ratio: 720 / 390; background: #a8ccdf; }
+.v12-city-loading:not([hidden]) { display: grid; place-items: center; border-radius: 8px; background: #e6ede3; color: #385951; }
 .v12-city-viewport svg { display: block; width: 100%; height: 100%; }
 .v12-city-viewport.whole .city-region, .v12-city-viewport:not(.whole) .city-overview { display: none; }
 .v12-city-viewport .city-overview { background: #fffef8; }

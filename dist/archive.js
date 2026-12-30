@@ -39,11 +39,8 @@ function showArchiveGrade() {
   document.querySelector('.archive-heading .intro').textContent = contest || russian
     ? 'Выбери год конкурса и класс.' : mathIntro;
   for (const link of document.querySelectorAll('footer [data-subject]')) link.hidden = link.dataset.subject !== subject;
-  const contestLesson = contest && (document.getElementById(contest.id + '-' + selectedYear)?.querySelector('.archive-open') ?? contest.querySelector('.archive-open'));
-  const russianLesson = russian ? (document.getElementById('russian-' + lastRussianYear)?.querySelector('.archive-open') ?? russianEditions.querySelector('.archive-open')) : null;
-  const lessonUrl = (contestLesson || russianLesson)?.getAttribute('href')?.replace('./#', '/#') ?? '/';
-  document.querySelector('.archive-back').href = lessonUrl;
-  document.querySelector('.archive-header .site-brand').href = lessonUrl;
+  // Browsing a year must never replace the saved lesson.
+  document.title = subjectPicker.selectedOptions[0].textContent + ' · Архив · Olympiads.pro';
   russianEditions.hidden = !russian;
   gradeNav.hidden = !math;
   const selected = target?.closest('.archive-grade') ?? document.getElementById('grades-3-4');

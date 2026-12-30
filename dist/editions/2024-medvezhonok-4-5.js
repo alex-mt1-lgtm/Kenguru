@@ -9,7 +9,7 @@ globalThis.makeMedvezhonokEdition = function (year, grade, rows, material = {}) 
   const plain = value => value.replace(/<\/?(?:em|strong|u)>/g, '');
   const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const grades = grade.split('-').map(Number);
-  const lessons = rows.map(({author, question, choices, key, review, figure, unrated, points, acceptedAnswers}, index) => {
+  const lessons = rows.map(({author, question, choices, key, review, figure, unrated, points, acceptedAnswers, questionNote}, index) => {
     const [title, idea, check] = review;
     const answer = letters.indexOf(key);
     if (acceptedAnswers && (!acceptedAnswers.includes(answer) || new Set(acceptedAnswers).size !== acceptedAnswers.length ||
@@ -25,6 +25,7 @@ globalThis.makeMedvezhonokEdition = function (year, grade, rows, material = {}) 
       ...(plain(question) !== question ? {formattedQuestion: question} : {}),
       ...(textChoices.some((value,i) => value !== choices[i]) ? {formattedChoices: choices} : {}),
       ...(acceptedAnswers ? {acceptedAnswers} : {}),
+      ...(questionNote ? {questionNote} : {}),
       ...(unrated ? {questionNote: unrated, archiveAnswer: key} : {}),
       ...(figure ? {
         choiceLayout: {options, condition: figure.condition},

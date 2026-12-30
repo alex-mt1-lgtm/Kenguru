@@ -69,11 +69,15 @@ def build_credits(manifests):
     parts = ['''<!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Источники иллюстраций ЧИП · Olympiads.pro</title>
-<style>body{font:1rem/1.6 system-ui,sans-serif;max-width:56rem;margin:auto;padding:1.2rem;color:#172e34;background:#fffefa}h1,h2{line-height:1.2}li{margin-block:.65rem}a{color:#165c56}ul{padding-inline-start:1.5rem}</style>
+<style>body{overflow-wrap:anywhere;font:1rem/1.6 system-ui,sans-serif;max-width:56rem;margin:auto;padding:1.2rem;color:#172e34;background:#fffefa}h1,h2{line-height:1.2}nav{display:flex;flex-wrap:wrap;gap:.25rem .8rem}nav a{padding:.3rem 0}li{margin-block:.65rem}a{color:#165c56}ul{padding-inline-start:1.5rem}</style>
 <main><h1>Источники иллюстраций ЧИП</h1>
 <p>Оригинальные буклеты доступны в уроках. Здесь указаны источники крупных изображений, использованных в тренировочных заданиях.</p>''']
+    parts.append('<nav aria-label="Выпуски по годам">' + ''.join(
+        f'<a href="#y{path.parent.name}">{path.parent.name}</a>' for path in manifests) + '</nav>')
     for path in manifests:
+        parts.append(f'<section id="y{path.parent.name}">')
         parts.extend(credit_lines(path, json.loads(path.read_text(encoding='utf-8'))))
+        parts.append('</section>')
     parts.append('</main>')
     (ASSETS / 'illustrations.html').write_text('\n'.join(parts) + '\n', encoding='utf-8')
 

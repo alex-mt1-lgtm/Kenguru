@@ -239,3 +239,20 @@ test('the first regular result wins across tabs, including a delayed quota retry
     assert.deepEqual(structuredClone(saved.history),{3:{x:[1,Number(correct)]}});
   }
 });
+
+test('each senior grade has a harder follow-up for every subject without repeated tasks',()=>{
+  const set = key=>catalog.find(row=>row.id===key.split('/')[0]);
+  for(let grade=6;grade<=11;grade++){
+    const subjects=new Set();
+    for(const t of core.topics){
+      const edition=set(t.keys[0]);
+      if(grade<edition.grades[0] || grade>edition.grades.at(-1))continue;
+      const more=core.followUp(t.keys);
+      if(!more)continue;
+      assert.equal(more.level,'Вызов');
+      assert.ok(more.keys.every(k=>set(k).id===edition.id && !t.keys.includes(k)));
+      subjects.add(edition.subject||'math');
+    }
+    assert.equal(subjects.size,6);
+  }
+});

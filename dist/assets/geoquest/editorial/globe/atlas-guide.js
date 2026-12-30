@@ -68,7 +68,6 @@ export function setupGuide(atlas) {
   const labels = ['Реки и озёра','Вершины','Столицы','Экспедиции'];
   layerButtons.querySelectorAll('[data-layer]').forEach((button,i) => {
     button.innerHTML=`${icon(layers[i],21)}${labels[i]}<i aria-hidden="true"></i>`;
-    button.setAttribute('role','switch');
   });
   layerButtons.querySelector('[data-action="clear"]').innerHTML=icon('clear',17)+'Сбросить слои';
   atlas.querySelector('.wa-home').innerHTML=icon('world',21);
@@ -263,7 +262,6 @@ export function updateGuideToolbar(atlas) {
   atlas.querySelector('.wa-second .wa-compare-label').textContent=atlas.theme==='biomes' ? 'Биомы' : atlas.theme==='climate' || atlas.mode==='physical' ? 'Климат' : 'Страны';
   for (const layer of atlas.guideLayers.querySelectorAll('[data-layer]')) {
     const enabled=atlas.enabled.has(layer.dataset.layer);
-    layer.setAttribute('aria-pressed',String(enabled));
     layer.setAttribute('aria-checked',String(enabled));
   }
   const climate=atlas.theme==='climate' || compare && atlas.mode==='physical' && !atlas.theme;

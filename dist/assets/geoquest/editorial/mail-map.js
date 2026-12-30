@@ -169,8 +169,23 @@ function scene(choices, layers, W, H) {
           continue;
         for (const ring of rings) {
           let d = "";
-          for (let i = 0; i < ring.length; i += 2)
-            d += (i ? "L" : "M") + x(ring[i] + shift) + " " + y(ring[i + 1]);
+          // A run of points beyond the same edge can be joined outside the
+          // viewport. Keep both endpoints for exact crossings and winding.
+          let lastX, lastY, side = 0, skipped = false;
+          for (let i = 0; i < ring.length; i += 2) {
+            const a = x(ring[i] + shift), b = y(ring[i + 1]);
+            const edge = a < -5 ? 1 : a > W + 5 ? 2 : b < -5 ? 3 : b > H + 5 ? 4 : 0;
+            if (edge && edge === side) skipped = true;
+            else {
+              if (skipped) d += "L" + lastX + " " + lastY;
+              d += (i ? "L" : "M") + a + " " + b;
+              skipped = false;
+            }
+            lastX = a;
+            lastY = b;
+            side = edge;
+          }
+          if (skipped) d += "L" + lastX + " " + lastY;
           paths.push(d + (key === "rivers" ? "" : "Z"));
         }
       }
