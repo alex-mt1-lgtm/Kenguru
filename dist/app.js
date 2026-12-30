@@ -287,6 +287,7 @@ function saveLessonProgress(index = task) {
 }
 const activeSet=()=>CATALOG.find(set=>set.id===selectedDataset);
 const subjectOf = set => set.subject ?? 'math';
+const archiveGradeGroup = grade => ['1-2', '3-4', '5-6', '7-8', '9-11'][Math.min(4, Math.floor((grade - 1) / 2))];
 const subjectNames = {math: 'Математика', ru: 'Русский язык', 'british-bulldog': 'Английский язык',
   'golden-fleece': 'История и культура', kit: 'Информатика', chip: 'Окружающий мир'};
 const compactSubject = {'british-bulldog': 'Английский', 'golden-fleece': 'История', chip: 'Окруж. мир'};
@@ -498,11 +499,20 @@ function renderMatching(lesson, step) {
       : '<span>' + (states[i].selected === null ? 'Ответ пропущен' : 'Твой выбор — ' + answerLetter(states[i].selected)) + '</span>';
     const solution = step === lastStep() || step === offset + 1
       ? '<strong>' + number + ' — ' + answerLetter(part.answer) + ' · ' + escapeAnswerText(part.choices[part.answer]) + '</strong>' : '';
-    return '<div class="matching-item"><b>' + label + '</b><button class="figure-thumbnail" type="button" aria-haspopup="dialog" data-match-image="' + offset +
+    const mark = !step ? '' : states[i].selected===null ? '—' :
+      (part.acceptedAnswers??[part.answer]).includes(states[i].selected)?'✓':'×';
+    return '<div class="matching-item'+ (step===offset+1?' active-pair':'')+'"><b>' + (step ? number+' '+mark : label) + '</b><button class="figure-thumbnail" type="button" aria-haspopup="dialog" data-match-image="' + offset +
       '" aria-label="Увеличить рисунок ' + number + '"><img src="' + escapeAnswerText(figure.src) + '" alt="' +
       escapeAnswerText(figure.alt) + '"></button>' + control + solution + '</div>';
   });
   $('matchingAnswers').innerHTML = rows.join('');
+  $('matchingAnswers').classList.toggle('pair-review',step>0);
+  if (study && step>0 && step<=parts.length) {
+    const thumb=$('matchingAnswers').querySelector('.active-pair button').cloneNode(true);
+    thumb.classList.add('pair-detail');
+    thumb.id='currentPair';
+    $('studyMaterial').append(thumb);
+  }
 }
 
 function renderAnswers() {
@@ -516,11 +526,13 @@ function renderAnswers() {
   $('numericEntry').hidden = !written || st.step !== 0;
   if (written) {
     const input = $('numericAnswer');
+    input.removeAttribute?.('aria-invalid');
     input.value = st.selected ?? '';
     input.inputMode = numeric ? 'numeric' : 'text';
     input.maxLength = numeric ? 9 : 32;
     input.placeholder = numeric ? 'Целое число' : 'Короткий ответ';
   }
+  if (study) $('currentPair')?.remove();
   $('matchingAnswers').hidden = !lesson.matching;
   if (lesson.matching) renderMatching(lesson, st.step);
   $('answers').hidden = Boolean(lesson.matching) || written || st.step !== 0;
@@ -650,7 +662,7 @@ function renderPicker() {
   const shortGrade = firstGrade === lastGrade ? String(firstGrade) : `${firstGrade}–${lastGrade}`;
   $('archiveShortLabel').textContent = `${set.year} · ${shortGrade}`;
   $('editionToggle').setAttribute('aria-label', `${subjectNames[subject]}, ${set.year} · ${set.label}. Выбрать предмет и выпуск`);
-  const gradeGroup = ['1-2', '3-4', '5-6', '7-8', '9-11'][Math.min(4, Math.floor((firstGrade - 1) / 2))];
+  const gradeGroup = archiveGradeGroup(firstGrade);
   const russianHash = set.year === 2025 ? 'russian' : 'russian-' + set.year;
   const archiveHash = subject === 'ru' ? russianHash : subject === 'math' ? 'grades-' + gradeGroup : subject;
   $('editionArchive').href = '/archive.html#' + archiveHash;
@@ -860,6 +872,7 @@ function applyLessonStep(step) {
     if (playing) pause();
     return;
   }
+  const firstReview = study && step > 0 && current().step === 0;
   const awards = [];
   for (const index of parts.length ? parts : [task]) {
     const duplicate = step > 0 && states[index].step === 0 && study?.record(index) === false;
@@ -876,6 +889,13 @@ function applyLessonStep(step) {
   resetPosition(current());
   render();
   saveLessonProgress();
+  if (firstReview && !playing) {
+    const verdict=$('answerVerdict');
+    verdict.focus({preventScroll:true});
+    verdict.scrollIntoView({block:'nearest'});
+    if (verdict.getBoundingClientRect().bottom > innerHeight - 135)
+      verdict.scrollIntoView({block:'center'});
+  }
 }
 function navigate(n){finishMark();pause();showTaskDrawing();showLessonStep(Math.max(0,Math.min(lastStep(),n)))}
 let navigationRequest = 0;
@@ -1400,7 +1420,7 @@ $('matchingAnswers').addEventListener('change', event => {
   states[index].selected = select.value === '' ? null : Number(select.value);
   saveLessonProgress(index);
 });
-$('matchingAnswers').addEventListener('click', event => {
+$('lessonPlayer').addEventListener('click', event => {
   const button = event.target.closest('[data-match-image]');
   if (!button) return;
   const gallery = matchingParts().map((i, n) => {
@@ -1414,16 +1434,20 @@ $('numericAnswer').addEventListener('input', event => {
   if (study?.submitted()) return;
   if (current().step !== 0) return;
   const value = event.target.value.trim();
+  const validate = () => {
+    event.target.setAttribute?.('aria-invalid',String(!!value && current().selected===null));
+    saveLessonProgress();
+  };
   if (LESSONS[task].textAnswer !== undefined) {
     current().selected = /^[A-Za-z0-9]{1,32}$/.test(value) ? value : null;
     $('feedback').textContent = value && current().selected === null ? 'Используй латинские буквы и цифры.' : '';
-    saveLessonProgress();
+    validate();
     return;
   }
   if (!Number.isInteger(LESSONS[task].numericAnswer)) return;
   current().selected = /^\d{1,9}$/.test(value) ? Number(value) : null;
   $('feedback').textContent = value && current().selected === null ? 'Введи целое число от 0 до 999999999.' : '';
-  saveLessonProgress();
+  validate();
 });
 $('answers').addEventListener('click', e => {
   if (study?.submitted()) return;
@@ -1441,6 +1465,16 @@ $('answers').addEventListener('click', e => {
   else $('feedback').textContent = `Твой выбор — ${answerLetter(current().selected)}. ${followUp}`;
   saveLessonProgress();
 });
+if (study) {
+  $('skipInvalid').onclick = () => {
+    if (!study.exam() && current().step===0 && !study.submitted()) navigate(1);
+  };
+  $('numericAnswer').addEventListener('keydown',event=>{
+    if (event.key!=='Enter' || event.isComposing || current().step || study.exam()) return;
+    event.preventDefault();
+    if (current().selected!==null) $('next').click();
+  });
+}
 $('next').onclick = () => study?.exam() ? study.move(1) : navigate(current().step + 1);
 $('back').onclick = () => navigate(current().step - 1);
 $('nextTask').onclick = async () => {
@@ -1467,6 +1501,11 @@ $('repeat').onclick = () => {
 };
 const lessonMenus = [$('profileMenu'), $('editionMenu'), $('draftNotesMenu'), $('draftSurfaceMenu')];
 
+document.addEventListener('focusin', e => {
+  for (const menu of lessonMenus) {
+    if (menu.open && !menu.contains(e.target)) menu.open = false;
+  }
+});
 document.addEventListener('click', e => {
   for (const menu of lessonMenus) {
     if (menu.open && !menu.contains(e.target)) menu.open = false;
@@ -1495,6 +1534,8 @@ document.addEventListener('keydown', e => {
   if (study?.onDesk() || (streamedEditions && !ready)) return;
   if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.altKey || e.ctrlKey || e.metaKey ||
     e.target.closest?.('.lesson-header, .task-navigation, .draft-controls')) return;
+  // Opening a solution records the first attempt. Only the explicit button can do that.
+  if (study && current().step === 0) return;
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
     e.preventDefault();
     const fromChapter = e.target.closest?.('#chapters button');

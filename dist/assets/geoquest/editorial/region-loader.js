@@ -50,8 +50,9 @@ const regionKey = ids => matchMedia("(max-width: 760px)").matches + ":" + ids.jo
 
 export async function drawRegion(ids, selected, correct, all, letters) {
   if (!selected && !correct && prepared?.key === regionKey(ids)) {
-    const result = await prepared.pending;
-    prepared = null;
+    const active = prepared;
+    const result = await active.pending;
+    if (prepared===active) prepared = null;
     if (result) return result;
   }
   const compact = matchMedia("(max-width: 760px)").matches;

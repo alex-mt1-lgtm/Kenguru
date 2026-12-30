@@ -103,3 +103,6 @@ export const escape = (x) =>
       ],
   );
 export const resource = (path) => "assets/" + path;
+
+// The country catalogue uses paths from the Geoquest root, also under /_releases/.
+export const flagPath = country => country.flag.replace(/^\/+/, "");

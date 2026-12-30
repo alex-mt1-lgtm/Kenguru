@@ -108,6 +108,25 @@ function chartLabels(voyage, project) {
   }).join("");
 }
 
+// Keep the route stationary. Only shift a label if it touches a stop or another label.
+function positionNames(outline,points) {
+  const used = [...points.querySelectorAll('.trail-point')].map(pin=>{
+    const {e:x,f:y}=pin.transform.baseVal.getItem(0).matrix;
+    return {x:x-16,y:y-16,width:32,height:32};
+  });
+  const names=[...outline.querySelectorAll('text')].map(node=>[node,node.getBBox()]);
+  for (const [node,b] of names) {
+    const x=Math.max(4,Math.min(b.x,width-b.width-4));
+    for (const dy of [0,-21,21,-42,42,-63,63,-84,84]) {
+      const y=b.y+dy;
+      if (y<4 || y+b.height>height-4 || used.some(r=>x<r.x+r.width+4 && x+b.width+4>r.x && y<r.y+r.height+4 && y+b.height+4>r.y)) continue;
+      node.setAttribute("transform",`translate(${x-b.x},${dy})`);
+      used.push({x,y,width:b.width,height:b.height});
+      break;
+    }
+  }
+}
+
 function markersSvg(main, places, project, chosen) {
   return places
     .filter((place) => place === chosen || place.chapters.some((id) => main.includes(id)))
@@ -267,6 +286,7 @@ if (typeof customElements !== "undefined" && !customElements.get("geo-expedition
       ).join("");
 
       this.layers.points.innerHTML = markersSvg(main, this.places, this.project, at);
+      if (!this.detail) positionNames(this.layers.outline,this.layers.points);
       if (focusPin) this.layers.points.querySelector("[aria-pressed='true']")?.focus({ preventScroll: true });
 
       this.querySelector(".trail-place").innerHTML = placeDetails(

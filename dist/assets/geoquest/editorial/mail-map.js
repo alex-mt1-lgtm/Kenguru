@@ -277,7 +277,8 @@ function crosses([x, y, u, v], [a, b, c, d]) {
   return side(a, b) * side(c, d) < 0 && other(x, y) * other(u, v) < 0;
 }
 
-let cached;
+// A review and the next question can be in flight together.
+const scenes = new Map();
 const outlines = "editorial/mail-atlas/outlines/";
 export function countryOutline(id) {
   if (!/^[a-z]{3}$/.test(id)) throw Error("Неизвестный код страны.");
@@ -294,12 +295,18 @@ export function countryOutline(id) {
 export async function mailAtlas({ids, compact, selected, correct, countries, letters}) {
   const W = compact ? 510 : 856, H = compact ? 442 : 523;
   const key = W + ":" + ids.join();
-  if (cached?.key !== key) {
-    const [layers, ...choices] = await Promise.all([json("editorial/mail-atlas/layers.json"), ...ids.map(countryOutline)]);
-    if (choices.some((c, i) => c?.countryId !== ids[i])) throw Error("Неизвестный контур.");
-    cached = {key, ...scene(choices, layers, W, H)};
+  let pending = scenes.get(key);
+  if (!pending) {
+    pending = Promise.all([json("editorial/mail-atlas/layers.json"), ...ids.map(countryOutline)])
+      .then(([layers,...choices]) => {
+        if (choices.some((c, i) => c?.countryId !== ids[i])) throw Error("Неизвестный контур.");
+        return scene(choices, layers, W, H);
+      });
+    scenes.set(key,pending);
+    if (scenes.size>2) scenes.delete(scenes.keys().next().value);
+    pending.catch(()=>{ if (scenes.get(key)===pending) scenes.delete(key); });
   }
-  const { base, land, options, bar, km, waters, landmarks } = cached;
+  const { base, land, options, bar, km, waters, landmarks } = await pending;
   const islets = options.every(option => option.radius < 19);
   const thumbnails = options.map(option => option.thumbnail);
   const labelOffsets = options.some(o => o.id === "lca") ? {

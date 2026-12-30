@@ -705,12 +705,13 @@ async function render(scroll = true) {
       if (location.hash !== page.href) history.replaceState(history.state, "", page.href);
       if (page.view === "practice") {
         mountCheck(root.querySelector(".voyage-check"), page.v);
-      } else {
-        log((d) => {
-          d.lastChapter = { id: page.id, part: page.current.id, view: page.view };
-          d.voyageChapters = { ...d.voyageChapters, [page.id]: page.current.id };
-        });
       }
+      log((d) => {
+        d.lastChapter = { id: page.id, part: page.current.id, view: page.view === "practice" ? "read" : page.view,
+          title: page.current.title, voyage: page.v.title,
+          total: page.v.mainCardIds.length, checks: page.v.activities.length };
+        d.voyageChapters = { ...d.voyageChapters, [page.id]: page.current.id };
+      });
       if(page.view!=="practice")logChapter(page.v,page.current);
       if (page.map) {
         const { plateViews } = await import("./reader.js");
@@ -893,6 +894,9 @@ const menuToggle = document.querySelector(".menu-toggle");
 const siteMenu = document.querySelector("#site-menu");
 const menuIsOpen = () => menuToggle.getAttribute("aria-expanded") === "true";
 const setMenu = (open) => menuToggle.setAttribute("aria-expanded", String(open));
+document.addEventListener("focusin", ({target}) => {
+  if (menuIsOpen() && !siteMenu.contains(target) && !menuToggle.contains(target)) setMenu(false);
+});
 menuToggle.addEventListener("click", () => setMenu(!menuIsOpen()));
 siteMenu.addEventListener("click", (event) => {
   const destination = event.target.closest("a");

@@ -201,12 +201,13 @@ export async function countryQuestion(s, task, all, answer, correct, next, award
     if (cities) {
       // Show the verdict and let the player continue even on a slow map request.
       panels = '<div class="v12-city-viewport v12-city-loading" hidden>Загружаем карту…</div>';
-      s.renderReview = async id => {
+      s.renderReview = async (id,painted,active) => {
         if (!task.options.includes(id)) return "";
         const [geo, capitals, places] = await Promise.all([
           region(id), json("editorial/capital-stories.json").catch(() => ({})),
-          json("editorial/globe/countries.json").catch(() => []),
+          json("editorial/globe/countries.json").catch(() => []), painted,
         ]);
+        if (!active()) return "";
         const country = all.get(id);
         const city = places.find(place => place.id === id);
         return city ? cityPanel({ ...city, story: capitals[id] }, geo, true) :
@@ -214,9 +215,11 @@ export async function countryQuestion(s, task, all, answer, correct, next, award
       };
     } else {
       panels = '<p class="v12-flag-loading" hidden>Загружаем историю флага…</p>';
-      s.renderReview = async id => {
+      s.renderReview = async (id,painted,active) => {
         if (!task.options.includes(id)) return "";
         const f = await json("editorial/flag-stories.json").catch(() => ({}));
+        await painted;
+        if (!active()) return "";
         return flagHistory(all.get(id), f[id], flagCards);
       };
     }

@@ -44,6 +44,7 @@ def verify_navigation(page):
     expect(water).to_have_attribute("aria-checked", "false")
     view.get_by_role("button", name="Сбросить слои").click()
     expect(water).to_have_attribute("aria-checked", "true")
+    expect(view.get_by_role("list", name="Высоты на карте")).to_contain_text("1 134 м")
     view.locator(".wa-guide-task summary").click()
     expect(view.locator(".wa-guide-task details p")).to_contain_text("1 134 м")
 
@@ -55,6 +56,14 @@ def verify_navigation(page):
     expect(view.locator(".wa-tokyo-inset")).to_be_visible()
     view.get_by_role("button", name="Справка о Японии").click()
     expect(page.locator("geo-guide > aside")).to_contain_text("Отметить как изученную")
+    page.locator("select[data-country]").select_option("fra")
+    expect(search).to_have_value("Франция")
+    expect(view.locator(".wa-place-head h2")).to_have_text("Франция")
+    expect(page.locator(".nation-head h2")).to_have_text("Франция")
+    expect(view).to_have_attribute("country", "fra")
+    page.wait_for_function("""() => [...document.querySelectorAll('.wa-place-head img,.nation-head img')]
+        .filter(img => img.complete && img.naturalWidth > 0).length === 2""")
+    assert page.url.endswith('/atlas/globe/fra')
 
     view = load(page, 31)
     expect(view.locator(".wa-map-pair canvas")).to_have_count(2)

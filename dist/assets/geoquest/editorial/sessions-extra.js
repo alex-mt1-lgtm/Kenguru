@@ -902,7 +902,17 @@ function initWorld(s, world) {
   cursor.hidden = true;
   cursor.setAttribute("aria-hidden", "true");
   if (playable) stage.querySelector(".world-points").append(cursor);
+  // Retain the same selection node across clicks, zoom and pan.
+  let selection = stage.querySelector(".world-selection");
+  if (playable && !selection) {
+    selection = document.createElement("span");
+    selection.className = "world-selection";
+    selection.setAttribute("aria-hidden","true");
+    selection.hidden = true;
+    stage.querySelector(".world-points").append(selection);
+  }
   const points = [...stage.querySelectorAll("[data-x]")];
+  if (playable && !points.includes(selection)) points.push(selection);
   // A wrong answer can lie on the other side of the world from the target.
   if (s.answered && s.local.xy && s.local.xy.id !== s.local.target?.id && stage.querySelector(".revealed"))
     delete s.local.worldView;
@@ -950,6 +960,7 @@ function initWorld(s, world) {
       cursor.style.top = (cursor.dataset.y - top) * 100 / height + "%";
     }
     for (const point of points) {
+      if (point===selection && !s.local.xy) continue;
       const px = (Number(point.dataset.x) - left) / w;
       const py = (Number(point.dataset.y) - top) / height;
       point.hidden = px < 0 || py < 0 || px > 1 || py > 1;
@@ -1080,7 +1091,7 @@ function initWorld(s, world) {
       if (!id) {
         delete s.local.xy;
         delete s.local.pick;
-        stage.querySelector(".world-selection")?.remove();
+        selection.hidden = true;
         message.textContent = world.dataset.world === "ocean"
           ? "Выбери точку в океане или в одном из его морей."
           : "Выбери точку на суше внутри материка.";
@@ -1088,7 +1099,14 @@ function initWorld(s, world) {
       }
       s.local.xy = { x: p.x, y: p.y, id };
       s.local.pick = id;
-      await s.paint();
+      selection.dataset.x=p.x;
+      selection.dataset.y=p.y;
+      selection.hidden=false;
+      selection.style.left=((p.x-view.x)*view.scale/worldWidth+.5)*100+"%";
+      selection.style.top=((p.y-view.y)*view.scale/worldHeight+.5)*100+"%";
+      cursor.hidden=true;
+      message.textContent="Точка выбрана";
+      s.enable();
       if (keyboard) s.querySelector("[data-act=check]")?.focus({ preventScroll: true });
     } catch (error) {
       message.textContent = error.message;
@@ -1151,12 +1169,10 @@ export function afterExtra(s) {
     if (loading) loading.hidden = !pending;
     if (pending) {
       host.setAttribute("aria-busy", "true");
-      // Let the browser paint the answer or tab change before building the SVG.
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      if (current !== request || !host.isConnected) return;
       let article;
       try {
-        article = await renderReview(id);
+        const painted = new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        article = await renderReview(id,painted,()=>current===request && host.isConnected);
       } catch {
         if (current !== request || !host.isConnected) return;
         loading.textContent = "Не удалось показать разбор. Нажми на вариант ещё раз.";

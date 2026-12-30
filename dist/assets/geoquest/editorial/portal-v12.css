@@ -206,10 +206,6 @@ body>main {min-height:calc(100svh - 68px)}
  .trial-map.polar {width:min(100%,690px);margin:auto}
 }
 @media(max-width:700px) {
- .trial-map:not(.polar) .trial-port {aspect-ratio:1.47}
- .trial-map:not(.polar) .trial-layer {min-width:665px}
- .trial-map.polar .trial-port {aspect-ratio:1.25}
- .trial-map.polar .trial-layer {min-width:480px}
  .trial-map figcaption {flex-wrap:wrap;gap:8px}
  .trial-mobile {display:block;width:100%}
  .trial-pick {display:none}
@@ -359,3 +355,12 @@ body>main {min-height:calc(100svh - 68px)}
 .log-dialog geo-expedition-trail[preview] .trail-links {display:none}
 .trial-choice-dot {visibility:hidden}
 .terrain-tag[aria-pressed=true] .trial-choice-dot {visibility:visible}
+
+.trial-layer {container-type:inline-size}
+.trial-letter {display:none}
+@container (max-width:600px) {
+  .trial-layer .terrain-tag[data-value] > :not(.trial-letter):not(.terrain-pin),
+  .trial-layer .terrain-tag[data-value] .terrain-pin path {display:none}
+  .trial-layer .terrain-tag .trial-letter {display:block}
+  .trial-layer .terrain-tag[aria-pressed=true] .trial-letter text {fill:white}
+}

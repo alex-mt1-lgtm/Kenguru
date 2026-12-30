@@ -1,6 +1,6 @@
 import { geoStore as localStorage } from "./storage.js";
 import { shuffled } from "./order.js";
-import { json, call, escape as h } from "./data-service.js";
+import { json, call, flagPath, escape as h } from "./data-service.js";
 import { tracks, trackBranches } from "./trails/tracks.js";
 
 const ledger = "geoquest.explore.v1";
@@ -182,7 +182,7 @@ const regionCard = (c, all) => {
     .map((id) => all.find((x) => x.id === id))
     .filter(Boolean);
   const learned = !!read().countries?.[c.id];
-  return `<div class="nation-head"><img src="${h(c.flag)}" alt=""><h2>${h(c.name)}</h2></div>
+  return `<div class="nation-head"><img src="${h(flagPath(c))}" alt=""><h2>${h(c.name)}</h2></div>
  <div class="nation-facts"><p><small>Столица</small>${h(c.capital)}</p><p><small>Население · ${h(c.year)}</small>${Number(c.population).toLocaleString("ru-RU")}</p></div>
  ${c.capitalNote ? "<p>" + h(c.capitalNote) + "</p>" : ""}${c.flagNote ? "<p>" + h(c.flagNote) + "</p>" : ""}
  <p>${h(c.terrain)}</p><p class="field-fact">${h(c.fact)}</p>
@@ -218,10 +218,15 @@ class GeoGuide extends HTMLElement {
       if (!country) return;
       select.value = id;
       panel.innerHTML = regionCard(country, all);
-      if (move) map.locate(id);
-      history.replaceState(history.state, "", "#/atlas/globe/" + id);
+      if (move) {
+        map.setAttribute("country",id);
+        map.syncGuidePlace?.(id);
+        map.locate(id);
+      }
+      const path = map.region==="tokyo" && id==="jpn" ? "tokyo" : id;
+      history.replaceState(history.state, "", "#/atlas/globe/" + path);
     };
-    if (select.value) map.locate(select.value);
+    if (select.value) open(select.value);
     map.addEventListener("country", (e) => open(e.detail, false));
     select.onchange = () => {
       if (select.value) open(select.value);
@@ -589,7 +594,7 @@ export async function recent(el) {
     .filter(Boolean)
     .map(
       (c) =>
-        `<a href="#/atlas/globe/${c.id}"><img src="${h(c.flag)}" alt="">${h(c.name)}</a>`,
+        `<a href="#/atlas/globe/${c.id}"><img src="${h(flagPath(c))}" alt="">${h(c.name)}</a>`,
     )
     .join("");
   if (!el.innerHTML) {

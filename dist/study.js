@@ -107,13 +107,28 @@ globalThis.Study = (() => {
       panel('Не удалось скопировать журнал','<p>Гостевые записи сохранены. Проверь доступное место в браузере.</p>');
     }
   }
+  function voyageLink(){
+    const prefix=activeProfileId?'olympiads:geo:'+activeProfileId+':':'';
+    try {
+      const log=JSON.parse(localStorage.getItem(prefix+'geoquest.web.journal.v1'));
+      const progress=JSON.parse(localStorage.getItem(prefix+'geoquest.explore.v1')) || {};
+      const last=log?.lastChapter;
+      if(!last?.part || !last.id)return '';
+      const path=[last.id,last.part].map(encodeURIComponent).join('/');
+      const title=escape(last.voyage || 'Экспедиция');
+      const complete=last.checks && progress.checks?.[last.id]?.length>=last.checks;
+      const read=last.total && progress.chapters?.[last.id]?.length>=last.total;
+      const detail=complete?'Все ответы верны':read?'Все главы прочитаны':escape(last.title || 'Продолжить чтение');
+      return `<a class="geo-continue" href="/#geoquest/voyage/${path}">${title} · ${detail} →</a>`;
+    }catch{return '';}
+  }
   function geoCard(){
     const {recent}=geoProgress();
     return `<section class="geo-card" aria-label="Геоквест">
       <h2><a href="/#geoquest">Геоквест</a></h2>
       <p>Экспедиции, интерактивный атлас и приключения с Зайкой</p>
       <div class="study-actions"><a class="geo-start" href="/#geoquest">Открыть Геоквест →</a>
-      ${recent?`<a class="geo-continue" href="${escape(recent.url)}">Продолжить · ${escape(recent.title)} · ${recent.position+1} из ${recent.total}</a>`:''}</div>
+      ${recent?`<a class="geo-continue" href="${escape(recent.url)}">Продолжить · ${escape(recent.title)} · ${recent.position+1} из ${recent.total}</a>`:''}${voyageLink()}</div>
     </section>`;
   }
   function historyPanel(){
@@ -200,12 +215,16 @@ globalThis.Study = (() => {
       expiryTimer=setTimeout(()=>{if(onDesk())home();},Math.min(2147483647,book.run.end-Date.now()+50));
     const last=savedTaskIndex();
     const currentSet=last>=0?setOf(keyAt(last)):null;
+    const archive='/archive.html#grades-'+archiveGradeGroup(book.grade);
+    document.querySelector('.homeArchive').href=archive;
     const recent=!!currentSet;
+    const finished=recent&&book.lastRegular===currentSet.id;
     const open=book.run&&!book.run.submitted;
     const due=pending().filter(k=>book.errors[k].due<=day()).length;
     const active=open||recent;
     const headline=open?book.run.title:recent?names[subjectOf(currentSet)]:'С чего начнём?';
     const sub=open&&expired?'Время вышло':open?'Задание '+(book.run.pos+1)+' из '+book.run.keys.length:
+      finished?`${currentSet.year} · ${currentSet.label} · Вариант завершён`:
       recent?`${currentSet.year} · ${currentSet.label} · Задача ${taskPosition(currentSet,last).join(" из ")}`:
       'Выбери класс и открой олимпиаду по любимому предмету.';
     const cards=Object.entries(names).map(([subject,name])=>{
@@ -216,36 +235,51 @@ globalThis.Study = (() => {
         <span>${name}</span><small>${fallback?'Ближайший вариант · ':['chip','kit'].includes(subject)?'Последний доступный · ':''}${set.year} · ${set.label}</small></span><b aria-hidden="true">→</b></button>`;
     }).join('');
     $('studyDesk').innerHTML=`
-      <section class="desk-intro"><div><div class="desk-kicker">${active?'Продолжить занятие':'Школьные олимпиады'}</div>
+      <section class="desk-intro"><div><div class="desk-kicker">${!open&&finished?'Результаты':active?'Продолжить занятие':'Школьные олимпиады'}</div>
         <h1>${escape(headline)}</h1><p>${escape(sub)}</p>
-        <div class="study-actions">${active?btn(open?(expired?'Посмотреть результат →':'Продолжить →'):'К задаче '+LESSONS[last].number+' →',open?'resume':'go',last,'solid'):field('Мой класс','homeGrade',gradeList(book.grade))}
+        <div class="study-actions">${!open&&finished?btn('Итоги варианта →','regular-last',book.lastRegular,'solid'):active?btn(open?(expired?'Посмотреть результат →':'Продолжить →'):'К задаче '+LESSONS[last].number+' →',open?'resume':'go',last,'solid'):field('Мой класс','homeGrade',gradeList(book.grade))}
         ${btn('Выбрать вариант','setup')}</div></div></section>
       <div class="desk-tools">
         ${[['topics','По темам','Тренировка на 10 минут'],['exam','Пробная олимпиада','С таймером или без'],['errors','Мои ошибки',due?'Пора повторить · '+due:'Повторение по дням'],['stats','Мой прогресс','Итоги за неделю']].map(([id,title,desc])=>`<button data-learn="${id}" type="button"><i class="tool-${id}" aria-hidden="true"></i><span><strong>${title}</strong><small>${desc}</small></span></button>`).join('')}
       </div>
-      <div class="desk-row"><h2>Предметы</h2>${active?field('Мой класс','homeGrade',gradeList(book.grade)):'<a href="/archive.html">Все годы и классы →</a>'}</div>
+      <div class="desk-row"><h2>Предметы</h2>${active?field('Мой класс','homeGrade',gradeList(book.grade)):`<a href="${archive}">Все годы и классы →</a>`}</div>
       <div class="subjects">${cards}</div>
       ${geoCard()}
       <div class="study-actions">
       ${all.length?btn('История занятий · '+all.length,'history'):''}
       ${active&&open&&recent?btn('Вернуться к варианту · '+caption(currentSet),'go',last):''}
       ${latest?btn('Последний результат · '+escape(latest.title),'attempt',latest.id):''}
-      ${book.lastRegular?btn('Итоги варианта · '+caption(editions.get(book.lastRegular)),'regular-last',book.lastRegular):''}
+      ${book.lastRegular&&(!finished||open)?btn('Итоги варианта · '+caption(editions.get(book.lastRegular)),'regular-last',book.lastRegular):''}
       </div><p class="study-small">${escape(accountProfile?.name||'Гость')} · Журнал, пробные работы и Геоквест сохраняются в этом браузере. ${activeProfileId?'Обычные решения также сохраняются в аккаунте.':'Войди в аккаунт для синхронизации решений и участия в рейтинге.'}</p>
       ${!activeProfileId && (recent||book.run)?btn('Очистить гостевой журнал','clear'):''}`;
   }
   function setup(trial=false,subject='math',selected=''){
     const set=editions.get(selected)||choose(CATALOG,subject,book.grade);
-    const list=CATALOG.filter(s=>subjectOf(s)===subject).sort((a,b)=>b.year-a.year||a.grades[0]-b.grades[0]);
-    const preferred=list.filter(s=>s.grades[0]<=book.grade&&s.grades.at(-1)>=book.grade);
-    const opt=s=>[s.id,s.year+' · '+s.label];
+    const grade=set.grades[0]<=book.grade&&book.grade<=set.grades.at(-1)?book.grade:set.grades[0];
     panelContext={trial,subject};
     panel(trial?'Пробная олимпиада':'Выбрать вариант',`<div class="study-fields">
-      ${field('Конкурс','studySubject',options(Object.entries(names),subject))}
-      ${field('Вариант','studySet',`<optgroup label="Для ${book.grade} класса">${options(preferred.map(opt),set.id)}</optgroup><optgroup label="Другие классы">${options(list.filter(s=>!preferred.includes(s)).map(opt),set.id)}</optgroup>`)}
+      ${field('Предмет и конкурс','studySubject',options(Object.entries(names).map(([id,name])=>[id,subjectNames[id]+' · '+name]),subject))}
+      ${field('Класс','studyGrade',gradeList(grade)+'<option value="0">Все классы</option>')}
+      ${field('Год и вариант','studySet','')}
       ${trial?'<label>Время в минутах<input id="minutes" inputmode="numeric" type="number" min="1" max="360" placeholder="Без ограничения"></label>':''}</div>
       <p id="rules"></p><p id="audioCheck" role="status"></p>
       <div class="study-actions">${btn(trial?'Начать пробную':'Перейти к задачам','begin','','solid')}${trial?'':btn('Пробная олимпиада','convert')}</div>`);
+    fillSets(set.id);
+  }
+  function fillSets(selected){
+    const subject=panelContext.subject=$('studySubject').value;
+    const grade=Number($('studyGrade').value);
+    const list=CATALOG.filter(s=>subjectOf(s)===subject && (!grade || (s.grades[0]<=grade&&grade<=s.grades.at(-1))))
+      .sort((a,b)=>b.year-a.year||a.grades[0]-b.grades[0]);
+    const select=$('studySet');
+    select.disabled=!list.length;
+    select.innerHTML=options(list.map(s=>[s.id,s.year+' · '+s.label]),selected||select.value);
+    if(!list.length){
+      $('rules').textContent='Для этого класса нет выпусков. Выбери другой класс или «Все классы».';
+      $('audioCheck').textContent='';
+      $('studyPanel').querySelector('[data-learn=begin]').disabled=true;
+      return;
+    }
     checkSet();
   }
   async function checkSet(){
@@ -294,14 +328,27 @@ globalThis.Study = (() => {
     launch('exam',caption(set),visibleTasks(set).map(keyAt),Number(time.value));
   }
   function themes(grade=book.grade){
+    const subjects=new Set();
     const list=topics.map((t,i)=>{
       const set=setOf(t.keys[0]);
       if(!t.keys.every(k=>setOf(k).grades[0]<=grade&&setOf(k).grades.at(-1)>=grade))return '';
-      return `<button class="study-item" data-learn="topic" data-value="${i}"><strong>${t.title}</strong>
+      const subject=subjectOf(set);
+      subjects.add(subject);
+      return `<button class="study-item" data-topic-subject="${subject}" data-learn="topic" data-value="${i}"><strong>${t.title}</strong>
         <span>${t.skill}</span><small>${names[subjectOf(set)]} · ${set.label} · ${t.level} · Заданий — ${t.keys.length}</small></button>`;
     });
     const count=quantity(list.filter(Boolean).length,'тренировка','тренировки','тренировок');
-    panel('Тренировки по темам',field('Класс','themeGrade',gradeList(grade))+'<p>Для '+grade+' класса — '+count+'. '+note+'</p><div class="study-grid">'+list.join('')+'</div>',true);
+    panel('Тренировки по темам',field('Класс','themeGrade',gradeList(grade))+'<p>Для '+grade+' класса — '+count+'. '+note+'</p>'+
+      (subjects.size>1?'<div class="topic-filter">'+btn('Все','filter-topic')+[...subjects].map(id=>
+        btn(`<img src="assets/study/${id}.svg" alt="">${subjectNames[id]}`,'filter-topic',id)).join('')+'</div>':'')+
+      '<div class="study-grid">'+list.join('')+'</div>',true);
+    filterTopics('');
+  }
+  function filterTopics(id){
+    for(const item of $('studyPanel').querySelectorAll('[data-topic-subject]'))
+      item.hidden=!!id&&item.dataset.topicSubject!==id;
+    for(const button of $('studyPanel').querySelectorAll('[data-learn=filter-topic]'))
+      button.setAttribute('aria-pressed',String(id===button.dataset.value));
   }
   function pending(){
     return Object.keys(book.errors).filter(k=>indices.has(k)&&!book.errors[k].done).sort((a,b)=>book.errors[a].due-book.errors[b].due);
@@ -318,9 +365,19 @@ globalThis.Study = (() => {
         <small>${caption(setOf(k))} · ${dateLabel(e.day)} · ${e.first==null?'Открыт разбор':'Ошибка'}<br>Повтор ${e.wins+1} из 2 · ${e.due<=day()?'сегодня':dateLabel(e.due)}</small></div>${btn('Решить','repeat-one',k)}</div>`;
       }).join('')}`);
   }
-  function repeat(keys){
+  function warmup(keys){
+    const todo=repeatList(keys);
+    if(todo.length===keys.length)return repeat(keys);
+    panel('Порядок повторения','<ol>'+todo.map(k=>'<li>'+(keys.includes(k)?'Повтор':'Разминка')+' · '+
+      escape(caption(setOf(k)))+' · № '+k.split('/')[1]+'</li>').join('')+'</ol>'+
+      btn('Начать с разминки','mistakes',keys.join(','),'solid')+btn('Только мои ошибки','no-warmup',keys.join(',')));
+  }
+  function repeatList(keys){
     const seen=new Set(Object.values(book.history).flatMap(row=>Object.keys(row)));
-    const todo=StudyCore.sequence(keys,seen);
+    return StudyCore.sequence(keys,seen);
+  }
+  function repeat(keys){
+    const todo=repeatList(keys);
     launch('repeat','Работа над ошибками',todo,0,keys);
   }
   function stats(){
@@ -346,7 +403,7 @@ globalThis.Study = (() => {
       ${activeProfileId?'<p>Общий рейтинг · '+formatRatingPoints(getProfileRating().points)+'</p>':''}
       <div class="study-actions">${btn('Мои ошибки','errors')}${attempts().length?btn('История занятий','history'):''}
       ${activeProfileId?'':btn('Войти в аккаунт','signin')}</div>
-      <h3>Геоквест</h3><p>Завершено приключений и испытаний — ${geoProgress().completed}. Результаты не влияют на рейтинг олимпиад.</p><a href="/#geoquest/journal">Мой журнал →</a>
+      <h3>Геоквест</h3><p>Завершено приключений и испытаний — ${geoProgress().completed}. Результаты не влияют на рейтинг олимпиад.</p><div class="study-actions">${voyageLink()}<a href="/#geoquest/journal">Мой журнал →</a></div>
       ${guestGeoKeys().length?'<p>Если раньше ты занимался без входа, можно скопировать свой гостевой журнал Геоквеста в этот профиль.</p>'+btn('Скопировать гостевой журнал','copy-geo'):''}`);
   }
   const groupKey=k=>{
@@ -410,6 +467,11 @@ globalThis.Study = (() => {
     run.pos=n;
     if(!save())return;
     selectTask(indices.get(run.keys[n]));
+    if(exam()){
+      const condition=$('taskCondition').querySelector('summary');
+      condition.setAttribute('aria-label',`Задание ${n+1} из ${run.keys.length}. Условие задачи`);
+      condition.focus({preventScroll:true});
+    }
     window.scrollTo(0,0);
   }
   function saveAnswer(index){
@@ -439,6 +501,8 @@ globalThis.Study = (() => {
     const value=states[index].selected;
     const result=gradeAnswer(LESSONS[index],value);
     store.results[k]={result,value};
+    if(run?.originals.includes(k)&&result==='correct'&&book.results[k]?.result==='wrong')
+      book.results[k].corrected=true;
     StudyCore.record(book,k,result,value,!!run?.originals.includes(k));
     return save();
   }
@@ -446,10 +510,10 @@ globalThis.Study = (() => {
     const answers=run.keys.flatMap(parts);
     const empty=answers.filter(k=>run.answers[k]==null).length;
     const missing=run.keys.filter(k=>parts(k).some(p=>run.answers[p]==null));
-    const flags=run.keys.filter(k=>run.flags[k]).length;
-    panel('Сдать работу?',`<p>Ответов дано — ${answers.length-empty} из ${answers.length}. Осталось ответов — ${empty}. Заданий без полного ответа — ${missing.length}. С флажком — ${flags}.</p>
+    const flags=run.keys.filter(k=>run.flags[k]);
+    panel('Сдать работу?',`<p>Ответов дано — ${answers.length-empty} из ${answers.length}. Осталось ответов — ${empty}. Заданий без полного ответа — ${missing.length}. С флажком — ${flags.length}.</p>
       <p>После сдачи откроются ответы и разборы. Изменить результат уже не получится.</p>
-      <div class="study-actions">${btn('Сдать работу','submit','','solid')}${missing.length?btn('К пропуску','jump',run.keys.indexOf(missing[0])):btn('Проверить ещё раз','close')}</div>`);
+      <div class="study-actions">${btn('Сдать работу','submit','','solid')}${flags.length?btn('К отмеченному · № '+(run.keys.indexOf(flags[0])+1),'jump',run.keys.indexOf(flags[0])):''}${missing.length?btn('К пропуску','jump',run.keys.indexOf(missing[0])):btn('Проверить ещё раз','close')}</div>`);
   }
   function submit(expired=false){
     if(!exam())return;
@@ -499,7 +563,8 @@ globalThis.Study = (() => {
     const actions=[
       more?btn('Сложнее · '+escape(more.title),'topic',topics.indexOf(more),'solid'):'',
       missed&&!run?.submitted?btn('К пропуску','inspect',missed.k,'solid'):'',
-      wrong.length?btn('Повторить ошибки','mistakes',wrong.join(',')):'',
+      wrong.length?btn('Повторить ошибки','mistakes',wrong.join(','))+
+        (repeatList(wrong).length>wrong.length?`<details class="warmup-order"><summary>Сначала разминка · Порядок заданий</summary><ol>${repeatList(wrong).map(k=>`<li>${wrong.includes(k)?'Повтор':'Разминка'} · ${escape(caption(setOf(k)))} · № ${k.split('/')[1]}</li>`).join('')}</ol>${btn('Только мои ошибки','no-warmup',wrong.join(','))}</details>`:''):'',
       run?.submitted?btn('Решить заново','retry-run'):run?btn('Завершить','complete'):'',
       !run&&missed?btn('Завершить вариант','finish-regular'):'',
       !run?btn('Решить заново','retry-set'):'',
@@ -513,7 +578,7 @@ globalThis.Study = (() => {
         const accepted=l.acceptedNumericAnswers??l.acceptedAnswers??[l.textAnswer??l.numericAnswer??l.answer];
         const reveal=result!=='skip'||run?.submitted;
         return `<div class="result-line ${result}"><div><strong>№ ${l.number} · ${escape(l.title)}</strong>
-          <small>${status[result]}${reveal?' · Твой ответ '+displayValue(k,value)+' · Ключ '+accepted.map(v=>displayValue(k,v)).join(' / '):''}</small></div>
+          <small>${status[result]}${!run&&book.results[k]?.corrected?' · Исправлено при повторе':''}${reveal?' · Твой ответ '+displayValue(k,value)+' · Ключ '+accepted.map(v=>displayValue(k,v)).join(' / '):''}</small></div>
           ${btn(reveal?'Разбор':'Решить',reveal?'explain':'inspect',k)}</div>`;
       }).join('')}`);
   }
@@ -540,11 +605,14 @@ globalThis.Study = (() => {
     bar.hidden=false;
     const last=run?position()===run.keys.length-1:task===visibleTasks(set).at(-1);
     $('nextTask').textContent=last?'Подвести итоги':'Следующая задача →';
+    $('next').disabled=false;
+    $('skipInvalid').hidden=true;
     $('next').textContent=exam()?(last?'Сдать работу':'Следующая →'):current().step?'Далее →':'Проверить ответ';
     if(exam()){
       $('feedback').textContent='Ответ можно изменить до сдачи.';
       $('chapters').replaceChildren();
     }
+    if(!exam())$('taskCondition').querySelector('summary').removeAttribute('aria-label');
     if(!current().step){
       const basic=LESSONS[task].steps[0];
       if(exam()||/самостоятельно/.test(basic[1])||basic[2]==='Выбери ответ и нажми «Далее».'){
@@ -562,6 +630,8 @@ globalThis.Study = (() => {
       <strong id="timeLeft" role="timer"></strong>`:btn('Пробная олимпиада','this-exam');
     bar.innerHTML=`<span>${run?escape(run.title):'<b>'+taskPosition(set,task).join(' / ')+'</b> · '+names[subjectOf(set)]}</span>
       ${extra}${btn(exam()?'Сдать работу':'Итоги','summary','','bar-end')}`;
+    bar.querySelector('[data-learn=flag]')?.setAttribute('aria-pressed',String(!!run.flags[k]));
+    if(exam()&&run.end> Date.now())tick();
     $('lessonPage').classList.toggle('opening',!current().step);
     const locked=!!run?.submitted;
     $('numericAnswer').disabled=locked;
@@ -578,11 +648,14 @@ globalThis.Study = (() => {
       const right=marks.filter(v=>v==='correct').length;
       const viewed=marks.every(v=>v==='opened');
       const ok=right===items.length;
-      const label=items.length>1?'Верных пар — '+right+' из '+items.length:ok?'Верно!':viewed?(locked?'Ответ пропущен':'Разбор без ответа'):'Пока неверно';
+      const corrected=!run && items.length===1 && book.results[k]?.corrected;
+      const label=corrected?'Исправлено при повторе':items.length>1?'Верных пар — '+right+' из '+items.length:ok?'Верно!':viewed?(locked?'Ответ пропущен':'Разбор без ответа'):'Пока неверно';
       const different=!run && items.some(p=>book.results[p] && book.results[p].value!==states[indices.get(p)].selected);
-      notice.className=ok?'success':viewed?'viewed':'incorrect';
+      notice.className=corrected||ok?'success':viewed?'viewed':'incorrect';
       notice.innerHTML='<strong>'+label+'</strong>'+
-        (different?'<span>В журнале сохранён первый ответ.</span>':'')+(locked||ok?'':btn(viewed?'Решить самостоятельно':'Попробовать ещё','again'));
+        (corrected?'<span>Здесь показана первая попытка. Её балл сохранён.</span>'+
+          (last?btn('Итоги','summary'):btn('К задаче № '+LESSONS[nextTaskIndex()].number,'go',nextTaskIndex())):
+        different?'<span>В журнале сохранён первый ответ.</span>':'')+(locked||ok||corrected?'':btn(viewed?'Решить самостоятельно':'Попробовать ещё','again'));
     }
     if(locked && !current().step)$('next').textContent='К разбору →';
     if(!current().step&&compactNavigation.matches) $('studyResponse').append($('lessonSupplement'));
@@ -592,7 +665,10 @@ globalThis.Study = (() => {
   }
   function updateCheck(){
     if(exam()||current().step||run?.submitted)return;
-    $('next').textContent=current().selected===null&&!LESSONS[task].matching?'Открыть разбор':'Проверить ответ';
+    const invalid=!$('numericEntry').hidden && $('numericAnswer').getAttribute('aria-invalid')==='true';
+    $('skipInvalid').hidden=!invalid;
+    $('next').disabled=invalid;
+    $('next').textContent=!invalid&&current().selected===null&&!LESSONS[task].matching?'Открыть разбор':'Проверить ответ';
   }
   function report(){
     const version=new URL(document.baseURI).pathname.match(/_releases\/([a-f0-9]+)/)?.[1]||'локальная сборка';
@@ -635,7 +711,7 @@ globalThis.Study = (() => {
         book.grade=Number(e.target.value);save();home();$('homeGrade').focus({preventScroll:true});
       }
       if(e.target.id==='themeGrade')themes(Number(e.target.value));
-      if(e.target.id==='studySubject') setup(panelContext.trial,e.target.value);
+      if(['studySubject','studyGrade'].includes(e.target.id)) fillSets();
       if(e.target.id==='studySet') checkSet();
     });
     document.addEventListener('click',e=>{
@@ -673,18 +749,20 @@ globalThis.Study = (() => {
         case 'subject':go(editions.get(v).indices[0]);break;
         case 'setup':setup();break;
         case 'exam':setup(true);break;
-        case 'this-exam':setup(true,subjectOf(activeSet()),selectedDataset);break;
+        case 'this-exam':$('editionMenu').open=false;setup(true,subjectOf(activeSet()),selectedDataset);break;
         case 'convert':setup(true,panelContext.subject,$('studySet').value);break;
         case 'retry':checkSet();break;
         case 'begin':startSelected();break;
         case 'topics':themes();break;
+        case 'filter-topic':filterTopics(v);break;
         case 'topic':launch('topic',topics[v].title,topics[v].keys);break;
         case 'errors':errors();break;
         case 'repeat-due':{
           const keys=pending(), due=keys.filter(k=>book.errors[k].due<=day());
-          repeat((due.length?due:keys).slice(0,5));break;
+          warmup((due.length?due:keys).slice(0,5));break;
         }
-        case 'repeat-one':repeat([v]);break;
+        case 'repeat-one':launch('repeat','Работа над ошибками',[v],0,[v]);break;
+        case 'no-warmup':launch('repeat','Работа над ошибками',v.split(','),0,v.split(','));break;
         case 'mistakes':repeat(v.split(','));break;
         case 'stats':$('profileMenu').open=false;stats();break;
         case 'close':$('studyDialog').close();break;
@@ -692,7 +770,14 @@ globalThis.Study = (() => {
         case 'jump':jump(Number(v));break;
         case 'list':list();break;
         case 'prev':jump(run.pos-1);break;
-        case 'flag':run.flags[v]=!run.flags[v];save();decorate();break;
+        case 'flag':{
+          const marked=run.flags[v]=!run.flags[v];
+          if(!save())break;
+          button.textContent=marked?'Отмечено':'Отметить';
+          button.classList.toggle('marked',marked);
+          button.setAttribute('aria-pressed',String(marked));
+          break;
+        }
         case 'summary':summary();break;
         case 'submit':submit();break;
         case 'complete':run.submitted=true;save();summary();break;

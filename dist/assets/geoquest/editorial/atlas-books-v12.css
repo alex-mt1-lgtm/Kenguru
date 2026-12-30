@@ -864,3 +864,15 @@ body:has(.folio-reader) > header { display:none; }
     font-size:15px;
   }
 }
+
+/* Keep map observations clear of the scale and zoom buttons in narrow columns. */
+.atlas-v12 .wa-map-pair {container-type:inline-size}
+@container (max-width:790px) {
+  .atlas-v12 .wa-frame {background:var(--paper)}
+  .atlas-v12 .wa-navigation {position:static;display:flex;align-items:center;justify-content:center;padding:6px;gap:10px}
+  .atlas-v12 .wa-zoom {display:flex}
+  .atlas-v12 .wa-zoom button + button {border-top:0;border-left:1px solid #cedbd2}
+  .atlas-v12 .wa-scale {position:static;max-width:none;justify-content:center;box-shadow:none;border:none;background:none;padding:7px}
+  .atlas-v12 .wa-coords {line-height:1.4}
+  .atlas-v12 .wa-compare-label {position:static;display:block;text-align:center}
+}

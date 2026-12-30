@@ -34,9 +34,13 @@ export function mountCheck(root, voyage) {
         return `<button class="answer" data-option="${h(id)}" aria-pressed="${pos >= 0}" ${done ? 'disabled data-result="'+(right ? 'correct' : pos >= 0 ? 'wrong' : '')+'"' : ''}>
           <b>${order ? pos < 0 ? '·' : pos + 1 : 'АБВГ'[i]}</b>${label(id)}</button>`;
       }).join("");
+      const answer = ids => ids.map(id => {
+        const letter="АБВГ"[choices.findIndex(c=>c.id===id)];
+        return (order ? "" : letter+" · ")+label(id);
+      }).join(" → ");
       const feedback = done ? `<div class="review-note" tabindex="-1" data-result="${result ? 'correct' : 'wrong'}">
-        <strong>${result ? 'Верно!' : order ? 'Верный порядок событий' : 'Верный ответ'}</strong>
-        ${result ? '' : order ? '<ol>'+key.map(id => '<li>'+label(id)+'</li>').join("")+'</ol>' : '<p>'+label(key[0])+'</p>'}
+        <strong>${result ? '✓ Верно!' : 'Есть ошибка'}</strong>
+        ${result ? '' : `<p>× Твой ответ — ${answer(picks)}</p><p>✓ Правильно — ${answer(key)}</p>`}
         <p>${h(task.explanation)}</p></div>
         <div class="passages">${chapters.map((c, i) => `<button data-source="${i}" class="textlink">К рассказу «${h(c.title)}» →</button>`).join("")}</div>` : "";
       root.innerHTML = `<section class="quizbox" data-task="${index}">

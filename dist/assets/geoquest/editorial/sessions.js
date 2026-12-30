@@ -352,12 +352,11 @@ export class GeoSession extends HTMLElement {
       return;
     }
     this.busy = true;
-    const waiting = op === "mix-start" || op === "next" && ["mix", "mail"].includes(this.mode);
-    const timer = waiting ? setTimeout(() => {
-      if (!b.isConnected) return;
+    const waiting = op === "mix-start" || ["next","check","match"].includes(op) && ["mix", "mail"].includes(this.mode);
+    if (waiting) {
       b.setAttribute("aria-busy", "true");
       b.classList.add("preparing");
-    }, 120) : null;
+    }
     const perform = async () => {
       try {
         if (!this.isConnected) return;
@@ -370,8 +369,7 @@ export class GeoSession extends HTMLElement {
       } catch (err) {
         this.showError(err);
       } finally {
-        if (timer !== null) {
-          clearTimeout(timer);
+        if (waiting) {
           b.removeAttribute("aria-busy");
           b.classList.remove("preparing");
         }

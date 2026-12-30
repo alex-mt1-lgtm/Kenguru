@@ -10,6 +10,7 @@ def action(page, name):
 
 def start(page, minutes=None):
     action(page,'exam')
+    page.select_option('#studyGrade','4')
     page.select_option('#studySet','2024-3-4')
     if minutes:
         page.fill('#minutes',str(minutes))

@@ -1,4 +1,4 @@
-import { escape as h } from '../data-service.js';
+import { escape as h, flagPath } from '../data-service.js';
 import { basemaps, legend } from './atlas-labels.js';
 import { investigations, paintTokyoBay } from './atlas-regions.js';
 
@@ -31,6 +31,7 @@ const links = Object.entries(investigations).map(([key,{name}]) => `<a href="#/a
 function taskCard(scene) {
   if (!scene) return '';
   return `<h3>${scene.name}</h3><p>${scene.task}</p>
+    ${scene===investigations.nile ? '<ul class="wa-sr-only" aria-label="Высоты на карте"><li>Озеро Виктория · 1 134 м</li><li>Средиземное море · 0 м</li></ul>' : ''}
     <details><summary>Показать ответ ${icon('down',17)}</summary><p>${scene.answer}</p></details>`;
 }
 
@@ -85,6 +86,7 @@ export function setupGuide(atlas) {
   const coords = atlas.querySelector('.wa-coords');
   coords.insertAdjacentHTML('beforebegin',`<span class="wa-center" aria-hidden="true">${icon('center',17)}</span>`);
   const scale = atlas.querySelector('.wa-scale');
+  scale.removeAttribute('aria-hidden');
   scale.append(atlas.querySelector('.wa-center'),coords);
   caption.insertAdjacentHTML('afterbegin','<div class="wa-general-legend"></div>');
   caption.insertAdjacentHTML('beforeend',`<div class="wa-shared-camera" hidden>
@@ -130,8 +132,22 @@ export function setupGuide(atlas) {
   atlas.querySelector('.wa-search').addEventListener('focusout',event => {
     if (!event.currentTarget.contains(event.relatedTarget)) atlas.querySelector('.wa-search-results').hidden=true;
   });
-  atlas.addEventListener('country',() => {
+  atlas.syncGuidePlace = id => {
+    atlas.region='';
+    atlas.state.regionalAspect=undefined;
+    atlas.pendingLocate='';
+    showTask(atlas,undefined);
+    atlas.querySelector('.wa-search-results').hidden=true;
+    const info=atlas.countryInfo.get(id);
+    search.value=info?.name || '';
+    atlas.querySelector('.wa-place-panel').replaceChildren();
+    if(info) paintPlace(atlas,id,'country');
+    atlas.updateToolbar();
+  };
+  atlas.addEventListener('country',event => {
     if (country) country.hidden=false;
+    if (atlas.placeId!==event.detail || atlas.placeType!=='capital')
+      atlas.syncGuidePlace(event.detail);
   });
   if (region === 'tokyo') paintPlace(atlas,'jpn','capital');
   updateGuideToolbar(atlas);
@@ -188,7 +204,8 @@ export function guideControl(atlas, button) {
   input.value=placeType === 'capital' ? info.capital : info.name;
   atlas.querySelector('.wa-search-results').hidden=true;
   if (placeType === 'capital' && Number.isFinite(info.lon) && Number.isFinite(info.lat)) {
-    atlas.removeAttribute('country');
+    atlas.setAttribute('country',placeId);
+    atlas.pendingLocate='';
     atlas.enabled.add('cities');
     if (placeId === 'jpn') {
       atlas.region='tokyo';
@@ -213,9 +230,9 @@ export function guideControl(atlas, button) {
     showTask(atlas,undefined);
     atlas.state.regionalAspect=undefined;
     atlas.locate(placeId);
-    atlas.dispatchEvent(new CustomEvent('country',{detail:placeId,bubbles:true,composed:true}));
   }
   paintPlace(atlas,placeId,placeType);
+  atlas.dispatchEvent(new CustomEvent('country',{detail:placeId,bubbles:true,composed:true}));
   atlas.updateToolbar();
   input.focus({preventScroll:true});
   atlas.queue();
@@ -230,7 +247,9 @@ function paintPlace(atlas,id,type) {
   const exact = n => Math.abs(n).toLocaleString('ru-RU',{maximumFractionDigits:1});
   const coordinate = (n, positive, negative) => `${exact(n)}° ${n>=0 ? positive : negative}`;
   const name=tokyo?'Токио':type==='capital'?country.capital:country.name;
-  const flag=country?.flag.replace(/^\//,'') || 'assets/assets/traveler_mail/flags/jp.png';
+  atlas.placeId=id;
+  atlas.placeType=type;
+  const flag=country ? flagPath(country) : 'assets/assets/traveler_mail/flags/jp.png';
   parent.innerHTML=`<section class="wa-place-card">
     <div class="wa-place-head"><img src="${h(flag)}" alt=""><div><h2>${h(name)}</h2>${tokyo ? 'Столица Японии' : type==='capital' ? `Столица · ${h(country.name)}` : `Столица · ${h(country.capital)}`}</div></div>
     ${tokyo ? '<p>Остров Хонсю · Токийский залив</p>' : ''}
@@ -245,7 +264,9 @@ function paintPlace(atlas,id,type) {
 
 export function refreshGuideData(atlas) {
   if (!atlas.guide) return;
-  if (atlas.region === 'tokyo' && atlas.querySelector('.wa-tokyo-inset')) paintPlace(atlas,'jpn','capital');
+  if (atlas.region === 'tokyo') paintPlace(atlas,'jpn','capital');
+  else if (atlas.selected && atlas.selected!==atlas.placeId && atlas.countryInfo.has(atlas.selected))
+    atlas.syncGuidePlace(atlas.selected);
 }
 
 export function updateGuideToolbar(atlas) {

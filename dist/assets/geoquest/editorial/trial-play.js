@@ -54,7 +54,7 @@ function mapFigure(s,q,items,chosen,memory,hint) {
   const atlas=s.maps.get(q.material?.mapId);
   const caption=south?"Антарктида · Полярная проекция":atlas?.title || "Карта задания";
   return `<figure class="trial-map ${south?"polar":""}" style="--ratio:${south?"640 / 436":"1120 / "+scene.height}">
-    <div class="trial-port" tabindex="0" aria-label="Карта задания, масштаб можно изменить под картой"><div class="trial-layer">
+    <div class="trial-port" tabindex="0" aria-label="Карта задания, масштаб можно изменить под картой"><div class="trial-layer" data-order="${items.map(o=>h(o.id)).join(" ")}">
       <img src="editorial/terrain/${scene.frame}.webp" draggable="false" alt="${h(caption)}">${svg}</div></div>
     <figcaption class="gq-row"><details><summary>${h(caption)}</summary><small>
       ${atlas?`<a href="#/atlas/world/${atlas.id}">К атласу ↗</a> · `:""}<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Terrain Tiles</a> · Natural Earth</small></details>
@@ -158,17 +158,46 @@ export function updatePick(s) {
   const current=s.querySelector("[data-chosen]");
   if (current) current.innerHTML=picked(option(s.q,s.local.pick));
 }
+// Keep the full map at 100%. On small screens a letter links each callout
+// to the same shuffled answer in the list. Zoom brings the full names back.
+function compactPins(layer) {
+  const svg=layer.querySelector('svg');
+  if (!svg || layer.querySelector('.trial-letter')) return;
+  const {x,y,width,height}=svg.viewBox.baseVal;
+  const radius=width*.043, order=layer.dataset.order.split(' '), placed=[];
+  const clamp=(v,lo,size)=>Math.max(lo+radius+3,Math.min(v,lo+size-radius-3));
+  for (const pin of layer.querySelectorAll('.terrain-tag[data-value]')) {
+    const face=pin.querySelector('.terrain-face');
+    const center=face.parentNode===pin ? [face.x.baseVal.value+face.width.baseVal.value/2,face.y.baseVal.value+face.height.baseVal.value/2] :
+      [face.parentNode.transform.baseVal.getItem(0).matrix.e,face.parentNode.transform.baseVal.getItem(0).matrix.f];
+    const candidates=[];
+    for(const dx of [0,-1,1,-2,2])for(const dy of [0,-1,1,-2,2]){
+      const cx=clamp(center[0]+dx*radius,x,width),cy=clamp(center[1]+dy*radius,y,height);
+      if(placed.every(([a,b])=>Math.hypot(cx-a,cy-b)>2.1*radius))
+        candidates.push([cx,cy,Math.hypot(cx-center[0],cy-center[1])]);
+    }
+    const [cx,cy]=candidates.sort((a,b)=>a[2]-b[2])[0]||center;
+    placed.push([cx,cy]);
+    const letter='АБВГДЕ'[order.indexOf(pin.dataset.value)];
+    const dots=pin.querySelectorAll('.terrain-pin circle:first-of-type, .terrain-pin circle[r="6"], :scope > circle:not(.trial-choice-dot)');
+    const lines=Array.from(dots,d=>`<path stroke="#204941" stroke-width="3" d="M${d.getAttribute('cx')} ${d.getAttribute('cy')}L${cx} ${cy}"/>`).join('');
+    pin.insertAdjacentHTML('afterbegin',`<g class="trial-letter">${lines}
+      <circle class="terrain-face" cx="${cx}" cy="${cy}" r="${radius}" fill="#fffef7" stroke="#204941" stroke-width="4"/>
+      <text x="${cx}" y="${cy+radius*.37}" font-size="${radius*1.1}" font-weight="700" fill="#183e43">${letter}</text></g>`);
+  }
+}
 function bindMap(container,state) {
   const port=container.querySelector(".trial-port");
   if (!port) return;
   const layer=port.firstElementChild, image=layer.querySelector("img");
+  compactPins(layer);
   const controls=container.querySelector(".trial-zoom");
   const resize=(n,initial=false)=>{
     const x=initial?state.x:(port.scrollLeft+port.clientWidth/2)/layer.offsetWidth;
     const y=initial?state.y:(port.scrollTop+port.clientHeight/2)/layer.offsetHeight;
     state.scale=n;
     layer.style.width=(n*100)+"%";
-    layer.style.minWidth=n===1&&state.fit?"0":"";
+
     controls.querySelector("output").textContent=Math.round(n*100)+"%";
     controls.firstElementChild.disabled=n<=1;
     controls.querySelector('[data-scale="1"]').disabled=n>=3;

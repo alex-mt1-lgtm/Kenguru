@@ -312,7 +312,7 @@ function y2026PuzzleScene(step, frame) {
   const t = y2026Progress(frame, 2.5);
   const progress = t * t * (3 - 2 * t);
   if (step === 0) {
-    return svg(y2026PuzzleImage('start', 196, 8, 248, 244), 'Квадратный пазл с пустым местом', '0 0 640 260');
+    return svg(y2026PuzzleImage('start', 196, 8, 248, 244), 'Квадратный пазл с пустым местом', '190 2 260 256');
   }
   let out = y2026PuzzleImage('start', 70, 32, 210, 208);
   if (step === 1) {
