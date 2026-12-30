@@ -119,7 +119,7 @@ function flatMap(data, view, className, alt, fill, overlays = "", fullTerrain = 
     if (layer.length) parts.push(`<g fill="${fill(id, parts.length)}">${layer.join("")}</g>`);
   }
   const terrain = fullTerrain ? [-360, 0, 360].filter(a => -180 + a < east && 180 + a > west).map(a =>
-    `<image href="editorial/globe/terrain.webp" x="${a - 180}" y="-90" width="360" height="180" preserveAspectRatio="none"/>`).join("") : "";
+    `<image decoding="async" href="editorial/globe/terrain.webp" x="${a - 180}" y="-90" width="360" height="180" preserveAspectRatio="none"/>`).join("") : "";
   return `<svg class="${className}" viewBox="0 0 ${w} ${height}" role="img" aria-label="${h(alt)}">
     <g class="v12-city-shapes" transform="translate(${-west * dx} ${north * dy}) scale(${dx} ${dy})">${parts.join("")}
     ${terrain ? `<g class="v12-city-terrain">${terrain}</g>` : ""}</g>${overlays}</svg>`;
@@ -152,7 +152,7 @@ function cityPanel(c, geo, active) {
   const regional = geo ? flatMap(geo, view, "city-region", `${name} и окрестности`,
     (id, i) => id === c.id ? "#d5a07c" : cityColors[i % cityColors.length], overlays) : "";
   const overview = `<svg class="city-overview" viewBox="0 0 ${worldWidth} ${worldHeight}" role="img" aria-label="Положение города на карте мира">
-    <image width="${worldWidth}" height="${worldHeight}" ${regional ? "" : `href="${worldAsset}"`}/><circle cx="${x}" cy="${y}" r="20" class="v12-world-city-dot"/></svg>`;
+    <image decoding="async" width="${worldWidth}" height="${worldHeight}" ${regional ? "" : `href="${worldAsset}"`}/><circle cx="${x}" cy="${y}" r="20" class="v12-world-city-dot"/></svg>`;
   return `<article data-review-panel="${h(c.id)}" ${active ? "" : "hidden"}>
     <div class="v12-city-map">
       <div class="v12-city-viewport ${regional ? "" : "whole"}">${regional}${overview}</div>
