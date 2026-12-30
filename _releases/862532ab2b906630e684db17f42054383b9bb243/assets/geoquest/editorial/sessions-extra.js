@@ -1249,6 +1249,18 @@ export function afterExtra(s) {
         actions(button("mix-start", "Начать новую серию", true)),
       );
   }
+  if (s.mode === "mix" && s.s?.reason) {
+    const replay = s.querySelector('[data-act="mix-start"]');
+    // A button can appear under a stationary pointer after a wrong answer.
+    // Only actual movement or keyboard focus signals replay intent.
+    const prepare = () => {
+      replay.removeEventListener("pointermove", prepare);
+      replay.removeEventListener("focus", prepare);
+      if (replay.isConnected && !s.busy) call("mix", "prepare").catch(() => {});
+    };
+    replay?.addEventListener("pointermove", prepare);
+    replay?.addEventListener("focus", prepare);
+  }
   for (const point of s.querySelectorAll("svg [data-act][tabindex]")) {
     point.onkeydown = (event) => {
       if (event.key === "Enter" || event.key === " ") {
