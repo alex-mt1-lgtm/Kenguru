@@ -187,7 +187,7 @@ class MixBank {
     // Yield to input and paint between small batches, including validation.
     final budget = Stopwatch()..start();
     Future<void> pause() async {
-      await Future<void>.delayed(Duration.zero);
+      await yieldToBrowser();
       budget.reset();
     }
     await pause();

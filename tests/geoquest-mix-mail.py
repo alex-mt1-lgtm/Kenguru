@@ -246,6 +246,9 @@ with sync_playwright() as pw:
     for width in [1366, 390, 320]:
         errors = []
         page = browser.new_page(viewport={"width": width, "height": 768})
+        if width == 320:
+            # Exercise the asynchronous fallback on browsers without scheduler.yield.
+            page.add_init_script("Object.defineProperty(window, 'scheduler', {value: undefined})")
         page.set_default_timeout(12000)
         page.route("**/api/auth.php*", lambda r: r.fulfill(json={"user": None}))
         page.on("pageerror", lambda err: errors.append(err.message))

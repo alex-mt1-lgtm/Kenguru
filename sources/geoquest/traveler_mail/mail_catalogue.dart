@@ -163,6 +163,8 @@ class MailCountry {
   /// Neutral pre-answer scope, and the full editorial context shown only in
   /// the reference and after an answer. Both must be present together.
   final String? flagScopeRu, flagContextRu;
+  late final String comparisonName = nameRu.toLowerCase();
+  late final String comparisonCapital = primaryCapital.nameRu.toLowerCase();
   MailCapital get primaryCapital => capitals.first;
   bool supports(String direction) =>
       readyToShip &&

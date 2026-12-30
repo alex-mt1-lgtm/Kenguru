@@ -2,6 +2,23 @@
 import 'dart:convert';
 import 'dart:js_interop';
 
+@JS('globalThis.scheduler')
+external JSObject? get _scheduler;
+@JS('globalThis.scheduler.yield')
+external JSFunction? get _canYield;
+@JS('globalThis.scheduler.yield')
+external JSPromise<JSAny?> _resumeLater();
+
+// Timers are clamped to at least 4 ms when nested. On supported browsers,
+// explicitly yield to input and rendering between batches of new tasks.
+Future<void> yieldToBrowser() async {
+  if (_scheduler != null && _canYield != null) {
+    await _resumeLater().toDart;
+  } else {
+    await Future<void>.delayed(Duration.zero);
+  }
+}
+
 @JS('geoRead')
 external String? readKey(String name);
 @JS('geoWrite')

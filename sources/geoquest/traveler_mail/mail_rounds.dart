@@ -48,20 +48,29 @@ class MailRound {
     final valid = catalogue.candidateIds(direction);
     if (!valid.containsAll(round.options) || !valid.contains(round.target)) return false;
     if (round.isGroup && round.options.length != 3) return false;
-    final countries = round.options.map((id) => catalogue.byId[id]!).toList();
-    // The text presented as an option must be unique; all group columns also
-    // need distinct names, including capitals.
-    if (countries.map((c) => c.nameRu.toLowerCase()).toSet().length != countries.length ||
-        (round.mode == 'countryToCapital' || round.isGroup) &&
-        countries.map((c) => c.primaryCapital.nameRu.toLowerCase()).toSet().length != countries.length) {
-      return false;
+    for (var i = 0; i < round.options.length; i++) {
+      final country = catalogue.byId[round.options[i]]!;
+      if (round.mode == 'triplet' && country.capitals.isEmpty) return false;
+      if (!_distinct(round.mode, country, round.options, i, catalogue)) return false;
     }
-    if (round.mode == 'countryToFlag' || round.mode == 'flagToCountry' || round.isGroup) {
-      final groups = countries.map((c) => c.flagSimilarityGroup).whereType<String>().toList();
-      if (groups.toSet().length != groups.length) return false;
-    }
-    return round.mode != 'triplet' || countries.every((c) => c.capitals.isNotEmpty);
+    return true;
   }
+}
+
+// Check only the new pairs. There are at most four options, so building
+// several temporary sets for every rejected candidate is unnecessary.
+bool _distinct(String mode, MailCountry country, List<String> options,
+    int previous, MailCatalogue catalogue) {
+  final capitals = mode == 'countryToCapital' || mode == 'match' || mode == 'triplet';
+  final flags = mode != 'countryToCapital' && mode != 'capitalToCountry';
+  for (var i = 0; i < previous; i++) {
+    final other = catalogue.byId[options[i]]!;
+    if (country.comparisonName == other.comparisonName ||
+        capitals && country.comparisonCapital == other.comparisonCapital ||
+        flags && country.flagSimilarityGroup != null &&
+            country.flagSimilarityGroup == other.flagSimilarityGroup) return false;
+  }
+  return true;
 }
 
 class MailRoundFactory {
@@ -143,9 +152,8 @@ class MailRoundFactory {
       {bool fromError = false, Set<String>? introducedIds, bool sample = false}) {
     if (!_modes.contains(mode)) return null;
     final direction = mode == 'match' || mode == 'triplet' ? 'flagToCountry' : mode;
-    final targetStage = catalogue.stages.indexWhere((s) => s.countryIds.contains(target));
-    final allowed = introducedIds ?? (targetStage < 0
-        ? <String>{} : _introducedThrough(targetStage));
+    final allowed = introducedIds ?? _introducedThrough(
+        catalogue.stages.indexWhere((s) => s.countryIds.contains(target)));
     if (!allowed.contains(target) ||
         !catalogue.candidateIds(direction).contains(target)) return null;
     final candidates = catalogue.candidates(direction);
@@ -170,18 +178,7 @@ class MailRoundFactory {
     final length = mode == 'match' || mode == 'triplet' ? 3 : 4;
     for (final other in draw()) {
       if (chosen.length == length) break;
-      final proposed = MailRound(mode, target, [...chosen, other.id], fromError: fromError);
-      // Check unique labels and similar flags while collecting (>=3 for final).
-      final cs = proposed.options.map((id) => catalogue.byId[id]!).toList();
-      if (cs.map((c) => c.nameRu.toLowerCase()).toSet().length != cs.length) continue;
-      if ((mode == 'countryToCapital' || mode == 'match' || mode == 'triplet') &&
-          cs.map((c) => c.primaryCapital.nameRu.toLowerCase()).toSet().length != cs.length) {
-        continue;
-      }
-      if (mode != 'countryToCapital' && mode != 'capitalToCountry') {
-        final groups = cs.map((c) => c.flagSimilarityGroup).whereType<String>().toList();
-        if (groups.toSet().length != groups.length) continue;
-      }
+      if (!_distinct(mode, other, chosen, chosen.length, catalogue)) continue;
       chosen.add(other.id);
     }
     if (chosen.length < 3) return null;
