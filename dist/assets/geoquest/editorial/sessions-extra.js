@@ -1199,6 +1199,15 @@ export function afterExtra(s) {
       event.preventDefault();
       form.querySelector("[data-act=profile-save]").click();
     };
+  // Decode full-resolution relief in the background, independently of
+  // pointer handling. Repaint batches of ready tiles without waiting for a
+  // slow neighbour. Older browsers still display the original SVG images.
+  for (const tile of s.querySelectorAll(".regional-ground .terrain image")) {
+    if (!tile.decode) continue;
+    tile.style.visibility = "hidden";
+    const reveal = () => { if (tile.isConnected) tile.style.visibility = ""; };
+    tile.decode().then(reveal, reveal);
+  }
   const map = s.querySelector(".map-pick");
   if (map && (s.mode === "mail" || s.mode === "mix")) {
     const tags = map.querySelectorAll(".choice-tag");

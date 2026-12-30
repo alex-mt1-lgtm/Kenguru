@@ -209,7 +209,7 @@ function scene(choices, layers, W, H) {
     for (const shift of [-360, 0, 360]) {
       if (!visible([-180, -90, 180, 90], shift)) continue;
       tiles.push(
-        `<image x="${x(-180 + shift)}" y="${y(90)}" width="${360 * sx}" height="${180 * sy}" preserveAspectRatio="none" href="editorial/mail-atlas/overview.webp"/>`,
+        `<image decoding="async" x="${x(-180 + shift)}" y="${y(90)}" width="${360 * sx}" height="${180 * sy}" preserveAspectRatio="none" href="editorial/mail-atlas/overview.webp"/>`,
       );
     }
   } else
@@ -220,7 +220,7 @@ function scene(choices, layers, W, H) {
           const w = i * 30 - 180 + shift;
           if (!visible([w, n - 30, w + 30, n], 0)) continue;
           tiles.push(
-            `<image x="${x(w)}" y="${y(n)}" width="${x(w + 30) - x(w) + 0.25}" height="${y(n - 30) - y(n) + 0.25}" preserveAspectRatio="none" href="editorial/mail-atlas/${i}-${j}.webp"/>`,
+            `<image decoding="async" x="${x(w)}" y="${y(n)}" width="${x(w + 30) - x(w) + 0.25}" height="${y(n - 30) - y(n) + 0.25}" preserveAspectRatio="none" href="editorial/mail-atlas/${i}-${j}.webp"/>`,
           );
         }
       }
@@ -489,12 +489,16 @@ export async function mailAtlas({ids, compact, selected, correct, countries, let
     taken.push([a, b, w, 26]);
     seas.push(`<text class="sea-name" x="${a}" y="${b}">${label}</text>`);
   }
-  const svg = `<svg class="map-pick regional" role="group" aria-label="${correct ? "Результат на карте" : "Выбери страну на карте"}" viewBox="0 0 ${W} ${H}" fill-rule="evenodd">
-    ${base}${shapes}${seas.join("")}${islandNames.join("")}
+  // The static relief has its own paint layer, with the exact same viewBox
+  // as the interactive countries. Selecting a country only paints the top SVG.
+  const svg = `<div class="regional-layers">
+    <svg class="regional regional-ground" aria-hidden="true" viewBox="0 0 ${W} ${H}" fill-rule="evenodd">${base}</svg>
+    <svg class="map-pick regional" role="group" aria-label="${correct ? "Результат на карте" : "Выбери страну на карте"}" viewBox="0 0 ${W} ${H}" fill-rule="evenodd">
+    ${shapes}${seas.join("")}${islandNames.join("")}
     <g class="direction" aria-hidden="true" transform="translate(${W - 38} 48)">
       <text y="-13">С</text><path fill="#244849" d="M0 -6L-10 27 0 20Z"/><path fill="#fffef6" d="M0 -6L10 27 0 20Z"/>
     </g>
     ${km ? `<g class="scale-bar" transform="translate(22 ${H - 20})" aria-hidden="true"><path d="M0 -6V0H${bar}V-6 M${bar / 2} -4V0"/><text x="${bar / 2}" y="-11">${km} км</text></g>` : ""}
-    ${labels}</svg>`;
+    ${labels}</svg></div>`;
   return { svg, islets, thumbnails };
 }
