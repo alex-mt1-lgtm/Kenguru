@@ -12,6 +12,11 @@ external String shortName(String name);
 external JSPromise<JSString> fetchAsset(String path);
 
 // Retain the original shared_preferences_web encoding and guest keys.
+@JS('JSON.parse')
+external String _parseString(String source);
+@JS('JSON.stringify')
+external String _encodeString(String value);
+
 class SharedPreferences {
   static Future<SharedPreferences> getInstance() async => SharedPreferences();
   Future<void> reload() async {}
@@ -20,10 +25,13 @@ class SharedPreferences {
     return v == null ? null : jsonDecode(v);
   }
 
-  String? getString(String k) => get(k) as String?;
+  String? getString(String k) {
+    final v = readKey('flutter.$k');
+    return v == null ? null : _parseString(v);
+  }
   bool containsKey(String k) => readKey('flutter.$k') != null;
   Future<bool> setString(String k, String v) async {
-    writeKey('flutter.$k', jsonEncode(v));
+    writeKey('flutter.$k', _encodeString(v));
     return true;
   }
 

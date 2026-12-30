@@ -1,3 +1,4 @@
+import { json } from '../data-service.js';
 import { guideControl, refreshGuideData, setupGuide, updateGuideToolbar, updateSecondary } from './atlas-guide.js';
 import { hasRegionalRelief } from './atlas-regions.js';
 import { tracks, trackBranches } from '../trails/tracks.js';
@@ -47,7 +48,18 @@ class WorldAtlas extends HTMLElement {
     this.selected = this.getAttribute('country')?.toLowerCase() ?? '';
     this.resize.observe(this.canvas);
     this.measure();
-    geographicData ||= fetchData('geographic.json').then(prepareGeography).catch(error => {
+    if (this.getAttribute("loading") === "lazy" && "IntersectionObserver" in window) {
+      this.visibility = new IntersectionObserver(entries => {
+        if (!this.isConnected || !entries.some(entry => entry.isIntersecting)) return;
+        this.visibility.disconnect();
+        this.loadGeography();
+      });
+      this.visibility.observe(this.canvas);
+    } else this.loadGeography();
+  }
+
+  loadGeography() {
+    geographicData ||= json('editorial/globe/geographic.json').then(prepareGeography).catch(error => {
       geographicData = undefined;
       throw error;
     });
@@ -76,6 +88,7 @@ class WorldAtlas extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this.visibility?.disconnect();
     this.resize.disconnect();
     cancelAnimationFrame(this.frame);
     this.frame = 0;

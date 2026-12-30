@@ -73,7 +73,7 @@ const flagStories = {
   },
 };
 
-function flagHistory(c, details, target, card) {
+function flagHistory(c, details, card) {
   const { title, text, question, detail } = { ...details, ...flagStories[c.id] };
   const caption = title || (card ? "Что изображено на флаге?" : c.nameRu);
   const comparison = c.id === "ury" ? `<div class="v12-suns">
@@ -81,7 +81,7 @@ function flagHistory(c, details, target, card) {
     <figure><img src="${art}sun-arg.svg" alt="Майское солнце Аргентины"><figcaption>Аргентина <b>32 луча</b></figcaption></figure>
   </div>` : "";
   const arms = c.id === "blz" && card ? `<img class="v12-coat" src="${art}arms-blz.svg" alt="Герб Белиза с красным деревом">` : "";
-  return `<article class="v12-review-panel" data-review-panel="${h(c.id)}" ${c.id === target ? "" : "hidden"}>
+  return `<article class="v12-review-panel" data-review-panel="${h(c.id)}">
     ${card ? "" : `<div class="v12-main-flag v12-main-flag--review">${v12Flag(c)}${period(c)}</div>`}
     <div class="v12-flag-history">${arms}<div>
       ${card ? `<p class="postal-eyebrow">${h(c.nameRu)} · История флага</p>` : ""}
@@ -201,7 +201,7 @@ export async function countryQuestion(s, task, all, answer, correct, next, award
     if (cities) {
       // Show the verdict and let the player continue even on a slow map request.
       panels = '<div class="v12-city-viewport v12-city-loading" hidden>Загружаем карту…</div>';
-      s.renderCity = async id => {
+      s.renderReview = async id => {
         if (!task.options.includes(id)) return "";
         const [geo, capitals, places] = await Promise.all([
           region(id), json("editorial/capital-stories.json").catch(() => ({})),
@@ -213,8 +213,12 @@ export async function countryQuestion(s, task, all, answer, correct, next, award
           `<article data-review-panel="${h(id)}"><h3>${h(capName(country))} · ${h(country.nameRu)}</h3><p>${h(capitals[id] || country.hintRu)}</p></article>`;
       };
     } else {
-      const f = await json("editorial/flag-stories.json").catch(() => ({}));
-      panels = task.options.map(id => flagHistory(all.get(id), f[id], c.id, flagCards)).join("");
+      panels = '<p class="v12-flag-loading" hidden>Загружаем историю флага…</p>';
+      s.renderReview = async id => {
+        if (!task.options.includes(id)) return "";
+        const f = await json("editorial/flag-stories.json").catch(() => ({}));
+        return flagHistory(all.get(id), f[id], flagCards);
+      };
     }
   }
   if (flagCards) {

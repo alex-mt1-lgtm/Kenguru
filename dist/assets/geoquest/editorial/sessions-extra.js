@@ -8,7 +8,6 @@ import { storyCover } from "./fieldguide.js";
 import { call, json, escape as h } from "./data-service.js";
 import { button, link, feedback, flag, labels } from "./sessions.js";
 import { icon } from "./sheet.js";
-import { countryGeometry } from "./study-material.js";
 
 const BASE = "assets/assets/";
 const mailTitle = "Почта путешественника";
@@ -342,36 +341,8 @@ function mailMatching(s, t, all, result, mixed) {
     ${mixed && s.s.reason === "wrong" ? "" : actions(result ? button("next", "Дальше", true) : button("match", "Проверить сочетание", true))}</section>`;
 }
 async function mailMap(task, selected, correct, countriesById) {
-  const profile = task.regionProfile || task.profile || "";
-  const asia = "traveler_mail_geo/south_asia_countries.json";
-  const legacy = "mail_redesign_probe/countries.geo.json";
-  const packet =
-    profile === "southAmerica01" ? "south_america_01" : profile.split("/")[0];
-  const assets =
-    profile === "southAsia"
-      ? [asia]
-      : /^(south_america_01|queue_\d{2})$/.test(packet)
-        ? [`traveler_mail_packs/${packet}_countries.json`]
-        : [];
-  const load = async (paths) =>
-    (await Promise.all(paths.map((path) => json(BASE + path)))).flatMap(
-      (data) => [...data.countries, ...(data.contextCountries || [])],
-    );
-  const initial = await load(assets);
-  const countries = new Map(initial.map((c) => [c.countryId, c]));
-  const extend = (entries) => {
-    for (const c of entries)
-      if (!countries.has(c.countryId)) countries.set(c.countryId, c);
-  };
-  if (task.options.some((id) => !countries.has(id)))
-    extend(await load([asia, legacy]));
-  if (task.options.some((id) => !countries.has(id)))
-    extend((await countryGeometry()).values());
-  const choices = task.options.map((id) => countries.get(id));
-  if (choices.some((country) => !country))
-    throw Error("Не удалось загрузить все контуры стран.");
-  const { mailAtlas } = await import("./mail-map.js");
-  return mailAtlas(choices, selected, correct, countriesById, labels);
+  const { drawRegion } = await import("./region-loader.js");
+  return drawRegion(task.options, selected, correct, countriesById, labels);
 }
 
 async function mailQuestion(s, task, result, correct, mixed = false, next = "Дальше") {
@@ -1137,6 +1108,18 @@ function initWorld(s, world) {
 }
 
 export function afterExtra(s) {
+  const route = s.s?.route;
+  const lastClue = route?.kind === "postcard" && route.answer && route.position + 1 === route.rounds.length;
+  if (s.s?.nextMap || lastClue && !s.s.stamps.includes(route.anchor)) {
+    const state = s.s;
+    // A stamp's random options are chosen only after the postcard is earned.
+    // Prepare only the common base until the exact choices are known.
+    requestAnimationFrame(() => {
+      if (!s.isConnected || s.s !== state) return;
+      import("./region-loader.js").then(async ({prepareRegion}) =>
+        prepareRegion(state.nextMap, await countries(s), labels)).catch(() => {});
+    });
+  }
   if (s.mode === "album") bindAlbum(s);
   const checkPair = s.querySelector('[data-act="match"]');
   if (checkPair) {
@@ -1151,11 +1134,11 @@ export function afterExtra(s) {
   }
   bindV12Review(s);
   // Browse the same options after an answer without sending another choice.
-  const renderCity = s.renderCity;
-  delete s.renderCity;
+  const renderReview = s.renderReview;
+  delete s.renderReview;
   const rows = s.querySelectorAll("[data-review-id]");
   const host = s.querySelector(".v12-review-content");
-  const loading = host?.querySelector(".v12-city-loading");
+  const loading = host?.querySelector(".v12-city-loading, .v12-flag-loading");
   let request = 0;
   async function showReview(option, initial = false) {
     const current = ++request;
@@ -1164,14 +1147,22 @@ export function afterExtra(s) {
     for (const panel of host.querySelectorAll("[data-review-panel]")) {
       panel.hidden = panel.dataset.reviewPanel !== id;
     }
-    const pending = renderCity && !host.querySelector(`[data-review-panel="${CSS.escape(id)}"]`);
+    const pending = renderReview && !host.querySelector(`[data-review-panel="${CSS.escape(id)}"]`);
     if (loading) loading.hidden = !pending;
     if (pending) {
       host.setAttribute("aria-busy", "true");
       // Let the browser paint the answer or tab change before building the SVG.
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       if (current !== request || !host.isConnected) return;
-      const article = await renderCity(id);
+      let article;
+      try {
+        article = await renderReview(id);
+      } catch {
+        if (current !== request || !host.isConnected) return;
+        loading.textContent = "Не удалось показать разбор. Нажми на вариант ещё раз.";
+        host.removeAttribute("aria-busy");
+        return;
+      }
       if (current !== request || !host.isConnected) return;
       host.insertAdjacentHTML("beforeend", article);
       loading.hidden = true;

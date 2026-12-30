@@ -112,7 +112,7 @@ function mapPage(s) {
   return `<section class="log-discovery">
     <div><div class="gq-row"><h2>${filled?countries(ids.length):"Куда отправимся?"}</h2>
       ${filled?underway:"<small>4 направления</small>"}</div>
-      <div class="log-world"><world-atlas></world-atlas>${pins}</div>
+      <div class="log-world"><world-atlas loading="lazy"></world-atlas>${pins}</div>
       ${filled?`<div class="log-places">${dests.map(item).join("")}</div>`:`<div class="gq-row"><small>${example}</small>${choice("#/play/mix","К «Миксу»")}</div>`}
     </div><article>${details}</article></section>`;
 }

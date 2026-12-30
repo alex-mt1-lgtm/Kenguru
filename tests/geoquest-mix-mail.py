@@ -53,6 +53,19 @@ def map_answer(page, choice):
     expect(page.locator(".v12-verdict:not(.bad)")).to_be_visible()
 
 
+def check_landmarks(page):
+    names = page.locator(".v12-island-name")
+    expect(names).to_have_count(2)
+    for label in names.all():
+        assert label.evaluate("""el => {
+            const a = el.getBoundingClientRect();
+            return [...document.querySelectorAll(".choice-tag rect")].every(node => {
+              const b = node.getBoundingClientRect();
+              return b.right <= a.left || a.right <= b.left || b.bottom <= a.top || a.bottom <= b.top;
+            });
+        }"""), label.text_content()
+
+
 def mix(page, width):
     route(page, "play/mix", '[data-act="mix-start"]')
     def resources():
@@ -131,9 +144,11 @@ def mix(page, width):
             "marks => marks.map(mark => mark.getBoundingClientRect().toJSON())"
         )
     )
+    check_landmarks(page)
     shot(page, "17", width)
     map_answer(page, "lca")
     expect(page.locator(".v12-context-map")).to_be_visible()
+    check_landmarks(page)
     shot(page, "18", width)
     action(page, "next").click()
     expect(page.locator(".v12-world")).to_be_visible()
@@ -188,6 +203,44 @@ def mail(page, width):
     expect(page.locator(".postal-card-front .mail-v12-seal.earned")).to_be_visible()
 
 
+def delivery_retry(browser):
+    page = browser.new_page(viewport={"width": 1366, "height": 840})
+    denied = []
+
+    def missing(request):
+        denied.append(request.request.url.split("/")[-1])
+        request.abort()
+
+    # Isolate the stamp from an unrelated pack. Then lose both the Japanese
+    # outline and its original source after the postcard has been earned.
+    context = page.context
+    context.route("**/queue_20_countries.json", missing)
+    route(page, "play/mail", ".v12-destination-grid")
+    assert not page.evaluate("""performance.getEntriesByType("resource").some(e =>
+        /_countries[.]json|countries[.]geo[.]json|outlines[/]|world[.]json/.test(e.name))""")
+    action(page, "mail-deliver").click()
+    for turn in range(4):
+        if turn == 3:
+            context.route("**/outlines/jpn.json.gz", missing)
+            context.route("**/queue_03_countries.json", missing)
+        answer(page, '[data-act="mail-option"][data-value="jpn"]')
+        action(page, "next").click()
+    expect(page.locator('[role="alert"]')).to_contain_text("Не удалось загрузить карту")
+    assert set(denied) == {"jpn.json.gz", "queue_03_countries.json"}, denied
+    assert page.evaluate('document.querySelector("geo-session").s.earned.filter(k => k==="jpn").length') == 1
+    context.unroute("**/outlines/jpn.json.gz")
+    context.unroute("**/queue_03_countries.json")
+    action(page, "reload").click()
+    expect(page.locator(".v12-stamp-reward")).to_be_visible()
+    map_answer(page, "jpn")
+    assert page.evaluate('document.querySelector("geo-session").s.stamps.filter(k => k==="jpn").length') == 1
+    action(page, "next").click()
+    expect(page.locator(".postal-card-front .mail-v12-seal.earned")).to_be_visible()
+    assert "queue_20_countries.json" not in denied
+    page.close()
+    print("Delivery retry OK", flush=True)
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
     for width in [1366, 390, 320]:
@@ -202,4 +255,5 @@ with sync_playwright() as pw:
         assert not errors, errors
         page.close()
         print("Passed at", width, flush=True)
+    delivery_retry(browser)
     browser.close()

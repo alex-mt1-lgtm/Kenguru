@@ -26,8 +26,7 @@ const mixFactAliases = <String, String>{
 
 class MixBank {
   MixBank(this.trials, this.mail, Map<String, PackSelection> materials)
-    : materials = Map.unmodifiable(materials),
-      _selection = _MixCatalogueView(mail) {
+    : materials = Map.unmodifiable(materials) {
     if (mail.contentVersion != 'complete-v2' ||
         mail.ready.length != 195 ||
         trials.packs.length != 10 ||
@@ -55,13 +54,18 @@ class MixBank {
   }
   final ChallengeBank trials;
   final MailCatalogue mail;
-  final MailCatalogue _selection;
   final Map<String, PackSelection> materials;
   final Set<String> inventory = {};
   late final Set<String> admitted = Set.unmodifiable(
     mail.stages.expand((s) => s.countryIds).toSet(),
   );
   final Map<String, List<String>> _profiles = {};
+  // Unlike Mail, Mix always admits exactly the complete validated bank.
+  // Reuse the same immutable candidate pool for every country in a profile.
+  final _pools = <(PackSelection, PackMapProfile), Set<String>>{};
+  Set<String> _pool(PackSelection pack, PackMapProfile profile) =>
+      _pools.putIfAbsent((pack, profile), () =>
+          Set.unmodifiable(pack.candidates(admitted, profile: profile)));
   String trialFact(String key) => mixFactAliases[key] ?? 'trial:$key';
   static Future<MixBank> load(
     ChallengeBank trials,
@@ -103,8 +107,8 @@ class MixBank {
     if (pack == null) return const [];
     final profiles = [
       for (final p in PackMapProfile.values)
-        if (pack.supports(p) &&
-            pack.canFindFor(id, admitted, profile: p))
+        if (pack.supports(p) && pack.packCountryIds.contains(id) &&
+            _pool(pack, p).contains(id))
           '${pack.packId}/${p.name}',
     ];
     _profiles[id] = profiles;
@@ -141,7 +145,7 @@ class MixBank {
       if (profiles.isEmpty) return null;
       final preferred = profiles.where((p) {
         final (packet, layout) = material(p);
-        return packet.candidates(admitted, profile: layout).toSet().containsAll(desired);
+        return _pool(packet, layout).containsAll(desired);
       }).firstOrNull;
       final profile = preferred ?? profiles.first;
       final (packet, layout) = material(profile);
@@ -179,7 +183,14 @@ class MixBank {
     ];
   }
 
-  List<MaterializedMixTask> create(int seed, {bool intro = false}) {
+  Future<List<MaterializedMixTask>> create(int seed, {bool intro = false}) async {
+    // Yield to input and paint between small batches, including validation.
+    final budget = Stopwatch()..start();
+    Future<void> pause() async {
+      await Future<void>.delayed(Duration.zero);
+      budget.reset();
+    }
+    await pause();
     final random = Random(seed), result = <MaterializedMixTask>[];
     MaterializedMixTask mailTask(MailRound r) => MaterializedMixTask(
       source: MixSource.mail,
@@ -235,8 +246,9 @@ class MixBank {
     result.removeWhere((task) => !reserved.addAllUnique(task.facts));
     // Groups reserve ALL their participants. They replace singleton facts;
     // the randomized representation never repeats a reverse formulation.
-    final factory = MailRoundFactory(_selection);
+    final factory = MailRoundFactory(mail);
     for (var n = 0; n < 16; n++) {
+      if (budget.elapsedMilliseconds >= 6) await pause();
       final mode = n.isEven ? 'match' : 'triplet';
       final allowed = mail.ready
           .map((c) => c.id)
@@ -265,6 +277,7 @@ class MixBank {
     final countries = mail.ready.toList()..shuffle(random);
     var capitals = random.nextInt(2), flags = random.nextInt(2);
     for (final c in countries) {
+      if (budget.elapsedMilliseconds >= 6) await pause();
       for (final relation in ['capital', 'flag']) {
         final fact = countryFact(c.id, relation);
         if (reserved.contains(fact)) continue;
@@ -274,7 +287,7 @@ class MixBank {
         final preferred = relation == 'capital' ? capitals++ % 2 : flags++ % 2;
         MailRound? round;
         for (final mode in [modes[preferred], modes[1 - preferred]]) {
-          round = factory.make(mode, c.id, random, introducedIds: admitted);
+          round = factory.make(mode, c.id, random, introducedIds: admitted, sample: true);
           if (round != null) break;
         }
         if (round == null) {
@@ -288,8 +301,7 @@ class MixBank {
       final profiles = profilesFor(c.id)..shuffle(random);
       final profile = profiles.first, geo = material(profiles.first);
       final peers =
-          geo.$1
-              .candidates(admitted, profile: geo.$2)
+          _pool(geo.$1, geo.$2)
               .where((id) => id != c.id)
               .toList()
             ..shuffle(random);
@@ -309,11 +321,18 @@ class MixBank {
     }
     result.shuffle(random);
     final series = [...opening, ...result];
-    validateSeries(series);
+    for (final _ in _validated(series)) {
+      if (budget.elapsedMilliseconds >= 6) await pause();
+    }
     return List.unmodifiable(series);
   }
 
   void validateSeries(List<MaterializedMixTask> tasks) {
+    // Restored series must be verified before their first task is exposed.
+    _validated(tasks).forEach((_) {});
+  }
+
+  Iterable<MaterializedMixTask> _validated(List<MaterializedMixTask> tasks) sync* {
     final union = <String>{};
     for (final task in tasks) {
       validate(task);
@@ -321,6 +340,7 @@ class MixBank {
         throw const FormatException('Повтор факта');
       }
       union.addAll(task.facts);
+      yield task;
     }
     if (union.length != inventory.length || !union.containsAll(inventory)) {
       throw const FormatException('Неполный банк серии');
@@ -380,16 +400,13 @@ class MixBank {
           final geo = material(task.profile!);
           if (task.options.length != 4 ||
               !task.options.contains(task.target) ||
-              !geo.$1
-                  .candidates(admitted, profile: geo.$2)
-                  .toSet()
-                  .containsAll(task.options)) {
+              !_pool(geo.$1, geo.$2).containsAll(task.options)) {
             throw const FormatException('Недопустимые геоварианты');
           }
         } else {
           final round = MailRound(task.mode, task.target, task.options);
           if (!{...basicDirections, 'match', 'triplet'}.contains(task.mode) ||
-              !MailRound.isUsable(round, _selection)) {
+              !MailRound.isUsable(round, mail)) {
             throw const FormatException('Недопустимый формат Почты');
           }
           if (task.group &&
@@ -517,35 +534,6 @@ class MixBankProvider {
     _flights.clear();
     _ready.clear();
   }
-}
-
-/// Selection is immutable. Cache the ACTUAL catalogue validator results once;
-/// do not reimplement uniqueness/editorial rules or expose additional rights.
-class _MixCatalogueView implements MailCatalogue {
-  _MixCatalogueView(this.source)
-    : _candidates = {
-        for (final mode in basicDirections)
-          mode: List.unmodifiable(source.candidates(mode)),
-      };
-  final MailCatalogue source;
-  final Map<String, List<MailCountry>> _candidates;
-  @override
-  String get contentVersion => source.contentVersion;
-  @override
-  Map<String, dynamic> get populationSnapshot => source.populationSnapshot;
-  @override
-  List<MailStage> get stages => source.stages;
-  @override
-  List<MailCountry> get countries => source.countries;
-  @override
-  Map<String, MailCountry> get byId => source.byId;
-  @override
-  Iterable<MailCountry> get ready => source.ready;
-  @override
-  List<MailCountry> candidates(String direction) =>
-      _candidates[direction] ?? source.candidates(direction);
-  @override
-  List<MailCountry> search(String query) => source.search(query);
 }
 
 extension on Set<String> {

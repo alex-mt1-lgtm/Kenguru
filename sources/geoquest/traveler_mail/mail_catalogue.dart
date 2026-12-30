@@ -259,27 +259,32 @@ class MailCatalogue {
     return MailCatalogue._(version, metadata, stages, countries);
   }
 
+  final _candidates = <String, List<MailCountry>>{};
+  final _candidateIds = <String, Set<String>>{};
+  Set<String> candidateIds(String direction) => _candidateIds.putIfAbsent(
+    direction, () => Set.unmodifiable(candidates(direction).map((c) => c.id)),
+  );
+
   /// No unsupported or ambiguous options. Capital-to-country only uses capitals
   /// whose displayed name is unique across the shipped catalogue.
-  List<MailCountry> candidates(String direction) {
-    final all = ready.where((c) => c.supports(direction)).toList();
-    if (direction != 'capitalToCountry') return all;
-    return all
-        .where(
-          (c) =>
-              ready
-                  .where(
-                    (other) => other.capitals.any(
-                      (cap) =>
-                          cap.nameRu.toLowerCase() ==
-                          c.primaryCapital.nameRu.toLowerCase(),
-                    ),
-                  )
-                  .length ==
-              1,
-        )
-        .toList();
-  }
+  List<MailCountry> candidates(String direction) => _candidates.putIfAbsent(
+    direction,
+    () => List.unmodifiable(ready.where((country) =>
+        country.supports(direction) &&
+        (direction != 'capitalToCountry' ||
+            _capitalUses[country.primaryCapital.nameRu.toLowerCase()] == 1))),
+  );
+
+  // Count countries, not spellings within a country with several capitals.
+  late final _capitalUses = () {
+    final counts = <String, int>{};
+    for (final country in ready) {
+      for (final name in country.capitals.map((p) => p.nameRu.toLowerCase()).toSet()) {
+        counts[name] = (counts[name] ?? 0) + 1;
+      }
+    }
+    return counts;
+  }();
 
   List<MailCountry> search(String query) {
     final normalized = query.trim().toLowerCase().replaceAll('ё', 'е');

@@ -45,7 +45,7 @@ class MailRound {
   static bool isUsable(MailRound round, MailCatalogue catalogue) {
     final direction = round.mode == 'triplet' || round.mode == 'match'
         ? 'flagToCountry' : round.mode;
-    final valid = catalogue.candidates(direction).map((c) => c.id).toSet();
+    final valid = catalogue.candidateIds(direction);
     if (!valid.containsAll(round.options) || !valid.contains(round.target)) return false;
     if (round.isGroup && round.options.length != 3) return false;
     final countries = round.options.map((id) => catalogue.byId[id]!).toList();
@@ -140,19 +140,35 @@ class MailRoundFactory {
   }
 
   MailRound? make(String mode, String target, Random random,
-      {bool fromError = false, Set<String>? introducedIds}) {
+      {bool fromError = false, Set<String>? introducedIds, bool sample = false}) {
     if (!_modes.contains(mode)) return null;
     final direction = mode == 'match' || mode == 'triplet' ? 'flagToCountry' : mode;
     final targetStage = catalogue.stages.indexWhere((s) => s.countryIds.contains(target));
     final allowed = introducedIds ?? (targetStage < 0
         ? <String>{} : _introducedThrough(targetStage));
-    final eligible = catalogue.candidates(direction).where((c) => allowed.contains(c.id)).toList();
-    final correct = catalogue.byId[target];
-    if (correct == null || !eligible.contains(correct)) return null;
-    final others = [...eligible.where((c) => c.id != target)]..shuffle(random);
+    if (!allowed.contains(target) ||
+        !catalogue.candidateIds(direction).contains(target)) return null;
+    final candidates = catalogue.candidates(direction);
+    // Keep the exact shuffle (including its seed consumption) in saved mail
+    // routes. New Mix tasks are persisted in full, and only need 3-4 draws.
+    Iterable<MailCountry> draw() sync* {
+      if (!sample) {
+        yield* (candidates.where((c) => c.id != target && allowed.contains(c.id)).toList()
+            ..shuffle(random));
+        return;
+      }
+      final pool = [...candidates];
+      while (pool.isNotEmpty) {
+        final index = random.nextInt(pool.length);
+        final other = pool[index];
+        pool[index] = pool.last;
+        pool.removeLast();
+        if (other.id != target && allowed.contains(other.id)) yield other;
+      }
+    }
     final chosen = <String>[target];
     final length = mode == 'match' || mode == 'triplet' ? 3 : 4;
-    for (final other in others) {
+    for (final other in draw()) {
       if (chosen.length == length) break;
       final proposed = MailRound(mode, target, [...chosen, other.id], fromError: fromError);
       // Check unique labels and similar flags while collecting (>=3 for final).

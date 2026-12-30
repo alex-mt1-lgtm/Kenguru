@@ -1,3 +1,4 @@
+import { countryOutline } from "./mail-map.js";
 import { json, escape as h } from "./data-service.js";
 export function polygonPath(polygons) {
   return polygons
@@ -13,17 +14,6 @@ export function polygonPath(polygons) {
       ),
     )
     .join("");
-}
-export async function countryGeometry() {
-  const base = "assets/assets/traveler_mail_packs/";
-  let manifest = await json(base + "manifest.json");
-  const packs = await Promise.all(
-    manifest.packets.map((x) => json("assets/" + x.geometryAsset)),
-  );
-  return new Map(
-    [...packs.flatMap((p) => p.contextCountries || []), ...packs.flatMap((p) => p.countries)]
-      .map((c) => [c.countryId, c]),
-  );
 }
 const ids = [
   ["andes_reference", "andes_chimborazo", "andes_aconcagua"],
@@ -48,8 +38,7 @@ export async function studyMaterial(q, raster, ui) {
   const objects = (
     await json("assets/assets/geo_pilot/south_america.json")
   ).objects.filter((x) => ids[n - 1].includes(x.id));
-  const g = await countryGeometry(),
-    area = [
+  const area = await Promise.all([
       "arg",
       "bol",
       "bra",
@@ -62,9 +51,7 @@ export async function studyMaterial(q, raster, ui) {
       "sur",
       "ury",
       "ven",
-    ]
-      .map((id) => g.get(id))
-      .filter(Boolean);
+    ].map(countryOutline));
   const lines = objects
     .map((x) => {
       const [cx, cy] = x.type === "point" ? x.coordinates : x.coordinates[0];

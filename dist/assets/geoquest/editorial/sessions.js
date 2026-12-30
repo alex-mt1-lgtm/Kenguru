@@ -32,6 +32,13 @@ export const choiceList = (items, selected, locked = false, wrong = false, revea
   "</div></fieldset>";
 export const feedback = (correct, explanation) =>
   `<div class="feedback ${correct ? "" : "bad"}" role="status"><strong>${correct ? "Верно!" : "Пока неверно"}</strong>${h(explanation || "Попробуй ещё раз.")}</div>`;
+function problem(error) {
+  if (error?.name === "TimeoutError" || /failed to fetch|load failed|networkerror|network request failed/i.test(error?.message)) {
+    return "Не удалось загрузить задание. Проверь подключение и попробуй ещё раз.";
+  }
+  return error?.message || "Не удалось открыть задание. Попробуй ещё раз.";
+}
+
 export class GeoSession extends HTMLElement {
   connectedCallback() {
     this.mode = this.getAttribute("mode");
@@ -104,7 +111,7 @@ export class GeoSession extends HTMLElement {
   }
   fail(e) {
     if (!this.isConnected) return;
-    this.innerHTML = `<div class="shell fieldbook">${this.mode === "quest" ? '<a href="#/quests">К приключениям</a>' : '<a href="#/trials">К испытаниям</a>'}<div class="desk-panel"><p role="alert">${h(e.message)}</p>${button("reload", "Повторить")}</div></div>`;
+    this.innerHTML = `<div class="shell fieldbook">${this.mode === "quest" ? '<a href="#/quests">К приключениям</a>' : '<a href="#/trials">К испытаниям</a>'}<div class="desk-panel"><p role="alert">${h(problem(e))}</p>${button("reload", "Повторить")}</div></div>`;
   }
   layout(
     title,
@@ -252,6 +259,9 @@ export class GeoSession extends HTMLElement {
     const scroll = this.querySelector(".terrain-scroll");
     const oldX = before === this.viewKey && scroll ? scroll.scrollLeft : null;
     this.innerHTML = html;
+    if (this.mode === "challenge") {
+      document.title = (this.id === "russia_overview" ? "Россия" : this.pack.title) + " · Геоквест";
+    }
     const scroller = this.querySelector(".terrain-scroll");
     if (scroller) {
       scroller.scrollLeft = oldX ?? (scroller.scrollWidth-scroller.clientWidth)/2;
@@ -342,6 +352,12 @@ export class GeoSession extends HTMLElement {
       return;
     }
     this.busy = true;
+    const waiting = op === "mix-start" || op === "next" && ["mix", "mail"].includes(this.mode);
+    const timer = waiting ? setTimeout(() => {
+      if (!b.isConnected) return;
+      b.setAttribute("aria-busy", "true");
+      b.classList.add("preparing");
+    }, 120) : null;
     const perform = async () => {
       try {
         if (!this.isConnected) return;
@@ -354,6 +370,11 @@ export class GeoSession extends HTMLElement {
       } catch (err) {
         this.showError(err);
       } finally {
+        if (timer !== null) {
+          clearTimeout(timer);
+          b.removeAttribute("aria-busy");
+          b.classList.remove("preparing");
+        }
         this.busy = false;
         this.enable();
       }
@@ -491,9 +512,9 @@ export class GeoSession extends HTMLElement {
       this.querySelector(".answer-actions")?.after(node);
       node.innerHTML =
         '<p class="notice" role="alert">' +
-        h(err.message) +
+        h(problem(err)) +
         "</p>" +
-        button("reload", "Обновить");
+        button("reload", "Повторить");
       node.querySelector("button").focus({ preventScroll: true });
       node.scrollIntoView({block:"nearest",behavior:"instant"});
     } else this.fail(err);

@@ -728,9 +728,9 @@ async function render(scroll = true) {
         sheet.material = page.map;
       }
     }
-    document.title = p.length
-      ? (root.querySelector("h1")?.textContent || "Геоквест") + " · Геоквест"
-      : "Геоквест — географический атлас и экспедиции";
+    const pageTitle = root.querySelector("h1")?.textContent;
+    document.title = !p.length ? "Геоквест — географический атлас и экспедиции"
+      : pageTitle && pageTitle !== "Геоквест" ? pageTitle + " · Геоквест" : "Геоквест";
     if (scroll) {
       const workspace = sameReader && root.querySelector(".voyage-workspace");
       const top = workspace

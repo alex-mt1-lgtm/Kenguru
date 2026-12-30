@@ -53,10 +53,22 @@ export function journalMap(root,ids,selected) {
       const positions=options.map(([dx,dy])=>[x+dx*Math.max(.77,factor),y+dy*Math.max(.77,factor)]);
       const point=positions.find(([u,t])=>u>24&&u<v.width-24&&t>21&&t<v.height-21&&
         !occupied.some(([px,py,w,h])=>Math.abs(px-u)<w+26&&Math.abs(py-t)<h+21));
+      // Check the full touch target even when the projected position would
+      // collide with another flag on a narrow phone.
+      let fallback;
+      if (!point && (ids.length<=5 || selected===id)) {
+        let best=Infinity;
+        for (let a=24;a<=v.width-24;a+=5) for (let b=21;b<=v.height-21;b+=5) {
+          const distance=(a-x)**2+(b-y)**2;
+          if (distance>=best || occupied.some(([px,py,w,h])=>Math.abs(px-a)<w+25&&Math.abs(py-b)<h+20)) continue;
+          best=distance;
+          fallback=[a,b];
+        }
+      }
       // A dense region can have more countries than fit legible flags. Every
       // country is in the index; selecting it prioritizes its flag on the map.
       if (!point && ids.length>5 && selected!==id) continue;
-      const [u,t]=point||[Math.max(24,Math.min(v.width-24,x)),Math.max(21,Math.min(v.height-21,y))];
+      const [u,t]=point||fallback||[Math.max(24,Math.min(v.width-24,x)),Math.max(21,Math.min(v.height-21,y))];
       occupied.push([u,t,24,20]);
       pin.hidden=false;
       pin.style.left=(100*u/v.width)+"%";pin.style.top=(100*t/v.height)+"%";

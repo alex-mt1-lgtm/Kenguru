@@ -318,6 +318,45 @@ function atlasPage(entries, idx, personal = false) {
      : `<div class="route-info"><div class="kicker">Начало пути</div><h3>Первая отметка</h3><p>Открой страну в атласе и отметь её как изученную, чтобы увидеть здесь.</p><a class="textlink" href="#/atlas">Открыть атлас →</a></div>`
  }</aside></div>`;
 }
+// Move crowded *hit areas* apart without moving any point on the route.
+// Let both neighbours yield a few pixels so each centre stays inside its button.
+const markerLayout = new ResizeObserver(entries => {
+  for (const {target, contentRect: {width, height}} of entries) {
+    if (!target.isConnected) {
+      markerLayout.unobserve(target);
+      continue;
+    }
+    const dots = [...target.querySelectorAll(".spot")];
+    if (!width || !dots.length) continue;
+    const size = dots[0].offsetWidth, gap = size + 1, limit = size / 2 - 2;
+    const positions = dots.map(dot => ({
+      x: width * parseFloat(dot.style.left) / 100,
+      y: height * parseFloat(dot.style.top) / 100,
+      dx: 0, dy: 0,
+    }));
+    const shift = v => Math.max(-limit, Math.min(limit, v));
+    for (let pass = 0; pass < 10; pass++) {
+      let changed = false;
+      for (let i = 0; i < dots.length; i++) for (let j = 0; j < i; j++) {
+        const a = positions[i], b = positions[j];
+        const x = a.x + a.dx - b.x - b.dx, y = a.y + a.dy - b.y - b.dy;
+        if (Math.max(Math.abs(x), Math.abs(y)) >= gap - .1) continue;
+        const horizontal = Math.abs(x) > Math.abs(y);
+        const axis = horizontal ? "dx" : "dy", d = horizontal ? x : y;
+        const push = ((d < 0 ? -gap : gap) - d) / 2;
+        a[axis] = shift(a[axis] + push);
+        b[axis] = shift(b[axis] - push);
+        changed = true;
+      }
+      if (!changed) break;
+    }
+    dots.forEach((dot, i) => {
+      const {dx, dy} = positions[i];
+      dot.style.translate = `${dx}px ${dy}px`;
+      dot.firstElementChild.style.translate = `${-dx}px ${-dy}px`;
+    });
+  }
+});
 function browse(el, groups, personal = false) {
   const available = Object.entries(groups).filter(([, rows]) => rows.length);
   let ix = 0;
@@ -327,6 +366,7 @@ function browse(el, groups, personal = false) {
       (available.length > 1
         ? `<div class="map-categories" role="group" aria-label="Слои карты">${available.map(([title, items], i) => `<button data-collection="${i}" aria-pressed="${ix === i}">${title} · ${items.length}</button>`).join("")}</div>`
         : "") + atlasPage(rows, pos, personal);
+    markerLayout.observe(el.querySelector(".route-surface"));
     if (focus) el.querySelector(focus)?.focus({ preventScroll: true });
   };
   el.onclick = (e) => {

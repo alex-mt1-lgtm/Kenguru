@@ -21,6 +21,7 @@ import 'challenges/mix_task.dart';
 import 'traveler_mail/mail_catalogue.dart';
 import 'traveler_mail/mail_progress.dart';
 import 'traveler_mail_v2/ui/mail_session.dart';
+import 'traveler_mail_v2/generator/mail_routes.dart' show japanStampChoices;
 import 'player_profile/player_profile.dart';
 
 class WebGameData {
@@ -266,7 +267,11 @@ class WebGameData {
                   'correct': old.correct,
                   'kind': 'legacy',
                 });
+      final current = s.route;
       return {
+        if (current != null && current.kind == 'postcard' && current.anchor == 'jpn' &&
+            current.answer != null && current.position + 1 == current.tasks.length &&
+            !s.stamps.contains('jpn')) 'nextMap': japanStampChoices,
         'route': route,
         'earned': s.earned.toList(),
         'stamps': s.stamps.toList(),
@@ -282,7 +287,7 @@ class WebGameData {
       if (owner.readOnly) throw StateError(owner.warning ?? 'Микс недоступен.');
       if (op == 'start')
         check(
-          await owner.start(Random().nextInt(0x7fffffff), intro: owner.run == null),
+          await owner.start(intro: owner.run == null),
           owner.warning,
         );
       if (op == 'answer')
@@ -293,7 +298,11 @@ class WebGameData {
       if (op == 'next')
         check(await owner.next(expected: owner.run!), owner.warning);
       final r = owner.run;
+      if (r == null || r.reason != null) owner.prepare(intro: r == null);
+      final next = r != null && r.reason == null && r.answer != null &&
+          r.index + 1 < r.tasks.length ? r.tasks[r.index + 1] : null;
       return {
+        if (next != null && next.geo) 'nextMap': next.options,
         'best': owner.best,
         'index': r?.index,
         'task': r?.current?.toJson(),

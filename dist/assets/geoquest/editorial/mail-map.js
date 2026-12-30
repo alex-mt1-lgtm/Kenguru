@@ -99,7 +99,14 @@ function marker(rings, ctx) {
         return total + x * p[1] - y * p[0];
       }, 0),
     );
-  const ring = rings.reduce((best, r) => (area(r) > area(best) ? r : best));
+  let largestArea = -1, ring;
+  for (const candidate of rings) {
+    const size = area(candidate);
+    if (size > largestArea) {
+      largestArea = size;
+      ring = candidate;
+    }
+  }
   let max = -1,
     point = ring[0];
   const path = new Path2D("M" + ring.join("L") + "Z");
@@ -142,9 +149,14 @@ function outline(rings) {
   return `<svg width="54" height="58" viewBox="${w-pad} ${s-pad} ${Math.max(e-w,1)+2*pad} ${Math.max(n-s,1)+2*pad}" aria-hidden="true"><path d="${rings.map(ring => "M"+ring.join("L")+"Z").join("")}"/></svg>`;
 }
 
+function drawingContext() {
+  const surface = typeof document === "undefined" ? new OffscreenCanvas(1, 1) : document.createElement("canvas");
+  return surface.getContext("2d");
+}
+
 function scene(choices, layers, W, H) {
   const { x, y, sx, sy, lat, lon, offset, visible } = project(choices, W, H);
-  const ctx = document.createElement("canvas").getContext("2d");
+  const ctx = drawingContext();
   const options = choices.map((c) => {
     const rings = [],
       paths = [];
@@ -266,13 +278,27 @@ function crosses([x, y, u, v], [a, b, c, d]) {
 }
 
 let cached;
-export async function mailAtlas(choices, selected, correct, countries, letters = "АБВГДЕ") {
-  const compact = matchMedia("(max-width: 760px)").matches;
-  const W = compact ? 510 : 856,
-    H = compact ? 442 : 523;
-  const layers = await json("editorial/mail-atlas/layers.json");
-  const key = W + ":" + choices.map((c) => c.countryId).join();
-  if (cached?.key !== key) cached = { key, ...scene(choices, layers, W, H) };
+const outlines = "editorial/mail-atlas/outlines/";
+export function countryOutline(id) {
+  if (!/^[a-z]{3}$/.test(id)) throw Error("Неизвестный код страны.");
+  return json(outlines + id + ".json", async () => {
+    // Browsers without a gzip stream read one original source per country.
+    const sources = await json(outlines + "sources.json");
+    const data = await json(sources[id]);
+    const match = [...data.countries, ...data.contextCountries || []].find(c => c.countryId === id);
+    if (!match) throw Error("Нет контура страны.");
+    return match;
+  });
+}
+
+export async function mailAtlas({ids, compact, selected, correct, countries, letters}) {
+  const W = compact ? 510 : 856, H = compact ? 442 : 523;
+  const key = W + ":" + ids.join();
+  if (cached?.key !== key) {
+    const [layers, ...choices] = await Promise.all([json("editorial/mail-atlas/layers.json"), ...ids.map(countryOutline)]);
+    if (choices.some((c, i) => c?.countryId !== ids[i])) throw Error("Неизвестный контур.");
+    cached = {key, ...scene(choices, layers, W, H)};
+  }
   const { base, land, options, bar, km, waters, landmarks } = cached;
   const islets = options.every(option => option.radius < 19);
   const thumbnails = options.map(option => option.thumbnail);
@@ -283,12 +309,24 @@ export async function mailAtlas(choices, selected, correct, countries, letters =
   } : options.some(o => o.id === "jpn") ? {
     chn: [0, 0], mng: [0, 0], kor: [0, 65], jpn: [105, 64],
   } : {};
-  const ctx = document.createElement("canvas").getContext("2d");
+  const ctx = drawingContext();
   const leaders = [];
   const taken = [
     [W - 38, 50, 36, 66],
     [26 + bar / 2, H - 34, bar + 36, 58],
   ];
+  // Reserve landmarks before choosing the positions of buttons and flags.
+  const islandNames = [];
+  if (options.some(option => option.id === "lca")) {
+    ctx.font = "bold 16px Arial";
+    for (const [x, y, name] of landmarks) {
+      const width = Math.ceil(ctx.measureText(name).width) + 14;
+      if (x < 20 || x + width + 25 > W || y < 15 || y > H - 30) continue;
+      taken.push([x + 22 + width / 2, y - 3, width, 22]);
+      islandNames.push(`<text class="v12-island-name" x="${x+25}" y="${y}">${h(name)}</text>`);
+    }
+  }
+  const fixed = taken.length;
   const free = (x, y, w, h) =>
     x > w / 2 + 7 &&
     x < W - w / 2 - 7 &&
@@ -308,7 +346,7 @@ export async function mailAtlas(choices, selected, correct, countries, letters =
   const silhouettes = options.map((o) => new Path2D(o.d));
   // If a small cluster has no clear exit for its last label, try that label first.
   function placeLabels(order) {
-    taken.length = 2;
+    taken.length = fixed;
     leaders.length = 0;
     let blocked = null;
     const tags = [];
@@ -451,11 +489,8 @@ export async function mailAtlas(choices, selected, correct, countries, letters =
     taken.push([a, b, w, 26]);
     seas.push(`<text class="sea-name" x="${a}" y="${b}">${label}</text>`);
   }
-  const islandNames = options.some(option => option.id === "lca") ? landmarks.filter(([x,y]) =>
-    x > 20 && x < W - 112 && y > 15 && y < H - 30).map(([x,y,name]) =>
-      `<text class="v12-island-name" x="${x+25}" y="${y}">${h(name)}</text>`).join("") : "";
   const svg = `<svg class="map-pick regional" role="group" aria-label="${correct ? "Результат на карте" : "Выбери страну на карте"}" viewBox="0 0 ${W} ${H}" fill-rule="evenodd">
-    ${base}${shapes}${seas.join("")}${islandNames}
+    ${base}${shapes}${seas.join("")}${islandNames.join("")}
     <g class="direction" aria-hidden="true" transform="translate(${W - 38} 48)">
       <text y="-13">С</text><path fill="#244849" d="M0 -6L-10 27 0 20Z"/><path fill="#fffef6" d="M0 -6L10 27 0 20Z"/>
     </g>

@@ -7,9 +7,7 @@ import '../../traveler_mail/mail_catalogue.dart';
 import '../../traveler_mail/mail_progress.dart';
 import '../../traveler_mail_packs/country_pack.dart';
 import '../../progress_reset/progress_reset.dart';
-import '../../mail_redesign_probe/geo/probe_data.dart' show ProbeCountry;
 import '../generator/mail_routes.dart';
-import '../geo/regional_geo.dart';
 import '../state/mail_state.dart';
 import '../state/mail_exposure.dart';
 import '../presentation/mail_models.dart';
@@ -37,92 +35,65 @@ class MailSessionPreparation {
   String? get emptyReason => series.emptyReason;
 }
 
-/// Owned by Home (not a page). A standalone old route gets precisely the same
-/// adapter, but owns its instance until that route is disposed.
+/// Projection of the release-time validators in web_map_index.dart.
+/// No player state, stage grants or answers belong to this shared index.
+class _MapIndex {
+  _MapIndex(Map<String, dynamic> data, MailCatalogue catalogue)
+    : show = Set.of((data['show'] as List).cast<String>()),
+      find = Set.of((data['find'] as List).cast<String>()),
+      places = {
+        for (final entry in (data['places'] as Map).entries)
+          entry.key as String: Set.of((entry.value as List).cast<String>()),
+      } {
+    final owners = data['owners'] as Map;
+    if (data['version'] != catalogue.contentVersion ||
+        owners.length != reviewedCountryPackForId.length ||
+        !reviewedCountryPackForId.entries.every((e) =>
+            owners[e.key] == e.value && catalogue.byId.containsKey(e.key))) {
+      throw const FormatException('Версия карт не совпадает с каталогом.');
+    }
+    // Same exact prefixes as PackGeo.parse. Only previously introduced
+    // countries in the player's actual stage may appear as distractors.
+    final prefix = <String>{};
+    for (final stage in catalogue.stages) {
+      prefix.addAll(stage.countryIds);
+      prefixes.add(Set.unmodifiable(prefix));
+    }
+  }
+  final Set<String> show, find;
+  final Map<String, Set<String>> places;
+  final prefixes = <Set<String>>[];
+}
+
 class MailUiSession extends ChangeNotifier {
   MailUiSession({
     required this.loadCatalogue,
     required this.legacyStore,
     MailV2Store? v2Store,
     MailExposureStore? exposureStore,
-    Future<RegionalGeo> Function()? loadGeo,
-    Future<CountryPack> Function()? loadPack,
-    Future<CountryPack> Function(String packId)? loadPackById,
-    this.onMapTiming,
-  }) : firstPackOnly = loadPack != null && loadPackById == null,
-       v2Store = v2Store ?? DeviceMailV2Store(),
-       exposureStore = exposureStore ?? DeviceMailExposureStore(),
-       loadGeo = loadGeo ?? RegionalGeo.load {
-    this.loadPack = loadPack ?? () => _materialCache.load('south_america_01');
-    this.loadPackById =
-        loadPackById ??
-        (loadPack == null
-            ? _materialCache.load
-            : (id) => Future.error(StateError('Packet $id not injected')));
+  }) : v2Store = v2Store ?? DeviceMailV2Store(),
+       exposureStore = exposureStore ?? DeviceMailExposureStore() {
     ready = reload();
   }
 
   late Future<void> ready;
 
   final Future<MailCatalogue> Function() loadCatalogue;
-  final Future<RegionalGeo> Function() loadGeo;
-  late final Future<CountryPack> Function() loadPack;
-  late final Future<CountryPack> Function(String packId) loadPackById;
-  final void Function(String stage, int microseconds)? onMapTiming;
-  late final _materialCache = CountryPackMaterialCache(onTiming: onMapTiming);
-
-  /// Existing injected packet-01 fixtures must not silently read device/root
-  /// assets for additional countries absent from their test bundle.
-  final bool firstPackOnly;
+  _MapIndex? _index;
   final MailStore legacyStore;
   final MailV2Store v2Store;
   final MailExposureStore exposureStore;
   MailCatalogue? catalogue;
-  RegionalGeo? geo;
-  CountryPack? pack;
-  final Map<String, CountryPack> _packs = {};
-  final Map<String, Future<CountryPack?>> _loadingPacks = {};
-  final Map<String, String> packErrors = {};
+  final Map<String, PackSelection> _packs = {};
   MailGeoAdmission? _admissionSnapshot;
-  CountryPack? packForCountry(String id) =>
-      _packs[reviewedCountryPackForId[id]];
-  CountryPack? packForProfile(String profile) {
-    if (profile == southAmerica01MailProfile) return _packs['south_america_01'];
-    final slash = profile.indexOf('/');
-    return slash < 0 ? null : _packs[profile.substring(0, slash)];
-  }
-
-  PackMapProfile? mapProfile(String profile) {
-    final pack = packForProfile(profile);
-    if (pack == null) return null;
-    if (profile == southAmerica01MailProfile) {
-      return PackMapProfile.southAmerica;
-    }
-    final slash = profile.indexOf('/');
-    if (slash < 0) return null;
-    for (final candidate in PackMapProfile.values) {
-      if (candidate.name == profile.substring(slash + 1) &&
-          pack.geo.supports(candidate)) {
-        return candidate;
-      }
-    }
-    return null;
-  }
+  bool _hasOutline(String id) => _index!.show.contains(id) ||
+      _packs.containsKey(reviewedCountryPackForId[id]);
 
   MailV2Controller? controller;
-  String? catalogueError, geoError, packError, actionError;
-  ProbeCountry? countryOutline(String id) =>
-      geo?.countryOutline(id) ?? packForCountry(id)?.geo.outline(id);
+  String? catalogueError, actionError;
   bool loading = true;
   bool _disposed = false;
   int _loadGeneration = 0;
-  Object _mapMaterialOwner = Object();
-
-  /// Read-only lifetime fence for reference caches/prefetch; not an ACK/grant.
-  Object get mapMaterialOwner => _mapMaterialOwner;
-  bool get mapMaterialCurrent =>
-      !_disposed && _sessionEpoch == ProgressResetBarrier.instance.epoch;
-
   String? selected, groupCountry, groupFlag;
   final Set<String> matched = {};
   bool hint = false, expanded = false, postcardExpanded = false;
@@ -250,7 +221,7 @@ class MailUiSession extends ChangeNotifier {
   ) async {
     try {
       final admitted = introduced;
-      await _loadForIntroduced(admitted);
+      _loadForIntroduced(admitted);
       if (_disposed ||
           _sessionEpoch != ProgressResetBarrier.instance.epoch ||
           request != _practiceRequest ||
@@ -259,16 +230,7 @@ class MailUiSession extends ChangeNotifier {
           !owner.canPrepareSeries) {
         return null;
       }
-      final neededPacks = {
-        for (final id in admitted)
-          if (!firstPackOnly ||
-              reviewedCountryPackForId[id] == 'south_america_01')
-            reviewedCountryPackForId[id],
-      };
-      if (packErrors.keys.any(neededPacks.contains)) {
-        _preparationReason = 'materialsUnavailable';
-        return null;
-      }
+
       // Read-only fingerprints also fence another retained root's changes.
       final rootBytes = await v2Store.load();
       final exposureBytes = await exposureStore.load();
@@ -352,110 +314,23 @@ class MailUiSession extends ChangeNotifier {
     }
   }
 
-  Future<CountryPack?> ensureCountryMaterial(String countryId) async {
-    final packId = reviewedCountryPackForId[countryId];
-    if (!mapMaterialCurrent ||
-        packId == null ||
-        catalogue?.contentVersion != 'complete-v2') {
-      return null;
-    }
-    return _ensurePack(packId, countryId);
-  }
-
-  Future<void> retryFailedPacks() async {
-    final failed = packErrors.keys.toList();
-    for (final packId in failed) {
-      final countryId = reviewedCountryPackForId.entries
-          .firstWhere((entry) => entry.value == packId)
-          .key;
-      await _ensurePack(packId, countryId, retry: true);
-    }
-    // Reconstruct a formerly unavailable saved route only if no immutable
-    // pending answer could be lost; an ordinary Atlas detour keeps its owner.
-    if (controller?.readOnly == true &&
-        controller?.visible?.requiresTransition == true &&
-        controller?.pending == null) {
-      await reload();
+  void _admitCountry(String id) {
+    final packId = reviewedCountryPackForId[id];
+    if (_disposed || _sessionEpoch != ProgressResetBarrier.instance.epoch ||
+        packId == null || _packs.containsKey(packId)) return;
+    _packs[packId] = PackSelection(packId, _index!.prefixes);
+    _materialRevision++;
+    _practiceRevision++;
+    _admissionSnapshot = null;
+    if (_preparedPractice != null) {
+      _preparedPractice = null;
+      _preparationReason = 'progressChanged';
     }
   }
 
-  Future<CountryPack?> _ensurePack(
-    String packId,
-    String countryId, {
-    bool retry = false,
-  }) async {
-    if (!mapMaterialCurrent) return null;
-    final materialOwner = _mapMaterialOwner;
-    final sourceCatalogue = catalogue;
-    bool current() =>
-        mapMaterialCurrent &&
-        identical(materialOwner, _mapMaterialOwner) &&
-        identical(sourceCatalogue, catalogue);
-    if (_packs[packId] case final cached?) return cached;
-    if (!retry && packErrors.containsKey(packId)) return null;
-    Future<CountryPack?> read() async {
-      try {
-        final loaded = packId == 'south_america_01'
-            ? await loadPack()
-            : await loadPackById(packId);
-        final bank = catalogue;
-        if (loaded.packId != packId ||
-            bank == null ||
-            loaded.catalogue.contentVersion != bank.contentVersion ||
-            loaded.catalogue.byId.keys
-                .toSet()
-                .difference(bank.byId.keys.toSet())
-                .isNotEmpty ||
-            reviewedCountryPackForId[countryId] != packId) {
-          throw const FormatException('Packet catalogue, ID or owner differs');
-        }
-        if (!current()) return null;
-        if (current()) {
-          _packs[packId] = loaded;
-          _materialRevision++;
-          _practiceRevision++;
-          if (_preparedPractice != null) {
-            _preparedPractice = null;
-            _preparationReason = 'progressChanged';
-          }
-          _admissionSnapshot = null;
-          packErrors.remove(packId);
-          if (packId == 'south_america_01') pack = loaded;
-          packError = packErrors.isEmpty
-              ? null
-              : 'Материалы ${packErrors.keys.join(', ')} недоступны. Повторите загрузку.';
-          changed();
-        }
-        return loaded;
-      } catch (_) {
-        if (current()) {
-          packErrors[packId] = 'Недоступен пакет $packId';
-          packError =
-              'Материалы ${packErrors.keys.join(', ')} недоступны. Повторите загрузку.';
-          changed();
-        }
-        return null;
-      }
-    }
-
-    final pending = _loadingPacks.putIfAbsent(packId, read);
-    try {
-      return await pending;
-    } finally {
-      if (identical(_loadingPacks[packId], pending)) {
-        _loadingPacks.remove(packId);
-      }
-    }
-  }
-
-  Future<void> _loadForIntroduced(Set<String> ids) async {
-    if (catalogue?.contentVersion != 'complete-v2') return;
+  void _loadForIntroduced(Set<String> ids) {
     for (final id in ids) {
-      if (_disposed) return;
-      if (firstPackOnly && reviewedCountryPackForId[id] != 'south_america_01') {
-        continue;
-      }
-      await ensureCountryMaterial(id);
+      _admitCountry(id);
     }
   }
 
@@ -474,7 +349,7 @@ class MailUiSession extends ChangeNotifier {
           final profile = task['regionProfile'];
           if (profile == null || profile == southAsiaMailProfile) continue;
           if (profile == japanStampProfile) {
-            await _loadForIntroduced(japanStampChoices.toSet());
+            _loadForIntroduced(japanStampChoices.toSet());
             continue;
           }
           final target = task['target'] as String;
@@ -484,7 +359,7 @@ class MailUiSession extends ChangeNotifier {
               ? profile.split('/').first
               : null;
           if (packet != null && reviewedCountryPackForId[target] == packet) {
-            await _ensurePack(packet, target);
+            _admitCountry(target);
           }
         }
       }
@@ -498,11 +373,8 @@ class MailUiSession extends ChangeNotifier {
     if (_admissionSnapshot case final ready?) return ready;
     final bank = catalogue!;
     final all = bank.stages.expand((stage) => stage.countryIds).toSet();
-    final asia = {
-      for (final id in regionalCandidateIds)
-        if (geo?.findCountry(id) == true) id,
-    };
-    final japan = japanStampChoices.every((id) => countryOutline(id) != null);
+    final asia = _index!.find;
+    final japan = japanStampChoices.every(_hasOutline);
     final profiles = <String, Set<String>>{
       if (asia.isNotEmpty) southAsiaMailProfile: asia,
       if (japan) japanStampProfile: {'jpn'},
@@ -511,15 +383,15 @@ class MailUiSession extends ChangeNotifier {
       if (asia.isNotEmpty) southAsiaMailProfile: asia,
       if (japan) japanStampProfile: japanStampChoices.toSet(),
     };
-    final packetProfiles = <String, (CountryPack, PackMapProfile)>{};
+    final packetProfiles = <String, (PackSelection, PackMapProfile)>{};
     for (final pack in _packs.values) {
       for (final profile in PackMapProfile.values) {
-        if (!pack.geo.supports(profile)) continue;
-        final pool = pack.geo.candidates(all, profile: profile);
+        if (!pack.supports(profile)) continue;
+        final pool = pack.candidates(all, profile: profile);
         if (pool.length < 4) continue;
         final owned = {
           for (final id in pool)
-            if (pack.geo.canFindFor(id, all, profile: profile)) id,
+            if (pack.canFindFor(id, all, profile: profile)) id,
         };
         if (owned.isEmpty) continue;
         final name = pack.packId == 'south_america_01'
@@ -533,7 +405,7 @@ class MailUiSession extends ChangeNotifier {
     return _admissionSnapshot = MailGeoAdmission(
       show: {
         for (final id in bank.byId.keys)
-          if (geo?.showCountry(id) == true || packForCountry(id) != null) id,
+          if (_hasOutline(id)) id,
       },
       find: profiles.values.expand((ids) => ids).toSet(),
       findProfiles: profiles,
@@ -548,16 +420,9 @@ class MailUiSession extends ChangeNotifier {
         final entry = packetProfiles[name];
         return entry == null
             ? const []
-            : entry.$1.geo.candidates(introduced, profile: entry.$2);
+            : entry.$1.candidates(introduced, profile: entry.$2);
       },
-      places: {
-        for (final country in bank.countries)
-          if (geo != null)
-            country.id: {
-              for (final place in country.capitals)
-                if (geo!.showPlace(country.id, place.id)) place.id,
-            },
-      },
+      places: _index!.places,
     );
   }
 
@@ -569,45 +434,24 @@ class MailUiSession extends ChangeNotifier {
     if (controller?.pending != null || controller?.saving == true) return;
     _invalidatePractice();
     final generation = ++_loadGeneration;
-    _mapMaterialOwner = Object();
-    _materialCache.invalidate();
     _packs.clear();
-    _loadingPacks.clear();
-    packErrors.clear();
-    pack = null;
+    _admissionSnapshot = null;
     loading = true;
     catalogueError = null;
-    geoError = null;
-    packError = null;
     actionError = null;
     changed();
     try {
-      final bank = await loadCatalogue();
+      // Re-read the player's stores on every entry. Only immutable release
+      // data may survive a change of route.
+      final bank = catalogue ?? await loadCatalogue();
       if (_disposed || generation != _loadGeneration) return;
       catalogue = bank;
-      // The read-only reference does not depend on geometry or save I/O.
-      changed();
-      try {
-        geo = await loadGeo();
-      } catch (_) {
-        geo = null;
-        geoError = 'Карта недоступна. Задания на карте отключены.';
-      }
-      _admissionSnapshot = null;
-      if (bank.contentVersion == 'complete-v2' &&
-          bank.countries.length == 195) {
-        // Preserve the accepted first-packet startup behaviour. Other packs
-        // are validated only for a saved route, introduced prefix, or a real
-        // reference/album row that the learner actually opens.
-        await _ensurePack('south_america_01', 'arg', retry: true);
-        await _loadForSavedRoute();
-      } else {
-        // Older injected catalogues retain their own reference/legacy rules;
-        // a complete-v2-only packet does not claim their editorial IDs.
-        pack = null;
-        _packs.clear();
-        _admissionSnapshot = null;
-      }
+      _index ??= _MapIndex(jsonDecode(await rootBundle.loadString(
+        'assets/traveler_mail_packs/admission.json',
+      )) as Map<String, dynamic>, bank);
+      if (_disposed || generation != _loadGeneration) return;
+      _admitCountry('arg'); // first reviewed packet
+      await _loadForSavedRoute();
       if (_disposed || generation != _loadGeneration) return;
       controller?.removeListener(_controllerChanged);
       controller?.dispose();
@@ -797,9 +641,9 @@ class MailUiSession extends ChangeNotifier {
     }
     try {
       if (stamp && id == 'jpn') {
-        await _loadForIntroduced(japanStampChoices.toSet());
+        _loadForIntroduced(japanStampChoices.toSet());
       } else if (stamp) {
-        await ensureCountryMaterial(id);
+        _admitCountry(id);
       }
       if (_disposed || !identical(controller, owner) || !identical(owner.visible, snapshot)) {
         return false;
@@ -826,7 +670,7 @@ class MailUiSession extends ChangeNotifier {
     actionError = null;
     try {
       final admitted = introduced;
-      await _loadForIntroduced(admitted);
+      _loadForIntroduced(admitted);
       if (_disposed ||
           !identical(controller, owner) ||
           !identical(owner.visible, snapshot) ||
@@ -861,8 +705,6 @@ class MailUiSession extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
-    _mapMaterialOwner = Object();
-    _materialCache.invalidate();
     _invalidatePractice();
     ++_loadGeneration;
     controller?.removeListener(_controllerChanged);

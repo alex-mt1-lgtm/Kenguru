@@ -161,6 +161,10 @@ class UnifiedMixProgress extends ChangeNotifier {
   Map<String, dynamic> _root = {};
   String? _raw, _proposal;
   MixRun? _proposedRun;
+  Map<String, dynamic>? _proposedRoot;
+  Future<(int, List<MaterializedMixTask>)?>? _preparing;
+  bool? _intro;
+
   int _proposedBest = 0;
   MixRun? run;
   int best = 0;
@@ -278,7 +282,7 @@ class UnifiedMixProgress extends ChangeNotifier {
   Future<bool> _commit(MixRun next, int record) async {
     if (!_active || loading || saving || readOnly || pending) return false;
     final oldMix = _root['unifiedMix'];
-    _proposal = jsonEncode({
+    _proposedRoot = {
       ..._root,
       'unifiedMix': {
         if (oldMix is Map) ...oldMix.cast<String, dynamic>(),
@@ -288,7 +292,8 @@ class UnifiedMixProgress extends ChangeNotifier {
         'admitted': bank.admitted.toList()..sort(),
         'run': next.toJson(),
       },
-    });
+    };
+    _proposal = jsonEncode(_proposedRoot);
     _proposedRun = next;
     _proposedBest = record;
     return retrySave();
@@ -330,7 +335,8 @@ class UnifiedMixProgress extends ChangeNotifier {
       });
       if (!_active) throw StateError('Владелец сохранения изменился');
       _raw = proposal;
-      _root = jsonDecode(proposal);
+      _root = _proposedRoot!;
+      _proposedRoot = null;
       run = _proposedRun;
       best = _proposedBest;
       _proposal = null;
@@ -348,9 +354,32 @@ class UnifiedMixProgress extends ChangeNotifier {
     }
   }
 
-  Future<bool> start(int seed, {bool intro = false}) async {
-    if (pending || readOnly) return false;
-    final tasks = bank.create(seed, intro: intro);
+  // No user state is touched on the introduction screen. A click is still
+  // required to create a run ID and commit it against the current store.
+  void prepare({required bool intro}) {
+    if (!_active || pending || readOnly || saving) return;
+    if (_preparing != null && _intro == intro) return;
+    _intro = intro;
+    final seed = Random().nextInt(0x7fffffff);
+    _preparing = () async {
+      try {
+        return (seed, await bank.create(seed, intro: intro));
+      } catch (_) {
+        return null;
+      }
+    }();
+  }
+
+  Future<bool> start({bool intro = false}) async {
+    if (!_active || pending || readOnly || saving) return false;
+    prepare(intro: intro);
+    final prepared = await _preparing;
+    _preparing = null;
+    if (prepared == null || !_active) {
+      warning = 'Не удалось подготовить серию. Попробуй ещё раз.';
+      return false;
+    }
+    final (seed, tasks) = prepared;
     final nonce = Random.secure();
     final id = base64Url
         .encode(List.generate(16, (_) => nonce.nextInt(256)))

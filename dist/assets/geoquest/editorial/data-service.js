@@ -9,17 +9,19 @@ const packed = new Set([
   "assets/assets/traveler_mail/catalogue.json",
   "assets/assets/challenges/catalog.json",
   "editorial/mail-atlas/layers.json",
+  "editorial/globe/geographic.json",
+  "editorial/flag-stories.json",
 ]);
 
 // The hosting front end does not always compress JSON. Keep the uncompressed
 // source usable in old browsers and if a cache serves a damaged gzip.
-async function getAsset(path) {
+async function getAsset(path, fallback) {
   const read = async name => {
-    const response = await fetch(name, {signal: AbortSignal.timeout(35000)});
+    const response = await fetch(new URL("../" + name, import.meta.url), {signal: AbortSignal.timeout(35000)});
     if (!response.ok) throw Error("Не удалось загрузить материал.");
     return response;
   };
-  if (packed.has(path) && typeof DecompressionStream !== "undefined") {
+  if ((packed.has(path) || fallback) && typeof DecompressionStream !== "undefined") {
     try {
       const response = await read(path + ".gz");
       const bytes = new Uint8Array(await response.arrayBuffer());
@@ -31,6 +33,7 @@ async function getAsset(path) {
       return {text, parsed: JSON.parse(text)};
     } catch { /* Retry the ordinary JSON URL. */ }
   }
+  if (fallback) return {parsed: await fallback()};
   return {text: await (await read(path)).text()};
 }
 function sharedAsset(path) {
@@ -78,11 +81,11 @@ export async function call(mode, op = "read", params = {}) {
   return result.value;
 }
 const cache = new Map();
-export function json(path) {
+export function json(path, fallback) {
   if (!cache.has(path))
     cache.set(
       path,
-      (packed.has(path) && path.startsWith("assets/") ? sharedAsset(path) : getAsset(path))
+      (packed.has(path) && path.startsWith("assets/") ? sharedAsset(path) : getAsset(path, fallback))
         .then(({text, parsed}) => parsed ?? JSON.parse(text))
         .catch((e) => {
           cache.delete(path);
