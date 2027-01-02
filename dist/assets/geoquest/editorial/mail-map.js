@@ -210,7 +210,9 @@ function scene(choices, paths, W, H) {
       }
     }
     const largest = rings.reduce((a,b) => a.length > b.length ? a : b);
-    return { id: c.countryId, d: paths.join(""), thumbnail: outline([largest]), ...marker(rings, ctx) };
+    const anchor = marker(rings, ctx);
+    const box = anchor.radius < 19 ? bounds(rings.flat()) : null;
+    return { id: c.countryId, d: paths.join(""), thumbnail: outline([largest]), box, ...anchor };
   });
   const tiles = [];
   if (sy < 13) {
@@ -326,7 +328,7 @@ export async function mailAtlas({ids, compact, selected, correct, countries, let
   const islets = options.every(option => option.radius < 19);
   const thumbnails = options.map(option => option.thumbnail);
   const labelOffsets = options.some(o => o.id === "lca") ? {
-    dma: [-115, 0], lca: [-126, 12], grd: [-117, 2], brb: [105, 1],
+    dma: [-115, 0], lca: [-150, 0], grd: [-117, -51], brb: [105, 1],
   } : options.some(o => o.id === "irl") ? {
     fin: [-112, -35], irl: [-125, 0], svn: [-52, 28], mda: [80, -29],
   } : options.some(o => o.id === "jpn") ? {
@@ -359,6 +361,10 @@ export async function mailAtlas({ids, compact, selected, correct, countries, let
     x < W - w / 2 - 7 &&
     y > h / 2 + 7 &&
     y < H - h / 2 - 7 &&
+    // Keep the whole island visible after a letter becomes a longer name.
+    (!islets || options.every(({box: [left, top, right, bottom]}) =>
+      x + w/2 < left - 7 || x - w/2 > right + 7 ||
+      y + h/2 < top - 7 || y - h/2 > bottom + 7)) &&
     taken.every(
       ([a, b, c, d]) =>
         Math.abs(a - x) > (w + c) / 2 + 6 || Math.abs(b - y) > (h + d) / 2 + 6,

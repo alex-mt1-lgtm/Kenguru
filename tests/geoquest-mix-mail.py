@@ -49,6 +49,17 @@ def map_answer(page, choice):
     page.keyboard.press("Enter")
     expect(action(page, "check")).to_be_enabled()
     assert marker.evaluate("el => el.isConnected && el.getAttribute('aria-pressed') === 'true'")
+    if choice == "lca" and page.viewport_size["width"] == 1366:
+        # A new projection must preserve the pending answer, including its action.
+        for width in (320, 390, 768, 1024, 1366):
+            page.set_viewport_size({"width": width, "height": page.viewport_size["height"]})
+            expected_width = 510 if width <= 960 else 856
+            page.wait_for_function("""size => document.querySelector('.regional-ground')
+                ?.viewBox.baseVal.width === size && !document.querySelector('geo-session').busy""",
+                arg=expected_width)
+            expect(target).to_have_attribute("aria-pressed", "true")
+            expect(action(page, "check")).to_be_enabled()
+            check_landmarks(page)
     action(page, "check").click()
     expect(page.locator(".v12-verdict:not(.bad)")).to_be_visible()
 

@@ -88,6 +88,7 @@ export class GeoSession extends HTMLElement {
       this.showError(err);
     } finally {
       this.busy = false;
+      this.enable();
     }
   };
   showPanel() {
