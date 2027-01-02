@@ -51,7 +51,7 @@ function mapFigure(s,q,items,chosen,memory,hint) {
   const scene=layouts[q.id], south=q.id===station;
   if (!scene) return `<div class="trial-data">${s.materials(q)}</div>`;
   const madagascar=scene.refs?.some(r=>r.lines[0]==="Мадагаскар");
-  let view=madagascar?{...scene,refs:scene.refs.map(r=>({...r,x:957,w:216}))}:scene;
+  let view=madagascar?{...scene,refs:scene.refs.map(r=>({...r,x:957,w:146}))}:scene;
   // Approach the two capes from the Pacific; the strait has its own
   // callout to the east. All three anchors stay at the source coordinates.
   if (scene.frame==="pacific" && scene.pair) {
@@ -265,6 +265,9 @@ function compactReferences(svg,scene,points,placed,links,markerSize) {
     ...placed.map(([x,y])=>({x,y,w:57,h:57})),
     {x:1071,y:48,w:36,h:36}
   ];
+  // Preserve the entire island, including the coast south of the anchor.
+  if (scene.frame==="africa" && refs.some(r=>r.querySelector("text").textContent==="Мадагаскар"))
+    occupied.push({x:800,y:410,w:47,h:62});
   if(scene.equator) {
     const eq=svg.querySelector(".terrain-equator");
     const x=[scene.arrows?560:108,278,843,1011,560].find(x=>
@@ -288,7 +291,7 @@ function compactReferences(svg,scene,points,placed,links,markerSize) {
         if(distance>=score || occupied.some(b=>Math.abs(nx-b.x)<w+b.w && Math.abs(ny-b.y)<h+b.h))continue;
         const t=1/Math.max(1,Math.abs(dx)/w,Math.abs(dy)/h);
         const link=[x,y,nx+dx*t,ny+dy*t];
-        const cost=distance + (name==="Гренландия" ? Math.abs(ny-25)*8+Math.abs(nx-563)*3 : 0) + (name==="Пролив Дрейка" ? Math.abs(ny-y)*4 : 0) + (scene.equator&&Math.abs(ny-scene.equator)<h+12?200:0)
+        const cost=distance + (name==="Мадагаскар" ? Math.abs(ny-y)*3 : 0) + (name==="Гренландия" ? Math.abs(ny-25)*8+Math.abs(nx-563)*3 : 0) + (name==="Пролив Дрейка" ? Math.abs(ny-y)*4 : 0) + (scene.equator&&Math.abs(ny-scene.equator)<h+12?200:0)
           + (Math.abs(dx)>w&&Math.abs(dy)>h?12:0)
           + (occupied.some(b=>(b.x!==x||b.y!==y)&&crosses(link,b))?350:0)
           + (links.some(l=>crosses(l,{x:nx,y:ny,w,h}))?350:0);

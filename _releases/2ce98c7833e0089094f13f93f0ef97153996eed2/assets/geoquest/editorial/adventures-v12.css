@@ -154,6 +154,9 @@
 @media (max-width: 600px) {
   .baikal-overlay circle[cx="166"][cy="374"] { r: 9px; stroke-width: 3px; }
   .baikal-overlay text[x="118"][y="394"] { transform: translate(-10px, 4px); }
+  .baikal-overlay text[y="4"] {font-size:19px;font-weight:650;transform:translateY(4px)}
+  .baikal-overlay g:has(> text[y="4"]) > rect {x:-49px;width:98px;height:28px}
+  .baikal-overlay text[y="-29"] {font-size:22px;paint-order:stroke;stroke:#fffef4;stroke-width:3px}
 }
 
 .baikal-page {

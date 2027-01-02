@@ -954,6 +954,13 @@ footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 }
 .program-listing .program-keyword {font-weight:bold;color:#125c58}
 .program-listing .program-literal {color:#903a19}
+/* Bring the prompt alongside the short answer when the program is long. */
+@media(min-width:851px){
+  #lessonPlayer:has(#answers:empty) #taskCondition[open]:has(.program-listing:not([hidden]))::details-content {
+    display:flex;flex-direction:column;
+  }
+  #sectionInstruction.program-listing + #question {order:-1}
+}
 
 /* Numbered map labels remain legible in the card and the viewer. */
 .continent-numbers circle {fill:#103f3d;stroke:#fff;stroke-width:3}

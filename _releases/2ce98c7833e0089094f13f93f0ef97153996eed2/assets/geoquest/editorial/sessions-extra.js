@@ -85,7 +85,7 @@ function worldMap(s, { active, revealed, mixed = false } = {}) {
     .map((p) =>
       active
         ? `<button type="button" class="place-point ${p.kind}" ${position(p)} data-act="place" data-value="${h(p.id)}" aria-label="${h(p.title)}" aria-pressed="${p.id === active.id}" title="${h(p.title)}"><span class="place-dot"></span>${p.id === active.id ? `<span class="place-label" aria-hidden="true">${h(p.title)}</span>` : ""}</button>`
-        : `<span class="place-point revealed" ${position(p)} aria-hidden="true"><span class="place-dot"></span><span class="place-label">${h(p.title)}</span></span>`,
+        : `<span class="place-point revealed" ${position(p)} aria-hidden="true"><span class="place-dot"></span>${ridge ? "" : `<span class="place-label">${h(p.title)}</span>`}</span>`,
     )
     .join("");
   return `<figure class="sheet extras-world ${mixed ? "v12-world" : ""}">
@@ -98,7 +98,7 @@ function worldMap(s, { active, revealed, mixed = false } = {}) {
       <span class="world-north" aria-hidden="true">С<svg viewBox="0 0 24 32"><path d="M12 1L22 29L12 23L2 29Z" fill="#255353"/><path d="M12 7V21L19 26Z" fill="#fffdf3"/></svg></span>
       <div class="world-points">${points}${context}${picked && !atPick ? `<span class="world-selection" ${position({ px: picked.x, py: picked.y })} aria-hidden="true"></span>` : ""}</div>
     </div></div>
-    ${mixed ? `<figcaption><span>${ridge ? "<i class='v12-dash'></i> Срединно-Атлантический хребет · Схема" :
+    ${mixed ? `<figcaption><span>${ridge ? "<span class='ridge-legend'><b>Атлантический океан</b><span><i class='v12-dash'></i> Срединно-Атлантический хребет · Схема</span></span>" :
       "Физическая карта мира · Проекция Equal Earth"}</span>${tools}</figcaption>` : ""}
   </figure>${mixed ? "" : '<p class="sheet-credit">Рельеф и водоёмы — Natural Earth · Проекция Equal Earth</p>'}`;
 }

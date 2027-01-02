@@ -502,10 +502,10 @@ globalThis.Study = (() => {
         <span>Верно с первого раза <b>${first} из ${initial.length}</b></span>
         <span>Исправлено ошибок <b>${corrected}</b></span></div>`:''}
       <div class="week-counts"><h4>За последние 7 дней</h4>
-        <span>Повторов — <b>${repeats}</b></span>
-        <span>Разборов без ответа — <b>${opened}</b></span></div>
+        <span>Повторы <b>${repeats}</b></span>
+        <span>Разборы без ответа <b>${opened}</b></span></div>
       ${opened?'<small>Разборы без ответа не снижают результат.</small>':''}
-      ${history}
+      ${history?'<h4 class="topics-heading">По предметам и темам</h4>'+history:''}
       ${activeProfileId?'<p>Общий рейтинг · '+formatRatingPoints(getProfileRating().points)+'</p>':''}
       <div class="study-actions stats-actions">${btn('Мои ошибки','errors')}${attempts().length?btn('История занятий','history'):''}
       ${activeProfileId?'':btn('Войти в аккаунт','signin')}</div>

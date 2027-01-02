@@ -519,6 +519,8 @@ function matchingProgress() {
 
 function renderMatching(lesson, step) {
   const parts = matchingParts();
+  const posters = ['2004-golden-fleece-3-7/1', '2004-golden-fleece-8-11/1'].includes(lessonKey(lesson));
+  const inscription = posters && step <= 1;
   const rows = parts.map((i, offset) => {
     const part = LESSONS[i];
     const figure = part.choiceLayout.condition.items?.[0] ?? part.choiceLayout.condition;
@@ -541,6 +543,7 @@ function renderMatching(lesson, step) {
     return `<div class="matching-item${active?' active-pair':''}">
       <button class="figure-thumbnail" type="button" aria-haspopup="dialog" data-match-image="${offset}"
         ${active?'id="currentPair" aria-current="true"':''}
+        ${inscription && !offset ? 'aria-describedby="posterInscription"' : ''}
         aria-label="Увеличить рисунок ${number}${step ? '. ' + statusText : ''}">
         ${step ? `<b class="pair-status">${number} · ${choice}<span class="${status}" aria-hidden="true">${mark}</span></b>`
           : '<b class="pair-label"><span>Рисунок </span>' + number + '</b>'}
@@ -548,7 +551,10 @@ function renderMatching(lesson, step) {
       </button>${control}${solution}</div>`;
   });
   const focusedPicture = document.activeElement?.dataset?.matchImage;
+  // Transcribe the lettering from the original 200 px image. Only the review interprets it.
+  if (inscription) rows.push('<p id="posterInscription">На рисунке 1 <strong>ROMA MCMLX</strong></p>');
   $('matchingAnswers').innerHTML = rows.join('');
+  $('matchingAnswers').classList.toggle('olympic-posters',posters);
   $('matchingAnswers').classList.toggle('pair-review',step>0);
   if (study && step>0 && step<=parts.length) {
     const part = LESSONS[parts[step-1]];
@@ -693,7 +699,7 @@ function renderTaskPicker(set) {
     const active = i === task;
     const seen = states[i].seen;
     return `<button class="task-tab ${active ? 'current-task' : ''}" data-task="${i}" aria-label="Задача ${number}. ${name}${seen ? '. Ответ открыт' : ''}" title="${name}" ${active ? 'aria-current="page"' : ''}>
-      <span class="task-tab-number">${String(number).padStart(2, '0')}</span>
+      <span class="task-tab-number">${number}</span>
       <span class="task-tab-name"${titleLang}>${name}</span>${seen ? '<i aria-hidden="true">✓</i>' : ''}
     </button>`;
   }).join(''));
@@ -1529,6 +1535,17 @@ $('nextTaskShortcut').onclick = () => selectAdjacentTask(1);
 $('taskSectionPicker').addEventListener('change', event => {
   browsedSection = Number(event.target.value);
   renderTaskPicker(activeSet());
+});
+$('taskPicker').addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const items = Array.from(event.currentTarget.querySelectorAll('[data-task]'));
+  const index = items.indexOf(event.target);
+  if (index < 0) return;
+  const next = {Home:0, End:items.length - 1, ArrowLeft:index - 1, ArrowRight:index + 1,
+    ArrowUp:index - 1, ArrowDown:index + 1}[event.key];
+  if (!Number.isInteger(next)) return;
+  event.preventDefault();
+  items[next]?.focus();
 });
 $('taskPicker').addEventListener('click', async e => {
   const button = e.target.closest('[data-task]');

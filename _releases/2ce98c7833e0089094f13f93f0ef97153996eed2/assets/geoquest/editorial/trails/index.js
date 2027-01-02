@@ -4,6 +4,8 @@ import { gridPath, height, measuredPath, path, progressAt, projection, width } f
 
 const voyageCatalog = new Map();
 const routeColors = ["#a84127", "#1f6670", "#765488", "#6d642b"];
+const framColors = ["#ad3516", "#153f88"];
+const routeColor = (id, i) => (id === "nansen" ? framColors : routeColors)[i];
 const consecutive = new Set(["columbus", "marco_polo", "norge", "erik_vinland"]);
 const markers = {
   ship: '<path d="M3 16h18l-4 4H7zM11.5 3v13M10 5l-5 8h5m3-8 5 8h-5"/>',
@@ -78,7 +80,7 @@ export function trail(voyage, current, preview = false) {
     <div class="trail-key">
       <ul aria-label="Линии маршрута">
         ${design.routes.map(([title], i) =>
-          `<li style="--route-color:${routeColors[i]}">${esc(title)}</li>`,
+          `<li style="--route-color:${routeColor(voyage.id,i)}">${esc(title)}${voyage.id==="nansen" ? `<b>${i?"4–6":"1–3"}</b>` : ""}</li>`,
         ).join("")}
       </ul>
       <span>Приблизительный маршрут · Natural Earth</span>
@@ -89,7 +91,8 @@ export function trail(voyage, current, preview = false) {
         <ol class="trail-stops" aria-label="Главы маршрута">
           ${voyage.mainCardIds.map((id, index) => {
             const chapter = voyage.cards.find((card) => card.id === id);
-            return `<li><button type="button" data-chapter="${esc(id)}" aria-label="Глава ${index + 1}. ${esc(chapter.title)}" title="${esc(chapter.title)}" aria-pressed="false">${index + 1}</button></li>`;
+            const branch = voyage.id==="nansen" ? ` style="--route-color:${framColors[index<3?0:1]}"` : "";
+            return `<li${branch}><button type="button" data-chapter="${esc(id)}" aria-label="Глава ${index + 1}. ${esc(chapter.title)}" title="${esc(chapter.title)}" aria-pressed="false">${index + 1}</button></li>`;
           }).join("")}
         </ol>
         <button class="trail-navigation" type="button" data-step="1" aria-label="Следующая глава">${right}</button>
@@ -129,23 +132,40 @@ const arcticLabels = [
   [222,280,"Шпицберген"],[220,48,"Земля\nФранца-Иосифа"],
   [528,280,"Карское\nморе"],[547,151,"Сибирь"]
 ];
-function archipelago(chart) {
+function archipelago(chart,scale) {
   const cx=220, cy=161, zoom=5;
   const x=384, y=214;
   const layers=["background","linework","route-base","route-active"];
   const content=layers.map(name=>`<use href="#${chart.dataset.layerId}-${name}"/>`).join("");
   chart.querySelector(".trail-inset").innerHTML=`
-    <g stroke="#fffdf0" stroke-width="3" fill="none">
-      <path d="M304 ${y}H367"/><circle cx="${x}" cy="${y}" r="17"/>
+    <circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#fffdf0" stroke-width="4" vector-effect="non-scaling-stroke"/>
+    <circle cx="${x}" cy="${y}" r="17" fill="none" stroke="${framColors[1]}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <g transform="translate(400 214) scale(${scale})">
+      <rect x="-1" y="-10" width="34" height="20" rx="5" fill="${framColors[1]}"/>
+      <text x="16" y="4.4" fill="white" font-size="13" font-weight="700" text-anchor="middle">5–6</text>
     </g>
-    <g stroke="#254d50" stroke-width="1.2" fill="none">
-      <path d="M304 ${y}H367"/><circle cx="${x}" cy="${y}" r="17"/>
-    </g>
-    <rect x="134" y="20" width="172" height="223" rx="5" fill="#fffdf2" stroke="#254d50" stroke-width="1.3"/>
+    <rect x="134" y="20" width="172" height="223" rx="5" fill="#edf5ff" stroke="${framColors[1]}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
     <svg x="136" y="81" width="168" height="160" overflow="hidden">
       <g transform="translate(${cx-136} ${cy-81}) scale(${zoom}) translate(${-x} ${-y})">${content}</g>
     </svg>`;
   return ([u,v])=>[cx+(u-x)*zoom,cy+(v-y)*zoom];
+}
+
+// Course arrows belong to the overview, outside the enlarged inset.
+// Derive their bearings from the projected segments, keeping the chart
+// coordinates and direction of the original tracks.
+function framArrows(measured,scale,enlarge) {
+  const positions=[[0,2,.4],[0,9,.48],[0,18,.55],[0,21,.58],[1,10,.46],[1,7,.5,true]];
+  return positions.map(([route,index,t,inset])=>{
+    const points=measured[route].points;
+    const [x,y]=points[index], [u,v]=points[index+1];
+    const bearing=Math.atan2(v-y,u-x)*180/Math.PI;
+    const position=[x+t*(u-x),y+t*(v-y)];
+    const [cx,cy]=inset ? enlarge(position) : position;
+    return `<path transform="translate(${cx} ${cy}) rotate(${bearing}) scale(${scale})"
+      d="M6 0L-5 -4.8 -3 0 -5 4.8Z" stroke-linejoin="round" paint-order="stroke"
+      fill="${framColors[route]}" stroke="#fffcf1" stroke-width="2.2" pointer-events="none"/>`;
+  }).join("");
 }
 
 function positionTrail(chart, voyage, places, project, measured, chosen, detail) {
@@ -167,7 +187,8 @@ function positionTrail(chart, voyage, places, project, measured, chosen, detail)
         segments.push([points[i-1][0]+shift,points[i-1][1],points[i][0]+shift,points[i][1]]);
   const onPath=b=>segments.some(s=>crosses(s,b));
   chart.querySelector(".trail-inset").replaceChildren();
-  const enlarge=arctic && archipelago(chart);
+  const enlarge=arctic && archipelago(chart,scale);
+  if(arctic) boxes.push({x:400+16*scale,y:214,w:18*scale,h:11*scale});
   const visible=places.map(place=>{
     const i=main.findIndex(id=>place.chapters.includes(id));
     const point=project.point(place.coordinates);
@@ -182,7 +203,7 @@ function positionTrail(chart, voyage, places, project, measured, chosen, detail)
     const {place,i,x,y}=pin;
     const current=place===chosen;
     const id=current ? chosen.selectedChapter : (main[i] || place.chapters[0]);
-    const color=routeColors[place.route];
+    const color=routeColor(voyage.id,place.route);
     const near=visible.some(q=>q!==pin && Math.hypot(x-q.x,y-q.y)<radius*2.5);
     let best=null, score=Infinity;
     const preset=arctic && (arcticPins[i] || (i===4?[266,119]:i===5?[174,200]:null));
@@ -217,7 +238,7 @@ function positionTrail(chart, voyage, places, project, measured, chosen, detail)
       <text y="4.6">${i>=0?i+1:"•"}</text>
     </g>`);
   }
-  chart.querySelector(".trail-points").innerHTML=leaders.join("")+pins.join("");
+  chart.querySelector(".trail-points").innerHTML=(arctic?framArrows(measured,scale,enlarge):"")+leaders.join("")+pins.join("");
   const outline=chart.querySelector(".trail-outline");
   outline.replaceChildren();
   if (!detail) {
@@ -264,7 +285,14 @@ function positionTrail(chart, voyage, places, project, measured, chosen, detail)
   // At rest the vessel occupies its own space next to the active number.
   if(!active)return {scale};
   let backup;
+  // Keep the sled and kayak fully inside the inset for chapters 5 and 6.
+  const chapter=main.indexOf(chosen.selectedChapter);
+  const berth=arctic && (chapter===4 ? [266,180] : chapter===5 ? [174,139] : chapter===3 ? [339,69] : null);
   for(const [dx,dy] of offsets(12*scale,16)) {
+    if(berth && !dx && !dy) {
+      const r={x:berth[0],y:berth[1],w:18*scale,h:18*scale};
+      if(inside(r)&&!touches(r)&&!onPath(r)) {backup=r; break;}
+    }
     const r={x:active.x+dx,y:active.y+dy,w:18*scale,h:18*scale};
     if(!inside(r)||touches(r))continue;
     const link=[active.x,active.y,r.x,r.y];
@@ -277,7 +305,7 @@ function positionTrail(chart, voyage, places, project, measured, chosen, detail)
     const line=`M${active.x} ${active.y}L${backup.x} ${backup.y}`;
     chart.querySelector(".trail-points").insertAdjacentHTML("afterbegin",
       `<g class="trail-leader trail-vehicle-link"><path d="${line}" stroke="#fffdf2" stroke-width="4"/>
-        <path d="${line}" stroke="${routeColors[chosen.route]}" stroke-width="2"/></g>`);
+        <path d="${line}" stroke="${routeColor(voyage.id,chosen.route)}" stroke-width="2"/></g>`);
   }
   return {...backup,scale};
 }
@@ -289,7 +317,7 @@ function trailPath(points, project) {
 function placeDetails(voyage, chapter, at, current, routeLabel) {
   const role = chapter.kind === "extra" ? chapter.locationTimeLabel.replace(/\*\*/g, "") : at.date;
   return `<div class="trail-place-top">
-      <span><i style="--route-color:${routeColors[at.route]}"></i>${esc(routeLabel)}</span>
+      <span><i style="--route-color:${routeColor(voyage,at.route)}"></i>${esc(routeLabel)}</span>
       <time>${esc(role)}</time>
     </div>
     <h3>${esc(at.name)}</h3><p>${esc(at.description)}</p>
@@ -426,12 +454,22 @@ if (typeof customElements !== "undefined" && !customElements.get("geo-expedition
         this.mapFrame = frame;
         this.drawBasemap();
       }
-      this.layers["route-base"].innerHTML = this.measured.map(({ points }, i) =>
-        `<path style="--route-color:${routeColors[i]}" d="${trailPath(points, this.project)}"/>`,
-      ).join("");
-      this.layers["route-active"].innerHTML = this.measured.map((_, i) =>
+      const fram=this.voyage.id==="nansen";
+      // Keep the two tracks in separate paint layers. Each white casing
+      // interrupts the lower line even in gaps between the upper dashes.
+      const base=this.layers["route-base"], active=this.layers["route-active"];
+      base.innerHTML = this.measured.map(({ points }, i) => {
+        const line=trailPath(points, this.project);
+        const color=routeColor(this.voyage.id,i);
+        if (!fram) return `<path style="--route-color:${color}" d="${line}"/>`;
+        return `<g class="fram-track" style="--route-color:${color}">
+          <path class="fram-casing" d="${line}"/><path d="${line}"/><path class="fram-progress"/>
+        </g>`;
+      }).join("");
+      active.innerHTML = fram ? "" : this.measured.map((_, i) =>
         `<path style="--route-color:${routeColors[i]}"/>`,
       ).join("");
+      this.progressPaths=fram ? base.querySelectorAll(".fram-progress") : active.children;
 
       this.layout();
       if (focusPin) this.layers.points.querySelector("[aria-pressed='true']")?.focus({ preventScroll: true });
@@ -443,7 +481,7 @@ if (typeof customElements !== "undefined" && !customElements.get("geo-expedition
       const type = at.vehicle || this.design.vehicle;
       this.layers.vehicle.innerHTML =
         `<circle class="trail-vehicle-shadow" r="19"/><circle class="trail-vehicle-badge" r="16"/><g transform="translate(-11 -11)">${markers[type]}</g>`;
-      this.layers.vehicle.style.setProperty("--route-color", routeColors[at.route]);
+      this.layers.vehicle.style.setProperty("--route-color", routeColor(this.voyage.id,at.route));
       const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const distances = this.measured[at.route].distances;
       const end = distances[at.index];
@@ -493,7 +531,7 @@ if (typeof customElements !== "undefined" && !customElements.get("geo-expedition
       const { route, index } = this.at;
       const current = this.measured[route];
       const { start, point } = progressAt(current, distance);
-      const paths = this.layers["route-active"].children;
+      const paths = this.progressPaths;
       for (let i = 0; i < paths.length; i++) {
         const prior = i < route && consecutive.has(this.voyage.id);
         const full = this.measured[i].points;
