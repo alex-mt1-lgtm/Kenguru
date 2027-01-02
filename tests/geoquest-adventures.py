@@ -96,6 +96,25 @@ def adventure(browser, width):
 
     expect(page.get_by_role("heading", name="Проследи путь воды", exact=True)).to_be_visible()
     fit_page(page)
+    expect(page.locator(".baikal-rivers .flow-arrow")).to_have_count(7)
+    expect(page.locator(".baikal-flows button")).to_have_count(3)
+    if width == 320:
+        page.evaluate("window.scrollTo(0, 0)")
+        expect(page.locator(".baikal-rivers .lake-label")).to_be_visible()
+        expect(page.locator(".short-instruction")).to_be_visible()
+        assert page.locator(".baikal-actions").evaluate("el => el.getBoundingClientRect().bottom <= 695")
+    assert page.locator(".baikal-flows button").evaluate_all(
+        "buttons => buttons.every(b => b.offsetTop === buttons[0].offsetTop && b.offsetHeight >= 44)"
+    )
+    assert page.locator(".baikal-rivers").evaluate("""rivers => {
+        const bounds = rivers.closest('svg').getBoundingClientRect()
+        return ['.yenisei', '.angara', '.selenga text', '.flow-arrow'].every(selector =>
+            [...rivers.querySelectorAll(selector)].every(node => {
+                const rect = node.getBoundingClientRect()
+                return rect.width >= 8 && rect.height >= 8 && rect.left >= bounds.left &&
+                    rect.right <= bounds.right && rect.top >= bounds.top && rect.bottom <= bounds.bottom
+            }))
+    }""")
     page.get_by_role("button", name="Ангара", exact=True).click()
     expect(page.get_by_text("Выбрано 1 из 2 рек")).to_be_visible()
     page.reload()

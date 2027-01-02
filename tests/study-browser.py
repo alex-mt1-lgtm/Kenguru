@@ -150,6 +150,32 @@ with sync_playwright() as playwright:
     action('summary')
     assert element('.result-line:not(.skip)').count()==5
     page.keyboard.press('Escape')
+    # Opening the picker must leave this short problem and its actions on screen.
+    for width, height in ((320, 695), (390, 844)):
+        page.set_viewport_size({"width":width,"height":height})
+        goto('2025-medvezhonok-4-5/12')
+        expect(element('#taskPicker')).to_be_hidden()
+        click('#taskNavigationToggle')
+        expect(element('#taskPicker [aria-current=page]')).to_contain_text('Дом волка')
+        expect(element('#answers .answer')).to_have_count(5)
+        assert read("""() => [...document.querySelectorAll('#taskPicker button, #answers .answer, #next')].every(b => {
+            const r = b.getBoundingClientRect()
+            return r.height >= 44 && r.top >= 0 && r.bottom <= innerHeight && b.scrollWidth <= b.clientWidth
+        })""")
+        click('#taskPicker button:last-child')
+        here('2025-medvezhonok-4-5/15')
+        expect(element('#taskPicker')).to_be_hidden()
+        no_overflow()
+    # At 390px "Пять шестизначных чисел" used to take three lines beside its neighbour.
+    goto('1997-3-4/8')
+    click('#taskNavigationToggle')
+    expect(element('#taskPicker [aria-current=page]')).to_contain_text('Пять шестизначных чисел')
+    for width in (390, 520, 390):
+        page.set_viewport_size({"width":width,"height":844})
+        page.wait_for_function("""() => [...document.querySelectorAll('#taskPicker .task-tab-name')].every(t =>
+            t.clientHeight > 0 && t.clientHeight <= 2 * parseFloat(getComputedStyle(t).lineHeight) + 1 &&
+            t.scrollWidth <= t.clientWidth && t.closest('button').getAttribute('aria-label').includes(t.textContent))""")
+    click('#taskNavigationToggle')
     for w in (320,390,851,1280):
         page.set_viewport_size({"width":w,"height":800})
         page.goto(base)
