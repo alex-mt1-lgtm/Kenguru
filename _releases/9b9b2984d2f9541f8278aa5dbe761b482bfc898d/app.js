@@ -678,7 +678,7 @@ function renderTaskPicker(set) {
   if (!$('taskListLabel')) {
     const label = document.createElement('span');
     label.id = 'taskListLabel';
-    label.textContent = 'Свернуть список задач';
+    label.textContent = 'Свернуть список';
     $('taskNavigationToggle').prepend(label);
   }
   const sectionIndex = browsedSection ?? groups.findIndex(group => group.indices.includes(task));
@@ -690,6 +690,7 @@ function renderTaskPicker(set) {
     sectionPicker.setAttribute('data-edition', set.id);
   }
   sectionPicker.value = String(sectionIndex);
+  sectionPicker.classList.toggle('long-section', sectionPicker.selectedOptions?.[0]?.textContent.length > 19);
 
   const titleLang = set.titleLanguage ? ` lang="${escapeAnswerText(set.titleLanguage)}"` : '';
   renderButtons('taskPicker', 'data-task', groups[sectionIndex].indices.map(i => {
@@ -698,7 +699,9 @@ function renderTaskPicker(set) {
     const name = escapeAnswerText(title);
     const active = i === task;
     const seen = states[i].seen;
-    return `<button class="task-tab ${active ? 'current-task' : ''}" data-task="${i}" aria-label="Задача ${number}. ${name}${seen ? '. Ответ открыт' : ''}" title="${name}" ${active ? 'aria-current="page"' : ''}>
+    const length = title.length + (seen ? 2 : 0) + number.length - 2;
+    const size = length > 22 ? 'long' : length > 18 ? 'medium' : 'short';
+    return `<button class="task-tab ${active ? 'current-task' : ''}" data-task="${i}" data-title-size="${size}" aria-label="Задача ${number}. ${name}${seen ? '. Ответ открыт' : ''}" title="${name}" ${active ? 'aria-current="page"' : ''}>
       <span class="task-tab-number">${number}</span>
       <span class="task-tab-name"${titleLang}>${name}</span>${seen ? '<i aria-hidden="true">✓</i>' : ''}
     </button>`;
@@ -829,8 +832,15 @@ function renderCondition(lesson, step) {
   lead.hidden = !instruction || instruction === lesson.question;
   const isProgram = subjectOf(activeSet()) === 'kit' && /\n/.test(instruction) &&
     /:=|\b(?:function|begin|sub|writeln|for|while|scanf|public|print|cin)\b|^C\+\+/im.test(instruction);
-  if (isProgram) lead.innerHTML = programMarkup(instruction);
-  else lead.textContent = instruction;
+  // Read the prompt before the listing, including when using a screen reader.
+  // Restore the usual instruction-first order when switching to another task.
+  if (isProgram) {
+    if (lead.nextElementSibling === question) lead.before(question);
+    lead.innerHTML = programMarkup(instruction);
+  } else {
+    if (question.nextElementSibling === lead) lead.after(question);
+    lead.textContent = instruction;
+  }
   lead.classList.toggle('program-listing', isProgram);
   passage.hidden = !reading;
   $('readingText').textContent = reading;
@@ -1541,6 +1551,19 @@ $('taskPicker').addEventListener('keydown', event => {
   const items = Array.from(event.currentTarget.querySelectorAll('[data-task]'));
   const index = items.indexOf(event.target);
   if (index < 0) return;
+  // A long title can occupy a whole row. Follow the visible columns vertically.
+  if (['ArrowUp','ArrowDown'].includes(event.key) && items[0].offsetTop !== items.at(-1).offsetTop) {
+    event.preventDefault();
+    const current = items[index];
+    const direction = event.key === 'ArrowUp' ? -1 : 1;
+    const ahead = items.filter(item => direction * (item.offsetTop - current.offsetTop) > 0);
+    const row = direction < 0 ? ahead.at(-1) : ahead[0];
+    if (!row) return;
+    const columnDistance = item => Math.abs(item.offsetLeft - current.offsetLeft);
+    ahead.filter(item => item.offsetTop === row.offsetTop)
+      .sort((a,b) => columnDistance(a) - columnDistance(b))[0]?.focus();
+    return;
+  }
   const next = {Home:0, End:items.length - 1, ArrowLeft:index - 1, ArrowRight:index + 1,
     ArrowUp:index - 1, ArrowDown:index + 1}[event.key];
   if (!Number.isInteger(next)) return;

@@ -485,6 +485,10 @@ geo-expedition-trail select {
   opacity:.95;
 }
 .trail-route-base .fram-track .fram-progress {stroke-width:3.6px}
+.trail-outline .trail-inset-title {stroke:none;fill:#fff}
+[data-voyage="nansen"] .trail-key {align-items:center;padding-block:10px}
+[data-voyage="nansen"] .trail-key ul {gap:7px 18px}
+[data-voyage="nansen"] .trail-key li {gap:7px;color:#193839;font-size:14px}
 [data-voyage="nansen"] .trail-key li::before {
   width:26px;
   border:0;
@@ -495,11 +499,17 @@ geo-expedition-trail select {
 [data-voyage="nansen"] .trail-key li:nth-child(2)::before {
   background:repeating-linear-gradient(to right,var(--route-color) 0 7px,transparent 7px 10px);
 }
-[data-voyage="nansen"] .trail-key b {color:var(--route-color)}
-@container (max-width:400px) {
-  [data-voyage="nansen"] .trail-key ul {column-gap:9px}
-  [data-voyage="nansen"] .trail-key li::before {width:18px}
-  [data-voyage="nansen"] .trail-key li {font-size:12px}
+[data-voyage="nansen"] .trail-key b {color:var(--route-color);font-variant-numeric:tabular-nums}
+@container (max-width:675px) {
+  [data-voyage="nansen"] .trail-key {justify-content:center;gap:6px}
+  [data-voyage="nansen"] .trail-key > span {margin-left:0}
+}
+@container (max-width:412px) {
+  [data-voyage="nansen"] .trail-key ul {display:grid;grid-template-columns:auto auto;column-gap:24px}
+  [data-voyage="nansen"] .trail-key li {display:grid;grid-template-columns:1fr auto;gap:1px 8px;font-size:13px}
+  [data-voyage="nansen"] .trail-key li::before {width:100%;grid-area:1 / 1}
+  [data-voyage="nansen"] .trail-key b {grid-area:1 / 2}
+  [data-voyage="nansen"] .trail-key li > span {grid-column:1 / -1}
 }
 [data-voyage="nansen"] .trail-stops button[aria-pressed="false"] {color:var(--route-color)}
 [data-voyage="nansen"] .trail-stops button[aria-pressed="true"] {background:var(--route-color)}

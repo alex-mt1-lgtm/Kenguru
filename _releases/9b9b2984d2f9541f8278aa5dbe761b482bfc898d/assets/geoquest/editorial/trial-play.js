@@ -86,7 +86,11 @@ function question(s,order,index,answer) {
   const hint=s.local.hint&&!locked;
   const memory=possible&&(practice?!hint:(s.terrainMode??=mapMode())==="memory");
   const mode=memory?"memory":"map";
-  const items=shuffled(q.options,attemptSeed(s.mode,s.id)+q.id+(practice?"repeat":""));
+  // In map mode the four Antarctic callouts form the same two rows as
+  // the mobile controls. Hidden names still use the independent deck.
+  const items=q.id===station && !memory
+    ? [...q.options].sort((a,b)=>"bcda".indexOf(a.id)-"bcda".indexOf(b.id))
+    : shuffled(q.options,attemptSeed(s.mode,s.id)+q.id+(practice?"repeat":""));
   const choices=list(items,chosen);
   const hidden=q.id===station?"Названия морей скрыты":"Варианты на карте скрыты";
   const toggle=possible?practice?`<div class="trial-memory">По памяти <span>${locked||hint?"Подписи открыты":hidden}</span></div>`:

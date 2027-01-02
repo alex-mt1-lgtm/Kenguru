@@ -303,10 +303,14 @@ class WorldAtlas extends HTMLElement {
     }
     const geoLabel = (value, pos, neg) => `${number.format(Math.abs(value))}°${Math.abs(value) >= .05 ? ` ${value > 0 ? pos : neg}` : ''}`;
     const position = `${geoLabel(lat, 'с. ш.', 'ю. ш.')} · ${geoLabel(lon, 'в. д.', 'з. д.')}`;
-    this.coords.value = this.guide ? `Центр карты  ${position}` : `${position}  /  ×${number.format(zoom)}`;
+    const compactNile = this.guide && !this.compare && this.region === 'nile' && this.view.width < 540;
+    this.coords.value = compactNile
+      ? 'Центр ' + position.split(' · ').map(part => part.replaceAll(' ', '\u00a0')).join(' · ')
+      : this.guide ? `Центр карты  ${position}` : `${position}  /  ×${number.format(zoom)}`;
     const kmPerPx = 111.195 * Math.cos(lat * Math.PI / 180) / this.view.sx;
     const intervals = this.guide ? [2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000] : [50, 100, 200, 500, 1000, 2000, 5000, 10000];
-    const km = intervals.filter(distance => distance <= kmPerPx * (this.guide ? 109 : 105)).at(-1);
+    const rulerWidth = compactNile ? clamp(this.view.width - 234, 45, 109) : this.guide ? 109 : 105;
+    const km = intervals.filter(distance => distance <= kmPerPx * rulerWidth).at(-1);
     this.scale.hidden = !km;
     if (km) {
       this.scale.firstElementChild.textContent = `${number.format(km)} км`;

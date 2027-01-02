@@ -154,9 +154,10 @@
 @media (max-width: 600px) {
   .baikal-overlay circle[cx="166"][cy="374"] { r: 9px; stroke-width: 3px; }
   .baikal-overlay text[x="118"][y="394"] { transform: translate(-10px, 4px); }
-  .baikal-overlay text[y="4"] {font-size:19px;font-weight:650;transform:translateY(4px)}
-  .baikal-overlay g:has(> text[y="4"]) > rect {x:-49px;width:98px;height:28px}
-  .baikal-overlay text[y="-29"] {font-size:22px;paint-order:stroke;stroke:#fffef4;stroke-width:3px}
+  .baikal-overlay .baikal-longitude {font-size:25px;font-weight:700;fill:#153737;transform:translateY(10px)}
+  .baikal-overlay .baikal-longitude tspan {font-size:17px;font-weight:600}
+  .baikal-overlay g:has(> .baikal-longitude) > rect {x:-50px;width:100px;height:36px}
+  .baikal-overlay text[y="-29"] {font-size:32px;font-weight:750;paint-order:stroke;stroke:#fffef4;stroke-width:5px}
 }
 
 .baikal-page {
@@ -681,8 +682,7 @@ geo-session[mode="quest"] .baikal-ice .baikal-actions { margin-top: 31px; }
   .baikal-question h2 { font-size: 23px; margin-bottom: 10px; }
   .baikal-choices { gap: 7px; }
   .baikal-question .baikal-choice { min-height: 46px; padding: 6px 10px; }
-  .baikal-overlay g[font-size="14"] > g[transform$=" 13)"] { font-size: 17px; font-weight: 600; }
-  .baikal-overlay g[font-size="14"] > g[transform$=" 13)"] rect { x: -45px; width: 90px; }
+
 }
 @media (max-width: 680px) {
   .baikal-question[data-question=b1_v3] .baikal-actions { padding-top: 0; }

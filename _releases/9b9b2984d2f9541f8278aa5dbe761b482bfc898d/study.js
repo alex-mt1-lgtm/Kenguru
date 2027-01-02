@@ -464,12 +464,15 @@ globalThis.Study = (() => {
   }
   function stats(){
     const rows=new Map();
-    let opened=0,repeats=0;
+    let opened=0,repeats=0,weeklyTotal=0,weeklyCorrect=0;
     for(const [when,events] of Object.entries(book.history)){
       const ago=day()-Number(when);
       if(ago<0||ago>=14)continue;
       for(const [key,[total,correct,views=0,again=0]] of Object.entries(events)){
-        if(ago<7){opened+=views;repeats+=again;}
+        if(ago<7){
+          opened+=views;repeats+=again;
+          weeklyTotal+=total;weeklyCorrect+=correct;
+        }
         if(!total)continue;
         if(!indices.has(key))continue;
         const set=setOf(key),group=subjectNames[subjectOf(set)]+' · '+set.label;
@@ -484,13 +487,14 @@ globalThis.Study = (() => {
     const initial=Object.values(book.results).filter(r=>r.result==='correct'||r.result==='wrong');
     const corrected=initial.filter(r=>r.corrected).length;
     const first=initial.filter(r=>r.result==='correct').length;
-    const score=(a,b)=>b?`<b>${a} из ${b}</b> <span>(${Math.round(a*100/b)}%)</span>`:'<span>Нет ответов</span>';
+    const score=(a,b)=>b?`<b>${a} из ${b}</b>`+
+      (b>1?` <span>(${Math.round(a*100/b)}%)</span>`:''):'<span>Нет ответов</span>';
     const history=Array.from(rows.values(),({group,title,counts:[a,b,c,d]})=>`<div class="study-row">
         <div>${title?'<small>'+escape(group)+'</small>':''}<strong>${escape(title||group)}</strong></div>
-        <div class="week-scores">
-          <div><small>Верно за 7 дней</small>${score(a,b)}</div>
-          <div><small>Неделей ранее</small>${score(c,d)}</div>
-        </div></div>`).join('');
+        <dl class="week-scores">
+          <div><dt>Верно за 7 дней</dt><dd>${score(a,b)}</dd></div>
+          <div><dt>Неделей ранее</dt><dd>${score(c,d)}</dd></div>
+        </dl></div>`).join('');
     const start=`<div class="study-highlight">
         <strong>${initial.length?'За две недели нет ответов':'Как получить первый результат'}</strong>
         <span>Реши задачу и нажми «Проверить ответ».</span>
@@ -501,9 +505,14 @@ globalThis.Study = (() => {
       ${initial.length?`<div class="first-scores"><h4>За всё время · обычные варианты</h4>
         <span>Верно с первого раза <b>${first} из ${initial.length}</b></span>
         <span>Исправлено ошибок <b>${corrected}</b></span></div>`:''}
-      <div class="week-counts"><h4>За последние 7 дней</h4>
-        <span>Повторы <b>${repeats}</b></span>
-        <span>Разборы без ответа <b>${opened}</b></span></div>
+      <div class="week-counts">
+        <h4>За последние 7 дней</h4>
+        ${weeklyTotal?`<div class="week-total">Верно <b>${weeklyCorrect} из ${weeklyTotal}</b></div>`:''}
+        <div class="week-activity">
+          <span>Повторы <b>${repeats}</b></span>
+          <span>Разборы без ответа <b>${opened}</b></span>
+        </div>
+      </div>
       ${opened?'<small>Разборы без ответа не снижают результат.</small>':''}
       ${history?'<h4 class="topics-heading">По предметам и темам</h4>'+history:''}
       ${activeProfileId?'<p>Общий рейтинг · '+formatRatingPoints(getProfileRating().points)+'</p>':''}

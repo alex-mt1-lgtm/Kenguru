@@ -5,7 +5,38 @@
 .archive-header .site-brand { min-height: 44px; }
 .archive-page {
   padding-top: 14px;
-  padding-bottom: 56px;
+  padding-bottom: 24px;
+}
+.archive-page + footer {
+  width: min(var(--site-width), calc(100% - 2 * var(--site-gutter)));
+  margin: auto;
+  padding: 12px 0 24px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 22px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  border-color: #cad8c7;
+}
+.archive-page + footer span { display: block; font-weight: 700; }
+.archive-page + footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  text-underline-offset: 4px;
+  text-wrap: balance;
+  color: #155b58;
+}
+@media (max-width: 720px) {
+  .archive-page + footer {
+    width: 100%;
+    padding-inline: var(--site-gutter);
+    background: var(--paper);
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .archive-back {

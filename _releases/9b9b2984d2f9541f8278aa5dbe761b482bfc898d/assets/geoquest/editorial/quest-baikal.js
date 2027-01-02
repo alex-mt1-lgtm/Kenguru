@@ -142,6 +142,15 @@ export function mountBaikalArt(session, sheet, material) {
     if (map.bay) svg.setAttribute("role", "group");
     svg.querySelector(".locator").insertAdjacentHTML("beforebegin",
       `<g class="baikal-overlay">${map.overlay}</g>`);
+    // Set units separately so the five figures stay legible at phone widths.
+    for (const label of svg.querySelectorAll('.baikal-overlay text[y="4"]')) {
+      const parts = /^(\d+°)( в\. д\.)$/.exec(label.textContent);
+      if (!parts) continue;
+      label.setAttribute("class", "baikal-longitude");
+      const unit = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+      unit.textContent = parts[2];
+      label.replaceChildren(parts[1], unit);
+    }
     setBaikalMarkers(session);
   };
   sheet.addEventListener("map-ready", install);

@@ -80,7 +80,7 @@ export function trail(voyage, current, preview = false) {
     <div class="trail-key">
       <ul aria-label="Линии маршрута">
         ${design.routes.map(([title], i) =>
-          `<li style="--route-color:${routeColor(voyage.id,i)}">${esc(title)}${voyage.id==="nansen" ? `<b>${i?"4–6":"1–3"}</b>` : ""}</li>`,
+          `<li style="--route-color:${routeColor(voyage.id,i)}">${voyage.id==="nansen" ? `<span>${esc(title)}</span><b>${i?"4–6":"1–3"}</b>` : esc(title)}</li>`,
         ).join("")}
       </ul>
       <span>Приблизительный маршрут · Natural Earth</span>
@@ -127,28 +127,31 @@ function* offsets(step,count) {
 // apart. Reuse the same relief, coastline and live track in a scale inset.
 // Neither the source coordinates nor the full route are displaced.
 let nextChart = 0;
-const arcticPins = [[461,245],[463,72],[402,98],[339,130]];
+const arcticPins = [[515,227],[463,72],[402,98],[339,130]];
 const arcticLabels = [
-  [222,280,"Шпицберген"],[220,48,"Земля\nФранца-Иосифа"],
-  [528,280,"Карское\nморе"],[547,151,"Сибирь"]
+  [222,280,"Шпицберген"],[220,49,"5–6 · Земля\nФранца-Иосифа"],
+  [534,290,"Карское\nморе"],[547,151,"Сибирь"]
 ];
-function archipelago(chart,scale) {
+function archipelago(chart) {
   const cx=220, cy=161, zoom=5;
   const x=384, y=214;
   const layers=["background","linework","route-base","route-active"];
   const content=layers.map(name=>`<use href="#${chart.dataset.layerId}-${name}"/>`).join("");
   chart.querySelector(".trail-inset").innerHTML=`
-    <circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#fffdf0" stroke-width="4" vector-effect="non-scaling-stroke"/>
-    <circle cx="${x}" cy="${y}" r="17" fill="none" stroke="${framColors[1]}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
-    <g transform="translate(400 214) scale(${scale})">
-      <rect x="-1" y="-10" width="34" height="20" rx="5" fill="${framColors[1]}"/>
-      <text x="16" y="4.4" fill="white" font-size="13" font-weight="700" text-anchor="middle">5–6</text>
-    </g>
-    <rect x="134" y="20" width="172" height="223" rx="5" fill="#edf5ff" stroke="${framColors[1]}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <rect x="134" y="20" width="172" height="223" rx="5" fill="${framColors[1]}" stroke="${framColors[1]}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
     <svg x="136" y="81" width="168" height="160" overflow="hidden">
       <g transform="translate(${cx-136} ${cy-81}) scale(${zoom}) translate(${-x} ${-y})">${content}</g>
     </svg>`;
   return ([u,v])=>[cx+(u-x)*zoom,cy+(v-y)*zoom];
+}
+
+// Keep the chapter range above the dashes on the overview only. The inset
+// reuses the unbroken course and shows the individual stops at full scale.
+function insetMarker(scale) {
+  return `<g aria-hidden="true" transform="translate(385 214) scale(${scale})">
+    <rect x="-17" y="-11" width="34" height="22" rx="6" fill="${framColors[1]}" stroke="#fffdf2" stroke-width="2"/>
+    <text y="4.5" fill="white" font-size="13" font-weight="700" text-anchor="middle">5–6</text>
+  </g>`;
 }
 
 // Course arrows belong to the overview, outside the enlarged inset.
@@ -187,8 +190,8 @@ function positionTrail(chart, voyage, places, project, measured, chosen, detail)
         segments.push([points[i-1][0]+shift,points[i-1][1],points[i][0]+shift,points[i][1]]);
   const onPath=b=>segments.some(s=>crosses(s,b));
   chart.querySelector(".trail-inset").replaceChildren();
-  const enlarge=arctic && archipelago(chart,scale);
-  if(arctic) boxes.push({x:400+16*scale,y:214,w:18*scale,h:11*scale});
+  const enlarge=arctic && archipelago(chart);
+  if(arctic) boxes.push({x:385,y:214,w:19*scale,h:13*scale});
   const visible=places.map(place=>{
     const i=main.findIndex(id=>place.chapters.includes(id));
     const point=project.point(place.coordinates);
@@ -238,7 +241,7 @@ function positionTrail(chart, voyage, places, project, measured, chosen, detail)
       <text y="4.6">${i>=0?i+1:"•"}</text>
     </g>`);
   }
-  chart.querySelector(".trail-points").innerHTML=(arctic?framArrows(measured,scale,enlarge):"")+leaders.join("")+pins.join("");
+  chart.querySelector(".trail-points").innerHTML=(arctic?framArrows(measured,scale,enlarge)+insetMarker(scale):"")+leaders.join("")+pins.join("");
   const outline=chart.querySelector(".trail-outline");
   outline.replaceChildren();
   if (!detail) {
@@ -255,6 +258,7 @@ function positionTrail(chart, voyage, places, project, measured, chosen, detail)
       const lines=title.split("\n");
       const html=lines.map((line,k)=>`<tspan x="0" y="${(k-(lines.length-1)*.5+.34)*size*1.1}">${esc(line)}</tspan>`).join("");
       outline.insertAdjacentHTML("beforeend",`<text style="font-size:${size}px">${html}</text>`);
+      if(arctic && i===1) outline.lastElementChild.classList.add("trail-inset-title");
       return {node:outline.lastElementChild,x,y,i};
     });
     const dimensions=names.map(({node})=>node.getBBox());
@@ -283,7 +287,9 @@ function positionTrail(chart, voyage, places, project, measured, chosen, detail)
     });
   }
   // At rest the vessel occupies its own space next to the active number.
-  if(!active)return {scale};
+  // The first stop has its own leader beside the Kara Sea label. Only show
+  // the ship in motion or on the enlarged section here.
+  if(!active || (arctic && chosen.selectedChapter===main[0])) return {scale};
   let backup;
   // Keep the sled and kayak fully inside the inset for chapters 5 and 6.
   const chapter=main.indexOf(chosen.selectedChapter);

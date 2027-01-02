@@ -12,10 +12,11 @@ export function journalMap(root,ids,selected) {
   atlas.customLabels=(c,v)=>{
     const factor=Math.min(1,v.width/710);
     const compact=v.width<560;
-    // In the four-country introduction, place flags over open water.
-    // Ratios refer to the full world canvas, not to the viewport.
-    const ocean = matchMedia("(max-width: 600px)").matches && compact && root.querySelector(".log-start") && {
-      isl:[.422,.26],egy:[.46,.59],ken:[.719,.64],jpn:[.9,.48]
+    const intro = root.querySelector(".log-start");
+    // Keep the short leaders anchored to their own country as the map grows.
+    // Send the neighbouring African flags in opposite directions.
+    const mobile = matchMedia("(max-width: 600px)").matches && compact && intro && {
+      isl:[-21,16],egy:[-28,31],ken:[29,17],jpn:[5,27]
     };
     const occupied=[];
     c.save();
@@ -56,7 +57,7 @@ export function journalMap(root,ids,selected) {
       const [lon,lat]=region.center,x=v.x(lon),y=v.y(lat);
       const options=[offsets[id]||[41,-18],[41,20],[-42,-20],[-42,20],[42,-24],[1,-40],[0,41],[58,-12],[-58,12]];
       const positions=options.map(([dx,dy])=>[x+dx*Math.max(.77,factor),y+dy*Math.max(.77,factor)]);
-      if (ocean?.[id]) positions.unshift([ocean[id][0]*v.width,ocean[id][1]*v.height]);
+      if (mobile?.[id]) positions.unshift([x+mobile[id][0],y+mobile[id][1]]);
       const point=positions.find(([u,t])=>u>24&&u<v.width-24&&t>21&&t<v.height-21&&
         !occupied.some(([px,py,w,h])=>Math.abs(px-u)<w+26&&Math.abs(py-t)<h+21));
       // Check the full touch target even when the projected position would
@@ -79,9 +80,9 @@ export function journalMap(root,ids,selected) {
       pin.hidden=false;
       pin.style.left=(100*u/v.width)+"%";pin.style.top=(100*t/v.height)+"%";
       c.beginPath();c.moveTo(x,y);c.lineTo(u,t);
-      c.lineWidth=3.5;c.strokeStyle="#ffffef";c.stroke();
-      c.lineWidth=1.6;c.strokeStyle="#164539";c.stroke();
-      c.beginPath();c.arc(x,y,compact?3:5,0,Math.PI*2);c.fillStyle="#103f38";c.fill();c.strokeStyle="#fffef0";c.lineWidth=1.9;c.stroke();
+      c.lineWidth=intro?5:3.5;c.strokeStyle="#ffffef";c.stroke();
+      c.lineWidth=intro?2.3:1.6;c.strokeStyle="#164539";c.stroke();
+      c.beginPath();c.arc(x,y,compact?(intro?4:3):5,0,Math.PI*2);c.fillStyle="#103f38";c.fill();c.strokeStyle="#fffef0";c.lineWidth=1.9;c.stroke();
     }
     c.restore();
   };
