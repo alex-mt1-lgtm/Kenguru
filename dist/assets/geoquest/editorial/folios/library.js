@@ -16,8 +16,10 @@ function entry(map, showAuthor) {
   const bridge = map.id === 'ankh_morpork'
     ? `<g fill="none" stroke="#fff7da" stroke-width="3" transform="rotate(19 590 224)">
         <ellipse cx="590" cy="224" rx="16" ry="7"/><ellipse cx="590" cy="224" rx="16" ry="7" stroke="#13463d" stroke-width="1.5"/>
-      </g><rect x="504" y="243" width="92" height="21" fill="#15544c" stroke="#fff7da" rx="3"/>
-      <text x="550" y="258" text-anchor="middle" fill="#fff9ee" font-family="Spectral, Georgia, serif" font-size="13" font-weight="600">Водный мост</text>` : '';
+      </g>` : '';
+  const caption = bridge
+    ? `<g class="folio-cover-caption"><rect x="504" y="243" width="92" height="21" fill="#15544c" stroke="#fff7da" rx="3"/>
+      <text x="550" y="258" text-anchor="middle" fill="#fff9ee" font-family="Spectral, Georgia, serif" font-size="13" font-weight="600">Водный мост</text></g>` : '';
   const chasodei = map.id === 'chasodei'
     ? `<g fill="#263b33" stroke="#f3e8bd" stroke-width="19" stroke-linejoin="round" paint-order="stroke" font-family="Spectral, Georgia, serif" font-size="91" font-weight="700" text-anchor="middle"><text x="522" y="424">Эфлара</text><text x="1065" y="303">Остала</text></g>` : '';
   // Zoom into each engraving while keeping the original map coordinates for labels.
@@ -26,12 +28,12 @@ function entry(map, showAuthor) {
   const [x, y, w, height] = sourceBox.split(" ");
   const cover = bridge || chasodei
     ? `<svg viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <image href="${src}" x="${x}" y="${y}" width="${w}" height="${height}" preserveAspectRatio="none"/>${bridge}${chasodei}</svg>`
+        <g${bridge ? ' class="folio-cover-bridge"' : ''}><image href="${src}" x="${x}" y="${y}" width="${w}" height="${height}" preserveAspectRatio="none"/>${bridge}${chasodei}</g>${caption}</svg>`
     : `<img alt="" src="${src}">`;
   return `<a class="folio-library-card" href="#/atlas/books/${encodeURIComponent(map.id)}">
     <div class="folio-library-cover">${cover}</div>
     ${showAuthor ? '<small>' + h(author) + '</small>' : ''}
-    <h3>${h(map.title)} <span aria-hidden="true">→</span></h3><p>${h(description)}</p>
+    <h3>${h(bridge ? map.title.replace('-', '‑') : map.title)}&nbsp;<span aria-hidden="true">→</span></h3><p>${h(description)}</p>
   </a>`;
 }
 

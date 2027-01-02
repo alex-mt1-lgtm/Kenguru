@@ -170,7 +170,7 @@ export function drawRegionalTerrain(ctx, atlas, view, shift) {
 }
 
 const climateColors = [
-  [59,[39,124,112],[247,255,232]], [223,[242,194,120],[104,62,24]],
+  [59,[39,124,112],[247,255,232]], [223,[242,194,120],[162,106,48]],
   [149,[171,200,140],[36,63,38]], [151,[137,133,181],[49,33,78]],
   [225,[243,244,250],[64,84,104]],
 ];
@@ -182,7 +182,7 @@ const climateContext = climateCanvas.getContext('2d',{willReadFrequently:true});
 function ink(x,y,category) {
   switch (category) {
     case 0: return (x%8-4)**2 + (y%8-4)**2 < 2;
-    case 1: return (x+y)%9 <= 1;
+    case 1: return (x+y)%13 <= 1;
     case 2: return y%10 === 4 && x%11 >= 3 && x%11 <= 8;
     case 3: return x%9 <= 1;
     case 4: return (x%12===6 && Math.abs(y%12-6)<=2) || (y%12===6 && Math.abs(x%12-6)<=2);
@@ -380,23 +380,29 @@ export function drawInvestigation(ctx,atlas,v) {
       mark('Будапешт',19.04,47.5,89,21);
     }
   } else if (region==='africa') {
+    const compact=v.width<620;
     if (atlas.theme==='climate') {
       for(const lat of [23.436,0,-23.436]) {
         const points=[[0,v.y(lat)],[v.width,v.y(lat)]];
-        line(ctx,points,'#fffdf075',2.1);
-        line(ctx,points,'#162f3db9',1.2,[5,5]);
+        line(ctx,points,'#fffdf0e6',3,[6,4]);
+        line(ctx,points,'#162f3d',1.5,[6,4]);
       }
-      land('Северный тропик',-47,26.3,15);
-      land('Экватор',-26,3.1,15);
-      land('Южный тропик',67,-20.4,15);
-      mark('А',9,17.1,-54,0,'area');
-      mark('Б',21,-5.4,54,0,'area');
+      land('Северный тропик',compact?-35:-47,compact?29:26.3,15);
+      land('Экватор',-26,compact?5.5:3.1,15);
+      land('Южный тропик',67,compact?-18:-20.4,15);
+      mark('А',9,17.1,compact?-40:-54,0,'area');
+      mark('Б',21,-5.4,compact?40:54,0,'area');
     }
-    water('Атлантический',-20,-10,18);
-    water('океан',-20,-14,18);
-    water('Индийский океан',67,-10,19);
-    land('Сахара',9,27.2,19);
-    land('Бассейн Конго',21,4.34,17);
+    if (compact) {
+      water('Атлантический\nокеан',-25,-11,15);
+      water('Индийский\nокеан',74,0,15);
+    } else {
+      water('Атлантический',-20,-10,18);
+      water('океан',-20,-14,18);
+      water('Индийский океан',67,-10,19);
+    }
+    land('Сахара',compact?13:9,compact?29:27.2,19);
+    land('Бассейн Конго',21,compact?6.5:4.34,17);
   } else if (region==='andes') {
     land('Перу',-74.65,-9,18);
     land('Бразилия',-69.97,-8.65,16);

@@ -742,3 +742,27 @@ journey-map[personal] {
   .route-ink path:not(.under) ~ path:not(.under) {stroke:#06445a;stroke-width:7.5}
   .home-sections .route-surface img {filter:saturate(1.05) contrast(1.12) brightness(.95)}
 }
+
+/* The two tracks meet very near the northern edge. Keep a continuous pale
+   casing under the walkers' dashes, including where they cross the ship. */
+.route-ink--fram path {
+  vector-effect:non-scaling-stroke;
+  stroke:#ad3516;
+  stroke-width:2.2px;
+}
+.route-ink--fram path.under {
+  stroke:#fffdf3;
+  stroke-width:4.5px;
+  opacity:1;
+}
+.route-ink--fram path.under:nth-last-of-type(2) {stroke-width:3.8px}
+.route-ink--fram path:not(.under) ~ path:not(.under) {
+  stroke:#153f88;
+  stroke-width:2px;
+  stroke-dasharray:2.1 2.7;
+}
+.route-ink--fram path:nth-last-of-type(-n+2) {animation:none}
+@media (prefers-reduced-motion:no-preference) {
+  .route-ink--fram :is(path:nth-last-of-type(-n+2),circle) {animation:fram-walk .35s .58s backwards}
+}
+@keyframes fram-walk {from {opacity:0}}

@@ -131,11 +131,13 @@ function drawLand(ctx, atlas, view, shift, strokeWidth) {
   const { geo, mode, theme, hover, selected } = atlas;
   if (!geo) return;
   const political = mode === 'political' && !theme;
+  const climateBorders = atlas.guide && theme === 'climate' && atlas.region === 'africa';
   const details = view.zoom > 1.85;
   const visibleCountries = [];
   ctx.lineJoin = 'round';
-  ctx.lineWidth = strokeWidth;
-  ctx.strokeStyle = political ? '#29494180' : '#41545864';
+  ctx.lineWidth = climateBorders ? 2.4 / view.sx : strokeWidth;
+  ctx.strokeStyle = climateBorders ? '#fff8e2b0' : political ? '#29494180' : '#41545864';
+  const showBorder = (country, part) => (political || details || country.area > 12) && part.area * view.sx * view.sy > 2;
   for (const country of geo.countries) {
     let parts = country.parts;
     if (atlas.region === 'tokyo' && country.id === 'jpn') {
@@ -152,8 +154,17 @@ function drawLand(ctx, atlas, view, shift, strokeWidth) {
         ctx.fill(part.path, 'evenodd');
         ctx.globalAlpha = 1;
       }
-      if ((political || details || country.area > 12) && part.area * view.sx * view.sy > 2) ctx.stroke(part.path);
+      if (showBorder(country, part)) ctx.stroke(part.path);
     }
+  }
+  // Lay all the pale outlines first so that neighbouring countries share a crisp edge.
+  if (climateBorders) {
+    ctx.lineWidth = 1.05 / view.sx;
+    ctx.strokeStyle = '#30494b';
+    for (const [country, parts] of visibleCountries) {
+      for (const part of parts) if (showBorder(country, part)) ctx.stroke(part.path);
+    }
+    ctx.lineWidth = strokeWidth;
   }
 
   if (atlas.enabled.has('water')) {

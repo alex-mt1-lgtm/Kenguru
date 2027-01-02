@@ -289,9 +289,10 @@ function outline(path) {
 function atlasPage(entries, idx, personal = false) {
   const active = entries[idx];
   const paths = active?.paths || [];
+  const departure = paths[0] === tracks.nansen && xy(paths[1][0]);
   return `<div class="route-chart">
  <div class="route-surface"><img src="editorial/globe/terrain.webp" alt="Физическая карта мира" width="2880" height="1440" loading="lazy">
- <svg class="route-ink" viewBox="0 0 1000 500" aria-hidden="true">
+ <svg class="route-ink${departure ? " route-ink--fram" : ""}" viewBox="0 0 1000 500" aria-hidden="true">
  ${[
    [-117, 5, "Тихий океан"],
    [-33, -18, "Атлантический"],
@@ -305,7 +306,8 @@ function atlasPage(entries, idx, personal = false) {
        `<text x="${xy([x, y])[0] * 10}" y="${xy([x, y])[1] * 5}" text-anchor="middle">${t}</text>`,
    )
    .join("")}
- ${paths.map((path) => `<path class="under" d="${outline(path)}"/><path pathLength="100" d="${outline(path)}"/>`).join("")}</svg>
+ ${paths.map((path) => `<path class="under" d="${outline(path)}"/><path pathLength="100" d="${outline(path)}"/>`).join("")}
+ ${departure ? `<circle cx="${departure[0]*10}" cy="${departure[1]*5}" r="6" fill="#153f88" stroke="#fffdf3" stroke-width="3"/>` : ""}</svg>
  ${entries
    .map(({ pin, title }, i) => {
      const [x, y] = xy(pin);
