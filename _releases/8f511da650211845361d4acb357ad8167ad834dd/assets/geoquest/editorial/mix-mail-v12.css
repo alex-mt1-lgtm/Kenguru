@@ -242,27 +242,68 @@ geo-session:is([mode=mix],[mode=mail]) .mix-mail-page:has(.workbench) .v12-runba
 .v12-suns figure { display: flex; align-items: center; gap: 12px; margin: 0; }
 .v12-suns img { width: clamp(46px, 5.8vw, 80px); }
 .v12-suns b { display: block; color: var(--route-green); }
-.v12-city-map { position: relative; margin: 0; border-radius: 8px; overflow: hidden; border: 1px solid #bbcbbf; }
-.v12-city-viewport { height: auto; aspect-ratio: 720 / 390; background: #a8ccdf; }
+.v12-city-map { position: relative; margin: 0; border-radius: 8px; overflow: hidden; border: 1px solid #bbcbbf; container-type: inline-size; }
+.v12-city-viewport { height: auto; aspect-ratio: 720 / 390; background: #c3e4ea; }
 .v12-city-loading:not([hidden]) { display: grid; place-items: center; border-radius: 8px; background: #e6ede3; color: #385951; }
 .v12-city-viewport svg { display: block; width: 100%; height: 100%; }
-.v12-city-viewport.whole .city-region, .v12-city-viewport:not(.whole) .city-overview { display: none; }
-.v12-city-viewport .city-overview { background: #fffef8; }
+.v12-city-viewport.whole :is(.city-region, .v12-city-names), .v12-city-viewport:not(.whole) .city-overview { display: none; }
+.v12-city-viewport.whole { background: #fffef8; }
 .v12-city-shapes path { vector-effect: non-scaling-stroke; stroke: #7a8772; stroke-width: .8; }
 .v12-city-shapes path.v12-disputed { stroke: #514c39; stroke-dasharray: 4 3; }
-.v12-city-terrain { mix-blend-mode: multiply; opacity: .38; pointer-events: none; }
+.v12-city-terrain { mix-blend-mode: multiply; opacity: .27; pointer-events: none; }
 .v12-city-labels { font: 650 14px Roboto,sans-serif; text-anchor: middle; fill: #29493f; stroke: #fff9e2; stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
-.v12-city-labels .v12-city-target { fill: #693410; }
-.v12-city-labels .v12-city-water { font: italic 22px Georgia,serif; fill: #285872; }
-.v12-city-location path { stroke: #204b43; stroke-width: 2; }
-.v12-city-location circle, .v12-city-location rect, .v12-world-city-dot { fill: #1b5347; stroke: white; stroke-width: 2; }
-.v12-world-city-dot { stroke-width: 5; }
-.v12-city-location text { fill: #fffaf0; text-anchor: middle; font: 650 15px Roboto,sans-serif; }
+.v12-city-names { position: absolute; inset: 0; pointer-events: none; }
+.v12-city-names span {
+  position: absolute; width: max-content; transform: translate(-50%,-50%); color: #40594c;
+  font: 550 clamp(12px,2.1cqw,16px)/1.25 Roboto,sans-serif;
+  -webkit-text-stroke: 2.5px #fffbeede; paint-order: stroke fill;
+}
+.v12-city-names .v12-city-target { color: #164b40; font-weight: 750; }
+.v12-city-names .v12-city-territory { max-width: 106px; text-align: center; font-size: 13px; }
+.v12-city-names .v12-city-water { font: italic clamp(13px,2.6cqw,19px) Georgia,serif; color: #275f70; -webkit-text-stroke: 0; }
+.v12-city-names .v12-city-location {
+  --stem: clamp(14px, 3.6cqw, 26px);
+  transform: translate(-50%,calc(-100% - var(--stem)));
+  max-width: calc(100% - 108px); overflow-wrap: anywhere; text-align: center;
+  font: 650 clamp(13px,2.2cqw,16px)/1.25 Roboto,sans-serif;
+  padding: 6px 12px; border: 2px solid #fffef7; border-radius: 6px;
+  background: #184f48; color: #fffcf3; -webkit-text-stroke: 0;
+}
+.v12-city-location::before, .v12-city-location::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%); background: #184f48;
+}
+.v12-city-location::before { top: calc(100% + 2px); width: 2px; height: var(--stem); }
+.v12-city-location::after { top: calc(100% + var(--stem) + 2px); transform: translate(-50%, -50%); width: 12px; height: 12px; border: 2px solid #fffef7; border-radius: 50%; }
+.v12-world-city-dot { fill: #174a43; stroke: white; stroke-width: 6; }
 .v12-city-tools { position: absolute; right: 10px; top: 12px; display: grid; gap: 5px; }
-.v12-city-tools button { width: 33px; height: 33px; padding: 0; border: 1px solid #c9d3c8; border-radius: 6px; background: #fffdf4; color: var(--route-green); }
-.v12-city-tools button:hover { background: #e1efe4; }
+.v12-city-tools button { width: 35px; height: 35px; padding: 0; border: 1px solid #afc1b6; border-radius: 6px; background: #fffdf4; color: var(--route-green); }
+.v12-city-tools button:enabled:hover { background: #e1efe4; }
+.v12-city-tools button:disabled { opacity: 1; color: #859b94; background: #f9fbf4db; }
+.v12-city-status { position: absolute; bottom: 8px; left: 8px; padding: 4px 8px; background: var(--route-paper); color: var(--route-green); border-radius: 4px; font-size: 14px; }
 .v12-city-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 12px 0; }
-.v12-city-caption .btn { min-height: 37px; font-size: 14px; }
+.v12-city-caption > div { min-width: 0; overflow-wrap: anywhere; }
+.v12-city-country::before { content: "· "; }
+.v12-city-region { display: block; font-size: 15px; font-weight: 600; color: var(--route-green); margin-bottom: 3px; }
+.v12-city-caption [data-city-world] {
+  display: flex; align-items: center; justify-content: center; gap: 12px; flex-shrink: 0;
+  font-size: 14px; font-weight: 600; background: #fffdf6; color: var(--route-green);
+  border: 1px solid #becdc0; border-radius: 7px; padding: 6px 12px;
+}
+.v12-city-caption [data-city-world]:hover { background: #eaf1e9; border-color: var(--route-green); }
+.v12-city-locator { width: 108px; height: 54px; fill: #8cafa0; overflow: visible; }
+.v12-city-locator circle { fill: #113f3b; stroke: #fffef6; stroke-width: 4; }
+@container (max-width: 440px) {
+  .v12-city-names .v12-city-location { padding: 4px 9px; }
+  .v12-city-tools { right: 6px; top: 7px; gap: 4px; }
+}
+@container (max-width: 600px) {
+  .v12-city-viewport.whole:has(+ .v12-city-tools) { padding-right: 50px; }
+}
+@media (max-width: 480px) {
+  .v12-city-country { display: block; font: 500 15px/1.3 Roboto,sans-serif; margin-top: 2px; }
+  .v12-city-country::before { content: none; }
+  .v12-city-caption h3 { font-size: clamp(18px, 5.5vw, 21px); }
+}
 .v12-border-note { border-top: 1px solid var(--route-line); padding-top: 11px; margin-top: 12px !important; }
 .v12-regional-figure { width: 100%; margin: 0; }
 .v12-regional-figure figcaption { color: var(--route-muted); font-size: 14px; margin-top: 5px; }
@@ -271,7 +312,17 @@ geo-session:is([mode=mix],[mode=mail]) .mix-mail-page:has(.workbench) .v12-runba
 .v12-regional-figure .choice-tag svg { width: 54px; height: 58px; pointer-events: none; }
 .v12-regional-figure .choice-tag .v12-map-mini path { fill: #9dc9a8; stroke: #23564c; stroke-width: 1.35; vector-effect: non-scaling-stroke; }
 .v12-regional-figure .choice-tag .v12-map-mini { pointer-events: none; }
-.v12-regional-figure .choice-tag[data-act]:focus-visible rect { stroke: #1b655a; stroke-width: 4; }
+/* The SVG group includes the leader line and dot. Highlight only the label. */
+.v12-regional-figure .choice-tag[data-act] { -webkit-tap-highlight-color: transparent; }
+.v12-regional-figure .choice-tag[data-act]:focus { outline: none; }
+.v12-regional-figure .choice-tag.chosen[data-act]:hover:not(:focus-visible) > rect { stroke: #fffef7; stroke-width: 2; }
+.v12-regional-figure .choice-tag[data-act]:focus-visible > rect {
+  stroke: #1b655a;
+  stroke-width: 3;
+  stroke-dasharray: 6 3;
+  vector-effect: non-scaling-stroke;
+}
+.v12-regional-figure .choice-tag.chosen[data-act]:focus-visible > rect { stroke: #fffef7; }
 .v12-regional-figure .map-pick.regional .v12-island-name { fill: #294741; stroke: #fcf6e2; paint-order: stroke; text-anchor: start; font-size: 14px; }
 .v12-regional-figure .regional .choice-tag.right { color: var(--route-green); }
 .v12-country-keys { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin: 14px 0 6px; }
@@ -527,7 +578,9 @@ geo-session:is([mode=mix],[mode=mail]) .mix-mail-page:has(.workbench) .v12-runba
   .v12-flag-history { gap: 13px; }
   .v12-context-map { max-width: 360px; }
   .v12-country-keys { margin: 6px 0 0; }
-  .v12-city-caption .btn { padding: 6px 9px; }
+  .v12-city-caption [data-city-world] { flex-direction: column; gap: 2px; padding: 5px 8px; font-size: 13px; }
+  .v12-city-locator { width: 76px; height: 38px; }
+  .v12-city-region { font-size: 14px; }
   .v12-city-tools button { width: 38px; height: 38px; }
   .v12-world figcaption { font-size: 12px; }
   .v12-world .world-tools { margin-left: auto; }
