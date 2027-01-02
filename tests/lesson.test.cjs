@@ -869,9 +869,13 @@ test('the Olympic posters take five answers, show all five pairs and retain old 
     assert.equal(visit.run('LESSONS[task].number'), 1);
     assert.equal(visit.element('matchingAnswers').hidden, false);
     assert.equal((visit.element('matchingAnswers').innerHTML.match(/<select /g) || []).length, 5);
+    const indices = Array.from(visit.run('matchingParts()'));
+    const unanswered = visit.element('firstMissing');
+    visit.element('matchingAnswers').querySelector = selector =>
+      selector === `[data-match="${indices[0]}"]` ? unanswered : null;
     visit.run('navigate(1)');
     assert.equal(visit.run('current().step'), 0);
-    const indices = Array.from(visit.run('matchingParts()'));
+    assert.equal(visit.run('document.activeElement'), unanswered);
     for (const [n, value] of [0, 2, 1, 3, 4].entries()) {
       const select = {value: String(value), dataset: {match: String(indices[n])}};
       visit.element('matchingAnswers').change({target: {closest: () => select}});
