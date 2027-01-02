@@ -491,7 +491,7 @@ export async function mailAtlas({ids, compact, selected, correct, countries, let
         : `tabindex="0" role="button" aria-label="Страна ${letters[i]}" aria-pressed="${id === selected}" data-act="country" data-value="${h(id)}"`;
       const inset = compact && !answered && !islets ? 11 : 0;
       tags[i] = `<g class="choice-tag ${state}" ${access}>
-        ${a === x && b === y ? "" : `<path d="M${x} ${y}L${a} ${b}"/><circle cx="${x}" cy="${y}" r="${compact ? 2.4 : 3.5}"/>`}
+        ${a === x && b === y ? "" : `${compact ? `<path class="callout-halo" d="M${x} ${y}L${a} ${b}"/>` : ""}<path d="M${x} ${y}L${a} ${b}"/><circle cx="${x}" cy="${y}" r="${compact ? 2.4 : 3.5}"/>`}
         ${inset ? `<rect x="${left}" y="${b - height / 2}" width="${width}" height="${height}" rx="${height / 2}" opacity="0" pointer-events="all"/>` : ""}
         <rect x="${left+inset}" y="${b - height / 2+inset}" width="${width-2*inset}" height="${height-2*inset}" rx="${answered ? 6 : islets ? 10 : height / 2}"/>
         ${content}

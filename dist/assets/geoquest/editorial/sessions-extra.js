@@ -382,7 +382,7 @@ async function mailQuestion(s, task, result, correct, mixed = false, next = "Д�
       <p class="v12-map-target">${h(c.nameRu)}</p>
       ${answer ? `${stampTask ? "" : verdict(correct, wrong, good)}<p class="v12-map-explanation">${h(clue)}</p>` : `
         <p class="v12-map-instruction">${scene.islets ? "Выбери остров или его контур с буквой." :
-          stampTask ? "Нажми на страну или на её букву." : "Выбери страну на карте, по букве или по контуру."}</p>
+          stampTask ? "Нажми на страну или на её букву." : matchMedia("(max-width: 600px)").matches ? "Выбери страну, букву или контур." : "Выбери страну на карте, по букве или по контуру."}</p>
         ${scene.islets ? '<p class="v12-small-note">Контуры на кнопках увеличены по-разному.</p>' : ""}
         ${keys}<p class="map-selection" role="status">${index >= 0 ? `Твой выбор — ${labels[index]}.` : ""}</p>`}
       ${inset ? `<div class="v12-inset">${!answer ? "<h3>Малые Антильские острова</h3>" : ""}${inset}</div>` : ""}

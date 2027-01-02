@@ -66,6 +66,12 @@ const formatNames = {
 };
 const formats = globalThis.KENGURU_ARCHIVE_FORMATS ?? {};
 
+// Keep the reading copy and its key first, including in keyboard navigation.
+for (const files of document.querySelectorAll('#chip .archive-files')) {
+  const key = files.querySelector('a[href*="/reviewed-"]');
+  if (key && key !== files.children[1]) files.children[1]?.before(key);
+}
+
 for (const card of document.querySelectorAll('.archive-card')) {
   const solveLink = card.querySelector('a[href*="#zadacha="]');
   const edition = solveLink?.hash.slice('#zadacha='.length).split('/')[0];

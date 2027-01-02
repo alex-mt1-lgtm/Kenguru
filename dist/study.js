@@ -401,9 +401,11 @@ globalThis.Study = (() => {
       const subject=subjectOf(set);
       subjects.add(subject);
       return `<button class="study-item" data-topic-subject="${subject}" data-learn="topic" data-value="${i}">
-        <span class="topic-title"><strong>${escape(t.title)}</strong><b>${escape(t.level)}</b></span>
-        <span>${escape(t.skill)}</span>
-        <small><span>${names[subject]} · ${escape(set.label)}</span><b>${quantity(t.keys.length,'задание','задания','заданий')}</b></small>
+        <strong class="topic-title">${escape(t.title)}</strong>
+        <b class="topic-level">${escape(t.level)}</b>
+        <b class="topic-count">${quantity(t.keys.length,'задание','задания','заданий')}</b>
+        <span class="topic-skill">${escape(t.skill)}</span>
+        <small>${names[subject]}&nbsp;· ${escape(set.label)}</small>
       </button>`;
     });
     const count=quantity(list.filter(Boolean).length,'тренировка','тренировки','тренировок');
@@ -411,6 +413,7 @@ globalThis.Study = (() => {
         ${subjects.size>1?btn('Все · '+count,'filter-topic'):count}</div>
       ${subjects.size>1?'<div class="topic-filter">'+[...subjects].map(id=>
         btn(`<img src="assets/study/${id}.svg" alt="">${subjectNames[id]}`,'filter-topic',id)).join('')+'</div>':''}
+      <h3 class="topic-heading">Выбери тему</h3>
       <div class="study-grid">${list.join('')}</div><small class="trial-note">${note}</small>`,true);
     filterTopics('');
   }
@@ -495,12 +498,12 @@ globalThis.Study = (() => {
     panel('Мой прогресс',`<small>${escape(accountProfile?.name||'Гость')} · В этом браузере</small>
       <h3>Олимпиады</h3>
       ${rows.size===0?start:''}
-      ${initial.length?`<div class="first-scores"><small>Обычные варианты за всё время</small>
-        <span>С первого раза <b>${first} из ${initial.length}</b></span>
-        <span>Исправлено <b>${corrected}</b></span></div>`:''}
-      <div class="week-counts"><small>За последние 7 дней</small>
-        <span>Всего повторов <i>—</i> <b>${repeats}</b></span>
-        <span>Разборов без ответа <i>—</i> <b>${opened}</b></span></div>
+      ${initial.length?`<div class="first-scores"><h4>За всё время · обычные варианты</h4>
+        <span>Верно с первого раза <b>${first} из ${initial.length}</b></span>
+        <span>Исправлено ошибок <b>${corrected}</b></span></div>`:''}
+      <div class="week-counts"><h4>За последние 7 дней</h4>
+        <span>Повторов — <b>${repeats}</b></span>
+        <span>Разборов без ответа — <b>${opened}</b></span></div>
       ${opened?'<small>Разборы без ответа не снижают результат.</small>':''}
       ${history}
       ${activeProfileId?'<p>Общий рейтинг · '+formatRatingPoints(getProfileRating().points)+'</p>':''}
@@ -762,8 +765,7 @@ globalThis.Study = (() => {
     }
     const notice=$('answerVerdict');
     const play=$('play');
-    const playingByKeyboard=document.activeElement===play;
-    if (play.parentElement===notice) $('repeat').before(play);
+    if (play.parentElement!==$('chapterSlot')) $('chapterSlot').append(play);
     if(current().step && notice.previousElementSibling)$('studyResponse').prepend(notice);
     notice.hidden=!current().step||exam();
     if(!notice.hidden){
@@ -779,11 +781,8 @@ globalThis.Study = (() => {
       notice.innerHTML='<strong>'+label+'</strong>'+
         (corrected?'<span>Здесь показана первая попытка. Её балл сохранён.</span>'+
           (last?btn('Итоги','summary'):btn('К задаче № '+LESSONS[nextTaskIndex()].number,'go',nextTaskIndex())):
-        different?'<span>В журнале сохранён первый ответ.</span>':'')+(locked||ok||corrected?'':btn(viewed?'Решить самостоятельно':'Попробовать ещё','again'));
-      if (!play.hidden) {
-        notice.append(play);
-        if (playingByKeyboard) play.focus({preventScroll:true});
-      }
+        different?'<span>В журнале сохранён первый ответ.</span>':'')+(locked||ok||corrected?'':btn(viewed?'Решить самому':'Ещё раз','again'));
+      $('repeat').hidden=locked || !!notice.querySelector('[data-learn=again]');
     }
     if(locked && !current().step)$('next').textContent='К разбору →';
     if(!current().step&&compactNavigation.matches) $('studyResponse').append($('lessonSupplement'));

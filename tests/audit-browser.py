@@ -138,6 +138,17 @@ def lesson(browser):
     p.wait_for_function("()=>listeningAudio.currentTime > 0")
     expect(p.locator('[data-answer="1"]')).to_have_attribute('aria-pressed', 'true')
     expect(p.locator('#audioFailure')).not_to_be_visible()
+    p.set_viewport_size({'width': 320, 'height': 680})
+    expect(p.locator('#listeningAudio')).to_be_hidden()
+    expect(p.locator('#listeningControls input')).to_be_enabled()
+    p.click('[data-listen=play]')
+    p.wait_for_function('listeningAudio.paused')
+    p.click('[data-listen=mute]')
+    p.wait_for_function('listeningAudio.muted')
+    assert p.locator('#listeningControls input').bounding_box()['width'] > 185
+    p.set_viewport_size({'width': 1366, 'height': 768})
+    expect(p.locator('#listeningAudio')).to_be_visible()
+    expect(p.locator('#listeningControls')).to_be_hidden()
     for width in (320, 390, 1366):
         p.set_viewport_size({'width': width, 'height': 800})
         for key in ('2000-7-8/25','2010-medvezhonok-8-9/20','2002-medvezhonok-10-11/6','2025-medvezhonok-2-3/11'):

@@ -531,35 +531,42 @@ function renderMatching(lesson, step) {
     const control = step === 0
       ? `<label class="pair-choice"><span aria-hidden="true">${escapeAnswerText(matchingChoice(i))}</span>
           <select data-match="${i}" aria-label="${label}, выбери ответ"><option value="">Выбери ответ</option>${options.join('')}</select></label>`
-      : `<span>${selected === null ? 'Пропуск' : 'Выбор ' + answerLetter(selected)}</span>`;
+      : '';
     const solution = step === lastStep()
-      ? '<strong>' + number + ' — ' + answerLetter(part.answer) + ' · ' + escapeAnswerText(part.choices[part.answer]) + '</strong>' : '';
+      ? '<strong>' + answerLetter(part.answer) + ' · ' + escapeAnswerText(part.choices[part.answer]) + '</strong>' : '';
     const [status,mark,hint] = selected === null ? ['skipped','—','Нет ответа'] :
       (part.acceptedAnswers??[part.answer]).includes(selected) ? ['correct','✓','Верно'] : ['incorrect','×','Ошибка'];
-    const result = step ? `<b class="pair-status">${number}<span class="${status}" role="img" aria-label="${hint}">${mark}</span></b>` : '';
-    return `<div class="matching-item${active?' active-pair':''}">${result}
-      <button class="figure-thumbnail" type="button" aria-haspopup="dialog" data-match-image="${offset}" aria-label="Увеличить рисунок ${number}">
-        ${step ? '' : '<b class="pair-label"><span>Рисунок </span>' + number + '</b>'}
+    const choice = selected === null ? '—' : answerLetter(selected);
+    const statusText = selected === null ? hint : 'Выбор ' + choice + '. ' + hint;
+    return `<div class="matching-item${active?' active-pair':''}">
+      <button class="figure-thumbnail" type="button" aria-haspopup="dialog" data-match-image="${offset}"
+        ${active?'id="currentPair" aria-current="true"':''}
+        aria-label="Увеличить рисунок ${number}${step ? '. ' + statusText : ''}">
+        ${step ? `<b class="pair-status">${number} · ${choice}<span class="${status}" aria-hidden="true">${mark}</span></b>`
+          : '<b class="pair-label"><span>Рисунок </span>' + number + '</b>'}
         <img src="${escapeAnswerText(figure.src)}" alt="${escapeAnswerText(figure.alt)}">
       </button>${control}${solution}</div>`;
   });
+  const focusedPicture = document.activeElement?.dataset?.matchImage;
   $('matchingAnswers').innerHTML = rows.join('');
   $('matchingAnswers').classList.toggle('pair-review',step>0);
   if (study && step>0 && step<=parts.length) {
-    const thumb=$('matchingAnswers').querySelector('.active-pair button').cloneNode(true);
     const part = LESSONS[parts[step-1]];
-    const figure = part.choiceLayout.condition.items?.[0] ?? part.choiceLayout.condition;
-    if (figure.height && !figure.detailSrc && !isVectorDetail(figure.src))
-      thumb.querySelector('img').style.maxHeight = Math.max(figure.height, 210) + 'px';
     const caption = document.createElement('b');
-    caption.className = 'pair-label';
-    caption.textContent = 'Рисунок ' + matchingNumber(part, step-1) + ' · ' + answerLetter(part.answer) + ' · ' + part.choices[part.answer];
-    thumb.prepend(caption);
-    thumb.setAttribute('aria-label', 'Увеличить. ' + caption.textContent);
-    thumb.classList.add('pair-detail');
-    thumb.id='currentPair';
-    $('studyMaterial').append(thumb);
+    caption.id = 'pairCaption';
+    caption.textContent = 'Ответ к рисунку ' + matchingNumber(part, step-1) + ' — ' + answerLetter(part.answer) + ' · ' + part.choices[part.answer];
+    $('sceneTitle').before(caption);
   }
+  if (study) placePairs(step);
+  if (focusedPicture !== undefined)
+    $('matchingAnswers').querySelector(`[data-match-image="${focusedPicture}"]`)?.focus({preventScroll:true});
+}
+
+function placePairs(step) {
+  const gallery = $('matchingAnswers');
+  if (!step) $('answers').before(gallery);
+  else if (compactNavigation.matches) ($('pairCaption') || $('sceneTitle')).before(gallery);
+  else $('lessonScene').before(gallery);
 }
 
 function renderAnswers() {
@@ -579,9 +586,13 @@ function renderAnswers() {
     input.maxLength = numeric ? 9 : 32;
     input.placeholder = numeric ? 'Целое число' : 'Короткий ответ';
   }
-  if (study) $('currentPair')?.remove();
+  if (study) $('pairCaption')?.remove();
   $('matchingAnswers').hidden = !lesson.matching;
   if (lesson.matching) renderMatching(lesson, st.step);
+  else if (study && $('matchingAnswers').childElementCount) {
+    $('matchingAnswers').replaceChildren();
+    placePairs(0);
+  }
   $('answers').hidden = Boolean(lesson.matching) || written || st.step !== 0;
   const combineZoom = !st.step && !written && illustrated && Boolean(lesson.choiceLayout?.condition?.src);
   $('openChoiceZoom').hidden = !illustrated || Boolean(lesson.matching) || written || combineZoom;
@@ -658,6 +669,12 @@ function taskNumberRange(indices) {
 function renderTaskPicker(set) {
   const groups = taskGroups(set);
   const sectionPicker = $('taskSectionPicker');
+  if (!$('taskListLabel')) {
+    const label = document.createElement('span');
+    label.id = 'taskListLabel';
+    label.textContent = 'Свернуть список задач';
+    $('taskNavigationToggle').prepend(label);
+  }
   const sectionIndex = browsedSection ?? groups.findIndex(group => group.indices.includes(task));
   if (sectionPicker.getAttribute('data-edition') !== set.id) {
     sectionPicker.innerHTML = groups.map(({title, indices, language}, index) => {
@@ -749,8 +766,8 @@ function renderPicker() {
 function playLabel(){
   const cube=task===6 && current().step===7;
   const play=$('play');
-  play.textContent=playing?'Ⅱ Пауза':cube?'Убрать кубик':'Смотреть разбор';
-  play.setAttribute('aria-label',playing?'Приостановить анимацию и показ':cube?'Убрать верхний кубик и проверить вариант Д':'Смотреть разбор с анимацией');
+  play.textContent=playing?'Ⅱ Пауза':cube?'Убрать кубик':'Автопоказ';
+  play.setAttribute('aria-label',playing?'Пауза в показе шагов':cube?'Убрать кубик и проверить вариант Д':'Автопоказ шагов разбора');
   play.setAttribute('aria-pressed',String(playing));
   $('stage').classList.toggle('is-playing',playing);
   renderWorkspace();
@@ -858,7 +875,7 @@ function render() {
   $('taskSkill').textContent = lesson.skill;
   $('taskSkill').hidden = !lesson.skill;
   renderCondition(lesson, st.step);
-  $('chapterTag').textContent = lesson.matching && st.step && !final ? 'Сопоставление' : chapter;
+  $('chapterTag').textContent = chapter;
   $('counter').textContent = `${String(st.step + 1).padStart(2, '0')} / ${String(lesson.steps.length).padStart(2, '0')}`;
   $('sceneTitle').textContent = title;
   $('sceneTitle').hidden = st.step === 0 && title === 'Условие задачи';
@@ -942,13 +959,15 @@ function showLessonStep(step) {
 function applyLessonStep(step) {
   if (study?.exam()) return;
   const parts = matchingParts();
-  if (!study?.submitted() && step > 0 && current().step === 0 && parts.some(i => states[i].selected === null)) {
+  const missing = parts.find(i => states[i].selected === null);
+  if (!study?.submitted() && step > 0 && current().step === 0 && missing !== undefined) {
     $('feedback').textContent = 'Выбери ответ для каждого рисунка.';
+    $('matchingAnswers').querySelector(`[data-match="${missing}"]`)?.focus();
     if (playing) pause();
     return;
   }
   const firstReview = study && step > 0 && current().step === 0;
-  if (firstReview && parts.length) $('chapterNavigation').open = false;
+  if (firstReview) $('chapterNavigation').open = false;
   const awards = [];
   for (const index of parts.length ? parts : [task]) {
     const duplicate = step > 0 && states[index].step === 0 && study?.record(index) === false;
@@ -976,11 +995,11 @@ function alignReview() {
   // Fit the drawing and its tools when possible. On shorter screens keep the
   // verdict and the first lines of the explanation beside the drawing.
   const verdict = $('answerVerdict').getBoundingClientRect();
-  const figure = ($('currentPair') || $('stage')).getBoundingClientRect();
+  const figure = $('stage').getBoundingClientRect();
   const toolbar = $('draftControls').getBoundingClientRect();
   const bottom = $('studyResponse').querySelector('.controls').getBoundingClientRect().bottom;
   let top = figure.height ? figure.top : verdict.top;
-  if (toolbar.height && toolbar.top < top && bottom - toolbar.top <= innerHeight - 20) top = toolbar.top;
+  if (!LESSONS[task].matching && toolbar.height && toolbar.top < top && bottom - toolbar.top <= innerHeight - 20) top = toolbar.top;
   window.scrollBy(0, Math.max(top - 10, verdict.bottom + 135 - innerHeight));
   if (document.activeElement?.matches('.controls button:focus-visible, #chapters button:focus-visible'))
     document.activeElement.scrollIntoView({block:'nearest'});
@@ -1484,9 +1503,14 @@ function arrangeOpeningScene(lesson, step) {
 
 function arrangeNavigation() {
   const compact = compactNavigation.matches;
-  $('chapterNavigation').open = !compact;
-  $('chapterSlot').append($('chapterNavigation'));
+  $('chapterNavigation').open = !study && !compact;
+  const focused = document.activeElement;
+  if ($('chapterNavigation').parentElement !== $('chapterSlot')) $('chapterSlot').prepend($('chapterNavigation'));
   arrangeOpeningScene(LESSONS[task], current().step);
+  if (study && LESSONS[task]?.matching && !$('matchingAnswers').hidden) {
+    placePairs(current().step);
+    if (focused !== document.activeElement) focused?.focus({preventScroll:true});
+  }
 }
 if (compactNavigation) {
   arrangeNavigation();
