@@ -268,8 +268,6 @@
   .archive-heading { padding-block: 12px; }
   .archive-header { padding-block: 8px; }
   .archive-page { padding-top: 10px; }
-  .subject-archive .archive-files { gap: 0 12px; }
-  .subject-archive .archive-files a { font-size: 15px; }
 }
 .archive-russian-year { display: inline-flex; vertical-align: middle; align-items: center; gap: 12px; margin-bottom: 12px; }
 .archive-russian-year select { min-height: 44px; border: 1px solid #adbda7; border-radius: 8px; background: #fffdf7; color: inherit; font: inherit; padding: 6px 10px; }
@@ -281,15 +279,15 @@
 .archive-variants summary { cursor: pointer; color: #275955; }
 .archive-variants p { margin: 0.6rem 0 0; }
 
-/* Reserve the first row for the tasks and key in every grade. */
-#chip .archive-files {
+/* Keep neighbouring downloads visually distinct, even with long PDF titles. */
+.subject-archive .archive-files {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px 0;
   margin-top: 4px;
   padding-top: 8px;
 }
-#chip .archive-files a {
+.subject-archive .archive-files a {
   justify-content: center;
   padding-inline: max(3px, 50% - 4em);
   font-size: 15px;
@@ -297,8 +295,8 @@
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-#chip .archive-files a:nth-child(even) { border-left: 1px solid var(--line); }
-#chip .archive-files a:nth-child(odd):last-child { grid-column: 1 / -1; padding-inline: 4px; }
+.subject-archive .archive-files a:nth-child(even) { border-left: 1px solid var(--line); }
+.subject-archive .archive-files a:nth-child(odd):last-child { grid-column: 1 / -1; padding-inline: 4px; }
 @media (max-width: 600px) {
   #chip .archive-card:has(.archive-format):has(.archive-open) {
     display: grid;

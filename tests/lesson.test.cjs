@@ -869,6 +869,7 @@ test('the Olympic posters take five answers, show all five pairs and retain old 
     assert.equal(visit.run('LESSONS[task].number'), 1);
     assert.equal(visit.element('matchingAnswers').hidden, false);
     assert.equal((visit.element('matchingAnswers').innerHTML.match(/<select /g) || []).length, 5);
+    assert.match(visit.element('matchingAnswers').innerHTML, /ROMA MCMLX/);
     const indices = Array.from(visit.run('matchingParts()'));
     const unanswered = visit.element('firstMissing');
     visit.element('matchingAnswers').querySelector = selector =>

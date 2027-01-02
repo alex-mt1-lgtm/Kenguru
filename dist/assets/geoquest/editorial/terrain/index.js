@@ -53,8 +53,8 @@ function background(s) {
     ? Array.from(
         { length: 12 },
         (_, i) =>
-          `<path d="M560 280V-440" transform="rotate(${30 * i} 560 280)" stroke="#215c64" opacity=".38" stroke-dasharray="5 4"/>`,
-      ).join("") + '<circle cx="560" cy="280" fill="#1c575a" r="5"/>'
+          `<path d="M560 280V-440" transform="rotate(${30 * i} 560 280)" stroke="#205667" opacity=".66" stroke-width="1.2" stroke-dasharray="5 3.5" vector-effect="non-scaling-stroke"/>`,
+      ).join("") + '<circle class="terrain-pole" cx="560" cy="280" fill="#12424e" stroke="#fffdf2" stroke-width="1.5" r="7"/>'
     : s.frame === "norilsk"
       ? ""
       : `<g transform="translate(1071 48)" fill="#193f3b"><circle r="30" fill="#fffef5" fill-opacity=".93"/><text y="-11" font-size="13">С</text><path d="M0 -7L-9 17 0 12 9 17Z"/><path d="M0 -7L0 12 9 17Z" fill="#749489"/></g>`;

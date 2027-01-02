@@ -468,3 +468,38 @@ geo-expedition-trail select {
 }
 .trail-geography-link {pointer-events:none}
 .trail-geography-link path {fill:none;vector-effect:non-scaling-stroke}
+
+/* The ship keeps a solid course and the land party a broken one.
+   Progress changes the line weight, never the identity of a track. */
+.trail-route-base .fram-track path {
+  stroke-width:2.6px;
+  stroke-dasharray:none;
+  opacity:1;
+}
+.trail-route-base .fram-track:nth-child(2) path:not(.fram-casing) {
+  stroke-dasharray:5 5;
+}
+.trail-route-base .fram-track .fram-casing {
+  stroke:#fffcf1;
+  stroke-width:5.5px;
+  opacity:.95;
+}
+.trail-route-base .fram-track .fram-progress {stroke-width:3.6px}
+[data-voyage="nansen"] .trail-key li::before {
+  width:26px;
+  border:0;
+  height:3px;
+  border-radius:1px;
+  background:var(--route-color);
+}
+[data-voyage="nansen"] .trail-key li:nth-child(2)::before {
+  background:repeating-linear-gradient(to right,var(--route-color) 0 7px,transparent 7px 10px);
+}
+[data-voyage="nansen"] .trail-key b {color:var(--route-color)}
+@container (max-width:400px) {
+  [data-voyage="nansen"] .trail-key ul {column-gap:9px}
+  [data-voyage="nansen"] .trail-key li::before {width:18px}
+  [data-voyage="nansen"] .trail-key li {font-size:12px}
+}
+[data-voyage="nansen"] .trail-stops button[aria-pressed="false"] {color:var(--route-color)}
+[data-voyage="nansen"] .trail-stops button[aria-pressed="true"] {background:var(--route-color)}

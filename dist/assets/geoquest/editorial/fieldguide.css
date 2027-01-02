@@ -731,14 +731,14 @@ journey-map[personal] {
   .hero-controls .tools {gap:7px}
   .home-sections>.section:first-child .sectionhead {gap:7px;margin-bottom:15px}
   .home-sections>.section:first-child {padding-top:22px}
-  .route-ink path {stroke-width:4.8}
-  .route-ink path.under {stroke-width:9}
+  .route-ink path {stroke-width:6.6}
+  .route-ink path.under {stroke-width:12.5}
 }
 @media (max-width:360px) {
   .hero .btn.primary {padding-inline:10px;gap:6px;font-size:14px}
   .hero-controls .tools {gap:5px}
 }
 @media(max-width:600px) {
-  .route-ink path:not(.under) ~ path:not(.under) {stroke:#085360}
+  .route-ink path:not(.under) ~ path:not(.under) {stroke:#06445a;stroke-width:7.5}
   .home-sections .route-surface img {filter:saturate(1.05) contrast(1.12) brightness(.95)}
 }

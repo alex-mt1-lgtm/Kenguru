@@ -658,3 +658,20 @@ geo-session:is([mode=mix],[mode=mail]) .mix-mail-page:has(.workbench) .v12-runba
   .v12-destination-grid small {font-size:12px}
   geo-session[mode=mail] .v12-mail-page:has(.postal-cover) .v12-runbar h1 {font-size:23px}
 }
+
+/* A legend leaves both the coordinates of the pick and the coastline visible. */
+.ridge-legend, .ridge-legend b {display:flex;align-items:center;gap:10px}
+.ridge-legend {flex-wrap:wrap;gap:5px 22px;text-align:left}
+.ridge-legend b {color:var(--route-green)}
+.ridge-legend b::before {content:"";width:11px;height:11px;border-radius:50%;border:3px solid currentColor;background:white}
+@media (max-width:760px) {
+  .v12-world:has(.ridge-legend) figcaption {flex-wrap:wrap;align-items:center}
+  .v12-world:has(.ridge-legend) figcaption>span:first-child {width:100%}
+  .v12-world:has(.ridge-legend) .world-tools {margin:0}
+  .ridge-legend {display:grid;font-size:14px}
+  .v12-country-keys .country-key {height:91px;grid-template-rows:1fr auto;gap:1px;padding:3px 6px 5px}
+  .v12-country-keys .country-key svg {max-height:58px}
+  .v12-split-map:not(:has(.v12-verdict)) .v12-inset {display:flex;align-items:center;gap:8px;justify-content:space-between;border-top:1px solid var(--route-line);padding-top:8px}
+  .v12-split-map:not(:has(.v12-verdict)) .v12-inset h3 {font-size:18px;margin:0;flex:1}
+  .v12-split-map:not(:has(.v12-verdict)) .v12-context-map {width:62%;max-width:235px}
+}

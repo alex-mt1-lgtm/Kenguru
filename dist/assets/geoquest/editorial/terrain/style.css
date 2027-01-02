@@ -296,6 +296,7 @@ geo-session:has(.terrain-task) .mix-banner h2 {
 @container (max-width:600px) {
   .trial-layer .terrain-reference.has-compact > :not(.terrain-caption) { display: none; }
   .trial-layer .terrain-caption { display: block; }
+  .trial-layer .terrain-pole { r: 12px; stroke-width: 3px; }
   .trial-layer .terrain-equator.has-compact text:not(.terrain-caption) { display: none; }
 }
 

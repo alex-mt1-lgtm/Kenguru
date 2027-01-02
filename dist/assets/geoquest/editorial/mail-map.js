@@ -402,7 +402,7 @@ export async function mailAtlas({ids, compact, selected, correct, countries, let
         : islets ? height + 32 : height;
       let a = x,
         b = y;
-      const desired = compact ? null : labelOffsets[id];
+      const desired = compact ? (id === "irl" && !answered ? [-72, -65] : null) : labelOffsets[id];
       if (desired && free(x + desired[0], y + desired[1], width, height)) {
         a = round(x + desired[0]);
         b = round(y + desired[1]);

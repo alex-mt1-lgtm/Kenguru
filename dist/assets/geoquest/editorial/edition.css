@@ -242,27 +242,10 @@
   .voyage-workspace:has(geo-expedition-trail .trail-stops) .voyage-step-row.main-chapter .voyage-pager {display:none}
 }
 
-/* The inset and its source share a blue frame. A connecting rule would
-   run straight through the drift track on this small polar overview. */
 @media(max-width:600px) {
-  .voyage-map [data-voyage="nansen"] .trail-inset > g > path {display:none}
-  .voyage-map [data-voyage="nansen"] .trail-inset > rect,
-  .voyage-map [data-voyage="nansen"] .trail-inset > g:nth-child(2) > circle {
-    stroke:#12496d;stroke-width:1.6;vector-effect:non-scaling-stroke;
-  }
-  .voyage-map [data-voyage="nansen"] .trail-inset > g:first-child > circle {
-    stroke-width:4;vector-effect:non-scaling-stroke;
-  }
-  .voyage-map [data-voyage="nansen"] .trail-inset > rect {fill:#e7f4ff}
   .voyage-map [data-voyage="nansen"] .trail-outline text {
     font-weight:700;
     letter-spacing:0;stroke-width:3.5px;
-  }
-  .voyage-map [data-voyage="nansen"] .trail-route-base path {stroke-width:2.55px;opacity:1}
-  .voyage-map [data-voyage="nansen"] .trail-route-base path:nth-child(2) {stroke-dasharray:7 4}
-  .voyage-map [data-voyage="nansen"] .trail-route-base,
-  .voyage-map [data-voyage="nansen"] .trail-route-active {
-    filter:drop-shadow(0 0 1px #fffdf2) drop-shadow(0 0 1px #fffdf2);
   }
   .voyage-map .trail-stops button {font-size:14px}
   .voyage-map .trail-header > span {font-size:13px}
