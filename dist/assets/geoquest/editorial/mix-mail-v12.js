@@ -97,12 +97,73 @@ async function region(id) {
     .catch(() => json("editorial/globe/geographic.json")).catch(() => null);
 }
 
-const cityColors = ["#d0b28e", "#b4c6a4", "#d5c28e", "#acbfa6", "#deb699"];
-const countryLabel = {
-  hrv: ["Хорватия", 15.4, 44.4], bih: ["Босния и Герцеговина", 17.8, 44.6],
-  srb: ["Сербия", 21.0, 43.9], kos: ["Косово", 21, 42.65], alb: ["Албания", 20, 41.3],
-  mkd: ["Северная Македония", 21.7, 41.8], mne: ["Черногория", 19.3, 43.02],
+const cityColors = ["#e3dfbd", "#eaddbc", "#d7dfc2", "#f1e7ca"];
+const regionNames = {
+  africa: "Африка", asia: "Азия", europe: "Европа", north_america: "Северная Америка",
+  south_america: "Южная Америка", oceania: "Океания",
 };
+const wideFactor = 4;
+// Alternative label positions for close-ups where the atlas label lies off screen.
+const nearbyWaters = {
+  "Тихий океан": [[-176,-21], [154,3], [177,4.5], [172,-4], [177,11], [141,10], [166,-6], [-174,-12]],
+  "Атлантический океан": [[-53,10.45], [-45,9.6], [-25,60.5], [-69,36.5]],
+  "Индийский океан": [[84,3], [53,-23], [60,-8]],
+  "Тасманово море": [[157,-36], [167,-40]],
+  "Тиморское море": [[125,-12]],
+  "Карибское море": [[-66,14]],
+};
+
+function cityView(c, factor = 1) {
+  const balkan = c.id === "mne";
+  const w = 720, height = 390;
+  const latRadius = (balkan ? 3.12 : 6.3) * factor;
+  const lonRadius = latRadius * (w / height) / Math.max(.38, Math.cos(c.lat * Math.PI / 180));
+  const lon = balkan ? 19.27 : c.lon;
+  const lat = balkan ? 42.58 : c.lat;
+  return { west: lon - lonRadius, east: lon + lonRadius, north: lat + latRadius, south: lat - latRadius, w, height };
+}
+
+function cityMap(c, geo, factor = 1) {
+  return flatMap(geo, cityView(c, factor), "city-region", `${c.capital} и окрестности`,
+    id => id === c.id ? "#80c1a5" : cityColors[(id.charCodeAt(0) + id.charCodeAt(1)) % cityColors.length]);
+}
+
+// Project label anchors separately so zooming never scales the type or padding.
+function cityLabels(c, context, all) {
+  const {west, east, north, south} = cityView(c);
+  const label = (name, lon, lat, style = "", area = null) => {
+    const offset = 360 * Math.round((c.lon - lon) / 360);
+    const x = (lon + offset - west) / (east - west) - .5;
+    const y = (north - lat) / (north - south) - .5;
+    if (Math.max(Math.abs(x), Math.abs(y)) > wideFactor / 2) return "";
+    const size = area == null ? "" : ` data-area="${area / ((east - west) * (north - south))}"`;
+    return `<span class="${style}" data-x="${x}" data-y="${y}"${size}>${h(name)}</span>`;
+  };
+  const names = [label(c.capital, c.lon, c.lat, "v12-city-location")];
+  if (context) {
+    const points = Object.entries(context.anchors).filter(([id]) => all.has(id));
+    points.sort(([a, p], [b, q]) => (b === c.id) - (a === c.id)
+      || c.neighbors.includes(b) - c.neighbors.includes(a) || p[2] - q[2]);
+    for (const [id, [lon, lat, , area]] of points) {
+      names.push(label(all.get(id).nameRu, lon, lat, id === c.id ? "v12-city-target" : "", area));
+    }
+  }
+  if (c.id === "mne") {
+    names.push(label("Косово", 21, 42.54, "", .9), label("Адриатическое море", 16, 42.45, "v12-city-water"));
+  }
+  if (c.id === "guy") {
+    names.push(label("Бразилия", -54.6, 1.55), label("Венесуэла", -65.9, 6.25),
+      label("Французская Гвиана", -53, 3.9, "v12-city-territory", 7));
+  }
+  if (c.id === "usa" || c.id === "can") {
+    names.push(label("США", -82.4, 40), label("Канада", -71, 48.6));
+  }
+  for (const [lon, lat, name] of context?.water || []) names.push(label(name, lon, lat, "v12-city-water"));
+  for (const [name, locations] of Object.entries(nearbyWaters)) {
+    for (const [lon, lat] of locations) names.push(label(name, lon, lat, "v12-city-water"));
+  }
+  return `<div class="v12-city-names" aria-hidden="true">${names.join("")}</div>`;
+}
 
 function flatMap(data, view, className, alt, fill, overlays = "", fullTerrain = true) {
   const { west, east, north, south, w, height } = view;
@@ -125,42 +186,29 @@ function flatMap(data, view, className, alt, fill, overlays = "", fullTerrain = 
     ${terrain ? `<g class="v12-city-terrain">${terrain}</g>` : ""}</g>${overlays}</svg>`;
 }
 
-function cityPanel(c, geo, active) {
+function cityPanel(c, geo, active, context, all) {
   const name = c.capital;
-  const balkan = c.id === "mne";
-  const w = 720, height = 390;
-  const latRadius = balkan ? 3.12 : 6.3;
-  const lonRadius = latRadius * (w / height) / Math.max(.38, Math.cos(c.lat * Math.PI / 180));
-  const centerLon = balkan ? 19.27 : c.lon;
-  const centerLat = balkan ? 42.58 : c.lat;
-  const view = {
-    west: centerLon - lonRadius, east: centerLon + lonRadius,
-    north: Math.min(90, centerLat + latRadius), south: Math.max(-90, centerLat - latRadius),
-    w, height,
-  };
-  const px = lon => (lon - view.west) * w / (view.east - view.west);
-  const py = lat => (view.north - lat) * height / (view.north - view.south);
   const [x, y] = project(c.lon, c.lat);
-  const cityX = px(c.lon), cityY = py(c.lat);
-  const bx = Math.max(65, cityX - 64), by = Math.min(height - 31, cityY + 63);
-  const labelWidth = Math.min(200, Math.max(86, name.length * 8 + 14));
-  const labels = balkan ? Object.entries(countryLabel).map(([id, [label, lon, lat]]) =>
-    `<text x="${px(lon)}" y="${py(lat)}" class="${id === c.id ? "v12-city-target" : ""}">${h(label)}</text>`).join("") : "";
-  const overlays = `<g class="v12-city-labels">${labels}${balkan ? `<text class="v12-city-water" x="${px(16)}" y="${py(42.45)}" transform="rotate(23 ${px(16)} ${py(42.45)})">Адриатическое море</text>` : ""}</g>
-    <g class="v12-city-location"><path d="M${cityX} ${cityY}L${bx} ${by}" fill="none"/><circle cx="${cityX}" cy="${cityY}" r="5"/>
-    <rect x="${bx - labelWidth / 2}" y="${by - 14}" width="${labelWidth}" height="31" rx="4"/><text x="${bx}" y="${by + 6}">${h(name)}</text></g>`;
-  const regional = geo ? flatMap(geo, view, "city-region", `${name} и окрестности`,
-    (id, i) => id === c.id ? "#d5a07c" : cityColors[i % cityColors.length], overlays) : "";
-  const overview = `<svg class="city-overview" viewBox="0 0 ${worldWidth} ${worldHeight}" role="img" aria-label="Положение города на карте мира">
+  const regional = geo ? cityMap(c, geo) : "";
+  const overview = `<svg class="city-overview" viewBox="-12 0 ${worldWidth + 24} ${worldHeight}" role="img" aria-label="${h(name)} на карте мира">
     <image decoding="async" width="${worldWidth}" height="${worldHeight}" ${regional ? "" : `href="${worldAsset}"`}/><circle cx="${x}" cy="${y}" r="20" class="v12-world-city-dot"/></svg>`;
+  const locator = context ? `<svg class="v12-city-locator" viewBox="0 0 256 128" aria-hidden="true">
+    <path d="${context.land}"/><circle cx="${256*x/worldWidth}" cy="${128*y/worldHeight}" r="10"/></svg>` : "";
   return `<article data-review-panel="${h(c.id)}" ${active ? "" : "hidden"}>
     <div class="v12-city-map">
-      <div class="v12-city-viewport ${regional ? "" : "whole"}">${regional}${overview}</div>
-      ${regional ? '<div class="v12-city-tools" role="group" aria-label="Масштаб карты"><button data-city-zoom="in" type="button" aria-label="Приблизить">+</button><button data-city-zoom="out" type="button" aria-label="Отдалить">−</button><button data-city-zoom="reset" type="button" aria-label="Исходный масштаб">⌂</button></div>' : ""}
+      <div class="v12-city-viewport ${regional ? "" : "whole"}">${regional}${regional ? cityLabels(c, context, all) : ""}${overview}</div>
+      ${regional ? `<div class="v12-city-tools" role="group" aria-label="Масштаб карты">
+        <button data-city-zoom="in" type="button" aria-label="Приблизить">+</button>
+        <button data-city-zoom="out" type="button" aria-label="Отдалить">−</button>
+        <button data-city-zoom="reset" type="button" aria-label="Исходный масштаб" disabled>⌂</button>
+      </div><span class="v12-city-status" role="status" hidden>Загружаем карту…</span>` : ""}
     </div>
-    <div class="v12-city-caption"><h3>${h(name)} · ${h(c.name)}</h3>${regional ? '<button type="button" data-city-world class="btn" aria-pressed="false">Весь мир</button>' : ""}</div>
+    <div class="v12-city-caption">
+      <div><span class="v12-city-region">${h(regionNames[c.region])}</span><h3>${h(name)} <span class="v12-city-country">${h(c.name)}</span></h3></div>
+      ${regional ? `<button type="button" data-city-world aria-pressed="false">${locator}<span>Весь мир</span></button>` : ""}
+    </div>
     ${c.capitalNote ? `<p class="v12-small-note">${h(c.capitalNote)}</p>` : ""}<p>${h(c.story || c.fact)}</p>
-    ${balkan ? '<p class="v12-small-note v12-border-note">╌╌╌　Независимость Косово признают не все страны.</p>' : ""}
+    ${c.id === "mne" ? '<p class="v12-small-note v12-border-note">╌╌╌　Независимость Косово признают не все страны.</p>' : ""}
   </article>`;
 }
 
@@ -203,14 +251,15 @@ export async function countryQuestion(s, task, all, answer, correct, next, award
       panels = '<div class="v12-city-viewport v12-city-loading" hidden>Загружаем карту…</div>';
       s.renderReview = async (id,painted,active) => {
         if (!task.options.includes(id)) return "";
-        const [geo, capitals, places] = await Promise.all([
+        const [geo, capitals, places, context] = await Promise.all([
           region(id), json("editorial/capital-stories.json").catch(() => ({})),
-          json("editorial/globe/countries.json").catch(() => []), painted,
+          json("editorial/globe/countries.json").catch(() => []),
+          json("editorial/globe/capital-context.json").catch(() => null), painted,
         ]);
         if (!active()) return "";
         const country = all.get(id);
         const city = places.find(place => place.id === id);
-        return city ? cityPanel({ ...city, story: capitals[id] }, geo, true) :
+        return city ? cityPanel({ ...city, region: country.region, story: capitals[id] }, geo, true, context, all) :
           `<article data-review-panel="${h(id)}"><h3>${h(capName(country))} · ${h(country.nameRu)}</h3><p>${h(capitals[id] || country.hintRu)}</p></article>`;
       };
     } else {
@@ -270,30 +319,106 @@ export async function contextMap(id) {
     code => code === "irl" ? "#9ac8a7" : "#f8efd6", `<g class="v12-city-labels">${context}</g>`, false);
 }
 
+// Reserve room for the pin, controls and higher-priority country names first.
+// Measure in CSS pixels, after projection, including on narrow screens.
+function positionCityLabels(area, zoom) {
+  const bounds = area.getBoundingClientRect();
+  if (!bounds.width) return;
+  const visible = [];
+  for (const node of area.querySelectorAll(".v12-city-names span")) {
+    const x = .5 + zoom * Number(node.dataset.x);
+    const y = .5 + zoom * Number(node.dataset.y);
+    // Skip names that would cover a small island completely.
+    const pixels = Number(node.dataset.area ?? 1) * zoom ** 2 * bounds.width * bounds.height;
+    node.hidden = x <= 0 || x >= 1 || y <= 0 || y >= 1 || pixels < 480;
+    if (node.hidden) continue;
+    node.style.left = x * 100 + "%";
+    node.style.top = y * 100 + "%";
+    visible.push(node);
+  }
+  const [city, ...places] = visible.map(node => node.getBoundingClientRect());
+  if (!city) return;
+  const pinX = (city.left + city.right) / 2;
+  const pinY = bounds.top + bounds.height * (.5 + zoom * Number(visible[0].dataset.y));
+  const occupied = [area.querySelector(".v12-city-tools").getBoundingClientRect(), city,
+    { left: pinX - 6, top: city.bottom, right: pinX + 6, bottom: pinY + 6 }];
+  const placed = new Set();
+  for (const [i, box] of places.entries()) {
+    const node = visible[i + 1];
+    node.hidden = box.left < bounds.left + 7 || box.right > bounds.right - 7 ||
+      box.top < bounds.top + 7 || box.bottom > bounds.bottom - 7 || placed.has(node.textContent) ||
+      occupied.some(r => box.left < r.right + 9 && box.right > r.left - 9 &&
+        box.top < r.bottom + 5 && box.bottom > r.top - 5);
+    if (!node.hidden) {
+      occupied.push(box);
+      placed.add(node.textContent);
+    }
+  }
+}
+
 export function bindV12Review(s) {
   for (const area of s.querySelectorAll(".v12-city-map:not([data-city-bound])")) {
     area.dataset.cityBound = "";
     const viewport = area.querySelector(".v12-city-viewport");
-    const regional = viewport.querySelector(".city-region");
+    let regional = viewport.querySelector(".city-region");
     if (!regional) continue;
-    const w = regional.viewBox.baseVal.width, height = regional.viewBox.baseVal.height;
-    let zoom = 1;
-    area.querySelectorAll("[data-city-zoom]").forEach(control => {
-      control.onclick = () => {
-        const direction = control.dataset.cityZoom;
-        zoom = direction === "reset" ? 1 : Math.max(1, Math.min(2.25, zoom * (direction === "in" ? 1.25 : 0.8)));
-        const width = w / zoom, scaledHeight = height / zoom;
-        regional.setAttribute("viewBox", `${(w - width) / 2} ${(height - scaledHeight) / 2} ${width} ${scaledHeight}`);
-      };
-    });
-    const world = area.parentElement.querySelector("[data-city-world]");
-    world.onclick = () => {
-      const all = viewport.classList.toggle("whole");
-      const image = viewport.querySelector(".city-overview image");
-      if (all && image && !image.hasAttribute("href")) image.setAttribute("href", worldAsset);
-      world.setAttribute("aria-pressed", String(all));
-      world.textContent = all ? "Ближе" : "Весь мир";
-      area.querySelector(".v12-city-tools").hidden = all;
+    const panel = area.closest("[data-review-panel]");
+    const world = panel.querySelector("[data-city-world]");
+    const status = area.querySelector(".v12-city-status");
+    const plus = area.querySelector('[data-city-zoom="in"]');
+    const minus = area.querySelector('[data-city-zoom="out"]');
+    const reset = area.querySelector('[data-city-zoom="reset"]');
+    const scales = [0, 1 / wideFactor, .5, 1, 1.4, 1.9, 2.5];
+    const home = scales.indexOf(1);
+    let level = home, extent = 1, drawnZoom = 1;
+    const redraw = () => {
+      if (level) positionCityLabels(area, drawnZoom);
     };
+    new ResizeObserver(redraw).observe(area);
+    async function show(next) {
+      level = next;
+      const zoom = scales[next];
+      const whole = !zoom;
+      plus.disabled = level === scales.length - 1;
+      minus.disabled = whole;
+      reset.disabled = level === home;
+      world.setAttribute("aria-pressed", String(whole));
+      world.querySelector("span").textContent = whole ? "К городу" : "Весь мир";
+      viewport.classList.toggle("whole", whole);
+      status.hidden = true;
+      if (whole) {
+        const image = viewport.querySelector(".city-overview image");
+        if (!image.hasAttribute("href")) image.setAttribute("href", worldAsset);
+        return;
+      }
+      // Local packets stop at the original edges. Only an explicit zoom-out
+      // needs wider polygons; keep the current region visible while loading.
+      if (zoom < 1 && extent === 1) {
+        status.hidden = false;
+        try {
+          const [geo, cities] = await Promise.all([
+            json("editorial/globe/geographic.json"), json("editorial/globe/countries.json"),
+          ]);
+          if (!area.isConnected || next !== level || extent !== 1) return;
+          const city = cities.find(c => c.id === panel.dataset.reviewPanel);
+          regional.outerHTML = cityMap(city, geo, wideFactor);
+          regional = viewport.querySelector(".city-region");
+          extent = wideFactor;
+        } catch {
+          if (next === level && area.isConnected) show(0);
+          return;
+        }
+        status.hidden = true;
+      }
+      const w = 720 / (zoom * extent), height = 390 / (zoom * extent);
+      regional.setAttribute("viewBox", `${(720 - w) / 2} ${(390 - height) / 2} ${w} ${height}`);
+      drawnZoom = zoom;
+      redraw();
+    }
+    plus.onclick = () => show(level + 1);
+    minus.onclick = () => show(level - 1);
+    reset.onclick = () => show(home);
+    world.onclick = () => show(level ? 0 : home);
+    redraw();
   }
 }

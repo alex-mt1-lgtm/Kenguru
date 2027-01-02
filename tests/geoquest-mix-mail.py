@@ -45,7 +45,20 @@ def map_answer(page, choice):
     expect(action(page, "check")).to_be_disabled()
     target = page.locator(f'.choice-tag[data-value="{choice}"]')
     marker = target.element_handle()
+    if choice == "lca":
+        # Click another island, then switch by keyboard. Neither focus mode
+        # should put a box around the line connecting the label to the island.
+        other = page.locator('.choice-tag[data-value="grd"]')
+        other.locator(":scope > rect").last.click()
+        expect(other).to_be_focused()
+        expect(other).to_have_css("outline-style", "none")
     target.focus()
+    if choice == "lca":
+        page.keyboard.press("Shift+Tab")
+        page.keyboard.press("Tab")
+        expect(target).to_be_focused()
+        expect(target).to_have_css("outline-style", "none")
+        expect(target.locator(":scope > rect").last).not_to_have_css("stroke-dasharray", "none")
     page.keyboard.press("Enter")
     expect(action(page, "check")).to_be_enabled()
     assert marker.evaluate("el => el.isConnected && el.getAttribute('aria-pressed') === 'true'")
@@ -127,16 +140,36 @@ def mix(page, width):
     assert pending
     pending[0].continue_()
     expect(page.locator(".v12-city-caption").filter(has_text="Подгорица")).to_be_visible()
+    expect(page.locator(".v12-city-region")).to_have_text("Европа")
+    expect(page.locator(".v12-city-locator")).to_be_visible()
     assert [path.split("/")[-1] for path in resources() if "/capital-regions/" in path] == ["mne.json"]
     assert not any(path.endswith(("/geographic.json", "/equal-earth.webp", "/equal-earth-overview.webp"))
                    for path in resources())
     shot(page, "14", width)
+    scale = page.locator(".city-region .v12-city-shapes")
+    original = scale.evaluate("node => node.getScreenCTM().a")
+    minus = page.locator('[data-city-zoom="out"]:visible')
+    plus = page.locator('[data-city-zoom="in"]:visible')
+    reset = page.locator('[data-city-zoom="reset"]:visible')
+    for divisor in (2, 4):
+        minus.click()
+        expect(page.locator(".v12-city-status")).to_be_hidden()
+        assert abs(scale.evaluate("node => node.getScreenCTM().a") * divisor - original) < 0.01
+    minus.click()
+    expect(page.locator(".city-overview")).to_be_visible()
+    expect(minus).to_be_disabled()
+    plus.click()
+    reset.click()
+    assert abs(scale.evaluate("node => node.getScreenCTM().a") - original) < 0.01
+    expect(reset).to_be_disabled()
     page.locator('[data-city-world]:visible').click()
-    expect(page.locator(".city-overview:visible")).to_have_count(1)
+    expect(page.locator(".city-overview")).to_be_visible()
     page.locator('[data-city-world]:visible').click()
-    page.locator('[data-city-zoom="in"]:visible').click()
+    plus.click()
+    assert scale.evaluate("node => node.getScreenCTM().a") > original
     page.locator('[data-review-id="gha"]').click()
     expect(page.locator(".v12-city-caption:visible")).to_contain_text("Аккра")
+    expect(page.locator(".v12-city-region:visible")).to_have_text("Африка")
     page.locator('[data-review-id="mne"]').click()
     expect(page.locator(".v12-city-caption:visible")).to_contain_text("Подгорица")
     assert page.locator(".v12-city-loading").is_hidden()
@@ -216,6 +249,7 @@ def mail(page, width):
 
 def delivery_retry(browser):
     page = browser.new_page(viewport={"width": 1366, "height": 840})
+    page.route("**/api/auth.php*", lambda r: r.fulfill(json={"user": None}))
     denied = []
 
     def missing(request):

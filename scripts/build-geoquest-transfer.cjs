@@ -22,6 +22,33 @@ const folder = join(root, 'editorial/mail-atlas/outlines');
 const check = process.argv.includes('--check');
 // The hit test only needs one surface. Preserve every coordinate and run.
 const {continents, oceanRows} = read('assets/assets/world.json');
+// The capital answer needs a locator and label anchors before the player
+// asks for the full map. Use the same projection as the full-screen dot.
+const {project, worldWidth, worldHeight} = require(join(root, 'editorial/world-geometry.js'));
+const coast = [];
+for (const polygons of Object.values(continents)) {
+  for (const [ring] of polygons) {
+    const points = [];
+    for (const [lon, lat] of ring) {
+      const [x, y] = project(lon, lat);
+      const point = [Math.round(256 * x / worldWidth), Math.round(128 * y / worldHeight)];
+      const last = points.at(-1);
+      if (!last || Math.hypot(last[0] - point[0], last[1] - point[1]) >= 1.5) points.push(point);
+    }
+    if (points.length > 3) coast.push('M' + points.join(' ') + 'Z');
+  }
+}
+const anchors = {};
+for (const [id, , center, rank, , parts] of read('editorial/globe/geographic.json').countries) {
+  const area = parts[0][2];
+  if (!anchors[id] || area > anchors[id][3]) anchors[id] = [...center, rank, area];
+}
+const {oceans, seas} = require(join(root, 'editorial/globe/atlas-labels.js'));
+const context = {land: coast.join(''), anchors, water: [...oceans, ...seas]};
+const contextFile = join(root, 'editorial/globe/capital-context.json');
+if (!check) writeFileSync(contextFile, JSON.stringify(context));
+assert.deepEqual(JSON.parse(readFileSync(contextFile)), context);
+
 for (const kind of ['continent', 'ocean']) {
   const file = 'assets/assets/world-' + kind + '.json';
   const layer = {land: [], continents: kind === 'continent' ? continents : {},
