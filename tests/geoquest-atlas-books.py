@@ -132,9 +132,16 @@ def verify_navigation(page):
     load(page, 39)
     view = page.locator("folio-reader[data-id='echo_city']")
     expect(view.locator(".folio-echo-note")).to_contain_text("Гурига VII")
-    label = view.locator(".folio-echo-labels > rect").bounding_box()
+    # V12 aligns this caption with the deck. It must identify the bridge
+    # while leaving the two ends visible. The layer can be hidden below.
+    caption = view.locator(".folio-echo-labels > g").filter(has_text="Гребень Ехо")
+    expect(caption).to_be_visible()
+    label = caption.locator("rect").bounding_box()
     bridge = view.locator(".folio-echo-labels > ellipse").first.bounding_box()
-    assert label["y"] > bridge["y"] + bridge["height"]
+    for coord, extent in (("x", "width"), ("y", "height")):
+        assert abs(label[coord] + label[extent]/2 - bridge[coord] - bridge[extent]/2) < 2
+    assert label["width"] < bridge["width"] / 2
+    assert label["height"] < bridge["height"]
     view.get_by_role("button", name="Скрыть избранное").click()
     expect(view.get_by_role("searchbox")).to_be_hidden()
     view.get_by_role("button", name="Показать избранное").click()
