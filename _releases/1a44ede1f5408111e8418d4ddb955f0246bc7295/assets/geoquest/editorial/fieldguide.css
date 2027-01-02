@@ -714,3 +714,31 @@ journey-map[personal] {
   .route-ink path { stroke-width: 6; }
   .route-ink path.under { stroke-width: 11; opacity: .97; }
 }
+
+/* Leave the ship, camp and horizon clear of type on a portrait screen. */
+@media (max-width:600px) {
+  .hero {--scene:clamp(183px,54vw,280px);background:#102d35;min-height:0}
+  .hero .hero-bg {height:var(--scene);object-position:center 44%}
+  .hero .hero-bg[src$="/hero.webp"] {object-position:right top}
+  .hero:after {height:calc(var(--scene) + 1px);background:linear-gradient(transparent 50%,#102d35ba 72%,#102d35 99%)}
+  .hero .shell:not(.hero-controls) {padding-block:calc(var(--scene)*.7) 20px}
+  .hero h1 {font-size:clamp(30px,8vw,43px);margin:9px 0;line-height:1.07}
+  .hero h1 br {display:none}
+  .hero p {line-height:1.43;max-width:none}
+  .hero .btn.primary {margin-top:17px}
+  .hero .hero-controls {bottom:23px;justify-content:flex-end}
+  .hero-controls .slideline {display:none}
+  .hero-controls .tools {gap:7px}
+  .home-sections>.section:first-child .sectionhead {gap:7px;margin-bottom:15px}
+  .home-sections>.section:first-child {padding-top:22px}
+  .route-ink path {stroke-width:4.8}
+  .route-ink path.under {stroke-width:9}
+}
+@media (max-width:360px) {
+  .hero .btn.primary {padding-inline:10px;gap:6px;font-size:14px}
+  .hero-controls .tools {gap:5px}
+}
+@media(max-width:600px) {
+  .route-ink path:not(.under) ~ path:not(.under) {stroke:#085360}
+  .home-sections .route-surface img {filter:saturate(1.05) contrast(1.12) brightness(.95)}
+}

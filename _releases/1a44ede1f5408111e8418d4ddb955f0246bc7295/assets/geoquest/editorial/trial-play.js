@@ -200,6 +200,10 @@ function compactPins(layer) {
     const face=pin.querySelector('.terrain-face');
     const center=face.parentNode===pin ? [face.x.baseVal.value+face.width.baseVal.value/2,face.y.baseVal.value+face.height.baseVal.value/2] :
       [face.parentNode.transform.baseVal.getItem(0).matrix.e,face.parentNode.transform.baseVal.getItem(0).matrix.f];
+    // Keep the Canadian Arctic and the Atlantic gap unobscured.
+    if (layer.dataset.question==="continents_oceans_07" && pin.dataset.value==="c") {
+      center[0]=128; center[1]=161;
+    }
     if(scene?.arrows) {
       const [px,py]={a:[146,285],b:[989,285],c:[560,93],d:[560,475]}[pin.dataset.value];
       center[0]=px;center[1]=py;
@@ -284,7 +288,7 @@ function compactReferences(svg,scene,points,placed,links,markerSize) {
         if(distance>=score || occupied.some(b=>Math.abs(nx-b.x)<w+b.w && Math.abs(ny-b.y)<h+b.h))continue;
         const t=1/Math.max(1,Math.abs(dx)/w,Math.abs(dy)/h);
         const link=[x,y,nx+dx*t,ny+dy*t];
-        const cost=distance + (name==="Пролив Дрейка" ? Math.abs(ny-y)*4 : 0) + (scene.equator&&Math.abs(ny-scene.equator)<h+12?200:0)
+        const cost=distance + (name==="Гренландия" ? Math.abs(ny-25)*8+Math.abs(nx-563)*3 : 0) + (name==="Пролив Дрейка" ? Math.abs(ny-y)*4 : 0) + (scene.equator&&Math.abs(ny-scene.equator)<h+12?200:0)
           + (Math.abs(dx)>w&&Math.abs(dy)>h?12:0)
           + (occupied.some(b=>(b.x!==x||b.y!==y)&&crosses(link,b))?350:0)
           + (links.some(l=>crosses(l,{x:nx,y:ny,w,h}))?350:0);
@@ -312,8 +316,11 @@ function bindMap(container,state) {
   compactPins(layer);
   const controls=container.querySelector(".trial-zoom");
   const resize=(n,initial=false)=>{
-    const x=initial?state.x:(port.scrollLeft+port.clientWidth/2)/layer.offsetWidth;
-    const y=initial?state.y:(port.scrollTop+port.clientHeight/2)/layer.offsetHeight;
+    // A first zoom into the Greenland question should keep the strait
+    // in view. Subsequent zooms always respect the reader's pan position.
+    const arctic = !initial && n>state.scale && layer.dataset.question==="continents_oceans_07" && port.clientWidth<=600;
+    const x=initial ? state.x : arctic && state.scale===1 ? .335 : (port.scrollLeft+port.clientWidth/2)/layer.offsetWidth;
+    const y=initial ? state.y : arctic && port.scrollTop<1 ? .145 : (port.scrollTop+port.clientHeight/2)/layer.offsetHeight;
     state.scale=n;
     layer.style.width=(n*100)+"%";
 

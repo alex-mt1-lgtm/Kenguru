@@ -437,3 +437,8 @@ body>main {min-height:calc(100svh - 68px)}
   .trial-field:has(.trial-letter) .trial-mobile { display: block; width: 100%; }
   .trial-field:has(.trial-letter) .trial-pick { display: none; }
 }
+
+@media(max-width:600px) {
+  .log-start .log-world .log-pin:not([hidden]) {min-height:24px;padding:3px;border-radius:4px}
+  .log-start .log-world .log-pin .log-flag {width:22px;max-height:18px}
+}

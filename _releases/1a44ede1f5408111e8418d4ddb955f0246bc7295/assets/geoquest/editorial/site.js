@@ -101,7 +101,7 @@ const slides = [
     id: "nansen",
     label: "Полярная экспедиция",
     period: "1893–1896",
-    title: "Дрейф во льдах<br>Арктики",
+    title: "Дрейф во льдах <br>Арктики",
     copy: "Пройди маршрут Фритьофа Нансена на «Фраме» и узнай, как полярники исследовали океан среди дрейфующих льдов.",
     img: "editorial/hero.webp",
   },
@@ -109,7 +109,7 @@ const slides = [
     id: "marco_polo",
     label: "Путешествие по Азии",
     period: "1271–1295",
-    title: "По следам<br>Марко Поло",
+    title: "По следам <br>Марко Поло",
     copy: "От Венеции до Восточной Азии — через горные перевалы, караванные стоянки и города Шёлкового пути.",
     img: art("marco_polo"),
   },
@@ -117,7 +117,7 @@ const slides = [
     id: "cook",
     label: "Морская экспедиция",
     period: "1768–1771",
-    title: "Под парусами<br>«Индевора»",
+    title: "Под парусами <br>«Индевора»",
     copy: "Отправься с Джеймсом Куком через Тихий океан к берегам Новой Зеландии и Австралии.",
     img: art("cook"),
   },
@@ -493,7 +493,7 @@ async function reader(id, part, mode) {
     `<div class="voyage-pager">${onMap ? "" : steps}${finish}</div>`;
   const contents = voyageContents(v, mainCards, extraCards, current, view, chapterDate);
   const number = `<div class="voyage-chapter-number">${group === mainCards ? "Глава" : "Дополнительная история"} ${pos + 1} из ${group.length}</div>`;
-  const chapterHead = `${onMap ? `<div class="voyage-step-row">${number}<div class="voyage-pager">${steps}</div></div>` : ""}
+  const chapterHead = `${onMap ? `<div class="voyage-step-row${group===mainCards ? " main-chapter" : ""}">${number}<div class="voyage-pager">${steps}</div></div>` : ""}
     <div class="voyage-chapter-head">
     ${onMap || practice ? "" : number}
     <h2 id="chapter-title">${esc(title)}</h2>
@@ -515,12 +515,12 @@ async function reader(id, part, mode) {
       <nav class="voyage-toggle" aria-label="Режим просмотра">
         <a href="${url(current, "read")}" ${view === "read" ? 'aria-current="page"' : ""}>${ico("book")}Читать</a>
         <a href="${url(current, "map")}" ${view==="map" ? 'aria-current="page"' : ""}>${ico("map")}Маршрут</a>
-        <a href="${url(current,"sheet")}" ${view==="sheet"?'aria-current="page"':""}>Карта из атласа</a>
+        <a href="${url(current,"sheet")}" ${view==="sheet"?'aria-current="page"':""}><span class="full-label">Карта из атласа</span><span class="short-label">Атлас</span></a>
       </nav>
       ${view==="read" ? `<button class="read-option" data-reading-size aria-pressed="${readingSize}" aria-label="Крупный шрифт">Аа +</button>
         <button class="read-option" data-reading-only aria-pressed="${textOnly}">Только текст</button>` : ""}
       <details class="voyage-contents">
-        <summary>Оглавление</summary>
+        <summary><span class="full-label">Оглавление</span><span class="short-label">Главы</span></summary>
         <div class="voyage-toc-popover">${contents}</div>
       </details>
       ${practice
@@ -778,9 +778,10 @@ root.addEventListener("click", async (e) => {
     slide = Number(b.dataset.slide);
     const prev = root.querySelector(".hero");
     prev.outerHTML = hero();
-    root
-      .querySelector(".dash[aria-pressed=true]")
-      .focus({ preventScroll: true });
+    const activeSlide = root.querySelector(".dash[aria-pressed=true]");
+    const direction = b.classList.contains("round") && b.nextElementSibling ? "first" : "last";
+    const focus = activeSlide.getClientRects().length ? activeSlide : root.querySelector(`.hero-controls .round:${direction}-child`);
+    focus?.focus({ preventScroll: true });
   }
   if (b.matches(".filter[data-filter]")) {
     filter = b.dataset.filter;

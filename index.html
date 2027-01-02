@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><base href="/_releases/5e0c1d171e24213509aa629ec01796dba97b95d3/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Школьные олимпиады по предметам. Выбирай конкурс, класс и год, решай задачи и проверяй ответы."><title>Olympiads.pro</title><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg"><script src="account.js?v=profile-layout"></script><script src="edition-loader.js" defer></script><link rel="stylesheet" href="style.css?v=compact-figure-viewer"><link rel="stylesheet" href="account.css?v=profile-layout"><link rel="stylesheet" href="leaderboard.css?v=profile-layout"><link rel="stylesheet" href="study.css"></head><body>
+<!doctype html><html lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><base href="/_releases/1a44ede1f5408111e8418d4ddb955f0246bc7295/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Школьные олимпиады по предметам. Выбирай конкурс, класс и год, решай задачи и проверяй ответы."><title>Olympiads.pro</title><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg"><script src="account.js?v=profile-layout"></script><script src="edition-loader.js" defer></script><link rel="stylesheet" href="style.css?v=compact-figure-viewer"><link rel="stylesheet" href="account.css?v=profile-layout"><link rel="stylesheet" href="leaderboard.css?v=profile-layout"><link rel="stylesheet" href="study.css"></head><body>
 <div class="page-art" aria-hidden="true"><span></span></div>
 <header class="lesson-header"><a class="site-brand" href="/" aria-label="olympiads.pro — на главную"><span class="site-brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>olympiads.pro</a>
 <div class="header-menus"><button id="studyHome" type="button">Главная</button><a class="homeArchive" href="/archive.html" hidden>Архив</a>
@@ -69,6 +69,18 @@
   <p id="question"></p>
   <details id="readingPassage" class="reading-passage" hidden open><summary>Текст для чтения</summary><div id="readingText"></div></details>
   <div id="listeningBlock" hidden><label for="listeningAudio">Аудирование</label><audio id="listeningAudio" controls preload="none" aria-label="Запись к заданию"></audio>
+    <div id="listeningControls" role="group" aria-label="Запись к заданию" hidden>
+      <button type="button" data-listen="play" aria-label="Воспроизвести запись">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z"/><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>
+      </button>
+      <time aria-label="Время воспроизведения">0:00 / –:––</time>
+      <button type="button" data-listen="mute" aria-label="Выключить звук">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/><path d="M16 9L22 15M22 9L16 15"/>
+        </g></svg>
+      </button>
+      <input type="range" aria-label="Перемотка записи" min="0" max="1" step="0.1" value="0" disabled>
+    </div>
     <div id="audioFailure" role="status" hidden>Не удалось загрузить запись. <button type="button" id="retryListening" class="learn-btn">Повторить загрузку</button></div>
   </div>
   <p id="questionNote" class="question-note" hidden></p>
@@ -268,4 +280,4 @@
     <a id="detailCredit" class="detail-credit" href="assets/chip/illustrations.html" target="_blank" rel="noopener" hidden>Источники иллюстраций</a>
   </div>
 </dialog>
-<footer>Olympiads.pro <span>Учимся замечать, рассуждать и проверять.</span><a id="lessonIllustrationSources" href="assets/chip/illustrations.html" hidden>Источники иллюстраций</a><a href="https://github.com/alex-mt1-lgtm/Kenguru">Исходный код →</a></footer><script src="editions/index.js" defer></script><script src="lesson-visuals.js?v=compact-figure-viewer" defer></script><script src="workspace.js" defer></script><script src="fruit-workspace.js" defer></script><script src="profile-rating.js?v=profile-layout" defer></script><script src="account-progress.js?v=confirmed-progress" defer></script><script src="study-journal.js" defer></script><script src="study-topics.js" defer></script><script src="study-core.js" defer></script><script src="study.js" defer></script><script src="app.js?v=compact-figure-viewer" defer></script><script src="leaderboard.js?v=service-audit" defer></script></body></html>
+<footer>Olympiads.pro <span>Учимся замечать, рассуждать и проверять.</span><a id="lessonIllustrationSources" href="assets/chip/illustrations.html" hidden>Источники иллюстраций</a><a href="https://github.com/alex-mt1-lgtm/Kenguru">Исходный код →</a></footer><script src="editions/index.js" defer></script><script src="lesson-visuals.js?v=compact-figure-viewer" defer></script><script src="workspace.js" defer></script><script src="fruit-workspace.js" defer></script><script src="profile-rating.js?v=profile-layout" defer></script><script src="account-progress.js?v=confirmed-progress" defer></script><script src="study-journal.js" defer></script><script src="study-topics.js" defer></script><script src="study-core.js" defer></script><script src="study.js" defer></script><script src="app.js?v=compact-figure-viewer" defer></script><script src="listening.js" defer></script><script src="leaderboard.js?v=service-audit" defer></script></body></html>

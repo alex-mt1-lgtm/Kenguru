@@ -12,6 +12,11 @@ export function journalMap(root,ids,selected) {
   atlas.customLabels=(c,v)=>{
     const factor=Math.min(1,v.width/710);
     const compact=v.width<560;
+    // In the four-country introduction, place flags over open water.
+    // Ratios refer to the full world canvas, not to the viewport.
+    const ocean = matchMedia("(max-width: 600px)").matches && compact && root.querySelector(".log-start") && {
+      isl:[.422,.26],egy:[.46,.59],ken:[.719,.64],jpn:[.9,.48]
+    };
     const occupied=[];
     c.save();
     c.lineJoin="round"; c.lineCap="round";
@@ -51,6 +56,7 @@ export function journalMap(root,ids,selected) {
       const [lon,lat]=region.center,x=v.x(lon),y=v.y(lat);
       const options=[offsets[id]||[41,-18],[41,20],[-42,-20],[-42,20],[42,-24],[1,-40],[0,41],[58,-12],[-58,12]];
       const positions=options.map(([dx,dy])=>[x+dx*Math.max(.77,factor),y+dy*Math.max(.77,factor)]);
+      if (ocean?.[id]) positions.unshift([ocean[id][0]*v.width,ocean[id][1]*v.height]);
       const point=positions.find(([u,t])=>u>24&&u<v.width-24&&t>21&&t<v.height-21&&
         !occupied.some(([px,py,w,h])=>Math.abs(px-u)<w+26&&Math.abs(py-t)<h+21));
       // Check the full touch target even when the projected position would
