@@ -423,7 +423,7 @@
 }
 .atlas-v12 .wa-guide-climate i[data-climate="3"] { background:repeating-linear-gradient(90deg,#8985b5 0 7px,#5c5583 7px 9px); }
 .atlas-v12 .wa-guide-climate i[data-climate="4"] {
-  background:#f3f4fa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M6 4v4M4 6h4' stroke='%2369798a'/%3E%3C/svg%3E");
+  background:#f3f4fa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M6 3v6M3 6h6' stroke='%2344586d' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 .atlas-v12 .wa-guide-climate small,
 .atlas-v12 .wa-guide-climate p { display:block; padding-top:9px; margin:8px 0 0; border-top:1px solid var(--line); font:400 15px/1.37 Roboto,sans-serif; }

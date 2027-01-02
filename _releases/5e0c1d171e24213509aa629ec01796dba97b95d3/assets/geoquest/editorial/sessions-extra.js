@@ -968,7 +968,9 @@ function initWorld(s, world) {
       point.hidden = px < 0 || py < 0 || px > 1 || py > 1;
       point.style.left = `${px * 100}%`;
       point.style.top = `${py * 100}%`;
-      point.classList.toggle("label-left", px > 0.5);
+      // Keep the label on the west side of the mid-Atlantic ridge.
+      const west = point.matches(".revealed") && stage.querySelector(".v12-ridge") && px > .31;
+      point.classList.toggle("label-left", west || px > 0.5);
       point.classList.toggle("label-down", py < 0.25);
     }
   };

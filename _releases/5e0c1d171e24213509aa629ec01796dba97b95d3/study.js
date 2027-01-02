@@ -142,12 +142,69 @@ globalThis.Study = (() => {
   }
   function panel(title,html,wide=false){
     pause();
+    stopListNavigation();
     const dialog=$('studyDialog');
     dialog.classList.toggle('wide',wide);
     $('studyPanel').innerHTML='<h2 id="panelTitle" tabindex="-1">'+escape(title)+'</h2>'+html;
     if(!dialog.open) dialog.showModal();
     dialog.scrollTop=0;
     $('panelTitle').focus({preventScroll:true});
+  }
+  // Keep native scrolling, including keyboard navigation, for the complete list.
+  // Set the initial viewport to end just after a full row whenever possible.
+  let stopListNavigation=()=>{};
+  function listNavigation(selector,forms){
+    const dialog=$('studyDialog'), body=$('studyPanel');
+    const items=[...body.querySelectorAll(selector)].filter(el=>!el.hidden);
+    if(!items.length)return;
+    const bar=document.createElement('button');
+    bar.type='button';
+    bar.className='list-advance';
+    const close=dialog.querySelector('.studyClose');
+    body.prepend(close);
+    dialog.append(bar);
+    let next;
+    function update(){
+      if(bar.hidden)return;
+      const edge=bar.getBoundingClientRect().top+1;
+      const index=items.findIndex(item=>item.getBoundingClientRect().bottom>edge);
+      next=items[index];
+      const label=next?'Ещё '+quantity(items.length-index,...forms)+' ↓':'В начало ↑';
+      if(bar.textContent!==label)bar.textContent=label;
+    }
+    function fit(){
+      body.style.removeProperty('max-height');
+      bar.hidden=true;
+      if(dialog.scrollHeight<=dialog.clientHeight)return;
+      bar.hidden=false;
+      const top=body.getBoundingClientRect().top-body.scrollTop;
+      const limit=dialog.clientHeight-bar.offsetHeight-10;
+      const heights=items.map(el=>el.getBoundingClientRect().bottom-top);
+      const last=heights.filter(h=>h<=limit).at(-1);
+      body.style.maxHeight=Math.floor((last||limit)+10)+'px';
+      dialog.scrollTop=0;
+      update();
+    }
+    bar.onclick=()=>{
+      const target=next||$('panelTitle');
+      const control=target.querySelector('button')||target;
+      body.scrollTop=next?body.scrollTop+target.getBoundingClientRect().top-body.getBoundingClientRect().top-12:0;
+      control.focus({preventScroll:true});
+      update();
+    };
+    fit();
+    body.addEventListener('scroll',update);
+    window.addEventListener('resize',fit);
+    stopListNavigation=()=>{
+      bar.remove();
+      dialog.prepend(close);
+      body.style.removeProperty('max-height');
+      body.removeEventListener('scroll',update);
+      window.removeEventListener('resize',fit);
+      dialog.removeEventListener('close',stopListNavigation);
+      stopListNavigation=()=>{};
+    };
+    dialog.addEventListener('close',stopListNavigation);
   }
   function header(home){
     $('studyHome').hidden=home;
@@ -230,9 +287,10 @@ globalThis.Study = (() => {
     const cards=Object.entries(names).map(([subject,name])=>{
       const set=choose(CATALOG,subject,book.grade);
       const fallback=book.grade<set.grades[0]||book.grade>set.grades.at(-1);
+      const label=fallback?'Ближайший вариант':['chip','kit'].includes(subject)?'Последний доступный':'';
       return `<button class="subject-card" type="button" data-learn="subject" data-value="${set.id}">
         <img alt="" src="assets/study/${subject}.svg"><span><strong>${subjectNames[subject]}</strong>
-        <span>${name}</span><small>${fallback?'Ближайший вариант · ':['chip','kit'].includes(subject)?'Последний доступный · ':''}${set.year} · ${set.label}</small></span><b aria-hidden="true">→</b></button>`;
+        <span>${name}</span><small>${label?label+'<br>':''}${set.year} · ${set.label}</small></span><b aria-hidden="true">→</b></button>`;
     }).join('');
     $('studyDesk').innerHTML=`
       <section class="desk-intro"><div><div class="desk-kicker">${!open&&finished?'Результаты':active?'Продолжить занятие':'Школьные олимпиады'}</div>
@@ -357,10 +415,12 @@ globalThis.Study = (() => {
     filterTopics('');
   }
   function filterTopics(id){
+    stopListNavigation();
     for(const item of $('studyPanel').querySelectorAll('[data-topic-subject]'))
       item.hidden=!!id&&item.dataset.topicSubject!==id;
     for(const button of $('studyPanel').querySelectorAll('[data-learn=filter-topic]'))
       button.setAttribute('aria-pressed',String(id===button.dataset.value));
+    listNavigation('[data-topic-subject]',['тренировка','тренировки','тренировок']);
   }
   function pending(){
     return Object.keys(book.errors).filter(k=>indices.has(k)&&!book.errors[k].done).sort((a,b)=>book.errors[a].due-book.errors[b].due);
@@ -436,9 +496,11 @@ globalThis.Study = (() => {
       <h3>Олимпиады</h3>
       ${rows.size===0?start:''}
       ${initial.length?`<div class="first-scores"><small>Обычные варианты за всё время</small>
-        <span>С первого раза · <b>${first} из ${initial.length}</b></span>
-        <span>Исправлено · <b>${corrected}</b></span></div>`:''}
-      <div class="week-counts"><span>За 7 дней повторов — <b>${repeats}</b></span><span>Разборов без ответа — <b>${opened}</b></span></div>
+        <span>С первого раза <b>${first} из ${initial.length}</b></span>
+        <span>Исправлено <b>${corrected}</b></span></div>`:''}
+      <div class="week-counts"><small>За последние 7 дней</small>
+        <span>Всего повторов <i>—</i> <b>${repeats}</b></span>
+        <span>Разборов без ответа <i>—</i> <b>${opened}</b></span></div>
       ${opened?'<small>Разборы без ответа не снижают результат.</small>':''}
       ${history}
       ${activeProfileId?'<p>Общий рейтинг · '+formatRatingPoints(getProfileRating().points)+'</p>':''}
@@ -639,6 +701,7 @@ globalThis.Study = (() => {
             ${reveal?`${value!=null?'<span>Твой ответ '+displayValue(k,value)+'</span>':''}<span>Ключ ${accepted.map(v=>displayValue(k,v)).join(' / ')}</span>`:''}</small></div>
           ${btn(reveal?'Разбор':'Решить',reveal?'explain':'inspect',k)}</div>`;
       }).join('')}`);
+    listNavigation('.result-line',['задание','задания','заданий']);
   }
   function inspect(k,explain){
     const key=groupKey(k);
@@ -755,6 +818,10 @@ globalThis.Study = (() => {
       clearTimeout(expiryTimer);
     });
     $('studyHome').onclick=toHome;
+    $('taskNavigation').addEventListener('toggle',event=>{
+      if(event.target.open&&$('studyBar').getBoundingClientRect().top<0)
+        $('lessonPage').scrollIntoView({block:'start'});
+    });
     $('retryStudySave').onclick=()=>save();
     window.addEventListener('beforeunload',event=>{
       if(globalThis.KenguruAccount?.locked)return;

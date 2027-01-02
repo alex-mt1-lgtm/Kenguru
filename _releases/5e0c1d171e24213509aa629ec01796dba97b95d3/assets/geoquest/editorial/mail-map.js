@@ -352,6 +352,10 @@ export async function mailAtlas({ids, compact, selected, correct, countries, let
       if (x < 20 || x + width + 25 > W || y < 15 || y > H - 30) continue;
       const baseline = compact && name === "Сент-Винсент" ? y - 17 : y;
       taken.push([x + 22 + width / 2, baseline - 4, width, size + 8]);
+      if (baseline !== y) {
+        // Join the raised label to the unmarked island, not the selectable one above it.
+        islandNames.push(`<path d="M${x+6} ${y-2} L${x+23} ${baseline+2}" fill="none" stroke="#47625c" stroke-width="1.6" pointer-events="none"/>`);
+      }
       islandNames.push(`<text class="v12-island-name" style="font-size:${size}px" x="${x+25}" y="${baseline}">${h(name)}</text>`);
     }
   }
@@ -487,7 +491,7 @@ export async function mailAtlas({ids, compact, selected, correct, countries, let
         : `tabindex="0" role="button" aria-label="Страна ${letters[i]}" aria-pressed="${id === selected}" data-act="country" data-value="${h(id)}"`;
       const inset = compact && !answered && !islets ? 11 : 0;
       tags[i] = `<g class="choice-tag ${state}" ${access}>
-        ${a === x && b === y ? "" : `<path d="M${x} ${y}L${a} ${b}"/><circle cx="${x}" cy="${y}" r="3.5"/>`}
+        ${a === x && b === y ? "" : `<path d="M${x} ${y}L${a} ${b}"/><circle cx="${x}" cy="${y}" r="${compact ? 2.4 : 3.5}"/>`}
         ${inset ? `<rect x="${left}" y="${b - height / 2}" width="${width}" height="${height}" rx="${height / 2}" opacity="0" pointer-events="all"/>` : ""}
         <rect x="${left+inset}" y="${b - height / 2+inset}" width="${width-2*inset}" height="${height-2*inset}" rx="${answered ? 6 : islets ? 10 : height / 2}"/>
         ${content}

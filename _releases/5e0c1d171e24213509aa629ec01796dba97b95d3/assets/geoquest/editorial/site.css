@@ -287,6 +287,13 @@ h3 {
   color: #182a2c;
 }
 .hero :focus-visible { outline-color: white; }
+/* Leave the first map and its route selector in reach on low laptop displays. */
+@media (min-width: 1100px) and (max-height: 850px) {
+  .hero { min-height: clamp(380px, 52vh, 440px); }
+  .hero .shell { padding-block: 30px 60px; }
+  .hero h1 { font-size: clamp(58px, 5vw, 76px); margin-block: 12px; }
+  .hero + .shell .section:first-child { padding-top: 24px; }
+}
 .btn:hover,
 .filter:hover,
 .journal:hover,
@@ -958,12 +965,12 @@ details.sources {
     gap: 6px;
   }
   .hero {
-    min-height: 430px;
+    min-height: 380px;
     align-items: end;
   }
   .hero .shell {
-    padding-bottom: 75px;
-    padding-top: 68px;
+    padding-bottom: 64px;
+    padding-top: 46px;
   }
   .hero-bg {
     object-position: 69% center;

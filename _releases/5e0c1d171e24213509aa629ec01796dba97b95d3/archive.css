@@ -280,3 +280,30 @@
 .has-grade-nav .archive-year-heading, [data-contest-group][hidden] { display: none; }
 .archive-variants summary { cursor: pointer; color: #275955; }
 .archive-variants p { margin: 0.6rem 0 0; }
+
+/* Keep the booklet and its key side by side on narrow screens. */
+@media (max-width: 600px) {
+  #chip .archive-card:has(.archive-format):has(.archive-open) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 4px 8px;
+  }
+  #chip .archive-card .archive-open { grid-area: 1 / 2 / 3; }
+  #chip .archive-card .archive-format { grid-column: 1; }
+  #chip .archive-card :is(.archive-files,.archive-note) { grid-column: 1/-1; }
+  #chip .archive-files:has(a:nth-child(2):last-child) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 4px;
+    padding-top: 8px;
+  }
+  #chip .archive-files:has(a:nth-child(2):last-child) a {
+    justify-content: center;
+    padding-inline: 5px;
+    font-size: 15px;
+    text-align: center;
+    text-wrap: balance;
+  }
+  #chip .archive-files a:nth-child(2):last-child {border-left: 1px solid var(--line);}
+}

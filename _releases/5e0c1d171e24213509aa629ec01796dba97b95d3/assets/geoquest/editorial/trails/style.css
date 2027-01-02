@@ -131,9 +131,9 @@ geo-expedition-trail select {
 }
 
 .trail-route-base path {
-  stroke-width: 1.9px;
-  stroke-dasharray: 3 5;
-  opacity: .62;
+  stroke-width: 2.1px;
+  stroke-dasharray: 4 4;
+  opacity: .88;
 }
 
 .trail-route-active path {
