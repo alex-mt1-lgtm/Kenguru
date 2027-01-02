@@ -126,7 +126,7 @@ def lesson(browser):
     p.click('#next')
     p.click('#studyHome')
     action(p, 'stats')
-    expect(p.locator('#studyPanel')).to_contain_text('повторов — 1')
+    expect(p.locator('#studyPanel .week-counts')).to_contain_text('Повторов — 1')
     p.keyboard.press('Escape')
     p.route('**/*.mp3*', lambda route: route.abort())
     p.goto(BASE + '#zadacha=2024-british-bulldog-3-4/1')

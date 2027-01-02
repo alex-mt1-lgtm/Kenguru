@@ -56,6 +56,8 @@ def test_tabs(user):
     action(a,'submit')
     expect(a.locator('.study-score')).to_contain_text('1 из 24')
     a.click('[data-learn=explain][data-value="2024-3-4/1"]')
+    expect(a.locator('#chapterNavigation > summary')).to_be_visible()
+    a.click('#chapterNavigation > summary')
     a.click('[data-step="0"]')
     expect(a.locator('[data-answer="0"]')).to_be_disabled()
     expect(a.locator('[data-answer="4"]')).to_have_attribute('aria-pressed','true')

@@ -58,7 +58,11 @@ with sync_playwright() as pw:
         expect(page.locator('[data-route-kind]:visible')).to_have_count(3)
         route('voyage/norge/NR04/map', 'geo-expedition-trail')
         page.locator('[data-view="detail"]').click()
-        page.locator('.voyage-step-row .primary').click()
+        if width <= 390:
+            expect(page.locator('.voyage-step-row .primary')).to_be_hidden()
+            page.get_by_role('button', name='Следующая глава', exact=True).click()
+        else:
+            page.locator('.voyage-step-row .primary').click()
         expect(page.locator('geo-expedition-trail')).to_have_attribute('data-current','NR05')
         expect(page.locator('[data-view="detail"]')).to_have_attribute('aria-pressed','true')
         page.locator('[data-route-tab="extra"]').click()
