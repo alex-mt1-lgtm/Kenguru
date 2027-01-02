@@ -34,7 +34,7 @@ function modes(packs) {
   const last = packs.filter(p=>p.log && position(p)<p.questionIds.length).sort((a,b)=>b.log.time-a.log.time)[0];
   return `<div class="gq-heading"><h1>Испытания</h1></div>
     <nav class="trial-doors" aria-label="Режимы испытаний">${topics.map(([link,img,title,desc])=>
-      `<a href="${link}"><img src="editorial/${img}.webp" alt=""><h2>${title} <span>→</span></h2><p>${desc}</p></a>`).join("")}</nav>
+      `<a href="${link}"><img src="editorial/${img}.webp" alt=""><h2>${title}&nbsp;<span aria-hidden="true">→</span></h2><p>${desc}</p></a>`).join("")}</nav>
     ${last?`<section class="trial-last gq-row">
       <img src="editorial/terrain/${frames[packs.indexOf(last)]}.webp" alt="">
       <div><strong>Последняя викторина</strong><h2>${name(last)}</h2></div>

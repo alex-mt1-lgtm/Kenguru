@@ -507,6 +507,10 @@ export class GeoSession extends HTMLElement {
         this.extraFocus = op === "check" ? ".trial-feedback" : op === "hint" ? "[data-act=hint]" : ".gq-heading h1";
       } else if (isMapQuestion(this.q) && op === "check") this.extraFocus=".feedback";
       await this.paint();
+      if (this.mode === "mix" && (op === "next" || op === "mix-start")) {
+        // Do not carry the previous answer’s scroll offset to a new question.
+        if (window.scrollY) window.scrollTo({top: 0, behavior: "instant"});
+      }
       if (this.mode === "quest" && this.id === "baikal") {
         if (["next", "begin", "restart", "baikal-diary", "baikal-close-diary", "baikal-cover", "baikal-continue"].includes(op)) {
           const heading = this.querySelector("h1");

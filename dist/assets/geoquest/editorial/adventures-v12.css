@@ -150,6 +150,11 @@
   color: var(--green);
 }
 .adventure-card:hover h3 { color: var(--green); }
+/* The material uses a 700-unit coordinate grid, also on handsets. */
+@media (max-width: 600px) {
+  .baikal-overlay circle[cx="166"][cy="374"] { r: 9px; stroke-width: 3px; }
+  .baikal-overlay text[x="118"][y="394"] { transform: translate(-10px, 4px); }
+}
 
 .baikal-page {
   color: #193236;

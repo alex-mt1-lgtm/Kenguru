@@ -70,7 +70,7 @@ export function trail(voyage, current, preview = false) {
     </div>
     <div class="trail-board">
       <svg class="trail-chart" viewBox="0 0 ${width} ${height}" role="group" aria-label="Карта маршрута экспедиции">
-        <g class="trail-background"></g><g class="trail-grid"></g><g class="trail-linework"></g><g class="trail-outline"></g>
+        <g class="trail-background"></g><g class="trail-grid"></g><g class="trail-linework"></g><g class="trail-inset" aria-hidden="true"></g><g class="trail-outline"></g>
         <g class="trail-route-base"></g><g class="trail-route-active"></g><g class="trail-points"></g>
         <g class="trail-vehicle" aria-hidden="true"></g>
       </svg>
@@ -120,13 +120,33 @@ function* offsets(step,count) {
   }
 }
 
-// In the Arctic overview all six stops occupy less than a third of the plate.
-// Give the archipelago two separate leaders, also when zoomed out on a phone.
-const arcticPins = [[461,245],[463,72],[402,98],[339,130],[421,182],[350,237]];
+// At overview scale the winter camp and Cape Flora are only a few pixels
+// apart. Reuse the same relief, coastline and live track in a scale inset.
+// Neither the source coordinates nor the full route are displaced.
+let nextChart = 0;
+const arcticPins = [[461,245],[463,72],[402,98],[339,130]];
 const arcticLabels = [
-  [232,260,"Шпицберген"],[225,176,"Земля\nФранца-Иосифа"],
+  [222,280,"Шпицберген"],[220,48,"Земля\nФранца-Иосифа"],
   [528,280,"Карское\nморе"],[547,151,"Сибирь"]
 ];
+function archipelago(chart) {
+  const cx=220, cy=161, zoom=5;
+  const x=384, y=214;
+  const layers=["background","linework","route-base","route-active"];
+  const content=layers.map(name=>`<use href="#${chart.dataset.layerId}-${name}"/>`).join("");
+  chart.querySelector(".trail-inset").innerHTML=`
+    <g stroke="#fffdf0" stroke-width="3" fill="none">
+      <path d="M304 ${y}H367"/><circle cx="${x}" cy="${y}" r="17"/>
+    </g>
+    <g stroke="#254d50" stroke-width="1.2" fill="none">
+      <path d="M304 ${y}H367"/><circle cx="${x}" cy="${y}" r="17"/>
+    </g>
+    <rect x="134" y="20" width="172" height="223" rx="5" fill="#fffdf2" stroke="#254d50" stroke-width="1.3"/>
+    <svg x="136" y="81" width="168" height="160" overflow="hidden">
+      <g transform="translate(${cx-136} ${cy-81}) scale(${zoom}) translate(${-x} ${-y})">${content}</g>
+    </svg>`;
+  return ([u,v])=>[cx+(u-x)*zoom,cy+(v-y)*zoom];
+}
 
 function positionTrail(chart, voyage, places, project, measured, chosen, detail) {
   const main=voyage.mainCardIds;
@@ -146,9 +166,13 @@ function positionTrail(chart, voyage, places, project, measured, chosen, detail)
       for(let i=1;i<points.length;i++)
         segments.push([points[i-1][0]+shift,points[i-1][1],points[i][0]+shift,points[i][1]]);
   const onPath=b=>segments.some(s=>crosses(s,b));
+  chart.querySelector(".trail-inset").replaceChildren();
+  const enlarge=arctic && archipelago(chart);
   const visible=places.map(place=>{
     const i=main.findIndex(id=>place.chapters.includes(id));
-    const [x,y]=project.point(place.coordinates);
+    const point=project.point(place.coordinates);
+    const inset=enlarge && Math.hypot(point[0]-384,point[1]-214)<16;
+    const [x,y]=inset ? enlarge(point) : point;
     return {place,i,x,y};
   }).filter(p=>(p.i>=0 || p.place===chosen) && p.x>=left && p.x<=left+span && p.y>=0 && p.y<=height);
   const radius=12*scale;
@@ -161,7 +185,7 @@ function positionTrail(chart, voyage, places, project, measured, chosen, detail)
     const color=routeColors[place.route];
     const near=visible.some(q=>q!==pin && Math.hypot(x-q.x,y-q.y)<radius*2.5);
     let best=null, score=Infinity;
-    const preset=arctic && arcticPins[i];
+    const preset=arctic && (arcticPins[i] || (i===4?[266,119]:i===5?[174,200]:null));
     for (const [dx,dy] of offsets(radius,9)) {
       const preferred=preset && dx===0 && dy===0;
       const [cx,cy]=preferred?preset:[x+dx,y+dy];
@@ -223,7 +247,7 @@ function positionTrail(chart, voyage, places, project, measured, chosen, detail)
         if(!inside(r)||touches(r)||onPath(r))continue;
         node.setAttribute("transform",`translate(${r.x} ${r.y})`);
         boxes.push(r);
-        if (arctic && i<3) {
+        if (arctic && (i===0 || i===2)) {
           const [tx,ty]=[[327,248],[382,213],[435,264]][i];
           const fromX=r.x+Math.sign(tx-r.x)*(r.w-2*scale);
           const leader=`M${fromX} ${r.y}L${tx} ${ty}`;
@@ -289,6 +313,10 @@ if (typeof customElements !== "undefined" && !customElements.get("geo-expedition
           (name) => [name, this.querySelector(".trail-" + name)],
         ),
       );
+      this.chart.dataset.layerId="trail-"+(++nextChart);
+      for(const name of ["background","linework","route-base","route-active"]) {
+        this.layers[name].id=this.chart.dataset.layerId+"-"+name;
+      }
       this.addEventListener("click", this.handleClick);
       this.addEventListener("change", this.handleChange);
       this.chart.addEventListener("keydown", this.handleKey);

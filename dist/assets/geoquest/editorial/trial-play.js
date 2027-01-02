@@ -51,12 +51,22 @@ function mapFigure(s,q,items,chosen,memory,hint) {
   const scene=layouts[q.id], south=q.id===station;
   if (!scene) return `<div class="trial-data">${s.materials(q)}</div>`;
   const madagascar=scene.refs?.some(r=>r.lines[0]==="Мадагаскар");
-  const view=madagascar?{...scene,refs:scene.refs.map(r=>({...r,x:957,w:216}))}:scene;
+  let view=madagascar?{...scene,refs:scene.refs.map(r=>({...r,x:957,w:216}))}:scene;
+  // Approach the two capes from the Pacific; the strait has its own
+  // callout to the east. All three anchors stay at the source coordinates.
+  if (scene.frame==="pacific" && scene.pair) {
+    const pins=Object.fromEntries(Object.entries(scene.pins).map(([id,pin])=>
+      [id,pin.pts[0][0]===918 ? {...pin,x:716,y:501} : pin]));
+    const refs=scene.refs.map(r=>r.lines[0]==="Пролив Дрейка"?{...r,x:1022}:r);
+    view={...scene,pins,refs};
+  }
+  if (q.id==="rivers_lakes_10")
+    view={...scene,pins:{...scene.pins,b:{...scene.pins.b,y:303}}};
   const svg=south?polar(q,chosen,s.answered,!memory||s.answered,hint):drawing(view,items,chosen,q.answerId,s.answered,memory,hint);
   const atlas=s.maps.get(q.material?.mapId);
   const caption=south?"Антарктида · Полярная проекция":atlas?.title || "Карта задания";
   return `<figure class="trial-map ${south?"polar":madagascar?"madagascar":""}" style="--ratio:${south?"640 / 436":"1120 / "+scene.height}">
-    <div class="trial-port" tabindex="0" aria-label="Карта задания, масштаб можно изменить под картой"><div class="trial-layer" data-order="${items.map(o=>h(o.id)).join(" ")}">
+    <div class="trial-port" tabindex="0" aria-label="Карта задания, масштаб можно изменить под картой"><div class="trial-layer" data-question="${h(q.id)}" data-order="${items.map(o=>h(o.id)).join(" ")}">
       <img src="editorial/terrain/${scene.frame}.webp" draggable="false" alt="${h(caption)}">${svg}</div></div>
     <figcaption class="gq-row"><details><summary><span>${h(caption)}</span><span class="trial-about">О карте</span></summary><small>
       ${atlas?`<a href="#/atlas/world/${atlas.id}">К атласу ↗</a> · `:""}<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Terrain Tiles</a> · Natural Earth</small></details>
@@ -168,12 +178,37 @@ function compactPins(layer) {
   const {x,y,width,height}=svg.viewBox.baseVal;
   const radius=width*.043, order=layer.dataset.order.split(' '), placed=[];
   const clamp=(v,lo,size)=>Math.max(lo+radius+3,Math.min(v,lo+size-radius-3));
-  const points=Array.from(svg.querySelectorAll('.terrain-pin circle[r="6"],.terrain-tag > circle:not(.trial-choice-dot)'),
+  const scene=layouts[layer.dataset.question];
+  const points=Array.from(svg.querySelectorAll('.terrain-reference circle,.terrain-pin circle[r="6"],.terrain-tag > circle:not(.trial-choice-dot)'),
     d=>[d.cx.baseVal.value,d.cy.baseVal.value]);
+  // A peak and its mountain range can be only a pixel apart. Share
+  // a two-colour symbol at that scale while retaining both true anchors.
+  const shared=[];
+  for(const ref of svg.querySelectorAll(".terrain-reference")) {
+    const dot=ref.querySelector("circle");
+    const x=dot.cx.baseVal.value, y=dot.cy.baseVal.value;
+    const pin=Array.from(svg.querySelectorAll('.terrain-pin circle[r="6"]')).find(d=>
+      Math.hypot(d.cx.baseVal.value-x,d.cy.baseVal.value-y)<8);
+    if(!pin)continue;
+    shared.push(pin);
+    pin.classList.add("terrain-shared");
+    ref.classList.add("terrain-shared-ref");
+  }
+  const links=[];
+  const markerSize=(x,y)=>points.some(([px,py])=>Math.hypot(px-x,py-y)>0 && Math.hypot(px-x,py-y)<24) ? 7 : width*.009;
   for (const pin of layer.querySelectorAll('.terrain-tag[data-value]')) {
     const face=pin.querySelector('.terrain-face');
     const center=face.parentNode===pin ? [face.x.baseVal.value+face.width.baseVal.value/2,face.y.baseVal.value+face.height.baseVal.value/2] :
       [face.parentNode.transform.baseVal.getItem(0).matrix.e,face.parentNode.transform.baseVal.getItem(0).matrix.f];
+    if(scene?.arrows) {
+      const [px,py]={a:[146,285],b:[989,285],c:[560,93],d:[560,475]}[pin.dataset.value];
+      center[0]=px;center[1]=py;
+    }
+    if(scene?.frame==="pacific") {
+      const first=scene.pins[pin.dataset.value].pts[0][0];
+      if(first===918)center[0]=1033;
+      if(first===538)center[1]=151;
+    }
     const candidates=[];
     for(const dx of [0,-1,1,-2,2,-3,3])for(const dy of [0,-1,1,-2,2,-3,3]){
       const cx=clamp(center[0]+dx*radius,x,width),cy=clamp(center[1]+dy*radius,y,height);
@@ -187,13 +222,87 @@ function compactPins(layer) {
     const dots=pin.querySelectorAll('.terrain-pin circle:first-of-type, .terrain-pin circle[r="6"], :scope > circle:not(.trial-choice-dot)');
     const lines=Array.from(dots,d=>{
       const x=d.getAttribute('cx'), y=d.getAttribute('cy');
-      return `<path stroke="#204941" stroke-width="${width*.004}" d="M${x} ${y}L${cx} ${cy}"/>
-        <circle cx="${x}" cy="${y}" r="${width*.009}" stroke="#fffdf3" stroke-width="${width*.003}" fill="#164940"/>`;
+      links.push([+x,+y,cx,cy]);
+      return `<path stroke="#fffdf3" stroke-width="${width*.009}" d="M${x} ${y}L${cx} ${cy}"/>
+        <path stroke="#204941" stroke-width="${width*.004}" d="M${x} ${y}L${cx} ${cy}"/>
+        <circle class="${shared.includes(d)?"terrain-shared":""}" cx="${x}" cy="${y}" r="${markerSize(+x,+y)}" stroke="#fffdf3" stroke-width="${width*.003}" fill="#164940"/>`;
     }).join('');
     pin.insertAdjacentHTML('afterbegin',`<g class="trial-letter">${lines}
       <circle cx="${cx}" cy="${cy}" r="${radius}" fill="transparent" stroke="transparent" stroke-width="20" vector-effect="non-scaling-stroke"/>
       <circle class="terrain-face" cx="${cx}" cy="${cy}" r="${radius}" fill="#fffef7" stroke="#204941" stroke-width="4"/>
       <text x="${cx}" y="${cy+radius*.37}" font-size="${radius*1.1}" font-weight="700" fill="#183e43">${letter}</text></g>`);
+  }
+  if(shared.length) {
+    const id="terrain-joint-"+layer.dataset.question;
+    svg.insertAdjacentHTML("afterbegin",`<defs><radialGradient id="${id}">
+      <stop offset="45%" stop-color="#154941"/><stop offset="46%" stop-color="#fffdf3"/>
+      <stop offset="61%" stop-color="#fffdf3"/><stop offset="62%" stop-color="#8e2447"/>
+    </radialGradient></defs>`);
+    svg.querySelectorAll(".terrain-shared").forEach(dot=>dot.setAttribute("fill",`url(#${id})`));
+  }
+  if(!scene || layer.closest(".polar") || svg.querySelector(".terrain-tag:not([data-value])")) return;
+  compactReferences(svg,scene,points,placed,links,markerSize);
+}
+
+// At phone scale the original atlas type would shrink to 4–5 pixels.
+// Reflow place names around the actual point and the four letter buttons.
+// A second SVG layer lets CSS switch back to full labels on zoom.
+function compactReferences(svg,scene,points,placed,links,markerSize) {
+  const crosses=([x0,y0,x1,y1],{x,y,w,h})=>
+    Math.max(x0,x1)>=x-w && Math.min(x0,x1)<=x+w &&
+    Math.max(y0,y1)>=y-h && Math.min(y0,y1)<=y+h &&
+    Math.abs((x-x0)*(y1-y0)-(y-y0)*(x1-x0))<=w*Math.abs(y1-y0)+h*Math.abs(x1-x0);
+  const refs=Array.from(svg.querySelectorAll(".terrain-reference"));
+  if(!refs.length && !scene.equator) return;
+  const measure=document.createElement("canvas").getContext("2d");
+  measure.font="bold 36px Arial";
+  const occupied=[
+    ...points.map(([x,y])=>({x,y,w:14,h:14})),
+    ...placed.map(([x,y])=>({x,y,w:57,h:57})),
+    {x:1071,y:48,w:36,h:36}
+  ];
+  if(scene.equator) {
+    const eq=svg.querySelector(".terrain-equator");
+    const x=[scene.arrows?560:108,278,843,1011,560].find(x=>
+      !occupied.some(b=>Math.abs(x-b.x)<94+b.w && Math.abs(scene.equator-33-b.y)<25+b.h))||108;
+    eq.classList.add("has-compact");
+    eq.insertAdjacentHTML("beforeend",`<text class="terrain-caption" x="${x}" y="-16" font-size="36"
+      stroke="#fffef2" stroke-width="9" paint-order="stroke" stroke-linejoin="round" fill="#60312d">Экватор</text>`);
+    occupied.push({x,y:scene.equator-33,w:94,h:25});
+  }
+  for(const ref of refs) {
+    const dot=ref.querySelector("circle"), name=ref.querySelector("text").textContent;
+    const x=dot.cx.baseVal.value, y=dot.cy.baseVal.value;
+    const lines=name.split(" ");
+    const variants=[[name],...lines.slice(1).map((_,i)=>[lines.slice(0,i+1).join(" "),lines.slice(i+1).join(" ")])];
+    let best,score=Infinity;
+    for(const words of variants) {
+      const w=Math.max(...words.map(line=>measure.measureText(line).width))/2+12, h=words.length*20+3;
+      for(let ny=h+2;ny<scene.height-h;ny+=16) for(let nx=w+6;nx<1120-w;nx+=16) {
+        const dx=x-nx,dy=y-ny;
+        const distance=Math.hypot(dx,dy)+(words.length-1)*35;
+        if(distance>=score || occupied.some(b=>Math.abs(nx-b.x)<w+b.w && Math.abs(ny-b.y)<h+b.h))continue;
+        const t=1/Math.max(1,Math.abs(dx)/w,Math.abs(dy)/h);
+        const link=[x,y,nx+dx*t,ny+dy*t];
+        const cost=distance + (name==="Пролив Дрейка" ? Math.abs(ny-y)*4 : 0) + (scene.equator&&Math.abs(ny-scene.equator)<h+12?200:0)
+          + (Math.abs(dx)>w&&Math.abs(dy)>h?12:0)
+          + (occupied.some(b=>(b.x!==x||b.y!==y)&&crosses(link,b))?350:0)
+          + (links.some(l=>crosses(l,{x:nx,y:ny,w,h}))?350:0);
+        if(cost<score) {
+          best={x:nx,y:ny,w,h,words,path:`M${x} ${y}L${nx+dx*t} ${ny+dy*t}`};
+          score=cost;
+        }
+      }
+    }
+    if(!best) continue;
+    occupied.push(best);
+    links.push([x,y,best.x,best.y]);
+    const title=best.words.map((line,i)=>`<tspan x="${best.x}" y="${best.y+12+(i-(best.words.length-1)/2)*39}">${h(line)}</tspan>`).join("");
+    ref.classList.add("has-compact");
+    ref.insertAdjacentHTML("beforeend",`<g class="terrain-caption">
+      <path d="${best.path}" stroke="#fffef2" stroke-width="9"/><path d="${best.path}" stroke="#692039" stroke-width="4"/>
+      <circle cx="${x}" cy="${y}" r="${markerSize(x,y)}" stroke="#fffef2" stroke-width="4" fill="#8e2447"/>
+      <text font-size="36" stroke="#fffef2" stroke-width="9" stroke-linejoin="round" paint-order="stroke" fill="#592033">${title}</text></g>`);
   }
 }
 function bindMap(container,state) {

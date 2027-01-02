@@ -415,7 +415,9 @@ function mapNumbers(src) {
       `<g transform="translate(${x} ${y})"><circle r="24"/><text text-anchor="middle" y="12">${i+1}</text></g>`).join('') + '</g>';
 }
 function conditionDiagram(figure) {
-  return `<svg class="legacy-scene" role="img" aria-label="${escapeAnswerText(figure.alt ?? 'Рисунок из условия задачи')}" viewBox="0 0 ${figure.width} ${figure.height}" style="max-width:${figure.width}px"><image href="${figure.src}" width="${figure.width}" height="${figure.height}"/>${mapNumbers(figure.src)}</svg>`;
+  const width = isVectorDetail(figure.src) && figure.width < 210 && figure.height < 230
+    ? Math.min(225, figure.width * 1.5) : figure.width;
+  return `<svg class="legacy-scene" role="img" aria-label="${escapeAnswerText(figure.alt ?? 'Рисунок из условия задачи')}" viewBox="0 0 ${figure.width} ${figure.height}" style="max-width:${width}px"><image href="${figure.src}" width="${figure.width}" height="${figure.height}"/>${mapNumbers(figure.src)}</svg>`;
 }
 function sceneMarkup(lesson, step, frame) {
   if (lesson.matching) return '';
@@ -546,6 +548,9 @@ function renderMatching(lesson, step) {
   if (study && step>0 && step<=parts.length) {
     const thumb=$('matchingAnswers').querySelector('.active-pair button').cloneNode(true);
     const part = LESSONS[parts[step-1]];
+    const figure = part.choiceLayout.condition.items?.[0] ?? part.choiceLayout.condition;
+    if (figure.height && !figure.detailSrc && !isVectorDetail(figure.src))
+      thumb.querySelector('img').style.maxHeight = Math.max(figure.height, 210) + 'px';
     const caption = document.createElement('b');
     caption.className = 'pair-label';
     caption.textContent = 'Рисунок ' + matchingNumber(part, step-1) + ' · ' + answerLetter(part.answer) + ' · ' + part.choices[part.answer];
@@ -580,6 +585,7 @@ function renderAnswers() {
   $('answers').hidden = Boolean(lesson.matching) || written || st.step !== 0;
   const combineZoom = !st.step && !written && illustrated && Boolean(lesson.choiceLayout?.condition?.src);
   $('openChoiceZoom').hidden = !illustrated || Boolean(lesson.matching) || written || combineZoom;
+  $('openChoiceZoom').textContent = st.step ? 'Сравнить варианты ответа' : 'Увеличить варианты';
   if (combineZoom) $('openLegacyZoom').textContent = 'Увеличить рисунок и варианты';
   const mixed = illustrated && options?.some(option => !option.image && option.text);
   $('answers').className = 'answer-list' + (illustrated ? ' illustrated-answers' : '')
@@ -852,7 +858,7 @@ function render() {
   $('taskSkill').textContent = lesson.skill;
   $('taskSkill').hidden = !lesson.skill;
   renderCondition(lesson, st.step);
-  $('chapterTag').textContent = chapter;
+  $('chapterTag').textContent = lesson.matching && st.step && !final ? 'Сопоставление' : chapter;
   $('counter').textContent = `${String(st.step + 1).padStart(2, '0')} / ${String(lesson.steps.length).padStart(2, '0')}`;
   $('sceneTitle').textContent = title;
   $('sceneTitle').hidden = st.step === 0 && title === 'Условие задачи';
@@ -898,12 +904,13 @@ function render() {
   } else if (final && lesson.answer === null) {
     feedback.textContent = [choice, 'Для этой задачи в официальном ключе нет ответа.'].filter(Boolean).join(' ');
   } else if (final) {
-    const result = st.selected === lesson.answer ? 'Верно! Твоё решение подтвердилось.' : choice;
+    const result = st.selected === lesson.answer ? (study ? '' : 'Верно! Твоё решение подтвердилось.') : choice;
     const option = lesson.choiceLayout?.options[lesson.answer];
     const value = task === 0 || task === 6 ? '' : option?.description ?? lesson.choices[lesson.answer];
     const answer = answerLetter(lesson.answer) + (value ? ': ' + value : '');
     const punctuation = /[.!?]$/u.test(answer) ? '' : '.';
-    feedback.textContent = [result, `Ответ ${answer}${punctuation}`].filter(Boolean).join(' ');
+    feedback.textContent = study && !result && title.startsWith('Ответ ' + answer + ':') ? ''
+      : [result, `Ответ ${answer}${punctuation}`].filter(Boolean).join(' ');
   } else if (lesson.author || lesson.guided || study) {
     feedback.textContent = '';
   } else {
@@ -961,12 +968,27 @@ function applyLessonStep(step) {
   if (firstReview && !playing) {
     const verdict=$('answerVerdict');
     verdict.focus({preventScroll:true});
-    if (compactNavigation.matches && $('currentPair')) $('currentPair').scrollIntoView({block:'start'});
-    verdict.scrollIntoView({block:'nearest'});
-    if (verdict.getBoundingClientRect().bottom > innerHeight - 135)
-      verdict.scrollIntoView({block:'center'});
+    if (!compactNavigation.matches) verdict.scrollIntoView({block:'nearest'});
   }
+  if (study && compactNavigation.matches && step && !playing) alignReview();
 }
+function alignReview() {
+  // Fit the drawing and its tools when possible. On shorter screens keep the
+  // verdict and the first lines of the explanation beside the drawing.
+  const verdict = $('answerVerdict').getBoundingClientRect();
+  const figure = ($('currentPair') || $('stage')).getBoundingClientRect();
+  const toolbar = $('draftControls').getBoundingClientRect();
+  const bottom = $('studyResponse').querySelector('.controls').getBoundingClientRect().bottom;
+  let top = figure.height ? figure.top : verdict.top;
+  if (toolbar.height && toolbar.top < top && bottom - toolbar.top <= innerHeight - 20) top = toolbar.top;
+  window.scrollBy(0, Math.max(top - 10, verdict.bottom + 135 - innerHeight));
+  if (document.activeElement?.matches('.controls button:focus-visible, #chapters button:focus-visible'))
+    document.activeElement.scrollIntoView({block:'nearest'});
+}
+globalThis.addEventListener?.('resize', () => {
+  if (study && compactNavigation.matches && document.activeElement === $('answerVerdict') && !playing && innerHeight > 240)
+    alignReview();
+});
 function navigate(n){finishMark();pause();showTaskDrawing();showLessonStep(Math.max(0,Math.min(lastStep(),n)))}
 let navigationRequest = 0;
 
@@ -981,6 +1003,7 @@ function selectTask(n, historyMethod = 'pushState', savePosition = true) {
     const index = lesson.matching ? set.indices.find(i => LESSONS[i].number === lesson.matching.start) : n;
     activateTask(index, historyMethod, savePosition);
     if (study) $('lessonPage').classList.remove('lesson-initializing');
+    if (study && !current().step) window.scrollTo(0, 0);
     if (streamedEditions && !ready) {
       ready = true;
       $('lessonPage').classList.remove('lesson-initializing');
@@ -1107,10 +1130,12 @@ function renderFigureControls(lesson, step) {
       || !conditionSources.has(new URL(item.detailSrc || item.src, document.baseURI).href));
   }
   const conditionButton = $('openLegacyZoom');
-  conditionButton.hidden = !hasCondition;
+  // The square on the scratch sheet is already in the answer gallery.
+  conditionButton.hidden = !hasCondition || (task === 0 && step > 0);
   const label = named > 1 ? 'Увеличить рисунки' : 'Увеличить рисунок';
-  conditionButton.textContent = hasScene ? label + ' условия' : label;
+  conditionButton.textContent = task === 0 ? 'Увеличить черновик' : hasScene ? label + ' условия' : label;
   $('openSceneZoom').hidden = !hasScene;
+  $('openSceneZoom').textContent = 'Увеличить схему';
 }
 
 function detailSceneItems(container, label, lesson = LESSONS[task]) {
@@ -1448,6 +1473,12 @@ function arrangeOpeningScene(lesson, step) {
     $('sceneWorkbench').prepend(controls);
     $('sceneWorkbench').append(paper);
   }
+  if (!belowChoices) {
+    const stage = $('stage');
+    if (!step && lesson?.choiceLayout?.condition) {
+      if (controls.previousElementSibling !== stage) stage.after(controls);
+    } else if (controls.nextElementSibling !== stage) stage.before(controls);
+  }
   if (focused !== document.activeElement) focused?.focus({preventScroll: true});
 }
 
@@ -1489,7 +1520,8 @@ $('chapters').addEventListener('click', e => {
   navigate(Number(button.dataset.step));
   if (compactNavigation?.matches && e.detail > 0) {
     $('chapterNavigation').open = false;
-    $('lessonPlayer').scrollIntoView({block: 'start'});
+    if (study && current().step) alignReview();
+    else $('lessonPlayer').scrollIntoView({block: 'start'});
   }
 });
 $('matchingAnswers').addEventListener('change', event => {

@@ -289,3 +289,18 @@ geo-session:has(.terrain-task) .mix-banner h2 {
 .terrain-task.paired .terrain-pin {
   pointer-events: none;
 }
+
+.trial-layer .terrain-caption { display: none; }
+.trial-layer .terrain-equator path { vector-effect: non-scaling-stroke; }
+.trial-map.madagascar .terrain-reference > text { font-size: 22px; }
+@container (max-width:600px) {
+  .trial-layer .terrain-reference.has-compact > :not(.terrain-caption) { display: none; }
+  .trial-layer .terrain-caption { display: block; }
+  .trial-layer .terrain-equator.has-compact text:not(.terrain-caption) { display: none; }
+}
+
+.trial-layer .terrain-shared-ref circle { display: none; }
+.trial-layer .terrain-shared { r: 10px; }
+@container (max-width:600px) {
+  .trial-layer .trial-letter .terrain-shared { r: 14px; }
+}

@@ -292,6 +292,15 @@ geo-session:is([mode=mix],[mode=mail]) .mix-mail-page:has(.workbench) .v12-runba
 .v12-world .world-tools button:focus-visible { outline-color: var(--route-green); }
 .v12-world .place-label { background: var(--route-green); color: white; border-color: #d6eee5; font-size: 14px; }
 .v12-world .place-point.revealed { background:none; }
+.v12-world:has(.v12-ridge) .label-left .place-label {
+  right: 27px;
+  max-width: min(125px, 29vw);
+  text-align: center;
+}
+@media (max-width: 680px) {
+  .v12-world:has(.v12-ridge) .label-left .place-label { font-size: 11px; padding: 3px 5px; }
+  .v12-world .v12-ocean-label { padding: 2px 4px; }
+}
 .v12-world .v12-ocean-label {
   display: grid;
   place-items: center;
@@ -533,6 +542,13 @@ geo-session:is([mode=mix],[mode=mail]) .mix-mail-page:has(.workbench) .v12-runba
   .postal-card-back p { font-size: 12px; line-height: 1.32; }
   .postal-copy > p:not(.postal-eyebrow) { font-size: 16px; }
   .postal-country { margin-top: 12px; }
+  .mail-split:has(.postal-cover) { gap: 13px; }
+  .postal-cover { aspect-ratio: 2.12; }
+  .postal-cover .postal-envelope { width: 71%; }
+  .postal-cover + .postal-copy h2 { font-size: 33px; margin-block: 3px 6px; }
+  .postal-copy .v12-post-steps { margin: 11px 0 14px; gap: 9px; }
+  .postal-copy .v12-post-extra { margin: 9px 0 12px !important; padding-top: 8px; }
+  .v12-destinations h3 { font-size: 22px; margin-bottom: 8px; }
   .postal-album-help { margin-top: 22px; }
   .v12-stamp-reward { margin-top: 10px; }
   .v12-destination-grid button { min-height: 56px; padding: 6px; gap: 6px; }
@@ -554,9 +570,11 @@ geo-session:is([mode=mix],[mode=mail]) .mix-mail-page:has(.workbench) .v12-runba
 }
 
 .v12-choice[data-act="mail-option"]:not(.picked):hover {
-  background: #fffef9;
-  border-color: #687e76;
-  box-shadow: inset 0 -2px #a7b6aa;
+  background: var(--route-option);
+  border-color: #ccd3c8;
+}
+@media (hover:hover) and (pointer:fine) {
+  .v12-choice[data-act="mail-option"]:not(.picked):hover { background: #f1f4ee; }
 }
 .v12-choice[data-act="mail-option"].picked { box-shadow: inset 0 0 0 1px #2e6a8e; }
 .v12-choice[data-act="mail-option"].picked .v12-choice-state { font-weight: 700; }

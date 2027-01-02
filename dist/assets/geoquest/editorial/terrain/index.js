@@ -41,9 +41,11 @@ const references = (scene) =>
   scene.refs
     .map((r) => {
       const [x, y] = r.pts[0];
-      return `<path d="${leader(r, x, y)}" stroke="#6d3042" stroke-width="1.8"/>
- <circle cx="${x}" cy="${y}" r="6.7" stroke="white" stroke-width="2.6" fill="#872f4b"/>
- <text x="${r.x}" y="${r.y + 5.6}" stroke-linejoin="round" font-size="16" stroke="#fffef2" stroke-width="4.5" fill="#fffef2" aria-hidden="true">${h(r.lines[0])}</text><text x="${r.x}" y="${r.y + 5.6}" font-size="16" fill="#4c2030">${h(r.lines[0])}</text>`;
+      return `<g class="terrain-reference">
+        <path d="${leader(r, x, y)}" stroke="#6d3042" stroke-width="1.8"/>
+        <circle cx="${x}" cy="${y}" r="6.7" stroke="white" stroke-width="2.6" fill="#872f4b"/>
+        <text x="${r.x}" y="${r.y + 5.6}" stroke-linejoin="round" font-size="16" stroke="#fffef2"
+          stroke-width="4.5" paint-order="stroke" fill="#4c2030">${h(r.lines[0])}</text></g>`;
     })
     .join("");
 function background(s) {
@@ -57,7 +59,11 @@ function background(s) {
       ? ""
       : `<g transform="translate(1071 48)" fill="#193f3b"><circle r="30" fill="#fffef5" fill-opacity=".93"/><text y="-11" font-size="13">С</text><path d="M0 -7L-9 17 0 12 9 17Z"/><path d="M0 -7L0 12 9 17Z" fill="#749489"/></g>`;
   const eq = s.equator
-    ? `<path d="M0 ${s.equator}H1120" stroke="#754d43" stroke-width="1.6" stroke-dasharray="8 5"/><text x="54" y="${s.equator - 7}" font-size="15" stroke="#fffef2" stroke-width="4" fill="#fffef2" aria-hidden="true">Экватор</text><text x="54" y="${s.equator - 7}" font-size="15" fill="#60312d">Экватор</text>`
+    ? `<g class="terrain-equator" transform="translate(0 ${s.equator})">
+        <path d="M0 0H1120" stroke="#fffef2" stroke-width="3" opacity=".8"/>
+        <path d="M0 0H1120" stroke="#66382c" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <text x="${s.arrows?560:54}" y="-9" font-size="15" paint-order="stroke" stroke-linejoin="round" stroke="#fffef2" stroke-width="4" fill="#60312d">Экватор</text>
+      </g>`
     : "";
   const line = s.line
     ? `<path d="${s.line}" stroke="#146290" stroke-width="4" fill="none" stroke-linejoin="round"/>${s.arrow ? '<path d="M0 -8L18 0 0 8Z" fill="#146290" transform="translate(993 395) rotate(-4.5)"/>' : ""}`
