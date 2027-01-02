@@ -618,4 +618,7 @@
 @media(max-width:540px){
   /* Give small scans the width of the paper, up to their native size. */
   .opening #studyMaterial #stage:has(.legacy-scene) {margin-inline:-12px}
+  .opening #lessonPlayer:has(.legacy-scene) #studyResponse #answers.illustrated-answers:not(:has(.answer>span)):has(>.answer:nth-child(4):last-child) img {
+    height:clamp(60px,16vw,85px);
+  }
 }
