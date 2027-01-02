@@ -150,7 +150,7 @@
   color: var(--green);
 }
 .adventure-card:hover h3 { color: var(--green); }
-.baikal-speech .short-instruction, .baikal-rivers .lake-label { display: none; }
+.baikal-speech .short-instruction, .baikal-rivers .lake-label, .baikal-rivers .lower-yenisei { display: none; }
 /* The material uses a 700-unit coordinate grid, also on handsets. */
 @media (max-width: 600px) {
   .baikal-overlay circle[cx="166"][cy="374"] { r: 9px; stroke-width: 3px; }
@@ -162,15 +162,18 @@
   /* Keep the arrowheads on the river and clear of the city marker at Irkutsk. */
   .baikal-rivers .flow-arrow {transform:scale(1.8)}
   .baikal-rivers .angara-outlet {transform:translateX(31px) rotate(14deg) scale(1.8)}
-  .baikal-rivers .confluence {font-size:23px}
+  .baikal-rivers .lower-yenisei, .baikal-rivers .lake-label { display: inline; }
+  .baikal-rivers .confluence {font-size:27px}
+  .baikal-rivers .river-junction {r:8px;stroke-width:3px}
   .baikal-rivers .yenisei {font-size:28px;font-weight:650;transform:translate(4px,4px)}
-  .baikal-rivers .selenga {transform:translate(410px,460px) rotate(8deg)}
-  .baikal-rivers .selenga rect {x:-61px;y:-18px;width:126px;height:37px}
+  .baikal-rivers .selenga {transform:translate(418px,456px) rotate(8deg)}
+  .baikal-rivers .selenga rect {x:-62px;y:-18px;width:137px;height:37px}
   .baikal-rivers .selenga text {font-size:28px;font-weight:650;transform:translateY(3px)}
   .baikal-rivers .meridians text {font-size:21px;transform:translateY(6px)}
   .baikal-rivers .meridians rect {x:-54px;width:108px;height:32px}
   /* The city, Angara and scale group uses a 1680-unit grid. */
-  .baikal-rivers .angara {font-size:68px;transform:translate(-49px,-34px)}
+  .baikal-rivers g:has(> .angara) rect {x:-205px;y:-46px;width:274px;height:76px;filter:none}
+  .baikal-rivers .angara {font-size:76px;transform:translate(-62px,-16px)}
   .baikal-rivers .city12 text {font-size:51px;transform:translateX(-38px)}
   .baikal-rivers .krasnoyarsk text {transform:translateX(45px)}
   .baikal-rivers .city12 circle {r:10px}
@@ -707,7 +710,6 @@ geo-session[mode="quest"] .baikal-ice .baikal-actions { margin-top: 31px; }
 
 }
 @media (max-width: 380px) {
-  .baikal-rivers .lake-label { display: inline; }
   .baikal-question[data-question=b2_v2] h2 {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(100%);
   }
