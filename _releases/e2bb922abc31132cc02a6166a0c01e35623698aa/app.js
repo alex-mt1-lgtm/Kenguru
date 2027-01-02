@@ -706,6 +706,22 @@ function renderTaskPicker(set) {
       <span class="task-tab-name"${titleLang}>${name}</span>${seen ? '<i aria-hidden="true">✓</i>' : ''}
     </button>`;
   }).join(''));
+  fitTaskTitles();
+}
+
+function fitTaskTitles() {
+  if (!$('taskNavigation').open || !globalThis.matchMedia?.('(max-width: 540px)').matches) return;
+  const picker = $('taskPicker');
+  for (const tab of picker.querySelectorAll('.wide-title')) tab.classList.remove('wide-title');
+  // Moving one title to a full row can change the pairing of the following buttons.
+  // Only measure the open section (up to five tasks), with reads before writes.
+  const titles = [...picker.querySelectorAll('.task-tab-name')];
+  const limit = titles.length && 2 * parseFloat(getComputedStyle(titles[0]).lineHeight) + 1;
+  for (let pass = 0; pass < titles.length; pass++) {
+    const tall = titles.filter(t => !t.parentElement.classList.contains('wide-title') && t.clientHeight > limit);
+    if (!tall.length) break;
+    for (const title of tall) title.parentElement.classList.add('wide-title');
+  }
 }
 
 function renderPicker() {
@@ -1546,6 +1562,8 @@ $('taskSectionPicker').addEventListener('change', event => {
   browsedSection = Number(event.target.value);
   renderTaskPicker(activeSet());
 });
+$('taskNavigation').addEventListener('toggle', fitTaskTitles);
+globalThis.addEventListener?.('resize', fitTaskTitles);
 $('taskPicker').addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const items = Array.from(event.currentTarget.querySelectorAll('[data-task]'));

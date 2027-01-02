@@ -150,6 +150,7 @@
   color: var(--green);
 }
 .adventure-card:hover h3 { color: var(--green); }
+.baikal-speech .short-instruction, .baikal-rivers .lake-label, .baikal-rivers .lower-yenisei { display: none; }
 /* The material uses a 700-unit coordinate grid, also on handsets. */
 @media (max-width: 600px) {
   .baikal-overlay circle[cx="166"][cy="374"] { r: 9px; stroke-width: 3px; }
@@ -158,6 +159,25 @@
   .baikal-overlay .baikal-longitude tspan {font-size:17px;font-weight:600}
   .baikal-overlay g:has(> .baikal-longitude) > rect {x:-50px;width:100px;height:36px}
   .baikal-overlay text[y="-29"] {font-size:32px;font-weight:750;paint-order:stroke;stroke:#fffef4;stroke-width:5px}
+  /* Keep the arrowheads on the river and clear of the city marker at Irkutsk. */
+  .baikal-rivers .flow-arrow {transform:scale(1.8)}
+  .baikal-rivers .angara-outlet {transform:translateX(31px) rotate(14deg) scale(1.8)}
+  .baikal-rivers .lower-yenisei, .baikal-rivers .lake-label { display: inline; }
+  .baikal-rivers .confluence {font-size:27px}
+  .baikal-rivers .river-junction {r:8px;stroke-width:3px}
+  .baikal-rivers .yenisei {font-size:28px;font-weight:650;transform:translate(4px,4px)}
+  .baikal-rivers .selenga {transform:translate(418px,456px) rotate(8deg)}
+  .baikal-rivers .selenga rect {x:-62px;y:-18px;width:137px;height:37px}
+  .baikal-rivers .selenga text {font-size:28px;font-weight:650;transform:translateY(3px)}
+  .baikal-rivers .meridians text {font-size:21px;transform:translateY(6px)}
+  .baikal-rivers .meridians rect {x:-54px;width:108px;height:32px}
+  /* The city, Angara and scale group uses a 1680-unit grid. */
+  .baikal-rivers g:has(> .angara) rect {x:-205px;y:-46px;width:274px;height:76px;filter:none}
+  .baikal-rivers .angara {font-size:76px;transform:translate(-62px,-16px)}
+  .baikal-rivers .city12 text {font-size:51px;transform:translateX(-38px)}
+  .baikal-rivers .krasnoyarsk text {transform:translateX(45px)}
+  .baikal-rivers .city12 circle {r:10px}
+  .baikal-rivers .scale12 text {font-size:48px}
 }
 
 .baikal-page {
@@ -646,7 +666,7 @@ geo-session[mode="quest"] .baikal-ice .baikal-actions { margin-top: 31px; }
   .baikal-ice-head { grid-template-columns: 1fr; gap: 14px; margin-block: 18px; }
   .baikal-choices.ice { grid-template-columns: 1fr; gap: 12px; }
   .baikal-slots { gap: 19px; }
-  .baikal-slots li { gap: 4px; padding: 5px; font-size: 13px; }
+  .baikal-slots li { gap: 4px; min-height: 38px; padding: 5px; font-size: 13px; }
   .baikal-slots li span { width: 19px; height: 22px; }
   .baikal-slots li:not(:last-child)::after { left: calc(100% + 3px); font-size: 16px; }
   .baikal-entries { grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -681,8 +701,34 @@ geo-session[mode="quest"] .baikal-ice .baikal-actions { margin-top: 31px; }
   .baikal-question .baikal-speech { margin-bottom: 10px; }
   .baikal-question h2 { font-size: 23px; margin-bottom: 10px; }
   .baikal-choices { gap: 7px; }
+  .baikal-flows { gap: 6px; margin: 10px 0; }
+  .baikal-flows .btn { flex: 1; padding-inline: 6px; }
+  .baikal-question[data-question=b2_v2] h2 { margin-bottom: 0; }
+  .baikal-question[data-question=b2_v2] .baikal-speech { gap: 12px; }
+  .baikal-question[data-question=b2_v2] .baikal-speech img { width: 42px; }
   .baikal-question .baikal-choice { min-height: 46px; padding: 6px 10px; }
 
+}
+@media (max-width: 380px) {
+  .baikal-question[data-question=b2_v2] h2 {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(100%);
+  }
+  .baikal-question[data-question=b2_v2] > p:not([id]), .baikal-speech .map-cue { display: none; }
+  .baikal-speech .short-instruction { display: inline; }
+  .baikal-question[data-question=b2_v2] .baikal-speech { margin-bottom: 0; }
+  .baikal-question[data-question=b2_v2] .baikal-actions { padding-top: 5px; }
+  .baikal-flow-status { margin-top: 0; min-height: 38px; align-items: center; }
+  .baikal-flow-status small { font-size: 14px; }
+}
+@media (max-width: 355px) {
+  .baikal-page .baikal-task-bar h1 { font-size: 21px; padding-left: 8px; }
+  .baikal-task-bar .baikal-steps { gap: 3px; }
+  .baikal-task-bar .baikal-steps li { width: 22px; height: 22px; }
+  .baikal-task .baikal-map .sheet figcaption > span { flex: 1 1 6em; white-space: normal; }
+  .baikal-page .baikal-desk:has(.baikal-flows) { row-gap: 0; }
+  .baikal-flows { margin-block: 7px; }
+  .baikal-question[data-question=b2_v2] .baikal-speech p { padding: 8px; font-size: 15px; line-height: 1.35; }
+  .baikal-question[data-question=b2_v2] .baikal-actions .btn { padding-inline: 10px; }
 }
 @media (max-width: 680px) {
   .baikal-question[data-question=b1_v3] .baikal-actions { padding-top: 0; }

@@ -62,9 +62,10 @@ const questions = {
     caption: "Байкал и реки Сибири",
     plate: "rivers",
     map: "rivers",
-    note: "Кораблик на Байкале. Какая река вытекает из озера? Проследи по стрелкам, в какую реку она впадает.",
+    note: "Как вода из Байкала попадает в море?",
+    mapCue: "Стрелки показывают направление течения.",
     prompt: "Проследи путь воды",
-    instruction: "Нажми на две кнопки под вопросом. Начни с реки, которая вытекает из Байкала.",
+    instruction: "Выбери две реки по порядку.",
     flowChain: {
       cards: [
         { id: "yenisei", label: "Енисей" },
@@ -117,7 +118,9 @@ const back = (label, action) => action
   : `<a class="baikal-link" href="#/quests">${icon("back")}${label}</a>`;
 const ticket = label => `<div class="baikal-ticket"><img src="${plates}boat.svg" alt="">${label}</div>`;
 const dot = label => `<span class="baikal-dot">${label}</span>`;
-const note = prose => `<div class="baikal-speech"><img src="${questArt("baikal").portrait}" alt="Зайка"><p>${h(prose)}</p></div>`;
+const note = (prose, cue, instruction) => `<div class="baikal-speech"><img src="${questArt("baikal").portrait}" alt="Зайка"><p>${h(prose)}${cue
+  ? ` <span class="map-cue">${h(cue)}</span><strong class="short-instruction">${h(instruction)}</strong>`
+  : ""}</p></div>`;
 const page = (name, body) =>
   `<div class="shell baikal-page baikal-${name}">${body}<div class="session-error" aria-live="polite"></div></div>`;
 
@@ -276,7 +279,7 @@ function task(session, title) {
   return page("task", bar + `<div class="baikal-desk">
     ${map(session, key, q.map, q.caption, frame)}
     <section class="baikal-question" data-question="${q.id}">
-      ${note(q.note)}<h2>${h(q.prompt)}</h2>
+      ${note(q.note, q.mapCue, q.instruction)}<h2>${h(q.prompt)}</h2>
       ${q.instruction ? `<p>${q.instruction}</p>` : ""}
       ${q.flowChain ? flowMarkup(session, q) : choiceMarkup(session, q, style)}
       ${explanation ? `<p class="baikal-option-note">${explanation}</p>` : ""}
