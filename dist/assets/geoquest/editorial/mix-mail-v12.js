@@ -264,7 +264,7 @@ export async function contextMap(id) {
   const context = ireland
     ? `<text x="81" y="87">Ирландия</text><text x="252" y="66">Великобритания</text><text x="102" y="20">Северная Ирландия</text><text x="81" y="145">Ирландское море</text>
     <path d="M146 49L123 26H79M185 83L162 141H143" fill="none" stroke="#315451"/><g fill="#315451"><circle cx="146" cy="49" r="3.4"/><circle cx="185" cy="83" r="3.4"/></g>`
-    : `<text x="104" y="37">Куба</text><text x="263" y="150">Южная Америка</text><text x="147" y="102" font-style="italic">Карибское море</text>
+    : `<text x="104" y="37">Куба</text><text x="208" y="147">Южная Америка</text><text x="147" y="102" font-style="italic">Карибское море</text>
     <rect x="280" y="91" width="53" height="52" fill="none" stroke="#843724" stroke-width="1.8"/>`;
   return flatMap(geo, view, "v12-context-map", ireland ? "Ирландское море между Ирландией и Великобританией" : "Малые Антильские острова на востоке Карибского моря",
     code => code === "irl" ? "#9ac8a7" : "#f8efd6", `<g class="v12-city-labels">${context}</g>`, false);

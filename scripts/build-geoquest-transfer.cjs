@@ -20,6 +20,15 @@ for (const asset of ['assets/assets/traveler_mail/catalogue.json', 'assets/asset
 const read = file => JSON.parse(readFileSync(join(root, file)));
 const folder = join(root, 'editorial/mail-atlas/outlines');
 const check = process.argv.includes('--check');
+// The hit test only needs one surface. Preserve every coordinate and run.
+const {continents, oceanRows} = read('assets/assets/world.json');
+for (const kind of ['continent', 'ocean']) {
+  const file = 'assets/assets/world-' + kind + '.json';
+  const layer = {land: [], continents: kind === 'continent' ? continents : {},
+    oceanRows: kind === 'ocean' ? oceanRows : []};
+  if (check) assert.deepEqual(read(file), layer, file);
+  else writeFileSync(join(root, file), JSON.stringify(layer));
+}
 if (!check) mkdirSync(folder, {recursive: true});
 const packs = 'assets/assets/traveler_mail_packs/';
 const owners = read(packs + 'admission.json').owners;
@@ -50,3 +59,16 @@ const sourceFile = join(folder, 'sources.json');
 if (!check) writeFileSync(sourceFile, JSON.stringify(sources));
 assert.deepEqual(JSON.parse(readFileSync(sourceFile)), sources);
 assert.equal(readdirSync(folder).length, shapes.size + 1);
+
+// Same path data as the dynamic renderer. No new cartographic source.
+const {projectedPaths, openingRegions} = require(join(root, 'editorial/mail-map.js'));
+const layers = read('editorial/mail-atlas/layers.json');
+for (const region of openingRegions) {
+  const choices = region.split('-').map(id => shapes.get(id));
+  for (const [width, height] of [[510, 442], [856, 523]]) {
+    const file = join(root, 'editorial/mail-atlas', region + '-' + width + '.json.gz');
+    const paths = projectedPaths(choices, layers, width, height);
+    if (!check) writeFileSync(file, gzipSync(JSON.stringify(paths), {level: 9}));
+    assert.deepEqual(JSON.parse(gunzipSync(readFileSync(file))), paths, region);
+  }
+}

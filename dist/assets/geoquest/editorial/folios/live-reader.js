@@ -222,7 +222,7 @@ class FolioReader extends HTMLElement {
 
   drawCompare() {
     this.map = undefined;
-    this.panel.innerHTML = `<div class="folio-compare-pair"></div><p class="folio-compare-tip"></p>
+    this.panel.innerHTML = `<div class="folio-compare-pair"></div><div class="folio-selected-pair" role="status"></div><p class="folio-compare-tip"></p>
       <div class="folio-compare-shelf"><div class="folio-index-head"><h2>Сравнить места</h2><div class="folio-pagers">
       <button type="button" data-folio-action="prev-places" aria-label="Предыдущие места">${icon('left')}</button>
       <button type="button" data-folio-action="next-places" aria-label="Следующие места">${icon('right')}</button>
@@ -241,6 +241,8 @@ class FolioReader extends HTMLElement {
       <div><span>${original ? 'Карта Паулины Бейнс' : 'Иллюстрация Геоквеста'}</span>
       ${original ? `<button type="button" data-folio-action="labels" aria-pressed="${this.labelMode}">${this.labelMode ? '✓ ' : ''}Подписи</button>` : ''}</div>
     </div>${narniaCompareMap(this.index, original, 1 / this.zoom, this.labelMode)}</section>`).join('');
+    this.panel.querySelector('.folio-selected-pair').innerHTML =
+      `<strong>${h(name)}</strong><span aria-hidden="true"> · </span><i lang="en">${h(english)}</i>`;
     this.panel.querySelector('.folio-compare-tip').textContent = narniaTips[this.index] || 'На обеих картах выделено одно и то же место. Сравни очертания берегов и расположение гор.';
     this.paintShelf();
     this.paintTools();
@@ -296,8 +298,8 @@ class FolioReader extends HTMLElement {
       overlays += ring(x,y,rx,ry, selected.angle ?? (this.isEcho && this.index === 0 ? 7 : 0));
       if (this.isAnkh && this.tab === 'engraving' && this.index >= 10) {
         const tag = selected.name;
-        const w = Math.max(54, tag.length * 3.2);
-        overlays += `<g class="folio-engraving-tag" transform="translate(${x+16} ${y-29})"><rect width="${w}" height="24" rx="3"/><text x="${w/2}" y="15">${h(tag)}</text></g>`;
+        const w = Math.max(55, tag.length * 3.8);
+        overlays += `<g class="folio-engraving-tag" transform="translate(${x+16} ${y-29})"><rect width="${w}" height="16" rx="2"/><text x="${w/2}" y="10.5">${h(tag)}</text></g>`;
       }
     }
     this.mapContent.innerHTML = img(src,width,height) + overlays;
@@ -338,7 +340,7 @@ class FolioReader extends HTMLElement {
     }
     const [src, w, height] = this.picture;
     mini.innerHTML = `<div class="folio-index-head"><strong>${this.isAnkh ? 'Обзор плана' : 'Вся карта'}</strong><button type="button" data-folio-action="fit">К обзору ${icon('arrow')}</button></div>
-    <svg class="folio-reader-mini" tabindex="0" role="img" aria-label="Обзор карты. Нажми на место, чтобы переместить рамку." viewBox="0 0 ${w} ${height}">${img(src,w,height)}<rect/><circle r="${Math.max(w,height)*.019}"/></svg>
+    <svg class="folio-reader-mini" tabindex="0" role="img" aria-label="Обзор карты. Нажми на место, чтобы переместить рамку." viewBox="0 0 ${w} ${height}">${img(src,w,height)}<rect class="folio-mini-halo"/><rect/><circle r="${Math.max(w,height)*.019}"/></svg>
     ${this.isEcho ? '<small>Перемещай рамку по карте.</small>' : this.isAnkh ? '<small>Геоквест · По мотивам плана «Улицы Анк-Морпорка»</small>' : ''}`;
     this.paintView();
   }
@@ -356,7 +358,8 @@ class FolioReader extends HTMLElement {
     const frame = this.map.getBoundingClientRect();
     if (!frame.width || !frame.height) return;
     const [,w,h] = this.picture;
-    const factor = Math.min(frame.width/w, frame.height/h) * this.zoom;
+    const waterBridge=this.isAnkh && this.tab==='engraving' && this.index===11 && this.zoom>1;
+    const factor = (waterBridge?frame.width/w:Math.min(frame.width/w, frame.height/h)) * this.zoom;
     const width = frame.width / factor;
     const height = frame.height / factor;
     const [a,b] = this.center || [w/2,h/2];
@@ -365,10 +368,13 @@ class FolioReader extends HTMLElement {
     this.box = [x,y,width,height];
     this.map.dataset.magnified = String(this.zoom > 1);
     this.map.setAttribute('viewBox', this.box.join(' '));
-    const rect = this.querySelector('.folio-reader-mini rect');
+    const rect = this.querySelector('.folio-reader-mini rect:last-of-type');
     if (rect) {
       const coords = {x:Math.max(0,x), y:Math.max(0,y), width:Math.min(width,w), height:Math.min(height,h)};
-      for (const [attr,val] of Object.entries(coords)) rect.setAttribute(attr,val);
+      for (const [attr,val] of Object.entries(coords)) {
+        rect.setAttribute(attr,val);
+        rect.previousElementSibling.setAttribute(attr,val);
+      }
       const dot = rect.nextElementSibling;
       const point = !this.whole && this.places[this.index]?.[this.tab === 'original' ? 'scheme' : 'point'];
       dot.setAttribute('visibility',point ? 'visible' : 'hidden');
@@ -386,7 +392,7 @@ class FolioReader extends HTMLElement {
     this.center = place[this.tab === 'original' ? 'scheme' : 'point'];
     this.zoom = this.isNarnia ? 1.52 : this.isAnkh ? 3.3 : 1.96;
     if (this.isNarnia && this.index === 0 && this.tab === 'art') this.center = [774, 555];
-    if (this.isAnkh && this.index === 11 && this.tab === 'engraving') this.center = [493, 177];
+    if (this.isAnkh && this.index === 11 && this.tab === 'engraving') this.center = [499, 167];
     if (this.isEcho && this.index === 0 && this.tab === 'art') this.center = [echoCrop[0] + echoCrop[2]/2, echoCrop[1] + echoCrop[3]/2];
   }
 

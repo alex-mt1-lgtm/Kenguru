@@ -106,10 +106,10 @@ function mapPage(s) {
     <p class="log-fact">${example}</p>
     ${demo?"":choice(postcard?"#/play/album/"+c.id:destination(c.id),postcard?"К открытке":"В Почту")}`:
     `<strong>Открыто 0 стран</strong><h2>Начни с открытки</h2>
-    <p>Выбери флаг на карте или страну в списке. Выполни четыре задания в «Почте», чтобы открыть страну и получить открытку.</p>
+    <p>Выбери страну и выполни четыре задания в «Почте», чтобы получить открытку.</p>
     <div class="log-destinations">${dests.map(country=>`<a href="${destination(country.id)}">${flag(country)}
       <span>${h(country.nameRu)}<small>${h(featured[country.id].title)}</small></span>${postalPicture(country)}<b>→</b></a>`).join("")}</div>`;
-  return `<section class="log-discovery">
+  return `<section class="log-discovery${filled ? "" : " log-start"}">
     <div><div class="gq-row"><h2>${filled?countries(ids.length):"Куда отправимся?"}</h2>
       ${filled?underway:"<small>4 направления</small>"}</div>
       <div class="log-world"><world-atlas loading="lazy"></world-atlas>${pins}</div>

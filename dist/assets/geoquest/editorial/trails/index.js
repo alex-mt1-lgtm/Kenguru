@@ -101,47 +101,161 @@ export function trail(voyage, current, preview = false) {
   </geo-expedition-trail>`;
 }
 
-function chartLabels(voyage, project) {
-  return labels[voyage].map(([title, lon, lat]) => {
-    const [x, y] = project.point([lon, lat]);
-    return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${title}</text>`;
-  }).join("");
+// The projection never moves. Place numbered callouts in screen space, leaving
+// the original coordinates visible at the end of each leader.
+function crosses([ax,ay,bx,by], {x,y,w,h}) {
+  if (Math.max(ax,bx)<x-w || Math.min(ax,bx)>x+w ||
+      Math.max(ay,by)<y-h || Math.min(ay,by)>y+h) return false;
+  const dx=bx-ax, dy=by-ay;
+  return Math.abs((x-ax)*dy-(y-ay)*dx)<=w*Math.abs(dy)+h*Math.abs(dx);
 }
 
-// Keep the route stationary. Only shift a label if it touches a stop or another label.
-function positionNames(outline,points) {
-  const used = [...points.querySelectorAll('.trail-point')].map(pin=>{
-    const {e:x,f:y}=pin.transform.baseVal.getItem(0).matrix;
-    return {x:x-16,y:y-16,width:32,height:32};
-  });
-  const names=[...outline.querySelectorAll('text')].map(node=>[node,node.getBBox()]);
-  for (const [node,b] of names) {
-    const x=Math.max(4,Math.min(b.x,width-b.width-4));
-    for (const dy of [0,-21,21,-42,42,-63,63,-84,84]) {
-      const y=b.y+dy;
-      if (y<4 || y+b.height>height-4 || used.some(r=>x<r.x+r.width+4 && x+b.width+4>r.x && y<r.y+r.height+4 && y+b.height+4>r.y)) continue;
-      node.setAttribute("transform",`translate(${x-b.x},${dy})`);
-      used.push({x,y,width:b.width,height:b.height});
-      break;
+function* offsets(step,count) {
+  yield [0,0];
+  for (let n=1;n<=count;n++) {
+    for (let i=0;i<16;i++) {
+      const a=i*Math.PI/8;
+      yield [Math.cos(a)*step*n,Math.sin(a)*step*n];
     }
   }
 }
 
-function markersSvg(main, places, project, chosen) {
-  return places
-    .filter((place) => place === chosen || place.chapters.some((id) => main.includes(id)))
-    .sort((a, b) => Number(a === chosen) - Number(b === chosen))
-    .map((place) => {
-      const i = main.findIndex((id) => place.chapters.includes(id));
-      const id = place === chosen ? chosen.selectedChapter : (main[i] || place.chapters[0]);
-      const [x, y] = project.point(place.coordinates);
-      if (x < 18 || x > width - 18 || y < 18 || y > height - 18) return "";
-      return `<g class="trail-point${place === chosen ? " trail-point-current" : ""}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" style="--route-color:${routeColors[place.route]}"
-          tabindex="0" role="button" aria-label="${esc(place.name)}" aria-pressed="${place === chosen}" data-chapter="${esc(id)}">
-        <circle class="trail-pin-hit" r="21"/><circle class="trail-pin" r="10"/>
-        ${i >= 0 ? `<text y="4">${i + 1}</text>` : ""}
-      </g>`;
-    }).join("");
+// In the Arctic overview all six stops occupy less than a third of the plate.
+// Give the archipelago two separate leaders, also when zoomed out on a phone.
+const arcticPins = [[461,245],[463,72],[402,98],[339,130],[421,182],[350,237]];
+const arcticLabels = [
+  [232,260,"Шпицберген"],[225,176,"Земля\nФранца-Иосифа"],
+  [528,280,"Карское\nморе"],[547,151,"Сибирь"]
+];
+
+function positionTrail(chart, voyage, places, project, measured, chosen, detail) {
+  const main=voyage.mainCardIds;
+  const arctic=voyage.id==="nansen"&&!detail;
+  const pixels=chart.getBoundingClientRect().width || width;
+  const span=arctic ? Math.min(width,Math.max(510,pixels*1.28)) : width;
+  const left=(width-span)/2;
+  chart.setAttribute("viewBox", `${left} 0 ${span} ${height}`);
+  chart.style.aspectRatio=span+"/"+height;
+  const unit=span/pixels, scale=Math.max(1,unit);
+  const inside=({x,y,w,h})=>x-w>=left+4 && x+w<=left+span-4 && y-h>=4 && y+h<=height-4;
+  const boxes=[];
+  const touches=b=>boxes.some(r=>Math.abs(r.x-b.x)<r.w+b.w && Math.abs(r.y-b.y)<r.h+b.h);
+  const segments=[];
+  for (const {points} of measured)
+    for (const shift of project.copies(points))
+      for(let i=1;i<points.length;i++)
+        segments.push([points[i-1][0]+shift,points[i-1][1],points[i][0]+shift,points[i][1]]);
+  const onPath=b=>segments.some(s=>crosses(s,b));
+  const visible=places.map(place=>{
+    const i=main.findIndex(id=>place.chapters.includes(id));
+    const [x,y]=project.point(place.coordinates);
+    return {place,i,x,y};
+  }).filter(p=>(p.i>=0 || p.place===chosen) && p.x>=left && p.x<=left+span && p.y>=0 && p.y<=height);
+  const radius=12*scale;
+  const pins=[],leaders=[];
+  let active;
+  for (const pin of visible) {
+    const {place,i,x,y}=pin;
+    const current=place===chosen;
+    const id=current ? chosen.selectedChapter : (main[i] || place.chapters[0]);
+    const color=routeColors[place.route];
+    const near=visible.some(q=>q!==pin && Math.hypot(x-q.x,y-q.y)<radius*2.5);
+    let best=null, score=Infinity;
+    const preset=arctic && arcticPins[i];
+    for (const [dx,dy] of offsets(radius,9)) {
+      const preferred=preset && dx===0 && dy===0;
+      const [cx,cy]=preferred?preset:[x+dx,y+dy];
+      const b={x:cx,y:cy,w:radius+2*scale,h:radius+2*scale};
+      if (!inside(b) || touches(b)) continue;
+      const length=Math.hypot(dx,dy);
+      if (!preferred && near && length<radius*1.85) continue;
+      const line=[x,y,cx,cy];
+      const cost=length+(length && onPath(b)?radius*2:0)
+        +(boxes.some(r=>crosses(line,r))?radius*8:0)
+        +(visible.some(q=>q!==pin && Math.hypot(cx-q.x,cy-q.y)<radius*1.4)?radius*6:0);
+      if (cost<score) {best=b;score=cost;}
+      if (preferred||cost===0||length>score+radius) break;
+    }
+    if (!best) continue;
+    boxes.push(best);
+    const {x:cx,y:cy}=best;
+    if(current) active=best;
+    if (Math.hypot(cx-x,cy-y)>radius) {
+      leaders.push(`<g class="trail-leader" stroke="${color}">
+        <path d="M${x} ${y}L${cx} ${cy}" stroke="#fffdf2" stroke-width="3"/>
+        <path d="M${x} ${y}L${cx} ${cy}" stroke-width="1.35"/>
+        <circle cx="${x}" cy="${y}" r="${3*scale}" fill="${color}" stroke="#fffdf2"/></g>`);
+      segments.push([x,y,cx,cy]);
+    }
+    pins.push(`<g class="trail-point${current?" trail-point-current":""}" transform="translate(${cx} ${cy}) scale(${scale})" style="--route-color:${color}"
+        tabindex="0" role="button" aria-label="${i>=0?"Глава "+(i+1)+". ":""}${esc(place.name)}" aria-pressed="${current}" data-chapter="${esc(id)}">
+      <circle class="trail-pin-hit" r="18"/><circle class="trail-pin" r="12"/>
+      <text y="4.6">${i>=0?i+1:"•"}</text>
+    </g>`);
+  }
+  chart.querySelector(".trail-points").innerHTML=leaders.join("")+pins.join("");
+  const outline=chart.querySelector(".trail-outline");
+  outline.replaceChildren();
+  if (!detail) {
+    const size=Math.max(14,11.6*unit);
+    const names=labels[voyage.id].map(([title,lon,lat],i)=>{
+      let [x,y]=project.point([lon,lat]);
+      if(arctic) [x,y,title]=arcticLabels[i];
+      else if (unit>1.3) {
+        title=(title[0]+title.slice(1).toLowerCase())
+          .replace(" америка"," Америка").replace(" росса"," Росса").replace(" атлантика"," Атлантика")
+          .replace(" ледовитый"," Ледовитый");
+        if (title.length>15) title=title.replace(/ ([^ ]+)$/, "\n$1");
+      }
+      const lines=title.split("\n");
+      const html=lines.map((line,k)=>`<tspan x="0" y="${(k-(lines.length-1)*.5+.34)*size*1.1}">${esc(line)}</tspan>`).join("");
+      outline.insertAdjacentHTML("beforeend",`<text style="font-size:${size}px">${html}</text>`);
+      return {node:outline.lastElementChild,x,y,i};
+    });
+    const dimensions=names.map(({node})=>node.getBBox());
+    names.forEach(({node,x,y,i})=>{
+      const b=dimensions[i];
+      const w=b.width/2+4*scale,h=b.height/2+4*scale;
+      let placed=false;
+      // A label is optional if there is no room close to its geographic feature.
+      for(const [dx,dy] of offsets(8*scale,arctic?8:4)) {
+        const r={x:x+dx,y:y+dy,w,h};
+        if(!inside(r)||touches(r)||onPath(r))continue;
+        node.setAttribute("transform",`translate(${r.x} ${r.y})`);
+        boxes.push(r);
+        if (arctic && i<3) {
+          const [tx,ty]=[[327,248],[382,213],[435,264]][i];
+          const fromX=r.x+Math.sign(tx-r.x)*(r.w-2*scale);
+          const leader=`M${fromX} ${r.y}L${tx} ${ty}`;
+          outline.insertAdjacentHTML("afterbegin",`<g class="trail-geography-link"><path d="${leader}" stroke="#fefef4" stroke-width="3"/>
+            <path d="${leader}" stroke="#21494e"/><circle cx="${tx}" cy="${ty}" r="${2.4*scale}" fill="#21494e" stroke="#fefef4"/></g>`);
+          segments.push([fromX,r.y,tx,ty]);
+        }
+        placed=true;
+        break;
+      }
+      if(!placed)node.remove();
+    });
+  }
+  // At rest the vessel occupies its own space next to the active number.
+  if(!active)return {scale};
+  let backup;
+  for(const [dx,dy] of offsets(12*scale,16)) {
+    const r={x:active.x+dx,y:active.y+dy,w:18*scale,h:18*scale};
+    if(!inside(r)||touches(r))continue;
+    const link=[active.x,active.y,r.x,r.y];
+    const free=!boxes.some(box=>box!==active && crosses(link,box));
+    backup ||= r;
+    if(!onPath(r) && free) {backup=r; break;}
+    if (Math.hypot(dx,dy)>scale*48) break;
+  }
+  if (backup) {
+    const line=`M${active.x} ${active.y}L${backup.x} ${backup.y}`;
+    chart.querySelector(".trail-points").insertAdjacentHTML("afterbegin",
+      `<g class="trail-leader trail-vehicle-link"><path d="${line}" stroke="#fffdf2" stroke-width="4"/>
+        <path d="${line}" stroke="${routeColors[chosen.route]}" stroke-width="2"/></g>`);
+  }
+  return {...backup,scale};
 }
 
 function trailPath(points, project) {
@@ -179,6 +293,11 @@ if (typeof customElements !== "undefined" && !customElements.get("geo-expedition
       this.addEventListener("change", this.handleChange);
       this.chart.addEventListener("keydown", this.handleKey);
       this.show(this.dataset.current);
+      this.layoutObserver=new ResizeObserver(()=>{
+        if (this.isConnected && this.chart.clientWidth!==this.lastWidth) this.layout();
+      });
+      this.layoutObserver.observe(this.chart);
+      document.fonts.ready.then(()=>{ if (this.isConnected) this.layout(); });
       loadLinework().then((linework) => {
         if (!this.isConnected) return;
         this.linework = linework;
@@ -192,6 +311,7 @@ if (typeof customElements !== "undefined" && !customElements.get("geo-expedition
       this.removeEventListener("click", this.handleClick);
       this.removeEventListener("change", this.handleChange);
       this.chart?.removeEventListener("keydown", this.handleKey);
+      this.layoutObserver?.disconnect();
       cancelAnimationFrame(this.frame);
       clearTimeout(this.playTimer);
     }
@@ -285,8 +405,7 @@ if (typeof customElements !== "undefined" && !customElements.get("geo-expedition
         `<path style="--route-color:${routeColors[i]}"/>`,
       ).join("");
 
-      this.layers.points.innerHTML = markersSvg(main, this.places, this.project, at);
-      if (!this.detail) positionNames(this.layers.outline,this.layers.points);
+      this.layout();
       if (focusPin) this.layers.points.querySelector("[aria-pressed='true']")?.focus({ preventScroll: true });
 
       this.querySelector(".trail-place").innerHTML = placeDetails(
@@ -319,10 +438,16 @@ if (typeof customElements !== "undefined" && !customElements.get("geo-expedition
       this.frame = requestAnimationFrame(animate);
     }
 
+    layout() {
+      this.lastWidth=this.chart.clientWidth;
+      this.vehiclePosition=positionTrail(this.chart,this.voyage,this.places,this.project,this.measured,this.at,this.detail);
+      this.drawProgress(this.measured[this.at.route].distances[this.at.index]);
+    }
+
     drawBasemap() {
       this.layers.background.innerHTML = terrain(this.project, this.detail);
       this.layers.grid.innerHTML = `<path d="${gridPath(this.project, this.design.view, this.detail)}"/>`;
-      this.layers.outline.innerHTML = this.detail ? "" : chartLabels(this.voyage.id, this.project);
+
       this.drawLinework();
     }
 
@@ -348,8 +473,13 @@ if (typeof customElements !== "undefined" && !customElements.get("geo-expedition
         paths[i].setAttribute("d", points.length > 1 ? trailPath(points, this.project) : "");
       }
       const [x, y] = this.project.marker(point);
-      const markerY = start === index && distance === current.distances[index] ? y - 24 : y - 19;
-      this.layers.vehicle.setAttribute("transform", `translate(${x.toFixed(1)} ${Math.max(19, markerY).toFixed(1)})`);
+      const parked=distance===current.distances[index];
+      const {x:cx,y:cy,scale}=this.vehiclePosition;
+      const connection=this.layers.points.querySelector(".trail-vehicle-link");
+      if(connection) connection.style.visibility=parked?"":"hidden";
+      this.layers.vehicle.style.visibility=parked && cx==null ? "hidden" : "";
+      this.layers.vehicle.setAttribute("transform",
+        `translate(${parked?cx??x:x} ${parked?cy??y:y}) scale(${scale*.9})`);
     }
 
     step(direction) {

@@ -154,24 +154,11 @@ function drawingContext() {
   return surface.getContext("2d");
 }
 
-function scene(choices, layers, W, H) {
-  const { x, y, sx, sy, lat, lon, offset, visible } = project(choices, W, H);
-  const ctx = drawingContext();
-  const options = choices.map((c) => {
-    const rings = [],
-      paths = [];
-    for (const poly of c.polygons) {
-      const [w, , e] = bounds(poly[0]),
-        shift = offset((w + e) / 2);
-      for (const [i, ring] of poly.entries()) {
-        const pts = ring.map(([a, b]) => [x(a + shift), y(b)]);
-        if (!i) rings.push(pts);
-        paths.push("M" + pts.join("L") + "Z");
-      }
-    }
-    const largest = rings.reduce((a,b) => a.length > b.length ? a : b);
-    return { id: c.countryId, d: paths.join(""), thumbnail: outline([largest]), ...marker(rings, ctx) };
-  });
+// Cache only vector paths for the two fixed opening maps. The build and
+// fallback share this projection, including winding and off-screen clipping.
+export const openingRegions = ["fin-irl-mda-svn", "brb-dma-grd-lca"];
+export function projectedPaths(choices, layers, W, H) {
+  const { x, y, sx, sy, visible } = project(choices, W, H);
   const linework = (key) => {
     const paths = [];
     for (const [box, rings] of layers[key]) {
@@ -204,6 +191,27 @@ function scene(choices, layers, W, H) {
     }
     return paths.join("");
   };
+  return {land: linework("land"), rivers: linework("rivers"), lakes: linework("lakes")};
+}
+
+function scene(choices, paths, W, H) {
+  const { x, y, sx, sy, lat, lon, offset, visible } = project(choices, W, H);
+  const ctx = drawingContext();
+  const options = choices.map((c) => {
+    const rings = [],
+      paths = [];
+    for (const poly of c.polygons) {
+      const [w, , e] = bounds(poly[0]),
+        shift = offset((w + e) / 2);
+      for (const [i, ring] of poly.entries()) {
+        const pts = ring.map(([a, b]) => [x(a + shift), y(b)]);
+        if (!i) rings.push(pts);
+        paths.push("M" + pts.join("L") + "Z");
+      }
+    }
+    const largest = rings.reduce((a,b) => a.length > b.length ? a : b);
+    return { id: c.countryId, d: paths.join(""), thumbnail: outline([largest]), ...marker(rings, ctx) };
+  });
   const tiles = [];
   if (sy < 13) {
     for (const shift of [-360, 0, 360]) {
@@ -237,12 +245,12 @@ function scene(choices, layers, W, H) {
       .filter((d) => (d * sy) / 111.2 < W * 0.18)
       .at(-1) || 1;
   const bar = round((km * sy) / 111.2);
-  const shorePath = linework("land");
+  const shorePath = paths.land;
   const base = `<g class="atlas-base" aria-hidden="true" pointer-events="none">
     <path class="shores" d="${shorePath}"/>
     <g class="terrain">${tiles.join("")}</g>
-    <path class="rivers" d="${linework("rivers")}"/>
-    <path class="lakes" d="${linework("lakes")}"/>
+    <path class="rivers" d="${paths.rivers}"/>
+    <path class="lakes" d="${paths.lakes}"/>
     <path class="gridlines" d="${grid}"/>
   </g>`;
   return {
@@ -297,11 +305,19 @@ export async function mailAtlas({ids, compact, selected, correct, countries, let
   const key = W + ":" + ids.join();
   let pending = scenes.get(key);
   if (!pending) {
-    pending = Promise.all([json("editorial/mail-atlas/layers.json"), ...ids.map(countryOutline)])
-      .then(([layers,...choices]) => {
-        if (choices.some((c, i) => c?.countryId !== ids[i])) throw Error("Неизвестный контур.");
-        return scene(choices, layers, W, H);
-      });
+    const region = [...ids].sort().join("-");
+    const shapes = Promise.all(ids.map(countryOutline));
+    const build = async () => {
+      const [choices, layers] = await Promise.all([shapes, json("editorial/mail-atlas/layers.json")]);
+      return projectedPaths(choices, layers, W, H);
+    };
+    const paths = openingRegions.includes(region)
+      ? json(`editorial/mail-atlas/${region}-${W}.json`, build)
+      : build();
+    pending = Promise.all([shapes, paths]).then(([choices, data]) => {
+      if (choices.some((c, i) => c?.countryId !== ids[i])) throw Error("Неизвестный контур.");
+      return scene(choices, data, W, H);
+    });
     scenes.set(key,pending);
     if (scenes.size>2) scenes.delete(scenes.keys().next().value);
     pending.catch(()=>{ if (scenes.get(key)===pending) scenes.delete(key); });
@@ -325,12 +341,16 @@ export async function mailAtlas({ids, compact, selected, correct, countries, let
   // Reserve landmarks before choosing the positions of buttons and flags.
   const islandNames = [];
   if (options.some(option => option.id === "lca")) {
-    ctx.font = "bold 16px Arial";
+    const size = compact ? 19 : 16;
+    ctx.font = "bold " + size + "px Arial";
     for (const [x, y, name] of landmarks) {
+      // A clear label is not enough if the callout obscures its island.
+      taken.push([x, y, compact ? 26 : 34, compact ? 34 : 45]);
       const width = Math.ceil(ctx.measureText(name).width) + 14;
       if (x < 20 || x + width + 25 > W || y < 15 || y > H - 30) continue;
-      taken.push([x + 22 + width / 2, y - 3, width, 22]);
-      islandNames.push(`<text class="v12-island-name" x="${x+25}" y="${y}">${h(name)}</text>`);
+      const baseline = compact && name === "Сент-Винсент" ? y - 17 : y;
+      taken.push([x + 22 + width / 2, baseline - 4, width, size + 8]);
+      islandNames.push(`<text class="v12-island-name" style="font-size:${size}px" x="${x+25}" y="${baseline}">${h(name)}</text>`);
     }
   }
   const fixed = taken.length;
@@ -459,9 +479,11 @@ export async function mailAtlas({ids, compact, selected, correct, countries, let
       const access = answered
         ? `aria-label="${letters[i]} — ${h(name)}${state === "right" ? ", верный ответ" : state === "wrong" ? ", твой ответ" : ""}" role="img"`
         : `tabindex="0" role="button" aria-label="Страна ${letters[i]}" aria-pressed="${id === selected}" data-act="country" data-value="${h(id)}"`;
+      const inset = compact && !answered && !islets ? 11 : 0;
       tags[i] = `<g class="choice-tag ${state}" ${access}>
         ${a === x && b === y ? "" : `<path d="M${x} ${y}L${a} ${b}"/><circle cx="${x}" cy="${y}" r="3.5"/>`}
-        <rect x="${left}" y="${b - height / 2}" width="${width}" height="${height}" rx="${answered ? 6 : islets ? 10 : height / 2}"/>
+        ${inset ? `<rect x="${left}" y="${b - height / 2}" width="${width}" height="${height}" rx="${height / 2}" opacity="0" pointer-events="all"/>` : ""}
+        <rect x="${left+inset}" y="${b - height / 2+inset}" width="${width-2*inset}" height="${height-2*inset}" rx="${answered ? 6 : islets ? 10 : height / 2}"/>
         ${content}
       </g>`;
     }

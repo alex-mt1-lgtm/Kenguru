@@ -441,3 +441,30 @@ geo-expedition-trail select {
     padding-inline: 9px;
   }
 }
+
+.trail-outline text {letter-spacing:.025em;opacity:1;stroke-width:3px}
+.trail-point text {font-size:14px}
+.trail-leader {pointer-events:none}
+.trail-leader path,.trail-leader circle {vector-effect:non-scaling-stroke}
+.trail-key {font-size:13px;color:#304f4d}
+.trail-key > span {font-size:12px}
+.trail-key li {font-weight:600}
+.trail-key li::before {width:20px;border-width:3px}
+@container (max-width:480px) {
+  .trail-header > span {font-size:12px}
+  .trail-key {gap:5px;padding:8px}
+  .trail-key ul {column-gap:10px}
+  .trail-key li {gap:4px}
+  .trail-key li::before {width:15px}
+  .trail-chronicle-controls {gap:2px}
+}
+@container (max-width:320px) {
+  .trail-key {font-size:12px}
+  .trail-stops button {width:26px;height:26px}
+  .trail-stops {gap:1px}
+  .trail-header {gap:4px;padding:6px}
+  .trail-header > span {overflow-wrap:anywhere}
+  .trail-views button {padding-inline:6px}
+}
+.trail-geography-link {pointer-events:none}
+.trail-geography-link path {fill:none;vector-effect:non-scaling-stroke}

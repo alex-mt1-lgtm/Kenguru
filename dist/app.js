@@ -311,8 +311,16 @@ const svg=(inside,label,box='0 0 640 300')=>`<svg viewBox="${box}" role="img" ar
 const text=(x,y,s,cls='diagram-text')=>`<text x="${x}" y="${y}" class="${cls}">${s}</text>`;
 const squareDescription = i => 'Квадрат 4 на 4 клетки. Линия разреза. ' + CUT_DESCRIPTIONS[i];
 function square(i,fill=false,showGrid=true){return svg(`<rect width="4" height="4" fill="${fill?'#237e79':'#fffefa'}"/>${fill?`<polygon points="${REGIONS[i].map(p=>p.join(',')).join(' ')}" fill="#e9693e"/>`:''}${(showGrid?[1,2,3]:[]).map(n=>`<path class="grid-line" d="M${n} 0V4M0 ${n}H4"/>`).join('')}<path class="cut" d="${CUTS[i]}"/><rect class="outline" width="4" height="4"/>`,`Рисунок ${LETTERS[i]}. ${squareDescription(i)}`,'-.2 -.2 4.4 4.4')}
-function areaScene(s,f){if(s===1)return svg(Array.from({length:16},(_,i)=>`<rect x="${200+i%4*53}" y="${20+Math.floor(i/4)*53}" width="51" height="51" rx="4" fill="#e5eee1"/>${text(225+i%4*53,52+Math.floor(i/4)*53,i+1)}`).join('')+text(305,270,'4 × 4 = 16 клеток'),'16 равных клеток в квадрате');if(s===4)return '<div class="result-figures">'+LETTERS.map((l,i)=>`<div>${square(i,true)}<b>${l}</b><span>${i===4?'7 и 9':'8 и 8'}</span></div>`).join('')+'</div>';
-const comparison=s===3,phase=comparison?Math.min(f/5,1):0;let r='';[ORANGE,GREEN].forEach((a,g)=>a.forEach(([x,y],i)=>{const startX=210+x*48,startY=20+y*48,endX=70+i*54,endY=g?160:70;const xx=startX+(endX-startX)*phase,yy=startY+(endY-startY)*phase;r+=`<rect x="${xx}" y="${yy}" width="46" height="46" rx="4" fill="${g?'#237e79':'#e9693e'}"/>${text(xx+23,yy+29,i+1,'cell-number')}`}));return svg(r+text(315,270,comparison?'7 оранжевых · 9 зелёных · разница 2':'3 + 1 + 3 = 7 · 16 − 7 = 9'),'Оранжевая часть 7 клеток, зелёная 9 клеток')}
+function areaScene(s,f){
+  if (s===1) {
+    const cells=Array.from({length:16},(_,i)=>{
+      const x=200+i%4*53, y=20+Math.floor(i/4)*53;
+      return `<rect x="${x}" y="${y}" width="51" height="51" rx="4" fill="#e5eee1" stroke="#91ad9a"/>${text(x+25.5,y+33,i+1,'area-count')}`;
+    }).join('');
+    return svg(cells+text(305,267,'4 × 4 = 16 клеток','area-total'),'16 равных клеток в квадрате','155 8 300 274');
+  }
+  if(s===4)return '<div class="result-figures">'+LETTERS.map((l,i)=>`<div>${square(i,true)}<b>${l}</b><span>${i===4?'7 и 9':'8 и 8'}</span></div>`).join('')+'</div>';
+const comparison=s===3,phase=comparison?Math.min(f/5,1):0;let r='';[ORANGE,GREEN].forEach((a,g)=>a.forEach(([x,y],i)=>{const startX=210+x*48,startY=20+y*48,endX=70+i*54,endY=g?160:70;const xx=startX+(endX-startX)*phase,yy=startY+(endY-startY)*phase;r+=`<rect x="${xx}" y="${yy}" width="46" height="46" rx="4" fill="${g?'#237e79':'#e9693e'}"/>${text(xx+23,yy+29,i+1,'cell-number')}`}));return svg(r+text(315,270,comparison?'7 оранжевых · 9 зелёных · разница 2':'3 + 1 + 3 = 7 · 16 − 7 = 9'),'Оранжевая часть 7 клеток, зелёная 9 клеток',comparison?'30 0 560 300':'150 0 330 290')}
 function fireScene(s,f){const X=x=>35+x*1.85,Y=y=>265-y*53;let out='';PLATFORMS.forEach((row,l)=>row.forEach(([a,b])=>out+=`<path d="M${X(a)} ${Y(l)}H${X(b)}" stroke="#172e34" stroke-width="9"/><path d="M${X(a)} ${Y(l)}H${X(b)}" stroke="#eab94e" stroke-width="5"/>`));function ladder(l,a,b,dead=false){const x1=X(a),y1=Y(l)-5,x2=X(b),y2=Y(l+1)+4;out+=`<path d="M${x1-5} ${y1}L${x2-5} ${y2}M${x1+5} ${y1}L${x2+5} ${y2}" stroke="${dead?'#9da49a':'#756248'}" fill="none" stroke-width="2"/>`;for(let t=.15;t<1;t+=.19){let x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;out+=`<path d="M${x-5} ${y}H${x+5}" stroke="#756248" stroke-width="1.6"/>`}}LADDERS.forEach(v=>ladder(...v));
 // Original overhanging ladder ends do not connect to another platform.
 out+=`<path d="M${X(10)} 292L${X(20)} 269M${X(107)} ${Y(2)-4}L${X(118)} ${Y(2)-27}M${X(205)} ${Y(2)+27}L${X(216)} ${Y(2)+4}" stroke="#9da49a" stroke-width="7" stroke-dasharray="2 4"/>`;
@@ -396,6 +404,19 @@ function patchNode(target,source){if(target.nodeType!==source.nodeType||target.n
 for(const attr of Array.from(target.attributes))if(!source.hasAttribute(attr.name))target.removeAttribute(attr.name);for(const attr of Array.from(source.attributes))if(target.getAttribute(attr.name)!==attr.value)target.setAttribute(attr.name,attr.value);
 const children=Array.from(source.childNodes);for(let i=0;i<children.length;i++){if(target.childNodes[i])patchNode(target.childNodes[i],children[i]);else target.appendChild(children[i].cloneNode(true))}while(target.childNodes.length>children.length)target.lastChild.remove()}
 let lastScene='';
+// The same printed world map appears in several editions. The UI labels use
+// its original 720 × 350 coordinates, including in the review and zoom views.
+const numberedMaps = new Set(['2017/1-2-01','2018/1-2-11','2019/2-01','2020/1-01']
+  .map(name => 'assets/chip/' + name + '.svg'));
+function mapNumbers(src) {
+  if (!numberedMaps.has(src)) return '';
+  return '<g class="continent-numbers" aria-hidden="true">' +
+    [[156,70],[532,84],[400,150],[238,202],[632,218]].map(([x,y],i) =>
+      `<g transform="translate(${x} ${y})"><circle r="24"/><text text-anchor="middle" y="12">${i+1}</text></g>`).join('') + '</g>';
+}
+function conditionDiagram(figure) {
+  return `<svg class="legacy-scene" role="img" aria-label="${escapeAnswerText(figure.alt ?? 'Рисунок из условия задачи')}" viewBox="0 0 ${figure.width} ${figure.height}" style="max-width:${figure.width}px"><image href="${figure.src}" width="${figure.width}" height="${figure.height}"/>${mapNumbers(figure.src)}</svg>`;
+}
 function sceneMarkup(lesson, step, frame) {
   if (lesson.matching) return '';
   if (step !== 0) return SCENES[task](step, frame);
@@ -404,9 +425,7 @@ function sceneMarkup(lesson, step, frame) {
   if (lesson.choiceLayout) {
     const figure = lesson.choiceLayout.condition;
     if (figure?.items?.length) return conditionItemsMarkup(figure.items);
-    return figure?.src
-      ? `<svg class="legacy-scene" role="img" aria-label="${escapeAnswerText(figure.alt ?? 'Рисунок из условия задачи')}" viewBox="0 0 ${figure.width} ${figure.height}" style="max-width:${figure.width}px"><image href="${figure.src}" width="${figure.width}" height="${figure.height}"/></svg>`
-      : '';
+    return figure?.src ? conditionDiagram(figure) : '';
   }
   if (!lesson.question && lesson.legacyOriginal) return '';
   return SCENES[task](step, frame);
@@ -485,6 +504,17 @@ function matchingNumber(part, offset) {
   return part.matching.originalNumbers ? part.number : offset + 1;
 }
 
+function matchingChoice(i) {
+  const answer = states[i].selected;
+  return answer === null ? 'Ответ' : answerLetter(answer) + ' · ' + LESSONS[i].choices[answer];
+}
+
+function matchingProgress() {
+  const parts = matchingParts();
+  const count = parts.filter(i => states[i].selected !== null).length;
+  return 'Выбрано ' + count + ' из ' + parts.length;
+}
+
 function renderMatching(lesson, step) {
   const parts = matchingParts();
   const rows = parts.map((i, offset) => {
@@ -494,21 +524,33 @@ function renderMatching(lesson, step) {
     const label = 'Рисунок ' + number;
     const options = part.choices.map((choice, n) => '<option value="' + n + '"' +
       (states[i].selected === n ? ' selected' : '') + '>' + answerLetter(n) + ' · ' + escapeAnswerText(choice) + '</option>');
+    const selected = states[i].selected;
+    const active = step === offset + 1;
     const control = step === 0
-      ? '<select data-match="' + i + '" aria-label="' + label + ', выбери ответ"><option value="">Выбери ответ</option>' + options.join('') + '</select>'
-      : '<span>' + (states[i].selected === null ? 'Ответ пропущен' : 'Твой выбор — ' + answerLetter(states[i].selected)) + '</span>';
-    const solution = step === lastStep() || step === offset + 1
+      ? `<label class="pair-choice"><span aria-hidden="true">${escapeAnswerText(matchingChoice(i))}</span>
+          <select data-match="${i}" aria-label="${label}, выбери ответ"><option value="">Выбери ответ</option>${options.join('')}</select></label>`
+      : `<span>${selected === null ? 'Пропуск' : 'Выбор ' + answerLetter(selected)}</span>`;
+    const solution = step === lastStep()
       ? '<strong>' + number + ' — ' + answerLetter(part.answer) + ' · ' + escapeAnswerText(part.choices[part.answer]) + '</strong>' : '';
-    const mark = !step ? '' : states[i].selected===null ? '—' :
-      (part.acceptedAnswers??[part.answer]).includes(states[i].selected)?'✓':'×';
-    return '<div class="matching-item'+ (step===offset+1?' active-pair':'')+'"><b>' + (step ? number+' '+mark : label) + '</b><button class="figure-thumbnail" type="button" aria-haspopup="dialog" data-match-image="' + offset +
-      '" aria-label="Увеличить рисунок ' + number + '"><img src="' + escapeAnswerText(figure.src) + '" alt="' +
-      escapeAnswerText(figure.alt) + '"></button>' + control + solution + '</div>';
+    const [status,mark,hint] = selected === null ? ['skipped','—','Нет ответа'] :
+      (part.acceptedAnswers??[part.answer]).includes(selected) ? ['correct','✓','Верно'] : ['incorrect','×','Ошибка'];
+    const result = step ? `<b class="pair-status">${number}<span class="${status}" role="img" aria-label="${hint}">${mark}</span></b>` : '';
+    return `<div class="matching-item${active?' active-pair':''}">${result}
+      <button class="figure-thumbnail" type="button" aria-haspopup="dialog" data-match-image="${offset}" aria-label="Увеличить рисунок ${number}">
+        ${step ? '' : '<b class="pair-label"><span>Рисунок </span>' + number + '</b>'}
+        <img src="${escapeAnswerText(figure.src)}" alt="${escapeAnswerText(figure.alt)}">
+      </button>${control}${solution}</div>`;
   });
   $('matchingAnswers').innerHTML = rows.join('');
   $('matchingAnswers').classList.toggle('pair-review',step>0);
   if (study && step>0 && step<=parts.length) {
     const thumb=$('matchingAnswers').querySelector('.active-pair button').cloneNode(true);
+    const part = LESSONS[parts[step-1]];
+    const caption = document.createElement('b');
+    caption.className = 'pair-label';
+    caption.textContent = 'Рисунок ' + matchingNumber(part, step-1) + ' · ' + answerLetter(part.answer) + ' · ' + part.choices[part.answer];
+    thumb.prepend(caption);
+    thumb.setAttribute('aria-label', 'Увеличить. ' + caption.textContent);
     thumb.classList.add('pair-detail');
     thumb.id='currentPair';
     $('studyMaterial').append(thumb);
@@ -536,9 +578,12 @@ function renderAnswers() {
   $('matchingAnswers').hidden = !lesson.matching;
   if (lesson.matching) renderMatching(lesson, st.step);
   $('answers').hidden = Boolean(lesson.matching) || written || st.step !== 0;
-  $('openChoiceZoom').hidden = !illustrated || Boolean(lesson.matching) || written;
+  const combineZoom = !st.step && !written && illustrated && Boolean(lesson.choiceLayout?.condition?.src);
+  $('openChoiceZoom').hidden = !illustrated || Boolean(lesson.matching) || written || combineZoom;
+  if (combineZoom) $('openLegacyZoom').textContent = 'Увеличить рисунок и варианты';
+  const mixed = illustrated && options?.some(option => !option.image && option.text);
   $('answers').className = 'answer-list' + (illustrated ? ' illustrated-answers' : '')
-    + (options && illustrated ? ' separated-answers' : '');
+    + (options && illustrated ? ' separated-answers' : '') + (mixed ? ' mixed-answers' : '');
   const markup = lesson.choices.map((value, i) => {
     const option = options?.[i];
     let description = graphicAnswerDescription(lesson, i) ?? option?.description ?? value;
@@ -695,7 +740,15 @@ function renderPicker() {
 }
 
 
-function playLabel(){$('play').textContent=playing?'Ⅱ Пауза':task===6&&current().step===7?'▶ Убрать кубик':'▶ Смотреть';$('play').setAttribute('aria-label',playing?'Приостановить анимацию и показ':task===6&&current().step===7?'Убрать верхний кубик и проверить вариант Д':'Включить анимацию и автоматический показ');$('play').setAttribute('aria-pressed',String(playing));$('stage').classList.toggle('is-playing',playing);renderWorkspace()}
+function playLabel(){
+  const cube=task===6 && current().step===7;
+  const play=$('play');
+  play.textContent=playing?'Ⅱ Пауза':cube?'Убрать кубик':'Смотреть разбор';
+  play.setAttribute('aria-label',playing?'Приостановить анимацию и показ':cube?'Убрать верхний кубик и проверить вариант Д':'Смотреть разбор с анимацией');
+  play.setAttribute('aria-pressed',String(playing));
+  $('stage').classList.toggle('is-playing',playing);
+  renderWorkspace();
+}
 let alternativeTask=null;
 function renderAlternative(){const section=$('alternative'),method=LESSONS[task].alternative,visible=!!method&&current().step===lastStep();section.hidden=!visible;if(!visible||alternativeTask!==task)section.open=false;alternativeTask=task;if(!visible)return;$('alternativeTitle').textContent=method.title;$('alternativeText').textContent=method.text;$('alternativeConclusion').textContent=method.conclusion;$('alternativeTable').innerHTML='<thead><tr>'+method.headings.map(heading=>`<th scope="col">${heading}</th>`).join('')+'</tr></thead><tbody>'+method.rows.map(([count,cells])=>`<tr><th scope="row">${count}</th><td>${cells}</td></tr>`).join('')+'</tbody>'}
 const listening = $('listeningAudio');
@@ -711,6 +764,16 @@ $('retryListening').addEventListener('click', () => {
     if (listening.error) $('audioFailure').hidden = false;
   });
 });
+// Preserve the booklet's punctuation and indentation. Escape the source
+// independently from the small set of presentation tags added here.
+function programMarkup(source) {
+  const tokens = /('[^'\n]*'|"[^"\n]*"|\b(?:function|begin|end|if|then|else|for|while|do|return|print|writeln|readln|sub|class|public|static|void|int|string|byte|procedure|var|to|downto|repeat|until)\b|\b[0-9]+\b)/gi;
+  return source.split(tokens).map((value, i) => {
+    if (i % 2 === 0) return escapeAnswerText(value);
+    const kind = /^['"0-9]/.test(value) ? 'literal' : 'keyword';
+    return `<span class="program-${kind}">${escapeAnswerText(value)}</span>`;
+  }).join('');
+}
 let shownConditionTask = -1;
 function renderCondition(lesson, step) {
   const details = $('taskCondition');
@@ -735,7 +798,11 @@ function renderCondition(lesson, step) {
   const reading = material.join('\n\n');
   const lead = $('sectionInstruction');
   lead.hidden = !instruction || instruction === lesson.question;
-  lead.textContent = instruction;
+  const isProgram = subjectOf(activeSet()) === 'kit' && /\n/.test(instruction) &&
+    /:=|\b(?:function|begin|sub|writeln|for|while|scanf|public|print|cin)\b|^C\+\+/im.test(instruction);
+  if (isProgram) lead.innerHTML = programMarkup(instruction);
+  else lead.textContent = instruction;
+  lead.classList.toggle('program-listing', isProgram);
   passage.hidden = !reading;
   $('readingText').textContent = reading;
   lead.lang = $('readingText').lang = question.lang = $('answers').lang = lesson.language ?? 'ru';
@@ -750,15 +817,16 @@ function renderCondition(lesson, step) {
 
   const figure = lesson.choiceLayout?.condition;
   const source = !lesson.matching && step > 0 && !figure?.items?.length && (figure?.src ?? lesson.conditionImage);
-  picture.hidden = !source;
-  if (source && picture.getAttribute?.('src') !== source) {
+  const numbered = numberedMaps.has(source);
+  picture.hidden = !source || numbered;
+  if (source && !numbered && picture.getAttribute?.('src') !== source) {
     picture.src = source;
     picture.alt = figure?.alt ?? lesson.conditionAlt ?? 'Рисунок из условия задачи';
   }
   const pictures = $('conditionPictures');
-  pictures.hidden = !step || Boolean(lesson.matching) || !figure?.items?.length;
+  pictures.hidden = !numbered && (!step || Boolean(lesson.matching) || !figure?.items?.length);
   if (!pictures.hidden) {
-    const markup = conditionItemsMarkup(figure.items);
+    const markup = numbered ? conditionDiagram(figure) : conditionItemsMarkup(figure.items);
     if (pictures.innerHTML !== markup) pictures.innerHTML = markup;
   }
 }
@@ -836,7 +904,7 @@ function render() {
     const answer = answerLetter(lesson.answer) + (value ? ': ' + value : '');
     const punctuation = /[.!?]$/u.test(answer) ? '' : '.';
     feedback.textContent = [result, `Ответ ${answer}${punctuation}`].filter(Boolean).join(' ');
-  } else if (lesson.author || lesson.guided) {
+  } else if (lesson.author || lesson.guided || study) {
     feedback.textContent = '';
   } else {
     feedback.textContent = 'Нажми «Смотреть», чтобы оживить схему. Пауза остановит и анимацию, и переходы.';
@@ -873,6 +941,7 @@ function applyLessonStep(step) {
     return;
   }
   const firstReview = study && step > 0 && current().step === 0;
+  if (firstReview && parts.length) $('chapterNavigation').open = false;
   const awards = [];
   for (const index of parts.length ? parts : [task]) {
     const duplicate = step > 0 && states[index].step === 0 && study?.record(index) === false;
@@ -892,6 +961,7 @@ function applyLessonStep(step) {
   if (firstReview && !playing) {
     const verdict=$('answerVerdict');
     verdict.focus({preventScroll:true});
+    if (compactNavigation.matches && $('currentPair')) $('currentPair').scrollIntoView({block:'start'});
     verdict.scrollIntoView({block:'nearest'});
     if (verdict.getBoundingClientRect().bottom > innerHeight - 135)
       verdict.scrollIntoView({block:'center'});
@@ -1184,6 +1254,10 @@ function loadDetailImage(item, src, fallback) {
   img.draggable = false;
   detailMedia.hidden = true;
   detailMedia.replaceChildren(img);
+  if (numberedMaps.has(src)) {
+    detailMedia.insertAdjacentHTML('beforeend',
+      '<svg aria-hidden="true" class="map-overlay" viewBox="0 0 720 350">' + mapNumbers(src) + '</svg>');
+  }
   img.addEventListener('load', () => {
     if (!detailDialog.open || !img.isConnected) return;
     detailSource = {width: img.naturalWidth, height: img.naturalHeight,
@@ -1307,7 +1381,13 @@ detailViewport.addEventListener('pointermove', event => {
 detailViewport.addEventListener('lostpointercapture', () => { detailDrag = null; });
 globalThis.addEventListener?.('resize', () => resizeDetail(false, true));
 
-$('openLegacyZoom').onclick = () => openDetail(conditionDetailItems(LESSONS[task]), 0, $('openLegacyZoom'));
+$('openLegacyZoom').onclick = () => {
+  const lesson = LESSONS[task];
+  const items = conditionDetailItems(lesson);
+  if (!current().step && lesson.choiceLayout?.condition?.src && $('answers').classList.contains('illustrated-answers'))
+    items.push(...choiceDetailItems(lesson));
+  openDetail(items, 0, $('openLegacyZoom'));
+};
 $('openSceneZoom').onclick = () => openDetail(detailSceneItems($('scene'), 'Схема разбора'), 0, $('openSceneZoom'));
 for (const id of ['stage', 'conditionPictures']) {
   $(id).addEventListener('click', event => {
@@ -1315,9 +1395,8 @@ for (const id of ['stage', 'conditionPictures']) {
     if (button) openDetail(conditionDetailItems(LESSONS[task]), Number(button.dataset.conditionItem), button);
   });
 }
-$('openChoiceZoom').onclick = () => {
-  const lesson = LESSONS[task];
-  const items = lesson.choices.map((value, index) => {
+function choiceDetailItems(lesson) {
+  return lesson.choices.map((value, index) => {
     const option = lesson.choiceLayout?.options[index];
     const title = 'Вариант ' + answerLetter(index);
     if (task === 0) return {title, alt: squareDescription(index), svg: $('answers').querySelector(`[data-answer="${index}"] svg`)};
@@ -1328,8 +1407,8 @@ $('openChoiceZoom').onclick = () => {
       ? choiceTextMarkup(caption, option?.presentation, lesson.formattedChoices?.[index]) : '',
       alt: graphicAnswerDescription(lesson, index) ?? option?.description ?? caption ?? title};
   });
-  openDetail(items, current().selected ?? 0, $('openChoiceZoom'));
-};
+}
+$('openChoiceZoom').onclick = () => openDetail(choiceDetailItems(LESSONS[task]), current().selected ?? 0, $('openChoiceZoom'));
 $('gradePicker').addEventListener('change', () => {
   selectDataset($('gradePicker').value);
   closeEditionMenu();
@@ -1418,6 +1497,8 @@ $('matchingAnswers').addEventListener('change', event => {
   if (study?.submitted() || !select || current().step !== 0) return;
   const index = Number(select.dataset.match);
   states[index].selected = select.value === '' ? null : Number(select.value);
+  if (select.previousElementSibling) select.previousElementSibling.textContent = matchingChoice(index);
+  if (study && !study.exam()) $('feedback').textContent = matchingProgress();
   saveLessonProgress(index);
 });
 $('lessonPlayer').addEventListener('click', event => {
@@ -1449,12 +1530,38 @@ $('numericAnswer').addEventListener('input', event => {
   $('feedback').textContent = value && current().selected === null ? 'Введи целое число от 0 до 999999999.' : '';
   validate();
 });
+// Preview the hovered drawing on desktop without committing an answer or
+// changing the sheet the learner is drawing on.
+let previousDrawing = null;
+function endDrawingPreview() {
+  if (previousDrawing === null) return;
+  workVariant = previousDrawing;
+  previousDrawing = null;
+  if (task === 0 && current().step === 0) {
+    renderScene();
+    renderWorkspace();
+  }
+}
+$('answers').addEventListener('pointerover', e => {
+  if (task !== 0 || current().step || compactNavigation?.matches || e.pointerType === 'touch' ||
+      $('drawingWorkspace').open || study?.submitted()) return;
+  const button = e.target.closest('[data-answer]');
+  if (!button) return endDrawingPreview();
+  const index = Number(button.dataset.answer);
+  if (index === workVariant) return;
+  previousDrawing ??= workVariant;
+  workVariant = index;
+  renderScene();
+  renderWorkspace();
+});
+$('answers').addEventListener('pointerleave', endDrawingPreview);
 $('answers').addEventListener('click', e => {
   if (study?.submitted()) return;
   const button = e.target.closest('[data-answer]');
   if (!button) return;
   current().selected = Number(button.dataset.answer);
   if (task === 0) {
+    previousDrawing = null;
     workVariant = current().selected;
     renderScene();
     renderWorkspace();
@@ -1483,7 +1590,10 @@ $('nextTask').onclick = async () => {
   $('taskTitle').focus?.();
   $('lesson').scrollIntoView?.({block: 'start'});
 };
-$('play').onclick = start;
+$('play').onclick = () => {
+  if (!playing && current().step === lastStep() && lastStep() > 1) navigate(1);
+  start();
+};
 $('repeat').onclick = () => {
   finishMark();
   pause();

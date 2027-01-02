@@ -30,7 +30,7 @@ const roofs = [
 ];
 
 const caption = ([x, y, width, first, second]) => {
-  const height = second ? 48 : 31;
+  const height = second ? 41 : 27;
   return `<g transform="translate(${x} ${y})">
     <rect x="${-width / 2}" y="${-height / 2}" width="${width}" height="${height}" rx="16" fill="#e6d8af" filter="url(#echo-ink-mask)"/>
     <text y="${second ? -3 : 6}" paint-order="stroke" stroke="#e6d8af" stroke-width="4" stroke-linejoin="round">${first}${second ? `<tspan x="0" y="15">${second}</tspan>` : ''}</text>
@@ -59,9 +59,9 @@ export function echoLabels(active) {
   ${roofs.map(leader).join('')}
   ${marks.map(caption).join('')}
   ${active === 0 ? '<ellipse cx="587" cy="365" rx="126" ry="36" transform="rotate(7 587 365)" fill="none" stroke="#fff8e1" stroke-width="7"/><ellipse cx="587" cy="365" rx="126" ry="36" transform="rotate(7 587 365)" fill="none" stroke="#15594c" stroke-width="3"/>' : ''}
-  <path d="M649 423L635 403" stroke="#fff8e1" stroke-width="4" stroke-linecap="round"/>
-  <path d="M649 423L635 403" stroke="#155046" stroke-width="2" stroke-linecap="round"/>
-  <rect x="597" y="423" width="118" height="27" fill="#155046" rx="4" stroke="#f5e6bf"/>
-  <text x="656" y="442" font-size="17" fill="#fff9dd">Гребень Ехо</text>
+  <g transform="translate(587 365) rotate(7)">
+    <rect x="-56" y="-12" width="112" height="24" fill="#155046" rx="2" stroke="#f5e6bf" stroke-width="1.5"/>
+    <text y="6" font-size="17" fill="#fff9dd">Гребень Ехо</text>
+  </g>
 </g>`;
 }

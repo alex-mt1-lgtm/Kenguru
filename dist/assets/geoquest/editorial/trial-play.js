@@ -37,9 +37,9 @@ function polar(q,chosen,locked,show,hint) {
   });
   return `<svg viewBox="245 65 640 436" role="group" aria-label="Побережье Антарктиды" text-anchor="middle" font-weight="600">
     ${show?tags.join(""):""}
-    <circle cx="686" cy="250" r="5" fill="#932743" stroke="white" stroke-width="2"/>
+    <circle class="station-dot" cx="686" cy="250" r="6" fill="#932743" stroke="white" stroke-width="2"/>
     ${hint?'<circle cx="686" cy="250" r="13" fill="none" stroke="#932743" stroke-width="2"/>':""}
-    <text x="674" y="255" font-size="14" text-anchor="end" fill="#6b263a" paint-order="stroke" stroke="white" stroke-width="4">Станция «Прогресс»</text>
+    <text class="station-name" x="669" y="255" font-size="16" text-anchor="end" fill="#6b263a" paint-order="stroke" stroke="white" stroke-width="4">Станция «Прогресс»</text>
     ${locked?`<path d="M691 252l29 28h13M558 317L582 343M560 280v19h-47" stroke="#24505b" stroke-width="1.4" fill="none"/>
     <g font-size="14" font-weight="500" fill="#214649" paint-order="stroke" stroke="white" stroke-width="4">
       <text text-anchor="start" x="739" y="285">залив Прюдс</text>
@@ -50,13 +50,15 @@ function polar(q,chosen,locked,show,hint) {
 function mapFigure(s,q,items,chosen,memory,hint) {
   const scene=layouts[q.id], south=q.id===station;
   if (!scene) return `<div class="trial-data">${s.materials(q)}</div>`;
-  const svg=south?polar(q,chosen,s.answered,!memory||s.answered,hint):drawing(scene,items,chosen,q.answerId,s.answered,memory,hint);
+  const madagascar=scene.refs?.some(r=>r.lines[0]==="Мадагаскар");
+  const view=madagascar?{...scene,refs:scene.refs.map(r=>({...r,x:957,w:216}))}:scene;
+  const svg=south?polar(q,chosen,s.answered,!memory||s.answered,hint):drawing(view,items,chosen,q.answerId,s.answered,memory,hint);
   const atlas=s.maps.get(q.material?.mapId);
   const caption=south?"Антарктида · Полярная проекция":atlas?.title || "Карта задания";
-  return `<figure class="trial-map ${south?"polar":""}" style="--ratio:${south?"640 / 436":"1120 / "+scene.height}">
+  return `<figure class="trial-map ${south?"polar":madagascar?"madagascar":""}" style="--ratio:${south?"640 / 436":"1120 / "+scene.height}">
     <div class="trial-port" tabindex="0" aria-label="Карта задания, масштаб можно изменить под картой"><div class="trial-layer" data-order="${items.map(o=>h(o.id)).join(" ")}">
       <img src="editorial/terrain/${scene.frame}.webp" draggable="false" alt="${h(caption)}">${svg}</div></div>
-    <figcaption class="gq-row"><details><summary>${h(caption)}</summary><small>
+    <figcaption class="gq-row"><details><summary><span>${h(caption)}</span><span class="trial-about">О карте</span></summary><small>
       ${atlas?`<a href="#/atlas/world/${atlas.id}">К атласу ↗</a> · `:""}<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Terrain Tiles</a> · Natural Earth</small></details>
       <div class="trial-zoom"><button data-scale="-1" aria-label="Уменьшить">−</button><output>100%</output><button data-scale="1" aria-label="Увеличить">+</button><button data-scale="0" aria-label="Показать карту целиком">⛶</button></div></figcaption>
     <div class="trial-fallback" hidden>Карта не загрузилась. Выбери ответ из списка.${atlas?` <a href="#/atlas/world/${atlas.id}">К атласу</a>`:""}</div>
@@ -166,22 +168,30 @@ function compactPins(layer) {
   const {x,y,width,height}=svg.viewBox.baseVal;
   const radius=width*.043, order=layer.dataset.order.split(' '), placed=[];
   const clamp=(v,lo,size)=>Math.max(lo+radius+3,Math.min(v,lo+size-radius-3));
+  const points=Array.from(svg.querySelectorAll('.terrain-pin circle[r="6"],.terrain-tag > circle:not(.trial-choice-dot)'),
+    d=>[d.cx.baseVal.value,d.cy.baseVal.value]);
   for (const pin of layer.querySelectorAll('.terrain-tag[data-value]')) {
     const face=pin.querySelector('.terrain-face');
     const center=face.parentNode===pin ? [face.x.baseVal.value+face.width.baseVal.value/2,face.y.baseVal.value+face.height.baseVal.value/2] :
       [face.parentNode.transform.baseVal.getItem(0).matrix.e,face.parentNode.transform.baseVal.getItem(0).matrix.f];
     const candidates=[];
-    for(const dx of [0,-1,1,-2,2])for(const dy of [0,-1,1,-2,2]){
+    for(const dx of [0,-1,1,-2,2,-3,3])for(const dy of [0,-1,1,-2,2,-3,3]){
       const cx=clamp(center[0]+dx*radius,x,width),cy=clamp(center[1]+dy*radius,y,height);
       if(placed.every(([a,b])=>Math.hypot(cx-a,cy-b)>2.1*radius))
-        candidates.push([cx,cy,Math.hypot(cx-center[0],cy-center[1])]);
+        candidates.push([cx,cy,Math.hypot(cx-center[0],cy-center[1])+
+          (points.some(([a,b])=>Math.hypot(cx-a,cy-b)<1.43*radius)?width:0)]);
     }
     const [cx,cy]=candidates.sort((a,b)=>a[2]-b[2])[0]||center;
     placed.push([cx,cy]);
     const letter='АБВГДЕ'[order.indexOf(pin.dataset.value)];
     const dots=pin.querySelectorAll('.terrain-pin circle:first-of-type, .terrain-pin circle[r="6"], :scope > circle:not(.trial-choice-dot)');
-    const lines=Array.from(dots,d=>`<path stroke="#204941" stroke-width="3" d="M${d.getAttribute('cx')} ${d.getAttribute('cy')}L${cx} ${cy}"/>`).join('');
+    const lines=Array.from(dots,d=>{
+      const x=d.getAttribute('cx'), y=d.getAttribute('cy');
+      return `<path stroke="#204941" stroke-width="${width*.004}" d="M${x} ${y}L${cx} ${cy}"/>
+        <circle cx="${x}" cy="${y}" r="${width*.009}" stroke="#fffdf3" stroke-width="${width*.003}" fill="#164940"/>`;
+    }).join('');
     pin.insertAdjacentHTML('afterbegin',`<g class="trial-letter">${lines}
+      <circle cx="${cx}" cy="${cy}" r="${radius}" fill="transparent" stroke="transparent" stroke-width="20" vector-effect="non-scaling-stroke"/>
       <circle class="terrain-face" cx="${cx}" cy="${cy}" r="${radius}" fill="#fffef7" stroke="#204941" stroke-width="4"/>
       <text x="${cx}" y="${cy+radius*.37}" font-size="${radius*1.1}" font-weight="700" fill="#183e43">${letter}</text></g>`);
   }

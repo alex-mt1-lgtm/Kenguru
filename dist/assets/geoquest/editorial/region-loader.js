@@ -46,7 +46,8 @@ export function prepareRegion(ids, all, letters) {
   prepared = {key, pending};
   return pending;
 }
-const regionKey = ids => matchMedia("(max-width: 760px)").matches + ":" + ids.join();
+const compactLayout = matchMedia("(max-width: 960px)");
+const regionKey = ids => compactLayout.matches + ":" + ids.join();
 
 export async function drawRegion(ids, selected, correct, all, letters) {
   if (!selected && !correct && prepared?.key === regionKey(ids)) {
@@ -55,7 +56,7 @@ export async function drawRegion(ids, selected, correct, all, letters) {
     if (prepared===active) prepared = null;
     if (result) return result;
   }
-  const compact = matchMedia("(max-width: 760px)").matches;
+  const compact = compactLayout.matches;
   const countries = new Map(ids.map(id => {
     const {nameRu, flag} = all.get(id);
     return [id, {nameRu, flag: {asset: flag.asset}}];

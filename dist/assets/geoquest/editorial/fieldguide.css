@@ -709,3 +709,8 @@ journey-map[personal] {
     display: none;
   }
 }
+
+@media (max-width: 680px) {
+  .route-ink path { stroke-width: 6; }
+  .route-ink path.under { stroke-width: 11; opacity: .97; }
+}

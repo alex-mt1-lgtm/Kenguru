@@ -17,6 +17,7 @@ body>main {min-height:calc(100svh - 68px)}
   .mast nav {gap:14px}
   .mast nav a,.mast .journal {font-size:14px}
 }
+.mast .ol-home {min-height:26px;justify-self:start}
 .mast .journal[aria-current=page] {color:var(--green)}
 .mast .geo-user {gap:2px}
 .mast .geo-user .journal {display:inline-flex;align-items:center;min-height:30px}
@@ -363,4 +364,69 @@ body>main {min-height:calc(100svh - 68px)}
   .trial-layer .terrain-tag[data-value] .terrain-pin path {display:none}
   .trial-layer .terrain-tag .trial-letter {display:block}
   .trial-layer .terrain-tag[aria-pressed=true] .trial-letter text {fill:white}
+}
+
+/* Keep the four labels and their controls in view with the full map. */
+.trial-about {display:none}
+.trial-map.madagascar .trial-layer svg > text[x="957"] {font-size:22px}
+@container (max-width:600px) {
+  .trial-layer .station-name {font-size:26px;font-weight:750;stroke-width:5px}
+  .trial-layer .station-dot {r:9px;stroke-width:3px}
+  .trial-map.madagascar .trial-layer svg > text[x="957"] {font-size:38px;stroke-width:6px}
+  .trial-layer .terrain-tag[data-value] .terrain-pin circle {display:none}
+}
+@media (max-width:850px) {
+  .trial-page:has(.trial-field) .gq-heading {padding-block:5px 9px;gap:4px 10px;margin-bottom:11px}
+  .trial-page:has(.trial-field) .gq-heading h1 {order:1;flex-basis:100%}
+  .trial-page:has(.trial-field) .gq-heading .gq-link {padding:0;border:0;font-size:15px;min-height:36px}
+  .trial-page:has(.trial-field) .gq-heading .gq-meter {margin-left:auto;width:auto;font-size:14px}
+  .trial-page .gq-ticks {gap:3px}
+  .trial-page .gq-ticks i {width:clamp(6px,2.3vw,14px)}
+  .trial-field:has(.trial-map) {gap:10px}
+  .trial-field:has(.trial-map) .trial-question {display:contents}
+  .trial-field:has(.trial-map) .trial-question > h2 {order:-2;line-height:1.18;font-size:clamp(21px,5.7vw,26px)}
+  .trial-field:has(.trial-map) :is(.trial-toggle,.trial-memory) {order:-1;justify-self:start}
+  .trial-field .trial-toggle button {padding:7px 13px}
+  .trial-field .trial-question .trial-controls {padding-top:10px}
+  .trial-field .trial-mobile {display:block;width:100%}
+  .trial-field:not(.trial-no-map) .trial-pick {display:none}
+  .trial-field .trial-mobile .trial-list,.trial-field.with-pole .trial-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .trial-field .trial-list button {padding:7px;gap:7px;min-height:46px;line-height:1.25;font-size:15px}
+  .trial-field .trial-list button[aria-pressed=true] {background:#e5f0f6;border-color:#1d597d;box-shadow:inset 0 0 0 1px #1d597d}
+  .trial-field .trial-list b {min-width:26px;height:26px;background:#fffefa;border:1.5px solid #204941}
+  .trial-field .trial-list button[aria-pressed=true] b {background:#1d597d;border-color:#1d597d}
+  .trial-map figcaption {margin-top:6px;align-items:center;gap:6px}
+  .trial-map figcaption details:not([open]) summary span:first-child {display:none}
+  .trial-map figcaption details:not([open]) .trial-about {display:inline}
+  .trial-map figcaption summary::before {content:"▸ ";font-size:14px}
+  .trial-map figcaption details[open] summary::before {content:"▾ "}
+  .trial-map figcaption details[open] {flex-basis:100%}
+  .trial-map figcaption .trial-zoom {margin-left:auto}
+}
+@media (max-width:360px) {
+  .trial-page:has(.trial-field) .gq-heading .gq-link {font-size:14px}
+  .trial-page:has(.trial-field) .gq-meter {gap:6px;font-size:13px}
+  .trial-page .gq-ticks {gap:2px}
+  .trial-page .gq-ticks i {width:5px}
+  .trial-field .trial-list button {font-size:14px;padding:6px;gap:5px;overflow-wrap:anywhere}
+  .trial-field .trial-list b {min-width:23px;height:23px}
+}
+
+@media (max-width: 760px) {
+  .log-start { display: flex; flex-direction: column; gap: 10px; }
+  .log-start > div, .log-start > article { display: contents; }
+  .log-start > article > strong { display: none; }
+  .log-start .log-destinations { margin: 0; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .log-start .log-destinations a { gap: 8px; min-height: 48px; font-size: 16px; }
+  .log-start .log-destinations :is(small,.postal-picture) { display: none; }
+  .log-start .log-destinations b { margin-left: auto; }
+  .log-start > article > h2 { order: 1; font-size: 23px; margin: 9px 0 0; }
+  .log-start > article > p { order: 2; }
+  .log-start > div > .gq-row:last-child { order: 3; }
+}
+@media (max-width: 370px) {
+  .log-start .log-destinations { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .log-start .log-destinations a { gap: 6px; padding: 7px; font-size: 15px; }
+  .log-start .log-destinations .log-flag { width: 27px; }
+  .log-start .log-destinations b { display: none; }
 }

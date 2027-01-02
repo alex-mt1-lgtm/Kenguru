@@ -261,9 +261,12 @@ globalThis.Study = (() => {
       ${field('Предмет и конкурс','studySubject',options(Object.entries(names).map(([id,name])=>[id,subjectNames[id]+' · '+name]),subject))}
       ${field('Класс','studyGrade',gradeList(grade)+'<option value="0">Все классы</option>')}
       ${field('Год и вариант','studySet','')}
-      ${trial?'<label>Время в минутах<input id="minutes" inputmode="numeric" type="number" min="1" max="360" placeholder="Без ограничения"></label>':''}</div>
-      <p id="rules"></p><p id="audioCheck" role="status"></p>
-      <div class="study-actions">${btn(trial?'Начать пробную':'Перейти к задачам','begin','','solid')}${trial?'':btn('Пробная олимпиада','convert')}</div>`);
+      </div>
+      ${trial?`<div class="study-fields study-timer"><label>Время в минутах<input id="minutes" inputmode="numeric" type="number" min="1" max="360" aria-describedby="timerTip" placeholder="Без ограничения"></label>
+        <small id="timerTip">Оставь поле пустым для работы без таймера.</small></div>`:''}
+      <div id="rules" aria-live="polite"></div><p id="audioCheck" role="status"></p>
+      <div class="study-actions">${btn(trial?'Начать пробную':'Перейти к задачам','begin','','solid')}${trial?'':btn('Пробная олимпиада','convert')}</div>
+      ${trial?`<small class="trial-note">${note}</small>`:''}`);
     fillSets(set.id);
   }
   function fillSets(selected){
@@ -289,15 +292,20 @@ globalThis.Study = (() => {
     const audio=$('audioCheck');
     audio.textContent='';
     const set=editions.get(id);
-    const guidance=trial?
-      'Можно менять ответы и отмечать задания. Разбор откроется после сдачи. '+(subjectOf(set)==='golden-fleece'?'Можно искать сведения в источниках. ':'')+'Оставь поле пустым для работы без таймера. '+note:'';
-    target.textContent=caption(set)+' · Заданий — '+set.indices.length+'. '+guidance;
+    const guidance=trial?'Можно менять ответы и отмечать задания. Разбор откроется после сдачи.'+
+      (subjectOf(set)==='golden-fleece'?' Можно искать сведения в источниках.':''):'';
+    const showRules=total=>{
+      const pairs=total!==set.indices.length;
+      target.innerHTML=`<strong>${quantity(total,'задание','задания','заданий')}</strong>${
+        pairs?' · <strong>'+quantity(set.indices.length,'ответ','ответа','ответов')+'</strong>. Каждая пара оценивается отдельно.':''}
+        ${guidance?'<span>'+guidance+'</span>':' · '+escape(caption(set))}`;
+    };
+    showRules(set.indices.length);
     try{
       if(trial||subjectOf(set)==='golden-fleece') {
         await loadEdition(id);
         if(!target.isConnected||$('studySet').value!==id)return;
-        const total=visibleTasks(set).length;
-        if(total!==set.indices.length)target.textContent=caption(set)+' · '+quantity(total,'задание','задания','заданий')+', '+quantity(set.indices.length,'ответ','ответа','ответов')+'. Каждая пара оценивается отдельно. '+guidance;
+        showRules(visibleTasks(set).length);
       }
       if(trial){
         if(!target.isConnected||$('studySet').value!==id)return;
@@ -334,14 +342,18 @@ globalThis.Study = (() => {
       if(!t.keys.every(k=>setOf(k).grades[0]<=grade&&setOf(k).grades.at(-1)>=grade))return '';
       const subject=subjectOf(set);
       subjects.add(subject);
-      return `<button class="study-item" data-topic-subject="${subject}" data-learn="topic" data-value="${i}"><strong>${t.title}</strong>
-        <span>${t.skill}</span><small>${names[subjectOf(set)]} · ${set.label} · ${t.level} · Заданий — ${t.keys.length}</small></button>`;
+      return `<button class="study-item" data-topic-subject="${subject}" data-learn="topic" data-value="${i}">
+        <span class="topic-title"><strong>${escape(t.title)}</strong><b>${escape(t.level)}</b></span>
+        <span>${escape(t.skill)}</span>
+        <small><span>${names[subject]} · ${escape(set.label)}</span><b>${quantity(t.keys.length,'задание','задания','заданий')}</b></small>
+      </button>`;
     });
     const count=quantity(list.filter(Boolean).length,'тренировка','тренировки','тренировок');
-    panel('Тренировки по темам',field('Класс','themeGrade',gradeList(grade))+'<p>Для '+grade+' класса — '+count+'. '+note+'</p>'+
-      (subjects.size>1?'<div class="topic-filter">'+btn('Все','filter-topic')+[...subjects].map(id=>
-        btn(`<img src="assets/study/${id}.svg" alt="">${subjectNames[id]}`,'filter-topic',id)).join('')+'</div>':'')+
-      '<div class="study-grid">'+list.join('')+'</div>',true);
+    panel('Тренировки по темам',`<div class="topic-tools">${field('Класс','themeGrade',gradeList(grade))}
+        ${subjects.size>1?btn('Все · '+count,'filter-topic'):count}</div>
+      ${subjects.size>1?'<div class="topic-filter">'+[...subjects].map(id=>
+        btn(`<img src="assets/study/${id}.svg" alt="">${subjectNames[id]}`,'filter-topic',id)).join('')+'</div>':''}
+      <div class="study-grid">${list.join('')}</div><small class="trial-note">${note}</small>`,true);
     filterTopics('');
   }
   function filterTopics(id){
@@ -357,9 +369,16 @@ globalThis.Study = (() => {
   function errors(){
     const keys=pending(),due=keys.filter(k=>book.errors[k].due<=day());
     const done=Object.values(book.errors).filter(x=>x.done).length;
-    panel('Мои ошибки',`<p>Первый повтор — на следующий день. Ещё один через неделю закрепит результат. Можно потренироваться и раньше. ${note}</p>
-      ${keys.length?btn('Повторить '+(due.length?'сегодня':'сейчас')+' · '+Math.min(5,due.length||keys.length),'repeat-due','','solid'):'<p>Сейчас повторять нечего.</p>'}
-      <p>Закреплено · ${done}</p>${keys.map(k=>{
+    const headline=due.length?'На сегодня · '+quantity(due.length,'задание','задания','заданий'):
+      keys.length?'Сегодня повторов нет':'Сейчас повторять нечего';
+    panel('Мои ошибки',`<div class="study-highlight">
+        <strong>${headline}</strong>
+        ${!due.length&&keys.length?`<span>Ближайший повтор · ${dateLabel(book.errors[keys[0]].due)}</span>`:''}
+        <span>Закреплено · <b>${done}</b></span>
+        ${keys.length?btn('Повторить '+(due.length?'сегодня':'сейчас')+' · '+Math.min(5,due.length||keys.length),'repeat-due','','solid'):''}
+      </div>
+      <p>Первый повтор — на следующий день. Ещё один через неделю закрепит результат. Можно потренироваться и раньше.</p>
+      <small>${note}</small>${keys.map(k=>{
         const e=book.errors[k];
         return `<div class="result-line"><div><strong>${topic(k)?.title||names[subjectOf(setOf(k))]} · № ${k.split('/')[1]}</strong>
         <small>${caption(setOf(k))} · ${dateLabel(e.day)} · ${e.first==null?'Открыт разбор':'Ошибка'}<br>Повтор ${e.wins+1} из 2 · ${e.due<=day()?'сегодня':dateLabel(e.due)}</small></div>${btn('Решить','repeat-one',k)}</div>`;
@@ -390,20 +409,45 @@ globalThis.Study = (() => {
         if(ago<7){opened+=views;repeats+=again;}
         if(!total)continue;
         if(!indices.has(key))continue;
-        const set=setOf(key),name=subjectNames[subjectOf(set)]+' · '+set.label+(topic(key)?' · '+topic(key).title:'');
-        if(!rows.has(name))rows.set(name,[0,0,0,0]);
-        const row=rows.get(name), offset=ago<7?0:2;
+        const set=setOf(key),group=subjectNames[subjectOf(set)]+' · '+set.label;
+        const title=topic(key)?.title, name=group+(title?' · '+title:'');
+        if(!rows.has(name))rows.set(name,{group,title,counts:[0,0,0,0]});
+        const row=rows.get(name).counts, offset=ago<7?0:2;
         row[offset]+=correct;row[offset+1]+=total;
       }
     }
-    const ratio=(a,b)=>b?a+' из '+b+' ('+Math.round(a*100/b)+'%)':'—';
-    panel('Мой прогресс',`<p>${escape(accountProfile?.name||'Гость')} · В этом браузере</p>
-      <h3>Олимпиады</h3><p>Верные ответы за последние 7 дней и предыдущую неделю. За 7 дней повторов — ${repeats}, разборов без ответа — ${opened}. Просмотры не снижают результат.</p>
-      ${rows.size?Array.from(rows,([name,[a,b,c,d]])=>`<div class="study-row"><strong>${name}</strong><small>Сейчас · ${ratio(a,b)}　Раньше · ${ratio(c,d)}</small><progress max="${b||1}" value="${a}"></progress></div>`).join(''):'<p>После первой проверки здесь появится результат.</p>'}
+    // The daily totals include trials and repeated answers. Only regular
+    // lessons keep the first check and its correction as separate fields.
+    const initial=Object.values(book.results).filter(r=>r.result==='correct'||r.result==='wrong');
+    const corrected=initial.filter(r=>r.corrected).length;
+    const first=initial.filter(r=>r.result==='correct').length;
+    const score=(a,b)=>b?`<b>${a} из ${b}</b> <span>(${Math.round(a*100/b)}%)</span>`:'<span>Нет ответов</span>';
+    const history=Array.from(rows.values(),({group,title,counts:[a,b,c,d]})=>`<div class="study-row">
+        <div>${title?'<small>'+escape(group)+'</small>':''}<strong>${escape(title||group)}</strong></div>
+        <div class="week-scores">
+          <div><small>Верно за 7 дней</small>${score(a,b)}</div>
+          <div><small>Неделей ранее</small>${score(c,d)}</div>
+        </div></div>`).join('');
+    const start=`<div class="study-highlight">
+        <strong>${initial.length?'За две недели нет ответов':'Как получить первый результат'}</strong>
+        <span>Реши задачу и нажми «Проверить ответ».</span>
+        ${btn('Выбрать вариант','setup','','solid')}</div>`;
+    panel('Мой прогресс',`<small>${escape(accountProfile?.name||'Гость')} · В этом браузере</small>
+      <h3>Олимпиады</h3>
+      ${rows.size===0?start:''}
+      ${initial.length?`<div class="first-scores"><small>Обычные варианты за всё время</small>
+        <span>С первого раза · <b>${first} из ${initial.length}</b></span>
+        <span>Исправлено · <b>${corrected}</b></span></div>`:''}
+      <div class="week-counts"><span>За 7 дней повторов — <b>${repeats}</b></span><span>Разборов без ответа — <b>${opened}</b></span></div>
+      ${opened?'<small>Разборы без ответа не снижают результат.</small>':''}
+      ${history}
       ${activeProfileId?'<p>Общий рейтинг · '+formatRatingPoints(getProfileRating().points)+'</p>':''}
-      <div class="study-actions">${btn('Мои ошибки','errors')}${attempts().length?btn('История занятий','history'):''}
+      <div class="study-actions stats-actions">${btn('Мои ошибки','errors')}${attempts().length?btn('История занятий','history'):''}
       ${activeProfileId?'':btn('Войти в аккаунт','signin')}</div>
-      <h3>Геоквест</h3><p>Завершено приключений и испытаний — ${geoProgress().completed}. Результаты не влияют на рейтинг олимпиад.</p><div class="study-actions">${voyageLink()}<a href="/#geoquest/journal">Мой журнал →</a></div>
+      <h3>Геоквест</h3>
+      <div class="geo-count"><b>${geoProgress().completed}</b><span>Завершено приключений и испытаний</span></div>
+      <small>Результаты не влияют на рейтинг олимпиад.</small>
+      <div class="study-actions stats-actions">${voyageLink()}<a href="/#geoquest/journal">Мой журнал →</a></div>
       ${guestGeoKeys().length?'<p>Если раньше ты занимался без входа, можно скопировать свой гостевой журнал Геоквеста в этот профиль.</p>'+btn('Скопировать гостевой журнал','copy-geo'):''}`);
   }
   const groupKey=k=>{
@@ -511,9 +555,19 @@ globalThis.Study = (() => {
     const empty=answers.filter(k=>run.answers[k]==null).length;
     const missing=run.keys.filter(k=>parts(k).some(p=>run.answers[p]==null));
     const flags=run.keys.filter(k=>run.flags[k]);
-    panel('Сдать работу?',`<p>Ответов дано — ${answers.length-empty} из ${answers.length}. Осталось ответов — ${empty}. Заданий без полного ответа — ${missing.length}. С флажком — ${flags.length}.</p>
+    const jumpTo=(keys,title,kind)=>{
+      const index=run.keys.indexOf(keys[0]);
+      const label=`<span>${title}</span><b>${keys.length}</b>`;
+      return keys.length?btn(label+`<span>К задаче № ${index+1} →</span>`,'jump',index,kind):`<div>${label}</div>`;
+    };
+    panel('Сдать работу?',`<div class="submit-totals">Ответов дано <b>${answers.length-empty} из ${answers.length}</b></div>
+      ${answers.length!==run.keys.length?`<small>Осталось ответов — ${empty}. Учитывается каждая пара.</small>`:''}
+      <div class="submit-checks">
+        ${jumpTo(missing,answers.length!==run.keys.length?'Неполные задания':'Пропуски','missing')}
+        ${jumpTo(flags,'С флажком','flagged')}
+      </div>
       <p>После сдачи откроются ответы и разборы. Изменить результат уже не получится.</p>
-      <div class="study-actions">${btn('Сдать работу','submit','','solid')}${flags.length?btn('К отмеченному · № '+(run.keys.indexOf(flags[0])+1),'jump',run.keys.indexOf(flags[0])):''}${missing.length?btn('К пропуску','jump',run.keys.indexOf(missing[0])):btn('Проверить ещё раз','close')}</div>`);
+      <div class="study-actions">${btn('Сдать работу','submit','','solid')}${missing.length?'':btn('Проверить ещё раз','close')}</div>`);
   }
   function submit(expired=false){
     if(!exam())return;
@@ -571,14 +625,18 @@ globalThis.Study = (() => {
       btn('На главную','home')].join('');
     panel('Итоги',`<p>${info}${escape(title)}${entries.length!==new Set(keys.map(groupKey)).size?' · Каждая пара считается отдельно.':''}</p>
       <div class="study-score"><strong>${counts.correct} из ${entries.length} верно</strong>
-      <span>Ошибок — ${counts.wrong} · Разбор без ответа — ${counts.opened} · Пропущено — ${counts.skip}</span></div>
+      <div class="score-counts"><span>Ошибок · ${counts.wrong}</span><span>Пропущено · ${counts.skip}</span>
+        ${counts.opened?'<span>Разбор без ответа · '+counts.opened+'</span>':''}</div></div>
       <p class="study-small">${run?note:'Учтена первая проверка каждого задания.'}${activeProfileId?' Общий рейтинг · '+formatRatingPoints(getProfileRating().points):''}</p>
       <div class="study-actions">${actions}</div>
       ${entries.map(({k,l,result,value})=>{
         const accepted=l.acceptedNumericAnswers??l.acceptedAnswers??[l.textAnswer??l.numericAnswer??l.answer];
         const reveal=result!=='skip'||run?.submitted;
-        return `<div class="result-line ${result}"><div><strong>№ ${l.number} · ${escape(l.title)}</strong>
-          <small>${status[result]}${!run&&book.results[k]?.corrected?' · Исправлено при повторе':''}${reveal?' · Твой ответ '+displayValue(k,value)+' · Ключ '+accepted.map(v=>displayValue(k,v)).join(' / '):''}</small></div>
+        const mark={correct:'✓',wrong:'×',skip:'–',opened:'?'}[result];
+        return `<div class="result-line ${result}"><div><strong>№ ${l.number} · ${escape(l.title)}</strong>
+          <small><b class="result-mark"><span aria-hidden="true">${mark}</span> ${status[result]}</b>
+            ${!run&&book.results[k]?.corrected?'<span>Исправлено при повторе</span>':''}
+            ${reveal?`${value!=null?'<span>Твой ответ '+displayValue(k,value)+'</span>':''}<span>Ключ ${accepted.map(v=>displayValue(k,v)).join(' / ')}</span>`:''}</small></div>
           ${btn(reveal?'Разбор':'Решить',reveal?'explain':'inspect',k)}</div>`;
       }).join('')}`);
   }
@@ -620,7 +678,7 @@ globalThis.Study = (() => {
         $('sceneText').hidden=true;
       }
       if(!exam()){
-        $('feedback').textContent=LESSONS[task].matching?'Подбери ответ к каждому рисунку.':'';
+        $('feedback').textContent=LESSONS[task].matching?matchingProgress():'';
         updateCheck();
       }
     }
@@ -640,6 +698,9 @@ globalThis.Study = (() => {
       if(!current().step)$('feedback').textContent='Работа сдана. Ответы сохранены.';
     }
     const notice=$('answerVerdict');
+    const play=$('play');
+    const playingByKeyboard=document.activeElement===play;
+    if (play.parentElement===notice) $('repeat').before(play);
     if(current().step && notice.previousElementSibling)$('studyResponse').prepend(notice);
     notice.hidden=!current().step||exam();
     if(!notice.hidden){
@@ -656,6 +717,10 @@ globalThis.Study = (() => {
         (corrected?'<span>Здесь показана первая попытка. Её балл сохранён.</span>'+
           (last?btn('Итоги','summary'):btn('К задаче № '+LESSONS[nextTaskIndex()].number,'go',nextTaskIndex())):
         different?'<span>В журнале сохранён первый ответ.</span>':'')+(locked||ok||corrected?'':btn(viewed?'Решить самостоятельно':'Попробовать ещё','again'));
+      if (!play.hidden) {
+        notice.append(play);
+        if (playingByKeyboard) play.focus({preventScroll:true});
+      }
     }
     if(locked && !current().step)$('next').textContent='К разбору →';
     if(!current().step&&compactNavigation.matches) $('studyResponse').append($('lessonSupplement'));

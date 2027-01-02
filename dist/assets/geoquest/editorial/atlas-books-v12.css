@@ -876,3 +876,45 @@ body:has(.folio-reader) > header { display:none; }
   .atlas-v12 .wa-coords {line-height:1.4}
   .atlas-v12 .wa-compare-label {position:static;display:block;text-align:center}
 }
+
+/* The Nile and both elevation marks stay together at the initial scale. */
+.atlas-v12 [data-region-display="nile"] .wa-scale {max-width:39%;gap:4px 8px}
+.atlas-v12 [data-region-display="nile"] .wa-center {display:none}
+.atlas-v12 .wa-height-guide span {white-space:nowrap}
+@container (max-width:790px) {
+  .atlas-v12 [data-region-display="nile"] .wa-scale {max-width:none}
+}
+@media (max-width:680px) {
+  .atlas-v12 [data-region-display="nile"] .wa-canvas {aspect-ratio:1.36}
+  .atlas-v12 [data-region-display="nile"] .wa-guide-task {order:-1;padding:12px 14px}
+  .atlas-v12 [data-region-display="nile"] .wa-guide-task p {line-height:1.33;margin:5px 0}
+  .atlas-v12 .wa-general-legend:has(.wa-height-guide) {flex:1 0 100%}
+  .atlas-v12 .wa-height-guide {width:100%;gap:10px;font-size:13px}
+  .atlas-v12 .wa-caption {gap:5px}
+  .atlas-v12 .wa-height-guide>div {gap:8px}
+  .atlas-v12 [data-region-display="nile"][data-comparing=false] .wa-frame:not(.wa-second) {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    align-items:center;
+  }
+  .atlas-v12 [data-region-display="nile"] .wa-canvas {grid-column:1/-1}
+  .atlas-v12 [data-region-display="nile"] .wa-scale {gap:3px 6px;text-align:center}
+  .atlas-v12 [data-region-display="nile"] .wa-navigation {gap:5px}
+  .atlas-v12 [data-region-display="nile"] .wa-coords {line-height:1.2;text-wrap:balance}
+}
+@media (max-width:360px) {
+  .atlas-v12 .wa-height-guide {font-size:12px;gap:7px}
+  .atlas-v12 .wa-height-guide>div {gap:4px}
+}
+
+.folio-selected-pair {margin-top:10px;font:600 19px/1.22 var(--serif);color:#164f45}
+.folio-selected-pair + .folio-compare-tip {margin:4px 0 13px}
+.folio-reader-mini rect.folio-mini-halo {fill:none;stroke:#fffdf3;stroke-width:5px}
+.folio-reader-mini rect:last-of-type {stroke:#124d44;stroke-width:2.3px}
+@media (max-width:570px) {
+  .folio-selected-pair {font-size:17px}
+  .folio-library-card h3 {line-height:1.13}
+  .folio-library-group {margin:14px 0 10px;padding-top:10px}
+  .folio-compare-pair .folio-index-head {flex-wrap:wrap;gap:4px 12px}
+  .folio-compare-pair .folio-index-head h2 {text-wrap:balance}
+}

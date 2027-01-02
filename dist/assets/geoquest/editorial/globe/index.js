@@ -263,6 +263,16 @@ class WorldAtlas extends HTMLElement {
       canvas.width = Math.round(width * this.pixelRatio);
       canvas.height = Math.round(height * this.pixelRatio);
     }
+    // Match the opening Nile view to the panel. Once the reader pans or
+    // zooms, resizing should preserve their chosen centre and magnification.
+    if (this.region==='nile' && this.state.regionalAspect) {
+      const [lon,lat,span]=this.scene.camera;
+      if (this.state.lon===lon && this.state.lat===lat &&
+          this.state.zoom===(this.initialNileZoom ?? 360/span)) {
+        this.initialNileZoom=360/Math.min(span,Math.max(53,width/height*41.9));
+        this.state.zoom=this.initialNileZoom;
+      }
+    }
     Object.assign(this.state, { width, height });
     this.queue();
   }

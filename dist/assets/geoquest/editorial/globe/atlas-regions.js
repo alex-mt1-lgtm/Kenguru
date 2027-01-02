@@ -236,21 +236,41 @@ const line = (ctx, points, color, width, dash = []) => {
   ctx.setLineDash([]);
 };
 
+// Bounds include the halo and rotation. Reserve the height callouts first,
+// then fit the rivers, countries and more distant names around them.
 function text(ctx,v,word,lon,lat,size=18,angle=0,sea=false) {
-  const x=v.x(lon),y=v.y(lat);
+  let x=v.x(lon), y=v.y(lat);
   if(x<0 || x>v.width || y<0 || y>v.height) return;
   const scale=v.width<500 ? (v.width<350 ? .78 : .9) : 1;
+  const px=Math.max(12,size*scale), rad=angle*Math.PI/180;
+  const lines=word.split('\n');
   ctx.save();
-  ctx.translate(x,y);
-  ctx.rotate(angle*Math.PI/180);
   ctx.textAlign='center';
   ctx.textBaseline='middle';
-  ctx.font=sea ? `italic 600 ${size*scale}px Spectral, Georgia, serif` : `600 ${size*scale}px Roboto, sans-serif`;
-  ctx.strokeStyle=sea?'#deeff4df':'#fffef2e8';
-  ctx.lineWidth=3.6;
-  ctx.strokeText(word,0,0);
+  ctx.font=sea ? `italic 600 ${px}px Spectral, Georgia, serif` : `600 ${px}px Roboto, sans-serif`;
+  if (v.names) {
+    const width=Math.max(...lines.map(line=>ctx.measureText(line).width));
+    const height=lines.length*px*1.08;
+    const w=(Math.abs(width*Math.cos(rad))+Math.abs(height*Math.sin(rad)))/2+3;
+    const h=(Math.abs(width*Math.sin(rad))+Math.abs(height*Math.cos(rad)))/2+3;
+    const shifts=[[0,0],[-6,0],[6,0],[0,-8],[0,8],[-12,0],[12,0],[0,-14],[0,14],[-18,0],[18,0],[-12,-8],[-12,8],[12,8],[12,-8],[0,-19],[0,19],[-18,9],[-20,-6]];
+    const free=shifts.find(([a,b])=>x+a>=w && y+b>=h && x+a+w<=v.width && y+b+h<=v.height &&
+      !v.names.some(box=>Math.abs(x+a-box.x)<box.w+w && Math.abs(y+b-box.y)<box.h+h));
+    if (!free) {ctx.restore();return;}
+    x+=free[0];y+=free[1];
+    v.names.push({x,y,w,h});
+  }
+  ctx.translate(x,y);
+  ctx.rotate(rad);
+  ctx.strokeStyle=sea?'#deeff4ef':'#fffef2eb';
   ctx.fillStyle=sea?'#155470':'#233f35';
-  ctx.fillText(word,0,0);
+  ctx.lineJoin='round';
+  ctx.lineWidth=3.6;
+  lines.forEach((line,i)=>{
+    const dy=(i-(lines.length-1)/2)*px*1.1;
+    ctx.strokeText(line,0,dy);
+    ctx.fillText(line,0,dy);
+  });
   ctx.restore();
 }
 
@@ -265,10 +285,13 @@ export function mapMarker(ctx,v,word,lon,lat,dx,dy,type='capital') {
   ctx.textAlign='center';
   ctx.textBaseline='middle';
   ctx.font=`600 ${16*scale}px Roboto, sans-serif`;
-  const width=area?32*scale:ctx.measureText(word).width+22*scale;
-  const height=area?32*scale:32*scale;
+  const split=v.names && v.width<500 && word.includes(" · ");
+  const rows=split?word.split(" · "):[word];
+  const width=area?32*scale:Math.max(...rows.map(label=>ctx.measureText(label).width))+(split?14:22)*scale;
+  const height=(split?46:32)*scale;
   const a=Math.max(width/2+4,Math.min(v.width-width/2-4,u+dx*scale));
   const b=Math.max(height/2+3,Math.min(v.height-height/2-3,s+dy*scale));
+  if (v.names) v.names.push({x:a,y:b,w:width/2+3,h:height/2+3},{x:u,y:s,w:r+2,h:r+2});
   const L=Math.max(1,Math.hypot(a-u,b-s));
   const start=[u+(a-u)*r/L,s+(b-s)*r/L];
   line(ctx,[start,[a,b]],'#fffef6',4.5);
@@ -287,7 +310,7 @@ export function mapMarker(ctx,v,word,lon,lat,dx,dy,type='capital') {
   ctx.lineWidth=1.7;
   ctx.stroke();
   ctx.fillStyle='#fffef8';
-  ctx.fillText(word,a,b+1);
+  rows.forEach((label,i)=>ctx.fillText(label,a,b+1+(i-(rows.length-1)/2)*18*scale));
   ctx.restore();
 }
 
@@ -315,24 +338,27 @@ export function drawInvestigation(ctx,atlas,v) {
   const activeRegion = Math.abs(v.lon-investigations[region].camera[0])<100 && v.zoom>1.01;
   if (!activeRegion) return;
   if (region==='nile') {
-    land('Сахара',10.2,18.5,24);
-    land('Египет',25.8,26.4,17);
-    land('Судан',26.2,15.3,17);
-    land('Эфиопия',40.4,8.3,17);
-    land('Саудовская Аравия',46,23.2,16);
-    water('Красное море',38.7,19.4,16,63);
-    water('Индийский океан',60,5.1,20);
-    if (!enabled.has('water')) return;
-    const nile=geo.rivers.filter(r=>['Нил','Белый Нил','река Думьят'].includes(r.name)||r.parts[0].box[0]===30.395);
-    const flow=nile.flatMap(r=>r.parts).filter(p=>p.box[1]>=0);
-    drawWater(ctx,v,flow,'#fffee4ea',4.9);
-    drawWater(ctx,v,flow,'#045d8b',2.95);
-    const victoria=geo.lakes.find(l=>l.name==='Виктория');
-    if (victoria) drawWater(ctx,v,victoria.parts,'#075985',1.4,'#4499bb');
-    water('Нил',30.31,24.58,18,-72);
-    water('Белый Нил',34.1,9.7,17,-77);
-    mark('Средиземное море · 0 м',30.395,31.458,-147,-18,'water');
-    mark('Озеро Виктория · 1 134 м',33.187,.428,139,12,'water');
+    const compact=v.width<740;
+    v.names=[];
+    if (enabled.has('water')) {
+      const nile=geo.rivers.filter(r=>['Нил','Белый Нил','река Думьят'].includes(r.name)||r.parts[0].box[0]===30.395);
+      const flow=nile.flatMap(r=>r.parts).filter(p=>p.box[1]>=0);
+      drawWater(ctx,v,flow,'#fffee4ea',4.9);
+      drawWater(ctx,v,flow,'#045d8b',2.95);
+      const victoria=geo.lakes.find(l=>l.name==='Виктория');
+      if (victoria) drawWater(ctx,v,victoria.parts,'#075985',1.4,'#4499bb');
+      mark('Средиземное море · 0 м',30.395,31.458,-147,compact?-14:-18,'water');
+      mark('Озеро Виктория · 1 134 м',33.187,.428,139,12,'water');
+      water('Нил',compact?28.85:30.31,23.25,18,-72);
+      water('Белый Нил',compact?34.7:34.1,compact?8:9.15,compact?14:17,-79);
+    }
+    water('Красное море',compact?39.2:39.3,compact?21.5:19.4,compact?14:16,63);
+    land('Египет',compact?23.6:25.8,26.4,compact?15:17);
+    land('Судан',compact?25:26.2,15.3,compact?15:17);
+    land('Эфиопия',compact?41.3:40.4,8.3,compact?15:17);
+    land(compact?'Саудовская\nАравия':'Саудовская Аравия',compact?49.8:46,24.7,compact?14:16);
+    land('Сахара',compact?13.2:10.2,18.5,compact?19:24);
+    water(compact?'Индийский\nокеан':'Индийский океан',compact?52.6:60,compact?6.3:5.1,compact?14.5:20);
   } else if (region==='danube') {
     land('Австрия',15.39,47.34,20);
     land('Словакия',19.31,48.58,20);

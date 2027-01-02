@@ -652,3 +652,31 @@ geo-session[mode="quest"] .baikal-ice .baikal-actions { margin-top: 31px; }
   .baikal-actions [data-act="check"] { min-width: 0; }
   .baikal-page .baikal-map .sheet figcaption { row-gap: 5px; }
 }
+
+.adventure-topic { display: none; }
+@media (max-width: 680px) {
+  .adventure-toolbar { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 13px 0 16px; }
+  .adventure-filters { display: none; }
+  .adventure-topic, .adventure-places summary {
+    display: flex; align-items: center; min-width: 0; min-height: 44px;
+    color: #174a42; background: #fffef9; border: 1px solid #a6bbaf;
+    border-radius: 5px; font: inherit; font-size: 15px; font-weight: 600; padding: 6px 9px;
+  }
+  .adventure-places > div { left: auto; right: 0; }
+  .baikal-task-bar.baikal-bar { gap: 4px 8px; padding-block: 4px; margin-bottom: 10px; }
+  .baikal-task-bar .baikal-steps { gap: 4px; }
+  .baikal-task-bar .baikal-steps li { width: 25px; height: 25px; font-size: 14px; }
+  .baikal-task-bar [data-act=baikal-diary] { gap: 5px; font-size: 14px; }
+  .baikal-page .baikal-desk { row-gap: 10px; }
+  .baikal-question .baikal-speech p { padding: 9px 12px; line-height: 1.38; }
+  .baikal-question .baikal-speech { margin-bottom: 10px; }
+  .baikal-question h2 { font-size: 23px; margin-bottom: 10px; }
+  .baikal-choices { gap: 7px; }
+  .baikal-question .baikal-choice { min-height: 46px; padding: 6px 10px; }
+  .baikal-overlay g[font-size="14"] > g[transform$=" 13)"] { font-size: 17px; font-weight: 600; }
+  .baikal-overlay g[font-size="14"] > g[transform$=" 13)"] rect { x: -45px; width: 90px; }
+}
+@media (max-width: 680px) {
+  .baikal-question[data-question=b1_v3] .baikal-actions { padding-top: 0; }
+  .baikal-question[data-question=b1_v3] .baikal-choices { gap: 6px; }
+}

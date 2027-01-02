@@ -58,8 +58,12 @@ function card(subject, variants, lesson) {
     parts.push('<p class="archive-format">' + escape(row.variantLabel || 'Вариант ' + row.variant) + '</p>');
   }
   parts.push(openLesson(lesson));
-  if (row.archiveNote) parts.push('<p class="archive-format">' + escape(row.archiveNote) + '</p>');
   parts.push('<div class="archive-files">' + materialLinks(subject, row) + '</div>');
+  if (row.archiveNote) {
+    const label = /балл/.test(row.archiveNote) ? 'Как начисляются баллы' :
+      /строке/.test(row.archiveNote) ? 'Где найти ответы' : 'Примечание к заданиям';
+    parts.push('<details class="archive-note"><summary>' + label + '</summary><p>' + escape(row.archiveNote) + '</p></details>');
+  }
   if (!row.answersFile) parts.push('<p class="archive-format">Ключ пока не найден</p>');
   if (ordered.length > 1) {
     parts.push('<details class="archive-variants"><summary>Другие бланки (' + (ordered.length - 1) + ')</summary>');

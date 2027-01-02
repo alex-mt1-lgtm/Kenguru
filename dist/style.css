@@ -901,3 +901,58 @@ footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap; margin: 0;
 }
+
+/* Keep preview, committed answer and comparison views distinct. */
+.answer:hover:not(.selected) {background:#fff8e8;border-color:#b57520}
+.answer.selected {box-shadow:inset 0 0 0 2px var(--forest);background:#deefe6;border-color:var(--forest)}
+.answer.selected strong {background:var(--forest);color:white}
+#sceneWorkbench:has(#variantLabel:not([hidden])) #scene text {font-weight:700;fill:#155b55}
+#sceneWorkbench:has(#variantLabel:not([hidden])) #stage {background:#f7f9f4;border:1px solid #dce6da}
+#sceneWorkbench:has(#variantLabel:not([hidden])) .variant-picker {font-weight:700}
+
+/* These diagrams and the scratch layer share a viewBox. */
+.grid-line {stroke:#fffefa;stroke-width:1.45px;stroke-dasharray:none;stroke-opacity:.86;vector-effect:non-scaling-stroke}
+.area-count, .area-total {font:600 22px Arial,sans-serif;text-anchor:middle;fill:var(--ink)}
+.area-total {font-size:20px;fill:var(--forest)}
+#studyMaterial #scene>svg:has(.area-count) {height:clamp(205px,62vw,295px);min-height:0}
+#stage:has(.area-count) {min-height:0;margin:12px 0}
+.result-figures {gap:10px}
+.result-figures>div {gap:2px}
+.result-figures svg {height:auto}
+.result-figures b,.result-figures span {font-weight:bold;font-size:18px;color:var(--ink);line-height:1.32}
+.result-figures span {color:var(--forest);font-variant-numeric:tabular-nums}
+@media(max-width:540px) {
+  .result-figures {gap:12px 8px;padding:8px 0 16px}
+  .result-figures>div {width:30%}
+  .result-figures b,.result-figures span {font-size:16px}
+}
+
+/* Retain every line and space of the source, including indent levels. */
+.lesson-page[data-subject="kit"] #sectionInstruction.program-listing {
+  font:500 clamp(16px,1.38vw,20px)/1.48 "Liberation Mono","Courier New",monospace;
+  font-variant-ligatures:none;color:#102f3b;tab-size:2;
+  padding:14px 16px;background:#edf4f5;border:1px solid #c2d8db;
+  border-left:4px solid #237e79;border-radius:10px;
+  margin-block:12px;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.program-listing .program-keyword {font-weight:bold;color:#125c58}
+.program-listing .program-literal {color:#903a19}
+
+/* Numbered map labels remain legible in the card and the viewer. */
+.continent-numbers circle {fill:#103f3d;stroke:#fff;stroke-width:3}
+.continent-numbers text {fill:#fff;font:bold 34px Arial,sans-serif}
+#conditionPictures>.legacy-scene {display:block;width:100%;margin:auto}
+.detail-media:has(.map-overlay) {position:relative}
+.map-overlay {position:absolute;inset:0;pointer-events:none}
+@media(min-width:851px){
+  .continent-numbers circle {r:19px}
+  .continent-numbers text {font-size:27px;transform:translateY(-3px)}
+}
+@media(max-width:540px){
+  .lesson-page:has(.program-listing:not([hidden])) {width:calc(100% - 16px)}
+  .lesson-page:has(.program-listing:not([hidden])) #lessonPlayer {padding-inline:8px}
+  .lesson-page[data-subject="kit"] #sectionInstruction.program-listing {
+    margin-inline:-11px;padding:10px 4px;letter-spacing:-.045em;
+    font-size:clamp(14px,4vw,17px);background:#fbfdfd;line-height:1.42;
+  }
+}

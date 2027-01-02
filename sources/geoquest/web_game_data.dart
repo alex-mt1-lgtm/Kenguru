@@ -35,7 +35,21 @@ class WebGameData {
   late final profile = PlayerProfileService(DevicePlayerProfileStorage());
   late final bank = ChallengeBank.load(rootBundle);
   late final mixBank = bank.then((b) => MixBank.load(b, rootBundle));
-  late final world = World.load();
+  final _layers = <Kind, Future<World>>{};
+  Future<World> hitLayer(Kind kind) async {
+    try {
+      return await _layers.putIfAbsent(kind, () async {
+        try {
+          return World.parse(await rootBundle.loadString('assets/world-${kind.name}.json'));
+        } catch (_) {
+          return World.load();
+        }
+      });
+    } catch (_) {
+      _layers.remove(kind);
+      rethrow;
+    }
+  }
   final store = DeviceChallengeStore();
   ChallengeProgress? trials;
   UnifiedMixProgress? mix;
@@ -97,12 +111,15 @@ class WebGameData {
           },
       ];
     if (mode == 'hit') {
+      final kind = Kind.values.byName(a['kind']);
+      final surface = await hitLayer(kind);
+      if (op == 'prepare') return true;
       final ll = EqualEarth.inverse(
         Offset((a['x'] as num).toDouble(), (a['y'] as num).toDouble()),
       );
       return ll == null
           ? null
-          : (await world).at(ll.dx, ll.dy, Kind.values.byName(a['kind']));
+          : surface.at(ll.dx, ll.dy, kind);
     }
     if (mode == 'reset') {
       await reset.confirm();

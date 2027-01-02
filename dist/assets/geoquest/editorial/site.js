@@ -153,7 +153,7 @@ const vcard = (v) =>
   card(
     hash("voyage", v.id,"map"),
     art(v.id),
-    meta[v.id][0] + " · " + v.periodLabel,
+    meta[v.id][0] + "\u00a0· " + v.periodLabel.replaceAll("–", "\u2060–\u2060"),
     meta[v.id][1],
   );
 const portal = (url, icon, title, desc = "") =>
@@ -390,6 +390,8 @@ async function quests() {
         ${filters.map(([key, label]) =>
           `<label><input type="radio" name="adventure-topic" value="${key}" ${key === "all" ? "checked" : ""}><span>${label}</span></label>`).join("")}
       </fieldset>
+      <select class="adventure-topic" aria-label="По теме">${filters.map(([key, label]) =>
+        `<option value="${key}">${key === "all" ? "Все темы" : label}</option>`).join("")}</select>
       <details class="adventure-places"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6"/></svg>Найти место</summary>
         <div>${places}</div>
       </details>
@@ -914,6 +916,11 @@ document.addEventListener("keydown", (event) => {
   }
 });
 root.addEventListener("change", (event) => {
+  if (event.target.matches(".adventure-topic, [name=adventure-topic]")) {
+    const bar = event.target.closest(".adventure-toolbar");
+    bar.querySelector(".adventure-topic").value = event.target.value;
+    bar.querySelector(`[name=adventure-topic][value="${event.target.value}"]`).checked = true;
+  }
   if (event.target.matches("[data-atlas-map]")) location.hash = event.target.value;
 });
 window.addEventListener("hashchange", () => {

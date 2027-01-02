@@ -49,9 +49,14 @@ def adventure(browser, width):
             getComputedStyle(ink).objectFit === 'contain' &&
             getComputedStyle(ink).transform === 'none';
     })""")
-    page.get_by_text("Реки и озёра", exact=True).click()
+    def topic(key):
+        if page.locator("select.adventure-topic").is_visible():
+            page.locator("select.adventure-topic").select_option(key)
+        else:
+            page.locator(f'.adventure-filters label:has([value="{key}"])').click()
+    topic("water")
     assert 0 < page.locator(".adventure-card:visible").count() < 12
-    page.get_by_text("Все 12", exact=True).click()
+    topic("all")
     expect(page.locator(".adventure-card:visible")).to_have_count(12)
     page.get_by_text("Найти место", exact=True).click()
     expect(page.locator(".adventure-places a")).to_have_count(12)

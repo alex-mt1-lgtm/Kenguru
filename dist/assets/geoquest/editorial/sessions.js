@@ -57,9 +57,39 @@ export class GeoSession extends HTMLElement {
       this.interact(e);
     };
     this.onchange = (e) => this.changed(e);
+    // Redraw with the same selection after rotating the device or resizing.
+    if (this.mode === "mix" || this.mode === "mail") {
+      this.mapFormat = matchMedia("(max-width: 960px)");
+      this.mapFormat.addEventListener("change", this.resizeMap);
+    }
     this.addEventListener("map-ready", () => this.enable());
     this.refresh();
   }
+  disconnectedCallback() {
+    this.mapFormat?.removeEventListener("change", this.resizeMap);
+    clearTimeout(this.resizeTimer);
+  }
+  resizeMap = async () => {
+    clearTimeout(this.resizeTimer);
+    if (!this.isConnected) return;
+    if (this.busy) {
+      this.resizeTimer = setTimeout(this.resizeMap, 60);
+      return;
+    }
+    const ground = this.querySelector(".regional-ground");
+    if (!ground || (ground.viewBox.baseVal.width === 510) === this.mapFormat.matches) return;
+    const focus = document.activeElement;
+    const tag = focus.closest(".choice-tag")?.dataset.value;
+    this.busy = true;
+    try {
+      await this.paint();
+      if (tag) this.querySelector(`.choice-tag[data-value="${CSS.escape(tag)}"]`)?.focus({preventScroll:true});
+    } catch (err) {
+      this.showError(err);
+    } finally {
+      this.busy = false;
+    }
+  };
   showPanel() {
     this.querySelectorAll("[data-panel]").forEach((button, index) =>
       button.setAttribute("aria-pressed", String(index === this.selectedPanel)));

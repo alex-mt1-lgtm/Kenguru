@@ -70,7 +70,7 @@ function worldMap(s, { active, revealed, mixed = false } = {}) {
   const ridge = mixed && revealed?.id === "atlantic";
   const shortNames = { pacific: "Тихий", indian: "Индийский", arctic: "Северный Ледовитый", southern: "Южный" };
   const context = ridge ? s.places.filter(p => p.id in shortNames).map(p =>
-    `<span class="v12-ocean-label" data-x="${p.px}" data-y="${p.py}">${shortNames[p.id]}</span>`).join("") : "";
+    `<span class="v12-ocean-label" data-x="${p.id === "arctic" ? project(91, 76)[0] : p.px}" data-y="${p.py}">${shortNames[p.id]}</span>`).join("") : "";
   const tools = `<span class="world-tools" role="group" aria-label="Масштаб карты">
       <button type="button" data-world-tool="minus" aria-label="Уменьшить карту" title="Уменьшить">${icon("minus")}</button>
       <output aria-label="Масштаб">100%</output>
@@ -381,8 +381,8 @@ async function mailQuestion(s, task, result, correct, mixed = false, next = "Д�
       ${stampTask && answer ? verdict(correct, wrong, good) : `<h2>${questionTitle}</h2>`}
       <p class="v12-map-target">${h(c.nameRu)}</p>
       ${answer ? `${stampTask ? "" : verdict(correct, wrong, good)}<p class="v12-map-explanation">${h(clue)}</p>` : `
-        <p class="v12-map-instruction">${scene.islets ? "Нажми на зелёный остров или на кнопку с его контуром." :
-          stampTask ? "Нажми на страну или на её букву." : "Нажми на страну, букву на карте или один из контуров под вопросом."}</p>
+        <p class="v12-map-instruction">${scene.islets ? "Выбери остров или его контур с буквой." :
+          stampTask ? "Нажми на страну или на её букву." : "Выбери страну на карте, по букве или по контуру."}</p>
         ${scene.islets ? '<p class="v12-small-note">Контуры на кнопках увеличены по-разному.</p>' : ""}
         ${keys}<p class="map-selection" role="status">${index >= 0 ? `Твой выбор — ${labels[index]}.` : ""}</p>`}
       ${inset ? `<div class="v12-inset">${!answer ? "<h3>Малые Антильские острова</h3>" : ""}${inset}</div>` : ""}
@@ -897,6 +897,8 @@ function initWorld(s, world) {
   const figure = world.closest(".extras-world");
   const stage = world.closest(".world-stage");
   const playable = world.dataset.world !== "places" && !s.answered;
+  // Only the visible surface needs a hit layer. Start before the first click.
+  if (playable) call("hit", "prepare", {kind: world.dataset.world}).catch(() => {});
   const cursor = document.createElement("span");
   cursor.className = "world-cursor";
   cursor.hidden = true;

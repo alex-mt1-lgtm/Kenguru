@@ -14,12 +14,16 @@ function entry(map, showAuthor) {
   const [author, description] = books[map.id] ?? ["", map.description];
   const src = `editorial/book-${h(map.id)}.webp`;
   const bridge = map.id === 'ankh_morpork'
-    ? `<g fill="#29271c" stroke="#f7eacf" stroke-width="2.5" paint-order="stroke" font-family="Spectral, Georgia, serif" font-size="11.8" font-weight="600"><path d="M590 224L616 200H642" stroke="#233b31" stroke-width="1.1" fill="none"/><circle cx="590" cy="224" r="3" fill="#143e37" stroke-width="1"/><text x="607" y="196">Водный мост</text></g>` : '';
+    ? `<g fill="none" stroke="#fff7da" stroke-width="3" transform="rotate(19 590 224)">
+        <ellipse cx="590" cy="224" rx="16" ry="7"/><ellipse cx="590" cy="224" rx="16" ry="7" stroke="#13463d" stroke-width="1.5"/>
+      </g><rect x="504" y="243" width="92" height="21" fill="#15544c" stroke="#fff7da" rx="3"/>
+      <text x="550" y="258" text-anchor="middle" fill="#fff9ee" font-family="Spectral, Georgia, serif" font-size="13" font-weight="600">Водный мост</text>` : '';
   const chasodei = map.id === 'chasodei'
-    ? `<g fill="#263b33" stroke="#f3e8bd" stroke-width="3" paint-order="stroke" font-family="Spectral, Georgia, serif" font-size="43" font-weight="600" text-anchor="middle"><text x="499" y="391">Эфлара</text><text x="1232" y="299">Остала</text></g>` : '';
-  // Only the two live labels need their original coordinate system.
-  const box = bridge ? "472 155 218 130" : "118 142 1248 742";
-  const [x, y, w, height] = box.split(" ");
+    ? `<g fill="#263b33" stroke="#f3e8bd" stroke-width="19" stroke-linejoin="round" paint-order="stroke" font-family="Spectral, Georgia, serif" font-size="91" font-weight="700" text-anchor="middle"><text x="522" y="424">Эфлара</text><text x="1065" y="303">Остала</text></g>` : '';
+  // Zoom into each engraving while keeping the original map coordinates for labels.
+  const sourceBox = bridge ? "472 155 218 130" : "118 142 1248 742";
+  const box = bridge ? "495 160 180 107" : "215 167 1100 655";
+  const [x, y, w, height] = sourceBox.split(" ");
   const cover = bridge || chasodei
     ? `<svg viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <image href="${src}" x="${x}" y="${y}" width="${w}" height="${height}" preserveAspectRatio="none"/>${bridge}${chasodei}</svg>`
