@@ -430,3 +430,10 @@ body>main {min-height:calc(100svh - 68px)}
   .log-start .log-destinations .log-flag { width: 27px; }
   .log-start .log-destinations b { display: none; }
 }
+
+/* Two columns can leave less than 600px for the map on a small laptop.
+   Keep a named answer for every letter, just as in the phone layout. */
+@media (min-width: 1001px) and (max-width: 1160px) {
+  .trial-field:has(.trial-letter) .trial-mobile { display: block; width: 100%; }
+  .trial-field:has(.trial-letter) .trial-pick { display: none; }
+}
