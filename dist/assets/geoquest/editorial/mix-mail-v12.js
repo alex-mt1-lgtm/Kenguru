@@ -324,13 +324,13 @@ export async function contextMap(id) {
 function positionCityLabels(area, zoom) {
   const bounds = area.getBoundingClientRect();
   if (!bounds.width) return;
+  const mapPixels = zoom ** 2 * bounds.width * bounds.height;
   const visible = [];
   for (const node of area.querySelectorAll(".v12-city-names span")) {
     const x = .5 + zoom * Number(node.dataset.x);
     const y = .5 + zoom * Number(node.dataset.y);
     // Skip names that would cover a small island completely.
-    const pixels = Number(node.dataset.area ?? 1) * zoom ** 2 * bounds.width * bounds.height;
-    node.hidden = x <= 0 || x >= 1 || y <= 0 || y >= 1 || pixels < 480;
+    node.hidden = x <= 0 || x >= 1 || y <= 0 || y >= 1 || Number(node.dataset.area ?? 1) * mapPixels < 480;
     if (node.hidden) continue;
     node.style.left = x * 100 + "%";
     node.style.top = y * 100 + "%";
@@ -342,10 +342,17 @@ function positionCityLabels(area, zoom) {
   const pinY = bounds.top + bounds.height * (.5 + zoom * Number(visible[0].dataset.y));
   const occupied = [area.querySelector(".v12-city-tools").getBoundingClientRect(), city,
     { left: pinX - 6, top: city.bottom, right: pinX + 6, bottom: pinY + 6 }];
+  // Keep the highlighted country clear even when its own label had to yield to the pin.
+  const target = area.querySelector(".v12-city-target");
+  const targetX = target && bounds.left + bounds.width * (.5 + zoom * Number(target.dataset.x));
+  const targetY = target && bounds.top + bounds.height * (.5 + zoom * Number(target.dataset.y));
   const placed = new Set();
   for (const [i, box] of places.entries()) {
     const node = visible[i + 1];
-    node.hidden = box.left < bounds.left + 7 || box.right > bounds.right - 7 ||
+    const coversTarget = target && node !== target && targetX > box.left - 8 && targetX < box.right + 8 &&
+      targetY > box.top - 8 && targetY < box.bottom + 8;
+    const tooWide = node.dataset.area && Number(node.dataset.area) * mapPixels < box.width * box.height;
+    node.hidden = coversTarget || tooWide || box.left < bounds.left + 7 || box.right > bounds.right - 7 ||
       box.top < bounds.top + 7 || box.bottom > bounds.bottom - 7 || placed.has(node.textContent) ||
       occupied.some(r => box.left < r.right + 9 && box.right > r.left - 9 &&
         box.top < r.bottom + 5 && box.bottom > r.top - 5);
